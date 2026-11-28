@@ -54,16 +54,28 @@ _MOTION_OK = re.compile(r"@media\s*\(prefers-reduced-motion:\s*no-preference\)\s
 _FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 
 
+def _excluded_folders() -> set[str]:
+    """Top folders that hold no site page: tooling, and the `!folder/` entries of the
+    site's render list (bulletin/ is a Quarto project of its own)."""
+    site = yaml.safe_load((ROOT / "_quarto.yml").read_text(encoding="utf-8"))
+    rendu = site["project"]["render"]
+    return {"docs", "tests", "tools", "node_modules"} | {
+        entry[1:].rstrip("/")
+        for entry in rendu
+        if entry.startswith("!") and entry.endswith("/")
+    }
+
+
 def site_pages() -> list[Path]:
     """The pages Quarto renders (folders starting with _ or . are not pages)."""
+    excluded = _excluded_folders()
     return [
         p
         for p in ROOT.rglob("*.qmd")
         if not any(
             part.startswith(("_", ".")) for part in p.relative_to(ROOT).parts[:-1]
         )
-        and p.relative_to(ROOT).parts[0]
-        not in {"docs", "tests", "tools", "node_modules"}
+        and p.relative_to(ROOT).parts[0] not in excluded
     ]
 
 
