@@ -107,6 +107,20 @@ def test_two_skip_links_stop_the_build():
         ep.patch(page)
 
 
+@pytest.mark.parametrize(
+    "link",
+    [
+        '<a href="#quarto-document-content" class="lien-evitement">Aller au contenu</a>',
+        '<a class="lien-evitement visually-hidden-focusable" href="#quarto-document-content">Aller au contenu</a>',
+        '<a class="lien-evitement" href="#quarto-document-content"><span>Aller au contenu</span></a>',
+    ],
+)
+def test_a_skip_link_written_differently_stops_the_build(link: str) -> None:
+    page = PAGE.replace('<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>', link)
+    with pytest.raises(ValueError, match="balisage inattendu"):
+        ep.patch(page)
+
+
 def test_main_patches_the_files_and_reports(tmp_path, capsys):
     page = tmp_path / "index.html"
     page.write_text(PAGE, encoding="utf-8")
