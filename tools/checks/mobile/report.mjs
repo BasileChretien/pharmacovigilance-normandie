@@ -103,6 +103,18 @@ function some(set, max, sep = " ; ") {
   return items.length > max ? `${shown}${sep}(+ ${items.length - max})` : shown;
 }
 
+// A Playwright error in one line: its first line, plus the last reason its call log gives
+// for not acting ("<div …> intercepts pointer events", "element is not stable").
+export function actionError(message, max = 100) {
+  const lines = String(message).split("\n").map((l) => l.trim());
+  const why = lines.filter((l) => /intercepts pointer events$|^- element is /.test(l)).pop();
+  if (!why) return lines[0];
+  const reason = why.replace(/^- /, "");
+  const cover = reason.match(/^(.*) intercepts pointer events$/);
+  const short = cover && cover[1].length > max ? `${cover[1].slice(0, max)}… intercepts pointer events` : reason;
+  return `${lines[0]} ; ${short}`;
+}
+
 // "prefix a, b, c" cut into lines of `width` characters, aligned under the first item.
 export function wrap(prefix, items, width = 100) {
   const indent = " ".repeat(prefix.length);

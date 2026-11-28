@@ -12,7 +12,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, devices, webkit } from "playwright";
 import { serve } from "./mobile/server.mjs";
-import { entriesFor, formatReport, groupFindings, parseAllowlist } from "./mobile/report.mjs";
+import { actionError, entriesFor, formatReport, groupFindings, parseAllowlist } from "./mobile/report.mjs";
 
 const SITE = "_site";
 const PREFIX = "/pharmacovigilance-normandie/";
@@ -66,10 +66,6 @@ function loadAllowlist() {
   return parseAllowlist(data);
 }
 
-function firstLine(message) {
-  return String(message).split("\n")[0];
-}
-
 async function load(page, url) {
   const response = await page.goto(url, { waitUntil: "load", timeout: TIMEOUT });
   if (!response || response.status() >= 400) throw new Error(`réponse ${response ? response.status() : "absente"}`);
@@ -115,14 +111,16 @@ async function openMenu(page) {
   if (!(await toggler.count()) || !(await toggler.isVisible())) return null;
   const target = (await toggler.getAttribute("data-bs-target")) || `#${await toggler.getAttribute("aria-controls")}`;
   try {
-    await toggler.tap({ timeout: 3000 });
+    // Same patience as a page load: twelve pages load at once on a CI runner, and a
+    // covered button still fails, only later.
+    await toggler.tap({ timeout: TIMEOUT });
   } catch (e) {
-    return { panel: target, error: `bouton du menu impossible à toucher (${firstLine(e.message)})` };
+    return { panel: target, error: `bouton du menu impossible à toucher (${actionError(e.message)})` };
   }
   const opened = await page.waitForFunction((sel) => {
     const el = document.querySelector(sel);
     return el && el.classList.contains("show") && !el.classList.contains("collapsing");
-  }, target, { timeout: 3000 }).then(() => true, () => false);
+  }, target, { timeout: TIMEOUT }).then(() => true, () => false);
   return { panel: target, error: opened ? null : "le menu ne s'ouvre pas" };
 }
 
@@ -156,7 +154,7 @@ async function checkPage(page, path, { profile, base, allowlist, taken }) {
     result.captures.push(...(await captureAll(page, name, menu.findings, taken)));
     return { ...result, findings: fixed.findings.concat(menu.findings), used: fixed.used.concat(menu.used) };
   } catch (e) {
-    return { ...result, error: firstLine(e.message) };
+    return { ...result, error: actionError(e.message) };
   }
 }
 

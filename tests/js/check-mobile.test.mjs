@@ -7,7 +7,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { entriesFor, formatReport, globToRegExp, groupFindings, parseAllowlist, wrap } from "../../tools/checks/mobile/report.mjs";
+import { actionError, entriesFor, formatReport, globToRegExp, groupFindings, parseAllowlist, wrap } from "../../tools/checks/mobile/report.mjs";
 import { route, serve } from "../../tools/checks/mobile/server.mjs";
 
 const require = createRequire(import.meta.url);
@@ -236,4 +236,17 @@ test("the server answers with the file and its type", async () => {
     await server.close();
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("a Playwright error gives its first line and the last reason of its call log", () => {
+  const log = (...why) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:",
+    "  - waiting for locator('.navbar-toggler').first()", "  - attempting tap action", ...why].join("\n");
+  assert.equal(actionError(log("    - element is not stable", "    - element is not visible")),
+    "locator.tap: Timeout 15000ms exceeded. ; element is not visible");
+  const cover = `    - <div class="bandeau">${"x".repeat(200)}</div> intercepts pointer events`;
+  const message = actionError(log("    - element is not stable", cover));
+  assert.match(message, /^locator\.tap: Timeout 15000ms exceeded\. ; <div class="bandeau">x+… intercepts pointer events$/);
+  assert.ok(message.length < 200);
+  assert.equal(actionError(log()), "locator.tap: Timeout 15000ms exceeded.");
+  assert.equal(actionError(new Error("page crashed").message), "page crashed");
 });
