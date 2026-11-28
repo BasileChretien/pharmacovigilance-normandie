@@ -21,7 +21,7 @@ listing:
 ::: {.hero-texte}
 ```{=html}
 <p class="hero-surtitre">CRPV de Caen et de Rouen · Normandie · <a href="normandie/en/index.html" lang="en">In English</a></p>
-<h1>Un doute sur un <span class="surligne">médicament</span>&nbsp;?</h1>
+<h1>Un doute sur&nbsp;un <span class="surligne">médicament</span>&nbsp;?</h1>
 <p class="hero-chapo">Les centres régionaux de pharmacovigilance vous aident à bien utiliser vos médicaments, à repérer leurs effets indésirables et à les déclarer.</p>
 <button type="button" class="hero-recherche">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -34,6 +34,7 @@ listing:
   <a href="?q=grossesse&amp;show-results=1">grossesse</a>
 </p>
 <p class="hero-actions">
+  <img class="mascotte mascotte-accueil" src="assets/img/mascotte/mascotte-accueil.svg" alt="" aria-hidden="true" width="60" height="70">
   <a class="btn btn-primary btn-lg" href="declarer.html">Déclarer un effet indésirable</a>
   <a class="btn btn-outline-primary btn-lg" href="poser-une-question.html">Poser une question</a>
 </p>

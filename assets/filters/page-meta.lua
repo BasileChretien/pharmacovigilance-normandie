@@ -92,7 +92,9 @@ local function sections_from_tabset(el)
     local links = pandoc.Inlines("Aller à la version : ")
     for i, group in ipairs(groups) do
       if i > 1 then
-        links:extend(pandoc.Inlines(" · "))
+        -- A separator for the eye only: hidden from screen readers, and on a phone, where
+        -- each version goes on its own line (theme.scss, .versions).
+        links:insert(pandoc.Span(pandoc.Inlines(" · "), pandoc.Attr("", { "versions-sep" }, { { "aria-hidden", "true" } })))
       end
       links:insert(pandoc.Link(stringify(group.header.content), "#" .. group.header.identifier))
     end
@@ -287,6 +289,44 @@ local function plus_loin_list(meta)
   return items
 end
 
+-- A reference often ends in an identifier with no space in it (« doi:10.1001/archinternmed.
+-- 2010.436 », « 2019;12:CD009359 »). Wider than a phone's line, it cannot wrap, and the
+-- external-link icon after it went alone onto the next line. A <wbr> after each run of
+-- / : ; inside a word, and of dots in a word with a slash (a DOI, an address; never a
+-- decimal such as « 0.5 »), gives it break points. It adds no character, so a copied DOI
+-- stays intact; none goes before a non-breaking space, which must keep its two words together.
+local NBSP = "\194\160"
+
+local function coupures_possibles(texte)
+  local inlines = pandoc.Inlines(texte)
+  if not FORMAT:match("html") then
+    return inlines
+  end
+  local out = pandoc.Inlines({})
+  for _, el in ipairs(inlines) do
+    if el.t == "Str" then
+      local t, debut, pos = el.text, 1, 1
+      local separateurs = t:find("/", 1, true) and "[/:;.]+" or "[/:;]+"
+      while true do
+        local i, j = t:find(separateurs, pos)
+        if not i or j >= #t then
+          break
+        end
+        if t:sub(j + 1, j + 2) ~= NBSP then
+          out:insert(pandoc.Str(t:sub(debut, j)))
+          out:insert(pandoc.RawInline("html", "<wbr>"))
+          debut = j + 1
+        end
+        pos = j + 1
+      end
+      out:insert(pandoc.Str(t:sub(debut)))
+    else
+      out:insert(el)
+    end
+  end
+  return out
+end
+
 local function sources_list(meta, libelles)
   local items = {}
   local src = meta.sources
@@ -298,9 +338,9 @@ local function sources_list(meta, libelles)
       local titre = stringify(s.titre)
       local inlines
       if s.url ~= nil and stringify(s.url) ~= "" then
-        inlines = pandoc.Inlines({ pandoc.Link(pandoc.Inlines(titre), stringify(s.url)) })
+        inlines = pandoc.Inlines({ pandoc.Link(coupures_possibles(titre), stringify(s.url)) })
       else
-        inlines = pandoc.Inlines(titre)
+        inlines = coupures_possibles(titre)
       end
       if s.consulte_le ~= nil then
         inlines:extend(pandoc.Inlines(" (" .. libelles.consulte .. " " .. date_fr(stringify(s.consulte_le)) .. ")"))

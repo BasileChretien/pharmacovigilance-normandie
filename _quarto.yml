@@ -8,6 +8,10 @@ project:
     - assets/data/
   post-render:
     - tools/build/search_postprocess.py
+    # Valid HTML for the light/dark switch (duplicate ids, unnamed button).
+    - tools/build/theme_postprocess.py
+    # The prototype notice leaves the fixed header (it scrolls away); the skip link comes first.
+    - tools/build/entete_postprocess.py
   render:
     - "*.qmd"
     - "!_templates/"
@@ -39,8 +43,14 @@ website:
     position: below-navbar
   navbar:
     title: "Pharmacovigilance Normandie"
-    logo: assets/img/logo-mark.svg
-    logo-alt: "Accueil Pharmacovigilance Normandie"
+    # The dark variant keeps the centre of the mark visible on the dark bar.
+    logo:
+      light:
+        path: assets/img/logo-mark.svg
+        alt: "Accueil Pharmacovigilance Normandie"
+      dark:
+        path: assets/img/logo-mark-sombre.svg
+        alt: "Accueil Pharmacovigilance Normandie"
     collapse-below: xl
     left:
       - text: "Médicaments"
@@ -79,7 +89,7 @@ website:
         href: a-propos/politique-editoriale.qmd
       - text: "Mentions légales"
         href: a-propos/mentions-legales.qmd
-      - text: "Accessibilité"
+      - text: "Accessibilité : non conforme"
         href: a-propos/accessibilite.qmd
       - text: "In English (visitors)"
         href: normandie/en/index.qmd
@@ -88,11 +98,17 @@ website:
 
 format:
   html:
+    # Dark theme: the reader's system setting, or the switch in the navigation bar
+    # (docs/mode-sombre.md). assets/theme-sombre.scss only changes the tokens' values.
     theme:
-      - default
-      - assets/theme.scss
+      light: [default, assets/theme.scss]
+      dark: [default, assets/theme.scss, assets/theme-sombre.scss]
+    respect-user-color-scheme: true
     css: assets/fonts/fonts.css
     title-block-banner: true
+    # Quarto's banner with the mascot of the page's section (assets/filters/mascotte.lua).
+    template-partials:
+      - _includes/title-block.html
     toc: true
     toc-title: "Sur cette page"
     toc-location: right
@@ -104,6 +120,8 @@ format:
     include-in-header:
       - text: |
           <meta name="robots" content="noindex, nofollow">
+      # Dark theme: Dark Reader lock, printing in light, state of the switch.
+      - file: _includes/theme-sombre.html
     include-after-body:
       - text: |
           <script>
@@ -118,8 +136,28 @@ format:
             a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
           });
           </script>
+      # The mascot in the empty state of the search (docs/mascotte/README.md).
+      - file: _includes/mascotte-recherche.html
+      # Tables: the cue at the edge of a box that scrolls, and keyboard access (docs/tableaux.md).
+      # Quarto's offset leads from the page to the site root.
+      - text: |
+          <script>
+          (function () {
+            if (!document.querySelector(".tableau-defile")) { return; }
+            var offset = document.querySelector('meta[name="quarto:offset"]');
+            var script = document.createElement("script");
+            script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+            document.body.appendChild(script);
+          })();
+          </script>
     include-before-body:
       - text: |
           <a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
     filters:
       - assets/filters/page-meta.lua
+      # The annotated SmPC of comprendre/lire-un-rcp.qmd: sections as disclosures.
+      - assets/filters/rcp-annote.lua
+      # The mascot in the title banner: `mascotte:` of the section's _metadata.yml or the page.
+      - assets/filters/mascotte.lua
+      # Every table in its own box: cards or sideways scrolling on phones (docs/tableaux.md).
+      - assets/filters/tableaux.lua

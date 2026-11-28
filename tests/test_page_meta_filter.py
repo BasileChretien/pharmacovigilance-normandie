@@ -143,3 +143,39 @@ def test_a_project_page_missing_from_the_pages_read_is_named_in_the_warning(tmp_
     assert "ADVIL 200 mg" in html
     # Quoted as the warning writes it (Quarto's progress line names the file too).
     assert "« medicaments/fiche.qmd » absente de data/bdpm-liens.json" in printed
+
+
+BOLK = (
+    "Bolk N et al. Arch Intern Med 2010;170:1996-2003. 0.5 mg. Note: voir. "
+    "doi:10.1001/archinternmed.2010.436"
+)
+PAGE_SOURCE = (
+    "---\ntitle: Fiche\nsources:\n"
+    f'  - titre: "{BOLK}"\n'
+    '    url: "https://doi.org/10.1001/archinternmed.2010.436"\n'
+    "---\n\nTexte.\n"
+)
+
+
+def test_a_reference_ending_in_an_identifier_can_wrap_inside_it(tmp_path):
+    # « doi:10.1001/archinternmed.2010.436 » has no break opportunity: on a phone the
+    # external-link icon was left alone on the next line. <wbr> after / : ; (and dots in a
+    # word with a slash) lets the
+    # identifier wrap with the icon, and adds no character to the copied text.
+    _data(tmp_path, DONNEES)
+    (tmp_path / "fiche.md").write_text(PAGE_SOURCE, encoding="utf-8")
+    _run(
+        ["pandoc", "fiche.md", "-t", "html", "--wrap=none", "-o", "out.html"]
+        + ["--lua-filter", str(FILTER)],
+        tmp_path,
+    )
+    html = (tmp_path / "out.html").read_text(encoding="utf-8")
+    # Dots break too, but only in a word with a slash (a DOI, an address): never « 0.5 ».
+    assert "doi:<wbr>10.<wbr>1001/<wbr>archinternmed.<wbr>2010.<wbr>436</a>" in html
+    assert "2010;<wbr>170:<wbr>1996-2003." in html
+    assert "0.5 mg." in html  # a decimal outside an identifier keeps no break point
+    assert "Note: voir" in html  # no break point before a non-breaking space
+    # The text reads the same without the tags (Pandoc's own non-breaking space after
+    # « et al. » comes from its smart typography, not from this filter).
+    sans_coupures = html.replace("<wbr>", "")
+    assert "0.5 mg. Note: voir. doi:10.1001/archinternmed.2010.436</a>" in sans_coupures
