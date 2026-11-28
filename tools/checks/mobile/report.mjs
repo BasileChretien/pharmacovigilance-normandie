@@ -106,12 +106,16 @@ function some(set, max, sep = " ; ") {
 }
 
 // A Playwright error in one line: its first line, plus the last reason its call log gives
-// for not acting ("<div …> intercepts pointer events", "element is not stable").
+// for not acting ("<div …> intercepts pointer events", "element is not stable"). Call-log lines
+// start with "- ", or "N × " when Playwright collapses a repeated block; "element is visible,
+// enabled and stable" is a step that succeeded, not a reason.
+const LOG_MARK = /^(?:- |\d+ × )/;
+const REASON = /^element (?:is not |is outside |was detached )|intercepts pointer events$/;
+
 export function actionError(message, max = 100) {
   const lines = String(message).split("\n").map((l) => l.trim());
-  const why = lines.filter((l) => /intercepts pointer events$|^- element is /.test(l)).pop();
-  if (!why) return lines[0];
-  const reason = why.replace(/^- /, "");
+  const reason = lines.slice(1).map((l) => l.replace(LOG_MARK, "")).filter((l) => REASON.test(l)).pop();
+  if (!reason) return lines[0];
   const cover = reason.match(/^(.*) intercepts pointer events$/);
   const short = cover && cover[1].length > max ? `${cover[1].slice(0, max)}… intercepts pointer events` : reason;
   return `${lines[0]} ; ${short}`;

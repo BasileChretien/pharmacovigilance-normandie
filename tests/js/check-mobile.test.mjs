@@ -250,3 +250,28 @@ test("a Playwright error gives its first line and the last reason of its call lo
   assert.equal(actionError(log()), "locator.tap: Timeout 15000ms exceeded.");
   assert.equal(actionError(new Error("page crashed").message), "page crashed");
 });
+
+test("a Playwright error never gives the success line as its reason", () => {
+  const log = (...lines) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:", ...lines].join("\n");
+  assert.equal(actionError(log("    - <div> intercepts pointer events", "  - retrying tap action",
+    "    - element is visible, enabled and stable")),
+  "locator.tap: Timeout 15000ms exceeded. ; <div> intercepts pointer events");
+  assert.equal(actionError(log("  - attempting tap action", "    - element is visible and stable")),
+    "locator.tap: Timeout 15000ms exceeded.");
+  assert.equal(actionError(log("    - element is outside of the viewport")),
+    "locator.tap: Timeout 15000ms exceeded. ; element is outside of the viewport");
+  assert.equal(actionError(log("    - element was detached from the DOM, retrying")),
+    "locator.tap: Timeout 15000ms exceeded. ; element was detached from the DOM, retrying");
+});
+
+test("a Playwright error drops the count of a collapsed call-log line", () => {
+  // compressCallLog writes a repeated block's first line as "N × line", its others as "- line".
+  const log = (...lines) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:", ...lines].join("\n");
+  assert.equal(actionError(log("    57 × <div class=\"bandeau\"> intercepts pointer events")),
+    "locator.tap: Timeout 15000ms exceeded. ; <div class=\"bandeau\"> intercepts pointer events");
+  assert.equal(actionError(log("    12 × element is not stable")),
+    "locator.tap: Timeout 15000ms exceeded. ; element is not stable");
+  assert.equal(actionError(log("  3 × waiting for element to be visible, enabled and stable",
+    "       - element is not visible")),
+  "locator.tap: Timeout 15000ms exceeded. ; element is not visible");
+});
