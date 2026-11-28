@@ -113,12 +113,21 @@ def test_two_skip_links_stop_the_build():
         '<a href="#quarto-document-content" class="lien-evitement">Aller au contenu</a>',
         '<a class="lien-evitement visually-hidden-focusable" href="#quarto-document-content">Aller au contenu</a>',
         '<a class="lien-evitement" href="#quarto-document-content"><span>Aller au contenu</span></a>',
+        "<a class='lien-evitement' href=\"#quarto-document-content\">Aller au contenu</a>",
+        '<a class=lien-evitement href="#quarto-document-content">Aller au contenu</a>',
+        '<a CLASS="lien-evitement" href="#quarto-document-content">Aller au contenu</a>',
+        '<a class = "lien-evitement" href="#quarto-document-content">Aller au contenu</a>',
     ],
 )
 def test_a_skip_link_written_differently_stops_the_build(link: str) -> None:
     page = PAGE.replace('<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>', link)
     with pytest.raises(ValueError, match="balisage inattendu"):
         ep.patch(page)
+
+
+def test_a_class_that_only_contains_the_name_is_not_a_skip_link() -> None:
+    page = PAGE.replace("<main", '<p class="lien-evitement-bis data-class">x</p>\n<main')
+    assert ep.patch(page) == ep.patch(PAGE).replace("<main", '<p class="lien-evitement-bis data-class">x</p>\n<main')
 
 
 def test_main_patches_the_files_and_reports(tmp_path, capsys):

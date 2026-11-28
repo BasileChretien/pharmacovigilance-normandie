@@ -38,8 +38,12 @@ LABEL = ' role="region" aria-label="Avertissement"'
 # Quarto's class "hidden", lifted by its script once the page has loaded.
 _HIDDEN = re.compile(r'(class="[^"]*?)\s*(?<![\w-])hidden(?![\w-])')
 _SKIP_LINK = re.compile(r'[ \t]*<a class="lien-evitement"[^>]*>[^<]*</a>[ \t]*\r?\n?')
-# Any element with the class, however it is written: each one must be a link _SKIP_LINK reads.
-_SKIP_CLASS = re.compile(r'class="[^"]*(?<![\w-])lien-evitement(?![\w-])')
+# Any class attribute naming lien-evitement, whatever its quotes, case or spaces around "=":
+# each one must be a link _SKIP_LINK reads.
+_SKIP_CLASS = re.compile(
+    r"""(?<![\w-])class\s*=\s*(?:"[^"]*|'[^']*|[^\s"'>]*)(?<![\w-])lien-evitement(?![\w-])""",
+    re.IGNORECASE,
+)
 
 
 def _header_bounds(html: str) -> tuple[int, int]:
