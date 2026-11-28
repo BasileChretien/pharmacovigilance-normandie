@@ -18,7 +18,13 @@
     "a[href]", "button", "input:not([type=hidden])", "select", "textarea", "summary",
     "[role=button]", "[role=link]", "[role=tab]", "[role=checkbox]", "[role=switch]", "[role=menuitem]",
   ].join(", ");
-  const RULES = ["defilement", "hors-ecran", "coupe", "entete", "menu", "chevauchement", "cible-tactile", "texte-petit"];
+  const RULES = ["defilement", "hors-ecran", "coupe", "entete", "menu", "chevauchement", "cible-tactile", "texte-petit", "mot-coupe", "debord"];
+  // Titles and menu items, where a word cut in two is read as two words. Body text is left
+  // alone: DOIs and codes such as CPMP/EWP/QWP/1401/98 are meant to break.
+  const WORD_SCOPE = ".quarto-title-banner .title, h1, h2, h3, .navbar-title, .navbar .nav-link";
+  const WORD_MIN = 8; // letters
+  const HYPHEN_MIN = 0.2; // em: the width a drawn hyphen adds at each break
+  const OVERHANG = 2; // px past the block's content box
 
   // ---------- Report labels ----------
 
@@ -435,7 +441,76 @@
     return out;
   }
 
-  // ---------- Tap targets (WCAG 2.5.8) ----------
+  // ---------- Words cut in two, in titles and menus ----------
+
+  // In a box that scrolls sideways (the cytochrome grid), a word is cut on purpose.
+  function inScrollBox(ctx, el) {
+    for (let node = el.parentElement; node && node !== ctx.doc.body; node = node.parentElement) {
+      const s = ctx.style(node);
+      if ((s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x) return true;
+    }
+    return false;
+  }
+
+  function lineCount(rects, size) {
+    const tops = [];
+    for (const r of rects) if (!tops.some((t) => Math.abs(t - r.top) < size / 2)) tops.push(r.top);
+    return tops.length;
+  }
+
+  // Width of `word` on one line, in the font of `parent`.
+  function unbrokenWidth(ctx, parent, word) {
+    const probe = ctx.doc.createElement("span");
+    probe.textContent = word;
+    probe.style.cssText = "position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap;";
+    parent.appendChild(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  }
+
+  // Words of WORD_MIN letters or more spread over several lines with no hyphen drawn at a
+  // break. A word that holds a hyphen, a soft hyphen or a slash may break there. A hyphen
+  // the browser adds (hyphens: auto) widens the word's boxes by about a third of an em.
+  function splitWords(ctx, el) {
+    const out = [];
+    const walker = ctx.doc.createTreeWalker(el, ctx.win.NodeFilter.SHOW_TEXT);
+    const range = ctx.doc.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest("code, pre, kbd, samp") || inSvg(parent) || !visible(parent, ctx)) continue;
+      const size = parseFloat(ctx.style(parent).fontSize);
+      for (const m of node.data.matchAll(/\S+/g)) {
+        const word = m[0];
+        if (/[-‐‑­/]/.test(word) || (word.match(/\p{L}/gu) || []).length < WORD_MIN) continue;
+        range.setStart(node, m.index);
+        range.setEnd(node, m.index + word.length);
+        const rects = Array.from(range.getClientRects()).filter((r) => r.width >= 1);
+        const lines = lineCount(rects, size);
+        if (lines < 2) continue;
+        const added = rects.reduce((sum, r) => sum + r.width, 0) - unbrokenWidth(ctx, parent, word);
+        if (added >= (lines - 1) * HYPHEN_MIN * size) continue;
+        out.push({ parent, word, lines });
+      }
+    }
+    return out;
+  }
+
+  function wordFindings(ctx, root) {
+    const done = [];
+    const out = [];
+    for (const el of root.querySelectorAll(WORD_SCOPE)) {
+      if (done.some((d) => d.contains(el)) || !visible(el, ctx) || inScrollBox(ctx, el)) continue;
+      done.push(el);
+      for (const { parent, word, lines } of splitWords(ctx, el)) {
+        if (allowed(ctx, "mot-coupe", parent)) continue;
+        out.push(finding(ctx, "mot-coupe", parent, `« ${word} » coupé sur ${lines} lignes sans trait d'union`, { text: word }));
+      }
+    }
+    return out;
+  }
+
+  // ---------- Inline content past its block ----------
 
   function blockOf(ctx, el) {
     for (let node = el; node; node = node.parentElement) {
@@ -444,6 +519,54 @@
     }
     return null;
   }
+
+  // Right edge of the content box of `block`; null when what passes it can be reached
+  // (the block scrolls) or is cut on purpose (ellipsis).
+  function contentRight(ctx, block) {
+    const s = ctx.style(block);
+    const scrolls = (s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x;
+    if (scrolls || s.textOverflow === "ellipsis") return null;
+    return ctx.rect(block).left + block.clientLeft + block.clientWidth - parseFloat(s.paddingRight);
+  }
+
+  // A line box hanging past the right edge of its column, even when the page does not
+  // scroll: an icon after a link (a.external::after), a word that cannot wrap. The left
+  // side is left out: hanging indents (text-indent < 0) are drawn there on purpose.
+  function overhangFindings(ctx) {
+    const out = [];
+    const flagged = new Set();
+    const range = ctx.doc.createRange();
+    const report = (el, block, rects, text) => {
+      const right = contentRight(ctx, block);
+      if (right == null) return false;
+      const over = Math.max(...rects.map((r) => r.right)) - right;
+      if (over <= OVERHANG || allowed(ctx, "debord", el)) return false;
+      out.push(finding(ctx, "debord", el, `dépasse de ${G.px(over)} à droite de ${describe(block)}`, { text: text || textOf(el) }));
+      return true;
+    };
+    for (const el of ctx.doc.body.querySelectorAll("*")) {
+      if (SKIP_TAGS.has(el.tagName) || inSvg(el) || hasAncestorIn(el, flagged) || !visible(el, ctx)) continue;
+      if (ctx.style(el).display === "inline") {
+        const block = blockOf(ctx, el.parentElement);
+        const rects = Array.from(el.getClientRects()).filter((r) => r.width >= 1);
+        if (block && rects.length && report(el, block, rects)) flagged.add(el);
+        continue;
+      }
+      // Text written straight into a block (inside an inline, the inline's boxes count).
+      for (const node of el.childNodes) {
+        if (node.nodeType !== 3 || !/\S/.test(node.data)) continue;
+        range.selectNodeContents(node);
+        const rects = Array.from(range.getClientRects()).filter((r) => r.width >= 1);
+        if (rects.length && report(el, el, rects, node.data)) {
+          flagged.add(el);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  // ---------- Tap targets (WCAG 2.5.8) ----------
 
   // Inline exception: a link inside a sentence, its height set by the line of text.
   function inSentence(ctx, el) {
@@ -494,6 +617,8 @@
       ...overlapFindings(ctx, items),
       ...targetFindings(ctx),
       ...smallTextFindings(ctx, items),
+      ...wordFindings(ctx, ctx.doc.body),
+      ...overhangFindings(ctx),
     ];
     return { findings, used: Array.from(ctx.used), dark: win.document.body.classList.contains("quarto-dark") };
   }
@@ -521,6 +646,7 @@
       const problem = menuProblem(ctx, link, G.fromRect(link.getBoundingClientRect()));
       if (problem && !allowed(ctx, "menu", link)) findings.push(finding(ctx, "menu", link, problem));
     }
+    findings.push(...wordFindings(ctx, panel));
     return { findings, used: Array.from(ctx.used) };
   }
 

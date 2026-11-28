@@ -169,5 +169,63 @@ for (const engine of ["webkit", "chromium"]) {
       assert.match(result.findings[1].detail, /^caché par div à l'endroit du doigt$/);
       assert.equal(result.findings[1].text, "Comprendre");
     });
+
+    test("a banner title word cut in two without a hyphen fails, and passes once it fits", async () => {
+      // Before #69: the banner title at 2.9rem split « Médica|ments » at 320 px.
+      const banner = (size) => `<div class="quarto-title-banner"><h1 class="title" style="margin: 0 12px;
+        font-size: ${size}; overflow-wrap: break-word;">Médicaments</h1></div>`;
+      const split = await measure(banner("64px"));
+      assert.deepEqual(rules(split), ["mot-coupe"]);
+      assert.match(split.findings[0].detail, /^« Médicaments » coupé sur 2 lignes sans trait d'union$/);
+      assert.deepEqual((await measure(banner("32px"))).findings, []);
+    });
+
+    test("a word may break at its own hyphen, and body text is not checked", async () => {
+      const result = await measure(`<h2 style="margin: 0 12px; font-size: 40px; overflow-wrap: break-word;">anti-inflammatoires</h2>
+        <p style="margin: 0 12px; font-size: 40px; overflow-wrap: break-word;">CPMP/EWP/QWP/1401/98 pharmacovigilance</p>`);
+      assert.deepEqual(result.findings, []);
+    });
+
+    test("a hyphen drawn by the browser at the break passes", async () => {
+      const title = `<h1 lang="fr" style="margin: 0 12px; font-size: 48px; hyphens: auto; -webkit-hyphens: auto;
+        overflow-wrap: break-word;">pharmacovigilance</h1>`;
+      const result = await measure(title);
+      // Hyphenation needs a dictionary the browser may lack; without it the word breaks bare.
+      const drawn = await page.evaluate(() => {
+        const node = document.querySelector("h1").firstChild;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const width = Array.from(range.getClientRects()).reduce((sum, r) => sum + r.width, 0);
+        const probe = document.createElement("span");
+        probe.style.cssText = "position: absolute; white-space: nowrap;";
+        probe.textContent = node.data;
+        document.querySelector("h1").append(probe);
+        const drawn = width - probe.getBoundingClientRect().width > 5;
+        probe.remove();
+        return drawn;
+      });
+      assert.deepEqual(rules(result), drawn ? [] : ["mot-coupe"]);
+    });
+
+    test("an inline box past the right edge of its column fails, even when the page does not scroll", async () => {
+      // Before #69: Quarto's a.external::after icon hung 14 to 16 px past its list item.
+      const item = (wrap) => `<ul style="width: 220px; margin: 0; padding-left: 20px;"><li>Voir
+        <a href="#n" style="white-space: ${wrap};">la notice officielle du médicament</a></li></ul>`;
+      const hang = await measure(item("nowrap"));
+      assert.deepEqual(rules(hang), ["debord"]);
+      assert.match(hang.findings[0].element, /a$/);
+      assert.match(hang.findings[0].detail, /^dépasse de \d+ px à droite de ul > li$/);
+      assert.deepEqual((await measure(item("normal"))).findings, []);
+    });
+
+    test("a word that cannot wrap past its column fails; a hanging indent, an ellipsis and a scroll box pass", async () => {
+      const word = await measure(`<p style="width: 150px; margin: 0;">Pharmacovigilancenormande</p>`);
+      assert.deepEqual(rules(word), ["debord"]);
+      assert.equal(word.findings[0].text, "Pharmacovigilancenormande");
+      const fine = await measure(`<p style="width: 200px; margin: 0 0 0 30px; text-indent: -20px;">Une référence avec un retrait suspendu.</p>
+        <p style="width: 150px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">Pharmacovigilance normande</p>
+        <div style="width: 150px; overflow-x: auto;"><span style="white-space: nowrap;">Un tableau qui défile dans sa boîte</span></div>`);
+      assert.deepEqual(fine.findings, []);
+    });
   });
 }
