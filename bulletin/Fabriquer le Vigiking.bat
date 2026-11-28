@@ -1,5 +1,5 @@
 @echo off
-rem Fabriquer le Vigiking : deposez le fichier Word du numero sur cette icone.
+rem Fabriquer le Vigiking : deposez le fichier Word du numero (ou le dossier des fichiers des auteurs) sur cette icone.
 rem Le PDF, la page web et la liste a verifier arrivent a cote du fichier Word.
 rem (Installer.bat met en place Quarto et uv la premiere fois.)
 title Fabriquer le Vigiking
@@ -12,7 +12,8 @@ set "PATH=%PATH%;%LOCALAPPDATA%\Microsoft\WinGet\Links;%USERPROFILE%\.local\bin;
 if "%~1"=="" (
   echo.
   echo   Pour fabriquer le bulletin : fermez cette fenetre, puis faites glisser
-  echo   le fichier Word du numero sur l'icone "Fabriquer le Vigiking", et lachez-le.
+  echo   le fichier Word du numero, ou le dossier des fichiers des auteurs,
+  echo   sur l'icone "Fabriquer le Vigiking", et lachez-le.
   echo.
   goto fin
 )
@@ -24,10 +25,7 @@ if errorlevel 1 (
   echo.
   goto fin
 )
-if not "%~2"=="" (
-  echo.
-  echo   Un seul fichier a la fois : seul "%~nx1" est fabrique.
-)
-uv run --quiet --project "%ICI%.." python "%ICI%fabriquer.py" "%~1"
+rem Un fichier Word, plusieurs, ou le dossier qui les contient : tout est passe a fabriquer.py.
+uv run --quiet --project "%ICI%.." python "%ICI%fabriquer.py" %*
 :fin
 if not defined VIGIKING_SANS_PAUSE pause

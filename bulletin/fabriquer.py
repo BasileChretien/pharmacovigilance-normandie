@@ -1,7 +1,11 @@
 """Make a Vigiking issue in one step: from the Word file to the PDF, the web page and the
 list of what to check.
 
-Drop the Word file on « Fabriquer le Vigiking.bat » (or run this script with its path):
+Drop the Word file on « Fabriquer le Vigiking.bat » (or run this script with its path);
+for an issue written by several authors, drop the folder holding their Word files, or the
+files themselves: they are assembled in the order of their names (assembler.py), the cover
+file giving the title, the month and the editorial.
+
 
 1. the month is read from the document's subtitle (« Octobre 2025 », « oct. 2025 »…);
 2. the Word file is checked (verifier.py), imported (importer.py), and the references typed
@@ -40,6 +44,7 @@ from pathlib import Path
 BULLETIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BULLETIN / "word"))
 
+import assembler
 import importer
 import references
 import verifier
@@ -174,25 +179,229 @@ def trouver_references(qmd: Path) -> list[Alerte]:
     ]
 
 
+OUVERT = (
+    "le document est encore ouvert dans Word : si vous l'avez modifié sans l'enregistrer, "
+    "ces modifications ne sont pas dans le PDF. Enregistrez-le, puis déposez à nouveau."
+)
+SANS_ARTICLE = (
+    "aucun article (aucun titre au style « Titre 1 ») : est-ce bien le bulletin ? Chaque "
+    "article commence par un titre au style « Titre 1 »."
+)
+
+
+def a_des_articles(qmd: Path) -> bool:
+    return re.search(r"(?m)^## ", qmd.read_text(encoding="utf-8")) is not None
+
+
 def preparer_word(docx: Path, mois: str | None) -> tuple[Path, list[Alerte]]:
     """Steps 1-2: check and import the Word file, find its references."""
     print("1/4  Lecture du document Word…")
     alertes = verifier.verifier_docx(docx)
     if ouvert_dans_word(docx):
-        alertes.append(Alerte("verifier", (
-            "Le document est encore ouvert dans Word : si vous l'avez modifié sans "
-            "l'enregistrer, ces modifications ne sont pas dans le PDF. Enregistrez-le, puis "
-            "déposez-le à nouveau."
-        )))  # fmt: skip
+        alertes.append(Alerte("verifier", OUVERT[0].upper() + OUVERT[1:]))
     qmd = importer.importer(docx, mois_du_numero(docx, mois), remplacer=True)
-    if not re.search(r"(?m)^## ", qmd.read_text(encoding="utf-8")):
-        raise Echec(
-            "Ce document ne contient aucun article (aucun titre au style « Titre 1 ») : "
-            "est-ce bien le fichier du bulletin ? Chaque article commence par un titre au "
-            "style « Titre 1 »."
-        )
+    if not a_des_articles(qmd):
+        raise Echec(f"Ce document ne contient {SANS_ARTICLE}")
     print("2/4  Références (DOI, PMID)…")
     return qmd, alertes + trouver_references(qmd)
+
+
+def mois_des_fichiers(docxs: list[Path], dossier: Path, impose: str | None) -> str:
+    """The month of an issue in several files: the first subtitle filled in (the cover
+    file's), else the folder's name (« Vigiking octobre 2025 »), else a file's name."""
+    if impose:
+        return impose
+    for docx in docxs:
+        texte = sous_titre(docx)
+        if not texte or sans_accents(texte).casefold() == "mois annee":
+            continue
+        if mois := lire_mois(texte):
+            return mois
+        raise Echec(
+            f"Le sous-titre de « {docx.name} » dit « {texte} » : le mois n'y est pas "
+            "reconnu. Écrivez-le en toutes lettres avec l'année (« Octobre 2025 »), puis "
+            "déposez à nouveau le dossier."
+        )
+    for nom in (dossier.name, *(d.stem for d in docxs)):
+        if mois := lire_mois(nom.replace("_", " ")):
+            return mois
+    raise Echec(
+        "Aucun fichier ne donne le mois du numéro. Écrivez-le en sous-titre dans le fichier "
+        "de couverture (« Octobre 2025 »), ou nommez le dossier « Vigiking octobre 2025 », "
+        "puis déposez-le à nouveau."
+    )
+
+
+# Documents an author may send that are not .docx (a dropped folder's PDFs are the
+# issue's own output).
+AUTRES_FORMATS = {".doc", ".docm", ".odt", ".rtf", ".pages"}
+AUTRE_FORMAT = (
+    "« {nom} » n'est pas dans le numéro : seuls les fichiers .docx le sont. Ouvrez-le dans "
+    "Word, faites Fichier › Enregistrer sous › Document Word (*.docx), retirez l'ancien du "
+    "dossier, puis déposez le dossier à nouveau."
+)
+EDITORIAL_ECARTE = (
+    "« {nom} » : son paragraphe au style « Éditorial » n'est pas dans le numéro : "
+    "l'éditorial est celui de « {couverture} ». S'il doit paraître, copiez-le dans ce "
+    "fichier de couverture."
+)
+DOUBLE = (
+    "{noms} contiennent le même article (« {titre} ») : est-ce deux versions du même "
+    "fichier ? Gardez seulement la dernière dans le dossier, puis déposez-le à nouveau."
+)
+# What an alert about the assembled issue names: an article, or a link or reference.
+LIEU_ARTICLE = re.compile(r"^Article « (.+?) »(?: \(page \d+\))? :")
+GUILLEMETS = re.compile(r"« ([^«»]+?) »")
+CITE = re.compile(r"https?://[^\s»()]+|\b10\.\d{4,9}/[^\s»\]]+|\b\d{5,9}\b")
+
+
+def _plat(texte: str) -> str:
+    """A title as the alerts quote it: no emphasis marks, one line, cut with « … »."""
+    return " ".join(re.sub(r"[\\*_]", "", texte).split()).casefold().rstrip("…").strip()
+
+
+def fichiers_concernes(message: str, numero: assembler.Numero) -> list[str]:
+    """The authors' files an alert about the assembled issue is about: the one that holds
+    the article it names, the cover file, or those that hold the address or reference it
+    quotes."""
+    if lieu := LIEU_ARTICLE.match(message):
+        cherche = _plat(lieu.group(1))
+        return [
+            nom
+            for nom, texte in numero.origines.items()
+            if any(
+                _plat(t.group(1)).startswith(cherche)
+                for t in verifier.ARTICLE.finditer(texte)
+            )
+        ][:1]
+    if message.startswith(("Couverture", "Éditorial")) and numero.couverture:
+        return [numero.couverture.name]
+    if message == references.MELANGE:
+        return [
+            nom
+            for nom, texte in numero.origines.items()
+            if references.APPEL_MAIN.search(texte) or references.BLOC_REFS.search(texte)
+        ]
+    # What it quotes as typed (« PMID:123 »), else the identifiers in it (PMID 123).
+    for cites in (
+        GUILLEMETS.findall(message),
+        [c.rstrip(".,;:") for c in CITE.findall(message)],
+    ):
+        noms = [
+            nom
+            for nom, texte in numero.origines.items()
+            if any(c in texte for c in cites)
+        ]
+        if noms:
+            return noms
+    return []
+
+
+def nommer_les_fichiers(
+    alertes: list[Alerte], numero: assembler.Numero
+) -> list[Alerte]:
+    """Each alert about the assembled issue starts with the name of the file it is about,
+    so that the list can go to the right author."""
+    sortie = []
+    for a in alertes:
+        noms = " ; ".join(f"« {n} »" for n in fichiers_concernes(a.message, numero))
+        sortie.append(Alerte(a.niveau, f"{noms} : {a.message}") if noms else a)
+    return sortie
+
+
+def articles_en_double(numero: assembler.Numero) -> list[Alerte]:
+    """The same article in two files: most often an author's corrected version put in the
+    folder next to the first one, and both would be in the issue."""
+    fichiers: dict[str, list[str]] = {}
+    titres: dict[str, str] = {}  # as written, for the message
+    for nom, texte in numero.origines.items():
+        vus = {_plat(t.group(1)): t.group(1) for t in verifier.ARTICLE.finditer(texte)}
+        for plat, titre in vus.items():
+            fichiers.setdefault(plat, []).append(nom)
+            titres.setdefault(plat, re.sub(r"[\\*_]", "", titre))
+    doubles = {titres[p]: noms for p, noms in fichiers.items() if len(noms) > 1}
+    return [
+        Alerte(
+            "corriger",
+            DOUBLE.format(
+                noms=" et ".join(f"« {n} »" for n in noms),
+                titre=verifier._extrait(titre, 60),
+            ),
+        )
+        for titre, noms in doubles.items()
+    ]
+
+
+def autres_formats(dossier: Path) -> list[Alerte]:
+    """Word files of a dropped folder that are not .docx: they are not in the issue."""
+    return [
+        Alerte("corriger", AUTRE_FORMAT.format(nom=f.name))
+        for f in sorted(dossier.iterdir(), key=assembler.ordre_naturel)
+        if f.suffix.lower() in AUTRES_FORMATS and not f.name.startswith("~$")
+    ]
+
+
+def preparer_plusieurs(
+    docxs: list[Path], dossier: Path, mois: str | None
+) -> tuple[assembler.Numero, list[Alerte]]:
+    """Steps 1-2 for an issue in several Word files (one per author, and the cover file):
+    each checked under its own name, then assembled in the order of their names."""
+    print(f"1/4  Lecture des {len(docxs)} documents Word…")
+    alertes = []
+    for docx in docxs:
+        verifier_entree(docx)
+        for a in verifier.verifier_docx(docx):
+            if not a.message.startswith(
+                "Le sous-titre manque"
+            ):  # one cover file has it
+                alertes.append(Alerte(a.niveau, f"« {docx.name} » : {a.message}"))
+        if ouvert_dans_word(docx):
+            alertes.append(Alerte("verifier", f"« {docx.name} » : {OUVERT}"))
+    numero = assembler.assembler(docxs, mois_des_fichiers(docxs, dossier, mois))
+    if not a_des_articles(numero.qmd):
+        raise Echec(f"Ces fichiers ne contiennent {SANS_ARTICLE}")
+    noms = " ; ".join(f"« {d.name} »" for d in docxs)
+    alertes.append(Alerte("info", (
+        f"Fichiers assemblés, dans cet ordre : {noms}. Pour changer l'ordre des articles, "
+        "renommez les fichiers (00, 01, 02…)."
+    )))  # fmt: skip
+    alertes += articles_en_double(numero)
+    alertes += [
+        Alerte(
+            "verifier",
+            EDITORIAL_ECARTE.format(nom=nom, couverture=numero.couverture.name),
+        )
+        for nom in numero.editoriaux_ecartes
+    ]
+    if numero.couverture is None:
+        alertes.append(Alerte("corriger", (
+            "Aucun fichier ne donne le titre du numéro : ajoutez un fichier de couverture, "
+            "fait sur le modèle de couverture, nommé « 00 Couverture », avec le titre du "
+            "numéro et son mois en sous-titre."
+        )))  # fmt: skip
+    print("2/4  Références (DOI, PMID)…")
+    return numero, alertes + nommer_les_fichiers(trouver_references(numero.qmd), numero)
+
+
+def entrees(sources: list[Path]) -> tuple[list[Path], Path]:
+    """The files to build and the folder the results go to: a dropped folder (its Word
+    files, in the order of their names), several Word files (same order), or one file."""
+    if len(sources) == 1 and sources[0].is_dir():
+        dossier = sources[0]
+        docxs = assembler.fichiers_du_dossier(dossier)
+        if not docxs:
+            raise Echec(
+                f"Le dossier « {dossier.name} » ne contient aucun fichier Word (.docx) : "
+                "mettez-y les fichiers des auteurs, puis déposez-le à nouveau."
+            )
+        return docxs, dossier
+    if len(sources) > 1 and any(s.suffix.lower() != ".docx" for s in sources):
+        raise Echec(
+            "Déposez seulement des fichiers Word (.docx), ou le dossier qui les contient."
+        )
+    for source in sources:
+        verifier_entree(source)
+    return sorted(sources, key=assembler.ordre_naturel), sources[0].parent
 
 
 def rendre(qmd: Path, dossier: Path) -> None:
@@ -219,11 +428,21 @@ def rendre(qmd: Path, dossier: Path) -> None:
 
 def mesures(qmd: Path) -> list[dict]:
     """Each article's text size and overflow, left in the PDF by the template."""
+    return requete(qmd, "vigiking-mesure")
+
+
+def figures(qmd: Path) -> list[dict]:
+    """Each figure's printed width and its column's, left in the PDF by the template."""
+    return requete(qmd, "vigiking-figure")
+
+
+def requete(qmd: Path, etiquette: str) -> list[dict]:
+    """The values the template left under a label (metadata), read back from the PDF."""
     typ = qmd.with_suffix(".typ")
     if not typ.is_file():
         return []
     sortie = subprocess.run(
-        ["quarto", "typst", "eval", "query(<vigiking-mesure>).map(it => it.value)",
+        ["quarto", "typst", "eval", f"query(<{etiquette}>).map(it => it.value)",
          "--in", typ.name, "--font-path", str(POLICES)],
         cwd=typ.parent, capture_output=True, check=False,
     )  # fmt: skip
@@ -248,6 +467,7 @@ def verifier_numero(qmd: Path, avec_liens: bool, depuis_word: bool) -> list[Aler
     mesurees = mesures(qmd)
     if mesurees:
         alertes += verifier.verifier_mesures(mesurees)
+        alertes += verifier.verifier_figures(figures(qmd), mesurees, qmd)
     else:
         alertes.append(
             Alerte("info", "La taille du texte des articles n'a pas pu être relue.")
@@ -300,16 +520,24 @@ def copier_a_cote(qmd: Path, dossier: Path, rapport: str) -> list[Path]:
     return [*copies, liste]
 
 
-def verdict(alertes: list[Alerte], pdf: str, liste: str) -> str:
-    """The last line: can the issue be sent, and what to do."""
+def verdict(
+    alertes: list[Alerte], pdf: str, liste: str, plusieurs: bool = False
+) -> str:
+    """The last line: can the issue be sent, and what to do (PLUSIEURS: the issue came
+    from several authors' files)."""
     corriger = sum(a.niveau == "corriger" for a in alertes)
     verifier_ = sum(a.niveau == "verifier" for a in alertes)
     if corriger:
         s = "s" * (corriger > 1)
-        return (
-            f"✖ À ne pas envoyer encore : {corriger} point{s} à corriger dans le fichier "
-            f"Word. Envoyez « {liste} » à l'auteur, puis déposez ici sa version corrigée."
+        quoi = (
+            f"dans les fichiers Word. Envoyez « {liste} » aux auteurs concernés (chaque "
+            "ligne commence par le nom de leur fichier), remplacez leurs fichiers par les "
+            "versions corrigées, puis déposez à nouveau le dossier."
+            if plusieurs
+            else f"dans le fichier Word. Envoyez « {liste} » à l'auteur, puis déposez ici "
+            "sa version corrigée."
         )
+        return f"✖ À ne pas envoyer encore : {corriger} point{s} à corriger {quoi}"
     if verifier_:
         s = "s" * (verifier_ > 1)
         return (
@@ -319,20 +547,34 @@ def verdict(alertes: list[Alerte], pdf: str, liste: str) -> str:
     return f"✔ Prêt à envoyer : joignez « {pdf} » au courriel."
 
 
-def fabriquer(source: Path, mois: str | None, avec_liens: bool) -> Resultat:
+def fabriquer(
+    sources: Path | list[Path], mois: str | None, avec_liens: bool
+) -> Resultat:
     """Run every step; return the report, the verdict and the files made."""
-    verifier_entree(source)
-    depuis_word = source.suffix.lower() == ".docx"
-    if depuis_word:
-        qmd, alertes = preparer_word(source, mois)
+    sources = [sources] if isinstance(sources, Path) else list(sources)
+    fichiers, dossier = entrees(sources)
+    depuis_word = fichiers[0].suffix.lower() == ".docx"
+    numero = None
+    if len(fichiers) > 1:
+        numero, alertes = preparer_plusieurs(fichiers, dossier, mois)
+        qmd = numero.qmd
+        origine = f"dossier « {dossier.name} », {len(fichiers)} fichiers"
+    elif depuis_word:
+        qmd, alertes = preparer_word(fichiers[0], mois)
+        origine = f"fichier « {fichiers[0].name} »"
     else:
-        qmd, alertes = source.resolve(), []
-    dossier = source.parent if depuis_word else qmd.parent
+        qmd, alertes = fichiers[0].resolve(), []
+        dossier, origine = qmd.parent, f"fichier « {qmd.name} »"
+    if len(sources) == 1 and sources[0].is_dir():
+        alertes += autres_formats(sources[0])
     try:
         print("3/4  Mise en page du PDF et de la page web (une à deux minutes)…")
         rendre(qmd, dossier)
         print("4/4  Vérifications…")
-        alertes = sans_doublons(alertes + verifier_numero(qmd, avec_liens, depuis_word))
+        nouvelles = verifier_numero(qmd, avec_liens, depuis_word)
+        if numero:
+            nouvelles = nommer_les_fichiers(nouvelles, numero)
+        alertes = sans_doublons(alertes + nouvelles)
     except Exception as erreur:
         note = ecarter_anciens(dossier, qmd.stem) if depuis_word else ""
         if isinstance(erreur, Echec):
@@ -341,12 +583,12 @@ def fabriquer(source: Path, mois: str | None, avec_liens: bool) -> Resultat:
     quand = dt.datetime.now().strftime("le %d/%m/%Y à %H:%M")
     titre = (
         f"Vigiking {qmd.stem.removeprefix('vigiking-')} : points à vérifier "
-        f"(fichier « {source.name} », fabriqué {quand})"
+        f"({origine}, fabriqué {quand})"
     )
     rapport = verifier.rapport(alertes, titre)
     pdf, _, liste = produits(dossier, qmd.stem)
-    fichiers = copier_a_cote(qmd, dossier, rapport)
-    return Resultat(rapport, verdict(alertes, pdf.name, liste.name), dossier, fichiers)
+    fin = verdict(alertes, pdf.name, liste.name, plusieurs=len(fichiers) > 1)
+    return Resultat(rapport, fin, dossier, copier_a_cote(qmd, dossier, rapport))
 
 
 def message_d_erreur(erreur: BaseException, dossier: Path) -> str:
@@ -359,7 +601,7 @@ def message_d_erreur(erreur: BaseException, dossier: Path) -> str:
         nom = Path(erreur.filename).name if erreur.filename else "un des fichiers"
         return (
             f"Le fichier « {nom} » est ouvert dans un autre programme (lecteur de PDF, "
-            "navigateur, Word). Fermez-le, puis déposez à nouveau le fichier Word."
+            "navigateur, Word). Fermez-le, puis recommencez le dépôt sur l'icône."
         )
     journal = dossier / JOURNAL
     try:
@@ -383,7 +625,7 @@ def message_d_erreur(erreur: BaseException, dossier: Path) -> str:
 def afficher(resultat: Resultat, ouvert: bool) -> None:
     print("\n" + resultat.rapport + "\n")
     print(resultat.verdict)
-    print(f"\nLes fichiers sont à côté du fichier Word, dans {resultat.dossier} :")
+    print(f"\nLes fichiers sont à côté des fichiers Word, dans {resultat.dossier} :")
     roles = {
         ".pdf": "à joindre au courriel",
         ".html": "la page web, à garder",
@@ -401,8 +643,9 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "source", type=Path, help="le numéro : fichier Word (.docx) ou .qmd"
-    )
+        "source", type=Path, nargs="+",
+        help="le numéro : un fichier Word (.docx), plusieurs, le dossier qui les contient, ou un .qmd",
+    )  # fmt: skip
     parser.add_argument(
         "--mois", help="le mois AAAA-MM, s'il n'est pas dans le sous-titre"
     )
@@ -418,7 +661,9 @@ def main() -> int:
     # Deliberately everything: whoever drops the file gets a French sentence, never a
     # traceback; an unexpected error's detail goes to the log (message_d_erreur).
     except (Exception, SystemExit) as erreur:  # noqa: BLE001
-        print(f"\n✖ {message_d_erreur(erreur, args.source.parent)}")
+        premier = args.source[0]
+        dossier = premier if premier.is_dir() else premier.parent
+        print(f"\n✖ {message_d_erreur(erreur, dossier)}")
         print("\nVous pouvez fermer cette fenêtre.")
         return 1
     pdf = next((f for f in resultat.fichiers if f.suffix == ".pdf"), None)

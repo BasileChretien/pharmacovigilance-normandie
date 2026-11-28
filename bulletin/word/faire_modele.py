@@ -1,4 +1,6 @@
-"""Build the Word template of the Vigiking bulletin: bulletin/word/modele-vigiking.docx.
+"""Build the Word templates of the Vigiking bulletin: bulletin/word/modele-vigiking.docx
+(the articles) and modele-couverture.docx (the cover file of an issue written by several
+authors: title, month, editorial).
 
 pandoc writes modele.md to Word, which creates the bulletin's styles ("Encadré",
 "Contre-indication"…, see word-vers-vigiking.lua); this script then gives each style the
@@ -19,6 +21,8 @@ from importer import commande_pandoc
 ICI = Path(__file__).resolve().parent
 SOURCE = ICI / "modele.md"
 MODELE = ICI / "modele-vigiking.docx"
+SOURCE_COUVERTURE = ICI / "modele-couverture.md"
+COUVERTURE = ICI / "modele-couverture.docx"
 
 BORDURE = "".join(
     f'<w:{cote} w:val="single" w:sz="8" w:space="4" w:color="2F5597"/>'
@@ -128,6 +132,14 @@ def main() -> int:
         brut.unlink(missing_ok=True)
         nouveau.unlink(missing_ok=True)
     print(f"{MODELE.relative_to(ICI.parents[1])} écrit.")
+    # The cover file of an issue written by several authors: same styles (the template
+    # above as reference), only the title, the month and the editorial.
+    subprocess.run(
+        [*commande_pandoc(), str(SOURCE_COUVERTURE), "-o", str(COUVERTURE),
+         f"--reference-doc={MODELE}"],
+        check=True,
+    )  # fmt: skip
+    print(f"{COUVERTURE.relative_to(ICI.parents[1])} écrit.")
     return 0
 
 

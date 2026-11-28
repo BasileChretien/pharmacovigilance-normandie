@@ -171,25 +171,69 @@ $reseau.typ()$
   v(14pt)
 }
 
-// Body text at a size; figures shrink with it (full width at 20pt, 55% at 11pt), or a
-// large picture would keep the text from fitting whatever its size.
-#let mise-en-forme(taille, contenu, justifier: false) = {
+// The width an author gave a picture, as a share of the column (Word: of the page).
+#let part-demandee(im) = if type(im.width) == ratio { im.width / 100% } else if (
+  type(im.width) == relative
+) { im.width.ratio / 100% } else { 1.0 }
+
+// Pixel width of a PNG or GIF, from its header; none for other formats (photos, in JPEG,
+// keep the size their author gave them).
+#let pixels(source) = {
+  let b = read(source, encoding: none)
+  let png = bytes((0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A))
+  if b.len() >= 24 and b.slice(0, 8) == png {
+    int.from-bytes(b.slice(16, 20), endian: "big")
+  } else if b.len() >= 10 and b.slice(0, 6) in (bytes("GIF87a"), bytes("GIF89a")) {
+    int.from-bytes(b.slice(6, 8), endian: "little")
+  } else { none }
+}
+
+// Readable: at most 80 pixels per cm (about 200 dpi), where the labels of a screenshot
+// or a scanned diagram (12 to 14 pixels high) print at about 6 pt, the smallest text
+// journals accept in a figure. Sharp: grown to fill room, a figure stops at 40 per cm.
+#let px-lisible = 80
+#let px-net = 40
+
+// Body text at a size; in a column of width `colonne`, each figure at `figures` times
+// the width its author gave it, but never narrower than readable nor wider than the
+// column. With mesurer, each figure leaves its printed width for the build's checks.
+#let mise-en-forme(taille, contenu, justifier: false, figures: 1, colonne: none, mesurer: false) = {
   set text(size: taille)
   set par(justify: justifier, leading: 0.58em, spacing: 0.8em)
   set list(spacing: 0.7em)
-  let echelle = 55% + 45% * calc.clamp((taille.pt() - 11) / 9, 0, 1)
-  show figure: it => align(center, block(width: echelle, it))
+  show figure: it => {
+    show image: im => if colonne == none or type(im.source) != str or (
+      im.at("label", default: none) == <vigiking-taille>
+    ) { im } else {
+      let voulue = part-demandee(im) * colonne
+      let px = pixels(im.source)
+      let base = voulue * figures
+      if px != none { base = calc.min(base, calc.max(voulue, 1cm * px / px-net)) }
+      let lisible = if px != none { 1cm * px / px-lisible } else { 0pt }
+      let largeur = calc.min(colonne, calc.max(base, lisible))
+      if mesurer {
+        context [#metadata((source: im.source, largeur: largeur.pt(), lisible: lisible.pt(), colonne: colonne.pt(), page: here().page())) <vigiking-figure>]
+      }
+      [#image(im.source, width: largeur / colonne * 100%, alt: im.alt) <vigiking-taille>]
+    }
+    align(center, it)
+  }
   contenu
 }
 
 // Text sizes tried, largest first, to fill an article's page.
 #let tailles = (20pt, 19pt, 18pt, 17pt, 16pt, 15pt, 14pt, 13pt, 12pt, 11pt)
+// Figures: shrunk (down to readable) only once the text is at its smallest, before the
+// article is declared too long; grown when their column has room left.
+#let reduire = (0.85, 0.7)
+#let agrandir = (2, 1.75, 1.5, 1.25)
 #let gouttiere = 1.1cm
 
 // An article on its own page, in one column or two (the issue's column break splits it;
 // vigiking.lua passes each column as its own block). The text gets the largest size at
-// which every column fits the page, so nobody resizes text by hand; taille: sets it.
-// Each article leaves a measure (size, overflow) that the build's checks read.
+// which every column fits the page with its figures at the width their author gave
+// them, so nobody resizes text by hand (taille: sets it); then the figures of a column
+// with room left grow. Each article leaves a measure (size, overflow) for the checks.
 #let article(
   auteur: none, rubrique: none, relecture: none, taille: auto, justifier: false,
   titre-texte: "", titre, ..colonnes,
@@ -202,25 +246,40 @@ $reseau.typ()$
     accent.update(teinte(i, n))
     let blocs = colonnes.pos()
     let nb = calc.max(blocs.len(), 1)
-    // The whole page at a text size: title block, then the columns side by side.
-    let page-a(t) = {
-      entete(i, n, auteur, titre, rubrique: rubrique, relecture: relecture)
-      grid(
-        columns: (1fr,) * nb, column-gutter: gouttiere,
-        ..blocs.map(c => mise-en-forme(t, c, justifier: justifier)),
-      )
-    }
     // layout() gives the page's text area; the page is measured whole against it.
     layout(zone => {
-      let hauteur(t) = measure(width: zone.width, page-a(t)).height
+      let colonne = (zone.width - gouttiere * (nb - 1)) / nb
+      // The whole page at a text size, each column's figures at their factor (ks).
+      let page-a(t, ks, mesurer: false) = {
+        entete(i, n, auteur, titre, rubrique: rubrique, relecture: relecture)
+        grid(
+          columns: (1fr,) * nb, column-gutter: gouttiere,
+          ..blocs.enumerate().map(((j, c)) => mise-en-forme(
+            t, c, justifier: justifier, figures: ks.at(j, default: 1),
+            colonne: colonne, mesurer: mesurer,
+          )),
+        )
+      }
+      let hauteur(t, ks) = measure(width: zone.width, page-a(t, ks)).height
       // The size is chosen with a safety margin; overflow is reported past the page only.
-      let tient(t) = hauteur(t) <= zone.height - 0.3cm
-      let t = if taille != auto { taille } else {
-        tailles.filter(tient).at(0, default: tailles.last())
+      let tient(t, ks) = hauteur(t, ks) <= zone.height - 0.3cm
+      let uns = (1,) * nb
+      let tries = if taille != auto { (taille,) } else { tailles }
+      // The text shrinks first; the figures only once it is at its smallest.
+      let essais = tries.map(t => (t, uns)) + reduire.map(k => (tries.last(), (k,) * nb))
+      let choix = essais.find(((t, ks)) => tient(t, ks))
+      let (t, ks) = if choix == none { essais.last() } else { choix }
+      // A column with room left lets its figures grow, to be read more easily.
+      if ks == uns {
+        for j in range(nb) {
+          let avec(k) = ks.enumerate().map(((x, v)) => if x == j { k } else { v })
+          let k = agrandir.find(k => tient(t, avec(k)))
+          if k != none { ks = avec(k) }
+        }
       }
       [#metadata((titre: titre, auteur: auteur, rubrique: rubrique)) <vigiking-article>]
-      [#metadata((titre: titre-texte, page: here().page(), taille: t.pt(), deborde: hauteur(t) > zone.height)) <vigiking-mesure>]
-      page-a(t)
+      [#metadata((titre: titre-texte, page: here().page(), taille: t.pt(), figures: ks, deborde: hauteur(t, ks) > zone.height)) <vigiking-mesure>]
+      page-a(t, ks, mesurer: true)
     })
   }
 }

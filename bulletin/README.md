@@ -7,16 +7,26 @@ numéro :
 - **le PDF** à joindre au courriel, en pages 16:9 pour la lecture à l'écran ;
 - **une page web**, lisible sur téléphone, avec un lien vers le PDF.
 
-## En bref, pour les auteurs
+## En bref
 
-1. **Une fois par ordinateur** : double-cliquez sur `Installer.bat`. Il installe Quarto
-   (la mise en page) et uv (qui lance les scripts et installe Python), pour l'utilisateur,
-   et pose l'icône **Fabriquer le Vigiking** sur le bureau.
-2. **Écrivez le numéro dans Word** à partir de `word/modele-vigiking.docx` (styles ci-dessous).
-3. **Déposez le fichier Word sur l'icône.** Une à deux minutes plus tard, à côté du fichier
-   Word : le PDF (qui s'ouvre), la page web, et `vigiking-AAAA-MM - à vérifier.txt`, la
-   liste de ce qui reste à corriger. La dernière ligne de la fenêtre dit si le numéro peut
-   partir (« Prêt à envoyer ») ou s'il faut renvoyer la liste à l'auteur.
+1. **Une fois par ordinateur** (la personne qui fabrique le bulletin) : double-cliquez sur
+   `Installer.bat`. Il installe Quarto (la mise en page) et uv (qui lance les scripts et
+   installe Python), pour l'utilisateur, et pose l'icône **Fabriquer le Vigiking** sur le
+   bureau.
+2. **Chaque auteur écrit son ou ses articles dans Word**, dans sa propre copie de
+   `word/modele-vigiking.docx` (styles ci-dessous), et l'envoie.
+3. **Réunissez les fichiers dans le dossier du numéro** (« Vigiking octobre 2025 ») : le
+   fichier de couverture `00 Couverture.docx`, fait sur `word/modele-couverture.docx`
+   (thème du numéro en titre, mois en sous-titre, photo, éditorial), puis les fichiers des
+   auteurs numérotés dans l'ordre du sommaire : `01 Dupont.docx`, `02 Martin.docx`…
+4. **Déposez le dossier sur l'icône.** Une à deux minutes plus tard, dans le dossier : le
+   PDF (qui s'ouvre), la page web, et `vigiking-AAAA-MM - à vérifier.txt`, la liste de ce
+   qui reste à corriger ; chaque ligne commence par le fichier concerné. La dernière ligne
+   de la fenêtre dit si le numéro peut partir (« Prêt à envoyer ») ou s'il faut renvoyer
+   la liste aux auteurs.
+
+Un numéro écrit en un seul fichier Word (couverture, éditorial et articles) se dépose de
+même, seul, sur l'icône.
 
 Le mode d'emploi illustré est dans `guide/index.html` : un double-clic l'ouvre dans le
 navigateur. Il sépare ce que fait l'auteur (écrire dans Word) de ce que fait la personne
@@ -25,7 +35,7 @@ qui fabrique le bulletin (installer, déposer, vérifier).
 Les messages s'adressent à des personnes qui ne sont pas informaticiennes : toute erreur
 (fichier PDF ou .doc déposé, document encore ouvert dans Word, PDF ouvert ailleurs, mise en
 page qui échoue) finit par une phrase en français qui dit quoi faire ; le détail technique
-va dans `Vigiking - journal technique.txt`, à côté du fichier Word, et le PDF d'une
+va dans `Vigiking - journal technique.txt`, à côté des fichiers Word, et le PDF d'une
 fabrication précédente est renommé « (ancienne version) » pour ne pas être envoyé par
 erreur. Les formes courantes sont acceptées : « oct. 2025 » ou « 10/2025 » en sous-titre,
 « Par A. Nom » comme ligne d'auteur, « Litterature » ou « Cas d'ici » comme rubrique,
@@ -33,11 +43,23 @@ erreur. Les formes courantes sont acceptées : « oct. 2025 » ou « 10/2025 » 
 
 ## Ce qui se fait tout seul
 
-- Le mois, lu dans le sous-titre du document (« Octobre 2025 »).
+- L'assemblage : les fichiers du dossier, dans l'ordre de leurs noms (`2` avant `10`) ;
+  chaque fichier est vérifié sous son nom ; le titre, le mois, la photo et l'éditorial
+  viennent du fichier de couverture (le premier dont le titre est rempli) ; les images de
+  chaque fichier vont dans leur propre dossier ; les références sont numérotées sur tout
+  le numéro.
+- Le mois, lu dans le sous-titre du fichier de couverture (« Octobre 2025 »), ou à défaut
+  dans le nom du dossier.
 - Le sommaire, les numéros et les couleurs des articles, la pagination.
-- La taille du texte : chaque article remplit sa page ; les images rétrécissent avec le
-  texte ; un article trop long, même en petits caractères, est signalé.
-- La couverture : la première image du document, ou à défaut la carte du réseau.
+- La taille du texte : chaque article remplit sa page ; un article trop long, même en
+  petits caractères, est signalé.
+- La taille des figures : la part de la colonne que leur donne Word, davantage quand leur
+  colonne a de la place, et jamais plus serrée que 80 pixels par cm (le texte d'une
+  capture ou d'un schéma s'y lit, vers 6 pt), dans la limite de la colonne. C'est le texte
+  qui rapetisse d'abord ; un article dont les figures ne tiennent pas est signalé trop
+  long, et une figure qui reste trop serrée est signalée. Les photos (JPEG) gardent la
+  taille voulue.
+- La couverture : l'image placée sous le sous-titre, ou à défaut la carte du réseau.
 - Le dos avec les coordonnées des deux centres et la carte du réseau.
 - Les références : `[PMID 14999113]` ou `[DOI 10.1136/…]` dans le texte devient un appel
   numéroté dans l'ordre de citation, et la référence complète (format Vancouver, trouvée
@@ -49,8 +71,11 @@ erreur. Les formes courantes sont acceptées : « oct. 2025 » ou « 10/2025 » 
   - image sans texte de remplacement, trop petite, ou dans un format illisible ;
   - nom d'auteur à compléter, ou encore celui du modèle ;
   - ligne « Auteur : » ou « Rubrique : » égarée dans le texte, rubrique hors des trois ;
-  - « [à compléter] » oublié ;
-  - article trop long ;
+  - « [à compléter] » oublié, éditorial laissé tel que dans le modèle ;
+  - dans un dossier : pas de fichier de couverture, le même article dans deux fichiers (deux
+    versions), un fichier .doc ou .odt qui n'entre pas dans le numéro, l'éditorial d'un
+    auteur (seul celui de la couverture paraît) ;
+  - article trop long ; figure imprimée trop petite pour que son texte se lise ;
   - lien mort ;
   - référence introuvable, ou tapée sans crochets.
 
@@ -68,14 +93,15 @@ par `tests/test_bulletin_couleurs.py`.
 
 ## Écrire dans Word
 
-Le modèle `word/modele-vigiking.docx` explique chaque style. Ses styles sont les éléments du
-bulletin :
+Le modèle `word/modele-vigiking.docx` explique chaque style ; `word/modele-couverture.docx`
+est le fichier de couverture d'un numéro à plusieurs auteurs (mêmes styles). Les styles
+sont les éléments du bulletin :
 
 | Dans Word | Dans le bulletin |
 |---|---|
-| « Titre » / « Sous-titre » | le thème du numéro / son mois |
-| une image avant le premier article | la couverture |
-| « Éditorial », avant le premier article | un encadré sur la page du sommaire |
+| « Titre » / « Sous-titre » (fichier de couverture) | le thème du numéro / son mois |
+| une image sous le sous-titre (fichier de couverture) | la couverture |
+| « Éditorial » (fichier de couverture) | un encadré sur la page du sommaire |
 | « Titre 1 », puis une ligne « Auteur : Initiale. Nom » | un article, sur sa page |
 | une ligne « Rubrique : Littérature » sous le titre | la rubrique au-dessus du titre ; le sommaire regroupe les articles par rubrique |
 | une ligne « Relecture : Initiale. Nom » | le relecteur, après l'auteur |
@@ -140,10 +166,12 @@ Un numéro est aussi un fichier texte `numeros/AAAA-MM/vigiking-AAAA-MM.qmd` (vo
 Depuis la racine du dépôt :
 
 ```
-uv run python bulletin/fabriquer.py numero.docx         # tout : import, références, PDF, page web, vérifications
+uv run python bulletin/fabriquer.py "Vigiking octobre 2025"   # le dossier du numéro : tout, de l'assemblage aux vérifications
+uv run python bulletin/fabriquer.py numero.docx         # un numéro en un seul fichier Word
 uv run python bulletin/fabriquer.py bulletin/numeros/AAAA-MM/vigiking-AAAA-MM.qmd
 uv run python bulletin/word/importer.py numero.docx AAAA-MM   # l'import seul
-uv run python bulletin/word/faire_modele.py               # refaire le modèle Word (source : word/modele.md)
+uv run python bulletin/word/assembler.py DOSSIER AAAA-MM  # l'assemblage seul
+uv run python bulletin/word/faire_modele.py               # refaire les modèles Word (sources : word/modele.md, word/modele-couverture.md)
 uv run python tools/design/make_bulletin_reseau.py        # refaire la carte du réseau
 ```
 
@@ -156,14 +184,16 @@ Options de `fabriquer.py` : `--mois AAAA-MM` (si le sous-titre ne le donne pas),
 
 - `fabriquer.py`, `Fabriquer le Vigiking.bat`, `Installer.bat` + `installer.ps1` : la
   fabrication en une étape et l'installation.
-- `word/` : le modèle Word, l'import (`importer.py`, `word-vers-vigiking.lua`), les
-  références (`references.py`) et les vérifications (`verifier.py`).
+- `word/` : les modèles Word, l'import (`importer.py`, `word-vers-vigiking.lua`),
+  l'assemblage d'un dossier (`assembler.py`), les références (`references.py`) et les
+  vérifications (`verifier.py`).
 - `_extensions/vigiking/` : la mise en page (`typst-template.typ` pour le PDF, `vigiking.css`
   pour le web, `vigiking.lua` commun), les polices (`fonts/`, licence OFL) et la carte
   (`reseau.svg`, `reseau.typ`, générés).
 - `guide/` : le mode d'emploi illustré pour les auteurs. Il se modifie dans `source.html`,
   puis `uv run python bulletin/guide/construire.py` écrit `index.html` (qui reprend les polices
-  de `_extensions/vigiking/fonts/`) ; `--en-ligne DOSSIER` écrit la version publiée en ligne.
+  de `_extensions/vigiking/fonts/`) ; `--en-ligne DOSSIER` écrit la version publiée en ligne,
+  et `--autonome FICHIER` un seul fichier à joindre à un courriel (polices et images incluses).
   Images : pages de `exemple/exemple.qmd` et d'un numéro d'essai fait depuis Word (pages des
   références et du dos).
 - `commun/` (local, hors du dépôt) : logos, bandeau et dos repris dans chaque numéro.

@@ -29,6 +29,8 @@ FILTRE = BULLETIN / "word" / "word-vers-vigiking.lua"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 # A paragraph style "Bloc <titre>" is a type of block (the template's or one an author made).
 BLOC = re.compile(r"bloc[\s:-]+\S", re.IGNORECASE)
+# The standard back cover, included once at the end of an issue (path from the issue's folder).
+DOS = "../../commun/dos.md"
 NOMS_MOIS = (
     "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
     "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre",
@@ -96,10 +98,28 @@ def importer(
     docx: Path, mois: str, bulletin: Path = BULLETIN, remplacer: bool = False
 ) -> Path:
     """Write the issue of month AAAA-MM from a Word file; return the .qmd written."""
-    if not re.fullmatch(r"20\d{2}-(0[1-9]|1[0-2])", mois):
-        raise SystemExit(f"importer : « {mois} » n'est pas un mois AAAA-MM.")
     if not docx.is_file():
         raise SystemExit(f"importer : fichier introuvable : {docx}")
+    dossier, sortie, meta = preparer(mois, bulletin, remplacer)
+    if (bulletin / "commun" / "dos.md").is_file():
+        meta += ["-M", f"dos={DOS}"]
+    sortie.write_text(convertir(docx, dossier, "images", meta), encoding="utf-8")
+    return sortie
+
+
+def libelle_mois(mois: str) -> str:
+    """ "2099-05" → "Mai 2099"."""
+    annee, numero = mois.split("-")
+    return f"{NOMS_MOIS[int(numero) - 1]} {annee}"
+
+
+def preparer(
+    mois: str, bulletin: Path, remplacer: bool
+) -> tuple[Path, Path, list[str]]:
+    """The issue's folder, its .qmd path and the metadata every conversion gets (output
+    names, the month in words, the shared logos copied next to the issue)."""
+    if not re.fullmatch(r"20\d{2}-(0[1-9]|1[0-2])", mois):
+        raise SystemExit(f"importer : « {mois} » n'est pas un mois AAAA-MM.")
     nom = f"vigiking-{mois}"
     dossier = bulletin / "numeros" / mois
     sortie = dossier / f"{nom}.qmd"
@@ -108,25 +128,27 @@ def importer(
             f"importer : {sortie} existe déjà ; ajoutez --remplacer pour l'écraser."
         )
     (dossier / "images").mkdir(parents=True, exist_ok=True)
-    meta = ["-M", f"fichier={nom}", "-M", "dossier-images=images"]
-    # The month in words, for an issue whose Word file has no subtitle.
-    annee, numero_mois = mois.split("-")
-    meta += ["-M", f"mois-libelle={NOMS_MOIS[int(numero_mois) - 1]} {annee}"]
+    # The month in words: for an issue whose Word file has no subtitle.
+    meta = ["-M", f"fichier={nom}", "-M", f"mois-libelle={libelle_mois(mois)}"]
     commun = bulletin / "commun"
     for cle, fichier in IMAGES_COMMUNES.items():
         if (commun / fichier).is_file():
             # Copied next to the issue: Typst reads no file above the issue's folder.
             shutil.copyfile(commun / fichier, dossier / "images" / fichier)
             meta += ["-M", f"{cle}=images/{fichier}"]
-    if (commun / "dos.md").is_file():
-        meta += ["-M", "dos=../../commun/dos.md"]
+    return dossier, sortie, meta
+
+
+def convertir(docx: Path, dossier: Path, images: str, meta: list[str]) -> str:
+    """One Word file to the bulletin's Markdown (front matter included); its pictures go to
+    dossier/<images>."""
     # The colours of the "Bloc …" styles, for the filter (pandoc gives it style names only).
     with tempfile.TemporaryDirectory() as tmp:
         couleurs = Path(tmp) / "couleurs.json"
         couleurs.write_text(
             json.dumps({"couleurs-blocs": couleurs_des_blocs(docx)}), encoding="utf-8"
         )
-        subprocess.run(
+        sortie = subprocess.run(
             [
                 *commande_pandoc(),
                 str(docx.resolve()),
@@ -135,15 +157,19 @@ def importer(
                 "--standalone",
                 "--wrap=none",
                 f"--lua-filter={FILTRE}",
-                "--extract-media=images",
-                f"--output={sortie.name}",
+                f"--extract-media={images}",
                 f"--metadata-file={couleurs}",
+                "-M",
+                f"dossier-images={images}",
                 *meta,
             ],
             cwd=dossier,
             check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
         )
-    return sortie
+    return sortie.stdout
 
 
 def main() -> int:

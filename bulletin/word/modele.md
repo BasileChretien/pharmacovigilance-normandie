@@ -4,9 +4,9 @@ subtitle: "Mois Année"
 ---
 
 ::: {custom-style="Éditorial"}
-Un paragraphe au style « Éditorial », placé avant le premier article, s'affiche sur la page du sommaire. Il présente le numéro en quelques lignes ; la dernière ligne peut le signer.
+Chaque auteur écrit son ou ses articles dans sa propre copie de ce modèle, enregistrée à son nom (« Dupont - QT allongé »). Le titre et le sous-titre ci-dessus, et ce paragraphe au style « Éditorial », sont ceux du numéro : la personne qui fabrique le numéro les écrit dans le fichier de couverture. Laissez le titre et le sous-titre, effacez ce paragraphe et l'exemple, et écrivez vos articles.
 
-Les équipes des CRPV de Caen et de Rouen
+Un numéro écrit en un seul fichier : remplacez le titre par le thème du numéro, le sous-titre par le mois (« Octobre 2025 »), et ce paragraphe par l'éditorial, qui s'affiche sur la page du sommaire.
 :::
 
 # Titre du premier article
@@ -159,5 +159,5 @@ Si vous préférez taper les références vous-même, numérotez les appels en e
 :::
 
 ::: {custom-style="Encadré"}
-Pour fabriquer le bulletin, enregistrez ce document puis déposez-le sur l'icône « Fabriquer le Vigiking » du bureau : le PDF, la page web et la liste des points à vérifier arrivent à côté du fichier Word.
+Votre texte est prêt : enregistrez ce document, puis envoyez-le à la personne qui fabrique le bulletin. Elle le range dans le dossier du numéro, avec le fichier de couverture et ceux des autres auteurs, et dépose ce dossier sur l'icône « Fabriquer le Vigiking » : le PDF, la page web et la liste des points à vérifier y arrivent.
 :::

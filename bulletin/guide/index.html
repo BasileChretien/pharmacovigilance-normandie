@@ -103,8 +103,15 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
   border-radius: 999px; padding: 0.35rem 0.85rem;
 }
 
-/* The gesture: a Word file dropped on the icon gives three files. */
-.geste { display: grid; grid-template-columns: repeat(5, auto); align-items: center; justify-content: center; gap: 0.9rem; }
+/* The gesture: the issue's folder of Word files dropped on the icon gives three files. */
+.geste { display: grid; grid-template-columns: repeat(5, auto); align-items: center; justify-content: center; gap: 0.7rem; }
+.depot { display: grid; justify-items: center; gap: 0.6rem; }
+.depot > span { font: 600 0.72rem/1.25 var(--mono); color: var(--sur-manche); text-align: center; max-width: 7rem; }
+.pile { position: relative; width: 6.2rem; height: 7.7rem; }
+.pile .doc { position: absolute; width: 5.2rem; }
+.pile .doc:nth-child(1) { left: 0; top: 0; rotate: -8deg; background: #d9e7ef; }
+.pile .doc:nth-child(2) { left: 0.5rem; top: 0.5rem; rotate: -3deg; background: #edf4f8; }
+.pile .doc:nth-child(3) { left: 1rem; top: 1rem; rotate: 2deg; }
 .doc {
   position: relative; width: 6.6rem; aspect-ratio: 4 / 5; border-radius: 0.6rem; padding: 0.7rem;
   background: #ffffff; color: #10283a; box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.6);
@@ -118,11 +125,11 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
 }
 .doc .format { align-self: flex-start; font: 700 0.68rem/1 var(--mono); letter-spacing: 0.06em; color: #fff; background: #0a5c9e; padding: 0.25rem 0.4rem; border-radius: 4px; }
 .doc .nom { font: 600 0.68rem/1.2 var(--texte); color: #46586a; overflow-wrap: anywhere; }
-.fleche { width: 2.2rem; height: 2px; background: rgb(255 255 255 / 0.5); position: relative; }
+.fleche { width: 1.6rem; height: 2px; background: rgb(255 255 255 / 0.5); position: relative; }
 .fleche::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid rgb(255 255 255 / 0.7); }
 .icone { display: grid; justify-items: center; gap: 0.5rem; }
 .icone .tuile {
-  width: 6.2rem; aspect-ratio: 1; border-radius: 1.4rem; display: grid; place-items: center;
+  width: 5.6rem; aspect-ratio: 1; border-radius: 1.3rem; display: grid; place-items: center;
   background: #0a2f3c; border: 2px solid transparent;
   background-image: linear-gradient(#0a2f3c, #0a2f3c), linear-gradient(135deg, var(--cyan), var(--vert-vif));
   background-origin: border-box; background-clip: padding-box, border-box;
@@ -134,7 +141,7 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
 .sortie {
   display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.7rem 0.45rem 0.45rem;
   background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.22); border-radius: 0.6rem;
-  font: 600 0.78rem/1.2 var(--mono); color: var(--sur-manche); white-space: nowrap;
+  font: 600 0.72rem/1.2 var(--mono); color: var(--sur-manche); white-space: nowrap;
 }
 .sortie b { font: 700 0.62rem/1 var(--mono); letter-spacing: 0.05em; padding: 0.3rem 0.35rem; border-radius: 4px; color: #10283a; background: var(--ecume); min-width: 2.6rem; text-align: center; }
 .sortie:nth-child(1) b { background: #ffffff; }
@@ -142,6 +149,8 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
 
 @media (prefers-reduced-motion: no-preference) {
   .doc { animation: deposer 1.4s cubic-bezier(.2,.7,.2,1) 0.3s both; }
+  .pile .doc:nth-child(2) { animation-delay: 0.45s; }
+  .pile .doc:nth-child(3) { animation-delay: 0.6s; }
   .icone .tuile { animation: accueillir 1s ease-out 1.5s both; }
   .sortie { animation: sortir 0.6s ease-out both; }
   .sortie:nth-child(1) { animation-delay: 1.9s; }
@@ -270,8 +279,6 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
 .document .texte { padding: 0.65rem 0.9rem; font-family: "Segoe UI", system-ui, sans-serif; min-width: 0; }
 .document .effet { padding: 0.65rem 0.9rem; font-size: 0.86rem; color: var(--encre-douce); border-left: 1px dashed var(--filet); }
 .document .effet::before { content: "→ "; color: var(--vert); font-weight: 700; }
-.t-titre { font-size: 1.45rem; font-weight: 300; line-height: 1.2; }
-.t-sous { color: var(--encre-douce); }
 .t-titre1 { font-size: 1.15rem; font-weight: 600; color: var(--bleu); }
 .t-image { height: 3.2rem; width: min(100%, 14rem); border-radius: 0.35rem; background: linear-gradient(135deg, var(--brume), var(--filet)); display: grid; place-items: center; font-size: 0.75rem; color: var(--encre-douce); }
 .t-encadre { padding: 0.35rem 0.6rem; border-radius: 0.3rem; background: var(--brume); }
@@ -460,8 +467,8 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
   <div class="wrap">
     <div>
       <span class="surtitre">Vigiking Normand · mode d'emploi</span>
-      <h1>Du fichier Word au bulletin, <em>en un seul geste</em></h1>
-      <p class="chapeau">Vous écrivez le numéro dans Word, sur le modèle. Vous déposez le fichier sur l'icône. <strong>Le PDF, la page web et la liste à vérifier</strong> arrivent à côté du fichier, en une à deux minutes.</p>
+      <h1>Des fichiers Word au bulletin, <em>en un seul geste</em></h1>
+      <p class="chapeau">Chaque auteur écrit son article dans Word, sur le modèle. Vous réunissez les fichiers dans le dossier du numéro, et vous déposez ce dossier sur l'icône. <strong>Le PDF, la page web et la liste à vérifier</strong> y arrivent en une à deux minutes.</p>
       <div class="reperes">
         <span class="repere">Mise en page automatique</span>
         <span class="repere">Références depuis PMID et DOI</span>
@@ -473,11 +480,18 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
       </div>
       <nav class="choix" aria-label="Par où commencer">
         <a href="#word"><b>J'écris un article</b><span>Le modèle Word et ses styles. Rien à installer.</span></a>
-        <a href="#fabriquer-le-numero"><b>Je fabrique le numéro</b><span>Une installation, puis le fichier Word déposé sur une icône.</span></a>
+        <a href="#fabriquer-le-numero"><b>Je fabrique le numéro</b><span>Une installation, puis le dossier du numéro déposé sur une icône.</span></a>
       </nav>
     </div>
-    <div class="geste" role="img" aria-label="Un fichier Word déposé sur l'icône Fabriquer le Vigiking donne un PDF, une page web et une liste à vérifier.">
-      <div class="doc"><span class="format">DOCX</span><span class="nom">Vigiking octobre.docx</span></div>
+    <div class="geste" role="img" aria-label="Le dossier du numéro, avec le fichier de couverture et un fichier Word par auteur, déposé sur l'icône Fabriquer le Vigiking, donne un PDF, une page web et une liste à vérifier.">
+      <div class="depot">
+        <div class="pile">
+          <div class="doc"><span class="format">DOCX</span><span class="nom">00 Couverture</span></div>
+          <div class="doc"><span class="format">DOCX</span><span class="nom">01 Dupont</span></div>
+          <div class="doc"><span class="format">DOCX</span><span class="nom">02 Martin</span></div>
+        </div>
+        <span>Vigiking octobre 2025</span>
+      </div>
       <div class="fleche"></div>
       <div class="icone">
         <div class="tuile">
@@ -522,14 +536,14 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
     <div class="wrap">
       <div class="entete">
         <span class="surtitre">Écrire</span>
-        <h2 id="word">Écrire le numéro dans Word, pas à pas</h2>
-        <p>Vous écrivez comme d'habitude. Seule règle : chaque élément du bulletin a son style dans le modèle, et c'est le style qui décide de la mise en page.</p>
+        <h2 id="word">Écrire son article dans Word, pas à pas</h2>
+        <p>Chaque auteur écrit son ou ses articles dans son propre fichier Word, fait sur le modèle. Vous écrivez comme d'habitude ; seule règle : chaque élément du bulletin a son style dans le modèle, et c'est le style qui décide de la mise en page.</p>
       </div>
       <ol class="pas">
         <li><div>
           <h3>Partir du modèle</h3>
-          <p>Double-cliquez sur <code>word/modele-vigiking.docx</code> : il contient un petit numéro d'exemple qui explique chaque style. Faites tout de suite <span class="menu">Fichier › Enregistrer sous</span>, au format <span class="menu">Document Word (*.docx)</span>, avec un nom parlant comme <code>Vigiking octobre 2025.docx</code>, dans le dossier de votre choix.</p>
-          <p class="astuce">Vous écrivez seulement ? Le modèle suffit, rien à installer : téléchargez-le ci-dessous, et, une fois votre texte écrit, envoyez le fichier Word à la personne qui fabrique le bulletin.</p>
+          <p>Téléchargez le modèle (bouton ci-dessous) et ouvrez-le : il contient un petit numéro d'exemple qui explique chaque style. Faites tout de suite <span class="menu">Fichier › Enregistrer sous</span>, au format <span class="menu">Document Word (*.docx)</span>, avec votre nom et le sujet, comme <code>Dupont - QT allongé.docx</code>.</p>
+          <p class="astuce">Rien à installer pour écrire : le modèle suffit. Effacez l'exemple au fur et à mesure, et gardez seulement vos articles.</p>
           <p><a class="bouton plein" href="../word/modele-vigiking.docx"><b>DOCX</b>Télécharger le modèle Word</a></p>
         </div></li>
         <li><div>
@@ -537,9 +551,9 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
           <p>Onglet <span class="menu">Accueil</span>, dans la barre du haut de Word : la rangée des styles montre Normal, Titre 1… Pour les voir tous, cliquez sur la petite flèche en bas à droite de cette rangée : la liste complète s'ouvre à droite de l'écran (le « volet Styles »), avec Encadré, les Bloc…, Contre-indication, CredibleMeds. Gardez-la ouverte pendant que vous écrivez.</p>
         </div></li>
         <li><div>
-          <h3>Remplir l'en-tête</h3>
-          <p>Remplacez le titre (style <strong>Titre</strong>) par le thème du numéro, et le sous-titre (style <strong>Sous-titre</strong>) par le mois, écrit en toutes lettres : « Octobre 2025 ». Placez la photo de couverture juste en dessous, avant le premier article.</p>
-          <p class="astuce">Sans photo, la couverture montre la carte du réseau normand. Pour une photo, prenez-la en paysage et assez grande (au moins 800 pixels de large).</p>
+          <h3>Laisser l'en-tête du modèle</h3>
+          <p>Le titre et le sous-titre en haut du modèle sont ceux du numéro, pas de votre article : laissez-les tels quels. Le thème du numéro, son mois, la photo de couverture et l'éditorial s'écrivent une seule fois, dans le <a href="#etapes">fichier de couverture</a>, par la personne qui fabrique le numéro.</p>
+          <p class="astuce">Vous écrivez tout le numéro, seul, dans un seul fichier ? Remplissez l'en-tête : le thème au style <strong>Titre</strong>, le mois en toutes lettres au style <strong>Sous-titre</strong> (« Octobre 2025 »), la photo juste en dessous (en paysage, au moins 800 pixels de large), puis l'éditorial au style <strong>Éditorial</strong>, avant le premier article.</p>
         </div></li>
         <li><div>
           <h3>Écrire les articles</h3>
@@ -549,11 +563,11 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
         <li><div>
           <h3>Mettre en forme par les styles</h3>
           <p>Pour un paragraphe entier (Encadré, un des <a href="#blocs">types de blocs</a>, Chiffre clé, Source, Catégorie, Légende) : placez le curseur dans le paragraphe, puis cliquez sur le style. Pour quelques mots (Contre-indication, CredibleMeds, Intertitre en ligne) : sélectionnez-les d'abord, puis cliquez sur le style.</p>
-          <p class="astuce">Un éditorial ? Écrivez-le avant le premier article, au style <strong>Éditorial</strong> : il s'affiche sur la page du sommaire. Un tableau ? <span class="menu">Insertion › Tableau</span>, avec une ligne d'en-tête ; ne collez pas d'image de tableau.</p>
+          <p class="astuce">Un tableau ? <span class="menu">Insertion › Tableau</span>, avec une ligne d'en-tête ; ne collez pas d'image de tableau.</p>
         </div></li>
         <li><div>
           <h3>Ajouter les images</h3>
-          <p><span class="menu">Insertion › Images</span>. La largeur que vous donnez à l'image est gardée : sur la moitié de la page Word, elle occupe la moitié de la colonne. Juste sous l'image, écrivez sa légende dans un paragraphe au style <strong>Légende de figure</strong>, puis ajoutez son texte de remplacement (clic droit › <span class="menu">Modifier le texte de remplacement</span>) : une phrase qui décrit l'image pour les personnes aveugles, dont l'ordinateur lit l'écran à voix haute.</p>
+          <p><span class="menu">Insertion › Images</span>. La largeur que vous donnez à l'image est un minimum : le bulletin l'agrandit si la place le permet, et ne l'imprime jamais trop petite pour que son texte se lise. Juste sous l'image, écrivez sa légende dans un paragraphe au style <strong>Légende de figure</strong>, puis ajoutez son texte de remplacement (clic droit › <span class="menu">Modifier le texte de remplacement</span>) : une phrase qui décrit l'image pour les personnes aveugles, dont l'ordinateur lit l'écran à voix haute.</p>
           <p class="astuce">Utilisez des images dont vous avez le droit, et citez leur source dans la légende.</p>
         </div></li>
         <li><div>
@@ -561,18 +575,15 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
           <p>Tapez le PMID ou le DOI entre crochets, là où vous citez : <code>[PMID 14999113]</code> (voir <a href="#citer">Citer</a>).</p>
         </div></li>
         <li><div>
-          <h3>Enregistrer, puis envoyer ou déposer</h3>
-          <p>Enregistrez (<kbd>Ctrl</kbd> + <kbd>S</kbd>). Envoyez le fichier Word à la personne qui fabrique le bulletin, ou, si c'est vous, déposez-le sur l'icône (voir <a href="#fabriquer-le-numero">Fabriquer le numéro</a>). Le sommaire, la page Références et la dernière page du bulletin s'ajoutent à la fabrication : ne les écrivez pas.</p>
+          <h3>Enregistrer, puis envoyer</h3>
+          <p>Enregistrez (<kbd>Ctrl</kbd> + <kbd>S</kbd>), puis envoyez votre fichier Word à la personne qui fabrique le bulletin : elle le range dans le dossier du numéro, avec ceux des autres auteurs (voir <a href="#fabriquer-le-numero">Fabriquer le numéro</a>). La couverture, le sommaire, la page Références et la dernière page s'ajoutent à la fabrication : ne les écrivez pas.</p>
         </div></li>
       </ol>
 
-      <div class="document" role="group" aria-label="Exemple : un numéro dans Word, paragraphe par paragraphe">
+      <div class="document" role="group" aria-label="Exemple : deux articles dans Word, paragraphe par paragraphe">
         <div class="ruban"><b>Volet Styles</b><span>Titre</span><span>Sous-titre</span><span>Titre 1</span><span>Titre 2</span><span>Normal</span><span>Encadré</span><span>Bloc Cas clinique</span><span>Catégorie rouge</span><span>Contre-indication</span><span>CredibleMeds</span><span>Légende de figure</span></div>
         <div class="entetes" aria-hidden="true"><span>Style</span><span>Ce que vous tapez</span><span>Ce que ça devient</span></div>
         <ol>
-          <li><span class="zone">Titre</span><div class="texte t-titre">Allongement du QTc et torsades de pointe</div><span class="effet">Le thème, en grand sur la couverture</span></li>
-          <li><span class="zone">Sous-titre</span><div class="texte t-sous">Octobre 2025</div><span class="effet">Le mois ; il nomme les fichiers</span></li>
-          <li><span class="zone">Image</span><div class="texte"><div class="t-image">photo de couverture</div></div><span class="effet">La photo de couverture</span></li>
           <li><span class="zone">Titre 1</span><div class="texte t-titre1">Quand parle-t-on de QT allongé ?</div><span class="effet">Un nouvel article, sur sa page, numéroté</span></li>
           <li><span class="zone">Normal</span><div class="texte">Auteur : A. Nom</div><span class="effet">« Par A. Nom » sous le titre</span></li>
           <li><span class="zone">Normal</span><div class="texte">Rubrique : Cas d'ici et d'ailleurs</div><span class="effet">La rubrique au-dessus du titre ; le sommaire regroupe les articles par rubrique</span></li>
@@ -581,7 +592,7 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
           <li><span class="zone">Bloc Cas clinique</span><div class="texte"><div class="t-encadre">Une patiente de 68 ans, traitée par citalopram, présente une syncope…</div></div><span class="effet">Un bloc titré « Cas clinique », dans sa couleur</span></li>
           <li><span class="zone">Titre 2</span><div class="texte t-titre1">Les facteurs de risque</div><span class="effet">Un intertitre dans l'article</span></li>
           <li><span class="zone">Normal</span><div class="texte t-saut">[saut de colonne]</div><span class="effet">La suite passe dans la seconde colonne</span></li>
-          <li><span class="zone">Image</span><div class="texte"><div class="t-image">électrocardiogramme</div></div><span class="effet">Une figure, réduite avec le texte si besoin</span></li>
+          <li><span class="zone">Image</span><div class="texte"><div class="t-image">électrocardiogramme</div></div><span class="effet">Une figure, à une taille où son texte se lit</span></li>
           <li><span class="zone">Légende de figure</span><div class="texte t-legende">Électrocardiogramme (source : …)</div><span class="effet">La légende sous la figure</span></li>
           <li><span class="zone">Titre 1</span><div class="texte t-titre1">Quels sont les médicaments à risque ?</div><span class="effet">L'article suivant, sur une nouvelle page</span></li>
           <li><span class="zone">Catégorie rouge</span><div class="texte"><span class="t-cat">Cardiologie</span></div><span class="effet">Une étiquette rouge ; l'article devient une liste</span></li>
@@ -594,7 +605,7 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
           <h3>À faire</h3>
           <ul>
             <li><strong>Un style par élément</strong> : Titre 1 pour chaque article, Encadré pour un message clé.</li>
-            <li><strong>Le mois en toutes lettres</strong> dans le sous-titre : « Octobre 2025 ».</li>
+            <li><strong>Votre nom dans le nom du fichier</strong> : « Dupont - QT allongé.docx ».</li>
             <li><strong>Une ligne « Auteur : »</strong> juste sous chaque titre (un nom ne s'affiche qu'avec l'accord de la personne nommée).</li>
             <li><strong>Un texte de remplacement</strong> pour chaque image.</li>
             <li><strong>Un type de bloc</strong> pour un cas clinique, des messages à retenir, une conduite à tenir.</li>
@@ -608,7 +619,7 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
             <li><strong>Les images de tableaux</strong> : floues et illisibles pour les lecteurs d'écran. Insérez un vrai tableau.</li>
             <li><strong>Les tailles et polices réglées à la main</strong> : la mise en page les choisit elle-même.</li>
             <li><strong>Écrire le sommaire, les références ou le dos</strong> : ils s'ajoutent seuls.</li>
-            <li><strong>Modifier le PDF</strong> : il est refait à chaque dépôt ; l'original, c'est le fichier Word.</li>
+            <li><strong>Modifier le PDF</strong> : il est refait à chaque dépôt ; l'original, c'est votre fichier Word.</li>
           </ul>
         </div>
       </div>
@@ -796,7 +807,7 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
     <div class="wrap">
       <span class="surtitre">Pour la personne qui fabrique le bulletin</span>
       <h2>Fabriquer le numéro</h2>
-      <p>Une installation, une fois par ordinateur ; puis, à chaque numéro, le fichier Word déposé sur l'icône. Vous écrivez seulement ? Cette partie n'est pas pour vous : envoyez votre fichier Word à la personne qui fabrique le bulletin.</p>
+      <p>Une installation, une fois par ordinateur ; puis, à chaque numéro, les fichiers des auteurs réunis dans un dossier, et ce dossier déposé sur l'icône. Vous écrivez seulement ? Cette partie n'est pas pour vous : envoyez votre fichier Word à la personne qui fabrique le bulletin.</p>
     </div>
   </div>
 
@@ -853,8 +864,8 @@ kbd { font: 600 0.85em/1 var(--mono); padding: 0.15em 0.45em; border-radius: 5px
   <span class="ok">OK</span>  icône « Fabriquer le Vigiking » posée sur le bureau.
   <span class="ok">OK</span>  le dossier commun (logos, dos du bulletin) est là.
 
-<span class="t">Prêt.</span> Pour fabriquer un numéro : faites glisser son fichier Word sur l'icône
-« Fabriquer le Vigiking » du bureau, et lâchez-le.
+<span class="t">Prêt.</span> Pour fabriquer un numéro : faites glisser le dossier des fichiers Word
+(ou un seul fichier Word) sur l'icône « Fabriquer le Vigiking » du bureau, et lâchez-le.
 
 Appuyez sur une touche pour continuer...</pre>
           </div>
@@ -862,7 +873,8 @@ Appuyez sur une touche pour continuer...</pre>
 └─ <b>bulletin/</b>
    ├─ Installer                   <i>une fois par ordinateur</i>
    ├─ Fabriquer le Vigiking       <i>l'icône du bureau y mène</i>
-   ├─ word/modele-vigiking.docx   <i>le modèle Word</i>
+   ├─ word/modele-vigiking.docx   <i>le modèle des auteurs</i>
+   ├─ word/modele-couverture.docx <i>le fichier de couverture</i>
    ├─ guide/                      <i>ce mode d'emploi</i>
    └─ commun/                     <i>logos, bandeau, dernière page (fourni à part)</i></pre>
           <p class="legende-arbo">Après l'installation, ne déplacez plus le dossier : l'icône du bureau y mène. S'il faut le déplacer, relancez le fichier Installer.</p>
@@ -884,21 +896,26 @@ Appuyez sur une touche pour continuer...</pre>
       <ol class="etapes">
         <li class="etape">
           <span class="num">1</span>
-          <h3>Recevoir le fichier Word</h3>
-          <p>L'auteur l'écrit sur le modèle (voir <a href="#word">Écrire dans Word</a>). Enregistrez-le dans un dossier à vous : les fichiers fabriqués arriveront à côté.</p>
-          <p class="note">Le sous-titre du document donne le mois, par exemple « Octobre 2025 » : il donne son nom au numéro.</p>
+          <h3>Réunir les fichiers dans un dossier</h3>
+          <p>Créez un dossier pour le numéro, par exemple « Vigiking octobre 2025 », et enregistrez-y le fichier Word de chaque auteur. Ajoutez-y le fichier de couverture : remplissez le thème du numéro, son mois (« Octobre 2025 »), la photo et l'éditorial, puis enregistrez-le sous le nom « 00 Couverture ».</p>
+          <p><a class="bouton plein" href="../word/modele-couverture.docx"><b>DOCX</b>Télécharger le fichier de couverture</a></p>
+          <pre class="arbo"><b>Vigiking octobre 2025/</b>
+├─ 00 Couverture.docx  <i>thème, mois</i>
+├─ 01 Dupont.docx      <i>1er article</i>
+└─ 02 Martin.docx      <i>2e article</i></pre>
+          <p class="note">Les articles suivent l'ordre des noms : numérotez les fichiers des auteurs 01, 02, 03… dans l'ordre du sommaire.</p>
         </li>
         <li class="etape">
           <span class="num">2</span>
-          <h3>Déposer sur l'icône</h3>
-          <p>Fermez le document dans Word. Maintenez le clic sur le fichier, faites-le glisser sur l'icône <strong>Fabriquer le Vigiking</strong> du bureau, et lâchez. Une fenêtre montre l'avancement.</p>
-          <p class="note">Comptez une à deux minutes. Le PDF s'ouvre tout seul à la fin. Un fichier à la fois.</p>
+          <h3>Déposer le dossier sur l'icône</h3>
+          <p>Fermez les documents dans Word. Maintenez le clic sur le dossier, faites-le glisser sur l'icône <strong>Fabriquer le Vigiking</strong> du bureau, et lâchez. Une fenêtre montre l'avancement.</p>
+          <p class="note">Comptez une à deux minutes. Le PDF s'ouvre tout seul à la fin, et les fichiers fabriqués arrivent dans le dossier. Un numéro écrit dans un seul fichier Word ? Déposez ce fichier.</p>
         </li>
         <li class="etape">
           <span class="num">3</span>
           <h3>Relire et envoyer</h3>
-          <p>La dernière ligne de la fenêtre dit si le numéro peut partir. Tant qu'il reste une ligne ✖ À corriger, envoyez la liste à vérifier à l'auteur, puis déposez sa version corrigée. Quand la fenêtre dit « Prêt à envoyer », joignez le PDF au courriel de diffusion du bulletin.</p>
-          <p class="note">Redéposer le fichier refait tout : rien n'est à effacer avant.</p>
+          <p>La dernière ligne de la fenêtre dit si le numéro peut partir. Tant qu'il reste une ligne ✖ À corriger, envoyez la liste à vérifier aux auteurs concernés : chaque ligne commence par le nom de leur fichier. Remplacez leurs fichiers par les versions corrigées, puis redéposez le dossier. Quand la fenêtre dit « Prêt à envoyer », joignez le PDF au courriel de diffusion du bulletin.</p>
+          <p class="note">Redéposer le dossier refait tout : rien n'est à effacer avant.</p>
         </li>
       </ol>
     </div>
@@ -909,7 +926,7 @@ Appuyez sur une touche pour continuer...</pre>
       <div class="entete">
         <span class="surtitre">Résultat</span>
         <h2 id="obtenez">Ce que vous obtenez</h2>
-        <p>Trois fichiers, à côté de votre fichier Word, qui portent le mois du numéro.</p>
+        <p>Trois fichiers, dans le dossier du numéro, qui portent le mois du numéro.</p>
       </div>
       <div class="trois">
         <div class="fichier-carte"><span class="format">PDF</span><h3>À joindre au courriel</h3><span class="fichier">vigiking-2025-10.pdf</span><p>Des pages en largeur, comme un écran, avec un sommaire cliquable.</p></div>
@@ -934,20 +951,23 @@ Appuyez sur une touche pour continuer...</pre>
       <div class="entete">
         <span class="surtitre">Avant l'envoi</span>
         <h2 id="liste">La liste à vérifier</h2>
-        <p>Elle s'affiche dans la fenêtre et arrive à côté du fichier Word. Chaque ligne dit où regarder et quoi faire, dans le fichier Word ; la dernière ligne de la fenêtre dit si le numéro peut partir.</p>
+        <p>Elle s'affiche dans la fenêtre et arrive dans le dossier du numéro. Chaque ligne commence par le fichier concerné, puis dit où regarder et quoi faire dans Word ; la dernière ligne de la fenêtre dit si le numéro peut partir.</p>
       </div>
       <div class="verifier">
         <div class="fenetre">
           <div class="barre">Fabriquer le Vigiking</div>
-<pre><span class="t">Vigiking 2025-10 : points à vérifier (fichier « Vigiking octobre.docx », fabriqué le 28/11/2026 à 14:05)</span>
+<pre><span class="t">Vigiking 2025-10 : points à vérifier (dossier « Vigiking octobre 2025 », 3 fichiers, fabriqué le 28/11/2026 à 14:05)</span>
 
 <span class="t">À corriger (1)</span>
-<span class="x">✖</span> Article « Par quels mécanismes… ? » (page 4) : trop long pour sa page, même en petits caractères (les images comptent aussi). Raccourcissez-le, réduisez une image, ou coupez-le en deux articles (un nouveau « Titre 1 »).
+<span class="x">✖</span> « 02 Martin.docx » : Article « Par quels mécanismes… ? » (page 4) : trop long pour sa page, même en petits caractères (les figures comptent aussi, et gardent la taille qu'il faut pour être lues). Raccourcissez-le, retirez une figure, ou coupez-le en deux articles (un nouveau « Titre 1 »).
 
 <span class="t">À vérifier (1)</span>
-<span class="w">⚠</span> Couverture : l'image n'a pas de texte de remplacement, lu par les lecteurs d'écran (dans Word : clic droit sur l'image → Modifier le texte de remplacement).
+<span class="w">⚠</span> « 00 Couverture.docx » : Couverture : l'image n'a pas de texte de remplacement, lu par les lecteurs d'écran (dans Word : clic droit sur l'image → Modifier le texte de remplacement).
 
-<span class="x">✖</span> À ne pas envoyer encore : 1 point à corriger dans le fichier Word. Envoyez « vigiking-2025-10 - à vérifier.txt » à l'auteur, puis déposez ici sa version corrigée.</pre>
+<span class="t">Pour information (1)</span>
+<span class="i">ℹ</span> Fichiers assemblés, dans cet ordre : « 00 Couverture.docx » ; « 01 Dupont.docx » ; « 02 Martin.docx ». Pour changer l'ordre des articles, renommez les fichiers (00, 01, 02…).
+
+<span class="x">✖</span> À ne pas envoyer encore : 1 point à corriger dans les fichiers Word. Envoyez « vigiking-2025-10 - à vérifier.txt » aux auteurs concernés (chaque ligne commence par le nom de leur fichier), remplacez leurs fichiers par les versions corrigées, puis déposez à nouveau le dossier.</pre>
         </div>
         <div class="niveaux">
           <div class="niveau x"><span class="signe" aria-hidden="true">✖</span><div><h3>À corriger</h3><p>Le bulletin est faux ou abîmé tant que ce n'est pas réglé : un article déborde, une image manque, une référence est introuvable.</p></div></div>
@@ -959,7 +979,9 @@ Appuyez sur une touche pour continuer...</pre>
         <table>
           <thead><tr><th scope="col">La liste dit</th><th scope="col">Faites ceci dans Word</th></tr></thead>
           <tbody>
-            <tr><td>trop long pour sa page</td><td>Raccourcissez l'article, réduisez une image, ou coupez-le en deux avec un nouveau « Titre 1 ».</td></tr>
+            <tr><td>trop long pour sa page</td><td>Raccourcissez l'article, retirez une figure, ou coupez-le en deux avec un nouveau « Titre 1 ».</td></tr>
+            <tr><td>ce qu'elle montre serait trop petit pour être lu</td><td>Donnez plus de place à la figure : une figure de moins dans sa colonne, ou l'article coupé en deux.</td></tr>
+            <tr><td>son texte, s'il y en a, risque d'y rester petit</td><td>Regardez la figure dans le PDF ; si son texte ne se lit pas, demandez une version au texte plus gros.</td></tr>
             <tr><td>couleur mise à la main</td><td>Retirez la couleur ; pour une mise en garde, utilisez « Bloc Attention » ; pour un médicament dans une liste, « Contre-indication » ou « CredibleMeds ».</td></tr>
             <tr><td>pas de texte de remplacement</td><td>Clic droit sur l'image, « Modifier le texte de remplacement », puis décrivez ce qu'elle montre en une phrase.</td></tr>
             <tr><td>l'image est petite</td><td>Demandez une version plus grande, au moins 800 pixels de large, et remplacez-la.</td></tr>
@@ -974,6 +996,9 @@ Appuyez sur une touche pour continuer...</pre>
             <tr><td>la ligne « Rubrique : … » s'affiche dans le texte</td><td>Remontez-la juste sous le « Titre 1 », avant tout « Titre 2 ».</td></tr>
             <tr><td>la rubrique « … » n'est pas une des trois habituelles</td><td>Écrivez Cas d'ici et d'ailleurs, Littérature ou Infos des Autorités de Santé.</td></tr>
             <tr><td>le document est encore ouvert dans Word</td><td>Enregistrez-le, fermez-le, puis déposez-le à nouveau.</td></tr>
+            <tr><td>Aucun fichier ne donne le titre du numéro</td><td>Ajoutez au dossier le fichier de couverture, nommé « 00 Couverture », avec le thème du numéro en titre et son mois en sous-titre.</td></tr>
+            <tr><td>contiennent le même article</td><td>Deux versions d'un même fichier sont dans le dossier : gardez seulement la dernière.</td></tr>
+            <tr><td>n'est pas dans le numéro : seuls les fichiers .docx le sont</td><td>Enregistrez ce fichier au format Document Word (*.docx), et retirez l'ancien du dossier.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1005,19 +1030,27 @@ Appuyez sur une touche pour continuer...</pre>
         </details>
         <details>
           <summary>« Le fichier … est ouvert dans un autre programme »</summary>
-          <div><p>Le PDF de la fabrication précédente est encore ouvert, dans un lecteur de PDF ou le navigateur. Fermez-le, puis déposez à nouveau le fichier Word.</p></div>
+          <div><p>Le PDF de la fabrication précédente est encore ouvert, dans un lecteur de PDF ou le navigateur. Fermez-le, puis déposez à nouveau le dossier.</p></div>
+        </details>
+        <details>
+          <summary>Les articles ne sont pas dans le bon ordre</summary>
+          <div><p>Le numéro suit l'ordre des noms des fichiers. Renommez-les 01, 02, 03… dans l'ordre du sommaire (le fichier de couverture reste « 00 Couverture »), puis redéposez le dossier. La liste à vérifier rappelle l'ordre suivi, à la ligne « Fichiers assemblés ».</p></div>
+        </details>
+        <details>
+          <summary>Un auteur m'envoie une version corrigée</summary>
+          <div><p>Enregistrez-la dans le dossier à la place de l'ancienne, sous le même nom (Word propose de remplacer le fichier : acceptez), puis redéposez le dossier. Si les deux versions restent dans le dossier, la liste le signale : l'article serait deux fois dans le numéro.</p></div>
         </details>
         <details>
           <summary>J'ai déposé un PDF ou un ancien fichier Word (.doc)</summary>
-          <div><p>Seul le fichier Word du numéro (.docx) se dépose sur l'icône. Un ancien .doc : ouvrez-le dans Word, faites <span class="menu">Fichier › Enregistrer sous › Document Word (*.docx)</span>, et déposez ce nouveau fichier.</p></div>
+          <div><p>Seuls le dossier du numéro ou un fichier Word (.docx) se déposent sur l'icône. Un ancien .doc : ouvrez-le dans Word, faites <span class="menu">Fichier › Enregistrer sous › Document Word (*.docx)</span>, puis retirez l'ancien du dossier. Un .doc laissé dans le dossier n'entre pas dans le numéro ; la liste le signale.</p></div>
         </details>
         <details>
           <summary>« Le mois du numéro » n'est pas reconnu</summary>
-          <div><p>Le sous-titre manque ou ne contient pas de mois. Écrivez par exemple « Octobre 2025 » sur une ligne au style « Sous-titre », sous le titre, puis redéposez le fichier.</p></div>
+          <div><p>Le sous-titre du fichier de couverture manque ou ne contient pas de mois. Écrivez par exemple « Octobre 2025 » sur une ligne au style « Sous-titre », sous le titre, puis redéposez le dossier. Un dossier nommé « Vigiking octobre 2025 » donne aussi le mois.</p></div>
         </details>
         <details>
           <summary>« La mise en page a échoué » ou « Un problème inattendu est survenu »</summary>
-          <div><p>Rien n'est abîmé. Un fichier <code>Vigiking - journal technique.txt</code> est à côté du fichier Word : envoyez-le à la personne qui gère le bulletin. L'ancien PDF est renommé « (ancienne version) » : ne l'envoyez pas.</p></div>
+          <div><p>Rien n'est abîmé. Un fichier <code>Vigiking - journal technique.txt</code> est dans le dossier du numéro : envoyez-le à la personne qui gère le bulletin. L'ancien PDF est renommé « (ancienne version) » : ne l'envoyez pas.</p></div>
         </details>
         <details>
           <summary>Je n'ai pas de connexion Internet</summary>
@@ -1029,11 +1062,11 @@ Appuyez sur une touche pour continuer...</pre>
         </details>
         <details>
           <summary>Mon article déborde de sa page</summary>
-          <div><p>Raccourcissez-le, ou coupez-le en deux articles avec un nouveau « Titre 1 ». Les images rétrécissent déjà avec le texte ; au-delà, c'est la longueur du texte qui compte.</p></div>
+          <div><p>Raccourcissez-le, retirez une figure, ou coupez-le en deux articles avec un nouveau « Titre 1 ». Les figures ne sont jamais réduites au point de ne plus se lire : c'est le texte qui rapetisse d'abord.</p></div>
         </details>
         <details>
           <summary>Puis-je modifier le PDF directement ?</summary>
-          <div><p>Non : il serait écrasé à la prochaine fabrication. Corrigez toujours le fichier Word, puis redéposez-le. C'est lui l'original.</p></div>
+          <div><p>Non : il serait écrasé à la prochaine fabrication. Corrigez toujours le fichier Word, puis redéposez le dossier : les originaux, ce sont les fichiers Word.</p></div>
         </details>
       </div>
     </div>

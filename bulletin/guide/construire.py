@@ -4,10 +4,12 @@
   bulletin's own fonts (_extensions/vigiking/fonts/) and links the Word template next to it.
 - With --en-ligne DOSSIER: DOSSIER/index.html, the page published online, its fonts
   embedded and its links absolute (the publishing tool adds the HTML skeleton).
+- With --autonome FICHIER: the same page with its pictures embedded too, as a full HTML
+  page, to attach to an email.
 
-Both get French spacing: no line break before « : ; ? ! » or after « « ».
+All get French spacing: no line break before « : ; ? ! » or after « « ».
 
-Usage: python bulletin/guide/construire.py [--en-ligne DOSSIER]
+Usage: python bulletin/guide/construire.py [--en-ligne DOSSIER] [--autonome FICHIER]
 """
 
 from __future__ import annotations
@@ -24,8 +26,15 @@ POLICES = DEPOT / "assets" / "fonts"
 DEPOT_GITHUB = "BasileChretien/pharmacovigilance-normandie"
 BRANCHE = "feat/bulletin-prototype"
 ZIP = f"https://github.com/{DEPOT_GITHUB}/archive/refs/heads/{BRANCHE}.zip"
-MODELE_EN_LIGNE = f"https://raw.githubusercontent.com/{DEPOT_GITHUB}/{BRANCHE}/bulletin/word/modele-vigiking.docx"
-MODELE_LOCAL = "../word/modele-vigiking.docx"
+BRUT = f"https://raw.githubusercontent.com/{DEPOT_GITHUB}/{BRANCHE}/bulletin/word"
+# Placeholder in source.html -> (link of the repository copy, link of the online copy).
+MODELES = {
+    "__MODELE_COUVERTURE__": (
+        "../word/modele-couverture.docx",
+        f"{BRUT}/modele-couverture.docx",
+    ),
+    "__MODELE__": ("../word/modele-vigiking.docx", f"{BRUT}/modele-vigiking.docx"),
+}
 POLICES_EN_LIGNE = {
     "__ATKINSON__": "atkinson-hyperlegible-next-latin-wght-normal.woff2",
     "__BRICOLAGE__": "bricolage-grotesque-latin-wght-normal.woff2",
@@ -67,16 +76,44 @@ def source() -> str:
     return espaces_insecables(texte).replace("__ZIP__", ZIP)
 
 
+def liens_des_modeles(texte: str, en_ligne: bool) -> str:
+    """The download links of the Word templates (the cover's first: its name contains
+    the other's)."""
+    for cle, (local, distant) in MODELES.items():
+        texte = texte.replace(cle, distant if en_ligne else local)
+    return texte
+
+
 def page_locale(texte: str) -> str:
     """The repository copy: a full page, the bulletin's fonts, the template next to it."""
     lignes = [
         ligne
-        for ligne in texte.replace("__MODELE__", MODELE_LOCAL).splitlines()
+        for ligne in liens_des_modeles(texte, en_ligne=False).splitlines()
         if not ligne.startswith("@font-face")
-        and "claude:viewport-fit-sides" not in ligne
     ]
     corps = "\n".join(lignes).replace(
         "<style>\n", "<style>\n" + POLICES_LOCALES + "\n", 1
+    )
+    return squelette(corps)
+
+
+def page_autonome(texte: str) -> str:
+    """One file to attach to an email: the online page (fonts embedded, links absolute)
+    with its pictures embedded, as a full page that declares its encoding."""
+
+    def image(m: re.Match) -> str:
+        donnees = base64.b64encode((ICI / "img" / m.group(1)).read_bytes()).decode()
+        return f'src="data:image/png;base64,{donnees}"'
+
+    return squelette(re.sub(r'src="img/([\w-]+\.png)"', image, page_en_ligne(texte)))
+
+
+def squelette(corps: str) -> str:
+    """The guide as a full HTML page (the publishing tool adds this skeleton online)."""
+    corps = "\n".join(
+        ligne
+        for ligne in corps.splitlines()
+        if "claude:viewport-fit-sides" not in ligne
     )
     titre, reste = corps.split("\n", 1)
     page = (
@@ -95,7 +132,7 @@ def page_locale(texte: str) -> str:
 
 def page_en_ligne(texte: str) -> str:
     """The online page: fonts embedded, links absolute."""
-    texte = texte.replace("__MODELE__", MODELE_EN_LIGNE)
+    texte = liens_des_modeles(texte, en_ligne=True)
     for cle, fichier in POLICES_EN_LIGNE.items():
         texte = texte.replace(
             cle, base64.b64encode((POLICES / fichier).read_bytes()).decode()
@@ -108,6 +145,11 @@ def main() -> int:
     parser.add_argument(
         "--en-ligne", type=Path, help="dossier de la version publiée en ligne"
     )
+    parser.add_argument(
+        "--autonome",
+        type=Path,
+        help="fichier HTML à joindre à un courriel (tout inclus)",
+    )
     args = parser.parse_args()
     texte = source()
     (ICI / "index.html").write_text(page_locale(texte), encoding="utf-8")
@@ -118,6 +160,9 @@ def main() -> int:
             page_en_ligne(texte), encoding="utf-8"
         )
         print(f"{args.en_ligne / 'index.html'} écrit.")
+    if args.autonome:
+        args.autonome.write_text(page_autonome(texte), encoding="utf-8")
+        print(f"{args.autonome} écrit.")
     return 0
 
 

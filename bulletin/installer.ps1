@@ -2,7 +2,7 @@
 # d'administrateur quand c'est possible) :
 #   - Quarto, l'outil de mise en page (PDF et page web) ;
 #   - uv, l'outil qui lance la fabrication (il installe Python lui-même) ;
-#   - l'icône « Fabriquer le Vigiking » sur le bureau : on y dépose le fichier Word.
+#   - l'icône « Fabriquer le Vigiking » sur le bureau : on y dépose le dossier du numéro (ou un fichier Word).
 # Lancé par Installer.bat. Avec -Verifier, il dit seulement ce qui manque.
 # Messages pour des personnes qui ne sont pas informaticiennes : quand quelque chose
 # échoue, la fenêtre dit d'appeler le service informatique et ce qu'il faut lui montrer.
@@ -76,7 +76,7 @@ function New-Raccourci {
     $raccourci = (New-Object -ComObject WScript.Shell).CreateShortcut($lien)
     $raccourci.TargetPath = Join-Path $ici 'Fabriquer le Vigiking.bat'
     $raccourci.WorkingDirectory = $ici
-    $raccourci.Description = 'Déposez le fichier Word du numéro sur cette icône'
+    $raccourci.Description = 'Déposez le dossier du numéro (ou son fichier Word) sur cette icône'
     $raccourci.Save()
     Write-Host "  OK  icône « Fabriquer le Vigiking » posée sur le bureau."
     return $true
@@ -100,8 +100,8 @@ $icone = New-Raccourci
 Test-Commun
 Write-Host ''
 if ($quarto -and $uv -and $python -and $icone) {
-    Write-Host 'Prêt. Pour fabriquer un numéro : faites glisser son fichier Word sur l''icône'
-    Write-Host '« Fabriquer le Vigiking » du bureau, et lâchez-le.'
+    Write-Host 'Prêt. Pour fabriquer un numéro : faites glisser le dossier des fichiers Word'
+    Write-Host '(ou un seul fichier Word) sur l''icône « Fabriquer le Vigiking » du bureau, et lâchez-le.'
 } elseif ($Verifier) {
     Write-Host 'L''installation n''est pas terminée : lancez le fichier Installer (sans rien ajouter).'
 } else {

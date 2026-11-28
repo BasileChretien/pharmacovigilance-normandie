@@ -49,6 +49,8 @@ MESSAGES = {
     "styles": "… et {quoi} autre(s) style(s) hors du modèle, à remplacer de même.",
     "auteur": "{lieu} : le nom de l'auteur est à compléter (ligne « Auteur : Initiale. "
     "Nom » sous le titre). Il ne s'affiche qu'avec l'accord écrit de l'auteur.",
+    "editorial modele": "Éditorial : c'est encore le texte du modèle. Remplacez-le par "
+    "l'éditorial du numéro (style « Éditorial »), ou effacez-le.",
     "auteur modele": "{lieu} : le nom de l'auteur est encore celui du modèle (« {quoi} ») : "
     "remplacez-le par le vrai nom, ou retirez la ligne « Auteur : ».",
     "ligne egaree": "{lieu} : la ligne « {quoi} » s'affiche dans le texte de l'article. Les "
@@ -66,9 +68,16 @@ MESSAGES = {
     "floue. Demandez-en une version plus grande (au moins 800 pixels de large).",
     "sans couverture": "Pas d'image de couverture : une couverture graphique est créée "
     "à la place. Pour mettre une image, placez-la dans Word avant le premier article.",
-    "deborde": "{lieu} : trop long pour sa page, même en petits caractères (les images "
-    "comptent aussi). Raccourcissez-le, réduisez une image, ou coupez-le en deux articles "
-    "(un nouveau « Titre 1 »).",
+    "deborde": "{lieu} : trop long pour sa page, même en petits caractères (les figures "
+    "comptent aussi, et gardent la taille qu'il faut pour être lues). Raccourcissez-le, "
+    "retirez une figure, ou coupez-le en deux articles (un nouveau « Titre 1 »).",
+    "figure petite": "{lieu} : {quoi} est imprimée sur {plus} ; ce qu'elle montre serait "
+    "trop petit pour être lu. Donnez-lui plus de place : une figure de moins dans sa "
+    "colonne, ou l'article coupé en deux (un nouveau « Titre 1 »).",
+    "figure colonne": "{lieu} : {quoi} occupe toute la largeur de sa colonne ({plus}), mais "
+    "son texte, s'il y en a, risque d'y rester petit. Vérifiez qu'il se lit ; sinon, "
+    "demandez une version de la figure au texte plus gros, ou mettez l'article sur une "
+    "seule colonne (sans « [saut de colonne] »).",
     "petit texte": "{lieu} : texte en petits caractères ({quoi} pt) ; un texte plus "
     "court se lirait mieux.",
     "lien mort": "Lien mort : {lieu} ({quoi}). Corrigez l'adresse ou retirez le lien.",
@@ -327,6 +336,24 @@ SANS_AUTEUR = {"", "[auteur]", r"\[auteur\]"}
 # The template's own placeholders, left in by mistake.
 AUTEURS_MODELE = {"initiale. nom", "a. nom", "b. nom", "initiale nom", "prénom nom"}
 RUBRIQUES = ("Cas d'ici et d'ailleurs", "Littérature", "Infos des Autorités de Santé")
+# The templates' own editorials (modele.md, modele-couverture.md; older copies too): left
+# in, they would be printed as the issue's editorial.
+EDITORIAUX_MODELE = (
+    "copie de ce modèle",
+    "ce fichier donne la couverture du numéro",
+    "un paragraphe au style « éditorial »",
+)
+EDITORIAL = re.compile(
+    r"^::: *\{?\.?editorial\}? *\n(.*?)\n::: *$\n?", re.MULTILINE | re.DOTALL
+)
+
+
+def editorial_du_modele(texte: str) -> bool:
+    """Is this editorial the text of one of the templates?"""
+    plat = " ".join(texte.replace("\\", "").split()).casefold()
+    return any(m in plat for m in EDITORIAUX_MODELE)
+
+
 # Lines meant to sit right under an article's title, found in its text instead.
 LIGNE_EGAREE = re.compile(
     r"(?im)^(?:\*\*)?((?:auteurs?|rubrique|relecture|relu par)\s*:\s*[^\n]{1,80})$"
@@ -484,6 +511,8 @@ def verifier_numero(qmd: Path, textes_alternatifs: bool = True) -> list[Alerte]:
         raise SystemExit(f"verifier : fichier introuvable : {qmd}")
     entete, brut, corps = _entete(qmd.read_text(encoding="utf-8"))
     alertes = _a_completer(brut, "Titre ou sous-titre du numéro")
+    if any(editorial_du_modele(m.group(1)) for m in EDITORIAL.finditer(corps)):
+        alertes.append(_alerte("corriger", "editorial modele"))
     for titre, attributs, texte in _articles(corps):
         alertes += _article(qmd.parent, titre, attributs, texte, textes_alternatifs)
     return alertes + _couverture(qmd.parent, entete)
@@ -504,6 +533,66 @@ def verifier_mesures(mesures: list[dict]) -> list[Alerte]:
         elif 0 < taille <= 12:
             pt = f"{taille:.1f}".removesuffix(".0").replace(".", ",")
             alertes.append(_alerte("verifier", "petit texte", lieu, pt))
+    return alertes
+
+
+# --- Figures: readable once printed --------------------------------------------------
+
+# As in typst-template.typ (px-lisible): at most 80 pixels per cm, where the labels of a
+# screenshot or a scanned diagram (12 to 14 pixels high) print at about 6 pt. Photos
+# (JPEG) and drawings in other formats are left aside, as the template leaves them.
+PX_PAR_CM_LISIBLE = 80
+FORMATS_A_TEXTE = {".png", ".gif"}
+TOLERANCE = 0.97  # the template's rounding
+PT_PAR_CM = 72 / 2.54
+
+
+def _cm(valeur: float) -> str:
+    return f"{valeur:.1f}".removesuffix(".0").replace(".", ",") + " cm"
+
+
+def _legendes(texte: str) -> dict[str, str]:
+    """Each picture's caption, by its path, without superscripts or emphasis marks."""
+    return {
+        (m.group(2) or m.group(3)): re.sub(r"\^[^^]*\^|[*_\\]", "", m.group(1)).strip()
+        for m in IMAGE.finditer(texte)
+    }
+
+
+def verifier_figures(
+    figures: list[dict], mesures: list[dict], qmd: Path
+) -> list[Alerte]:
+    """Figures printed too narrow for what they show to be read: the width the template
+    gave each one (largeur, in pt, beside its column's), against its pixels."""
+    legendes = _legendes(qmd.read_text(encoding="utf-8"))
+    articles = sorted((m["page"], m.get("titre") or "sans titre") for m in mesures)
+    alertes = []
+    for figure in figures:
+        fichier = qmd.parent / figure["source"]
+        if fichier.suffix.lower() not in FORMATS_A_TEXTE or not fichier.is_file():
+            continue
+        pixels = _largeur(fichier)
+        largeur = figure["largeur"] / PT_PAR_CM
+        colonne = figure["colonne"] / PT_PAR_CM
+        lisible = (pixels or 0) / PX_PAR_CM_LISIBLE
+        if largeur >= lisible * TOLERANCE:
+            continue
+        page = figure.get("page")
+        titre = next(
+            (t for p, t in reversed(articles) if page is None or p <= page), None
+        )
+        lieu = f"{_lieu(titre)} (page {page})" if page is not None else _lieu(titre)
+        legende = legendes.get(figure["source"]) or Path(figure["source"]).name
+        nom = f"la figure « {_extrait(legende)} »"
+        if largeur >= colonne * TOLERANCE:
+            alertes.append(
+                _alerte("verifier", "figure colonne", lieu, nom, _cm(colonne))
+            )
+        else:
+            plus = (
+                f"{_cm(largeur)} de large (il en faudrait {_cm(min(lisible, colonne))})"
+            )
+            alertes.append(_alerte("corriger", "figure petite", lieu, nom, plus))
     return alertes
 
 
