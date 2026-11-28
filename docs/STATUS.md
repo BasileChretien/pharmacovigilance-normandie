@@ -12,14 +12,18 @@ Mis à jour le 28/11/2026. Prototype non officiel, publié depuis la branche `ma
   sur 30.
 - Recherche tolérante aux accents, avec synonymes (`tools/build/search_postprocess.py`).
 - Les marques « [à compléter] » s'affichent comme des étiquettes (101 à ce jour).
-- Champ de filtre au-dessus des longs tableaux (interactions en ville, cytochromes et leur
-  index par médicament) : `assets/js/table-filter.js`.
+- Champ de filtre au-dessus des longs tableaux (interactions en ville, grille des cytochromes) :
+  `assets/js/table-filter.js`.
+- Cytochromes : vérificateur de deux médicaments et grille à la manière des HUG, produits
+  depuis `data/cytochromes.yml` (`tools/build/make_cytochromes.py`, `assets/js/cyp-verificateur.js`).
 - Liens « Pour aller plus loin » vers rfcrpv.fr et pharmacomedicale.org sur 46 pages
   (`pour_aller_plus_loin` dans l'en-tête des pages).
 - Design rafraîchi (26/11/2026) : en-tête sur deux lignes dès 1 200 px, cartes, pied de page
   « Manche », colombages, bandeau des deux centres, page 404.
-- Contrôles automatiques en place : règles de rédaction, contrastes, HTML, accessibilité
-  (axe-core), tests.
+- Thème sombre (réglage du système ou bouton de la barre de navigation), et figures lisibles
+  avec Dark Reader (`docs/mode-sombre.md`).
+- Contrôles automatiques en place : règles de rédaction, contrastes (thèmes clair et
+  sombre), HTML, accessibilité (axe-core), tests.
 
 ## Prochaine étape
 
@@ -36,6 +40,11 @@ par page (`docs/relecture.md`).
       (`crpv/enseignement.qmd`).
 - [ ] Recevoir Vigiking : confirmer l'adresse provisoire, puis choisir l'outil d'envoi.
 - [ ] Logos : validation, et fichiers officiels (logo propre au CRPV de Rouen s'il existe).
+- [ ] Mascotte (le Normand au bouclier-comprimé qui sonne du cor, `assets/img/mascotte.svg`) :
+      à faire approuver par les équipes des deux CRPV et les services communication des CHU
+      avant la mise en ligne, comme les logos (`docs/mascotte/README.md`). Elle est sur
+      toutes les pages, animée : la montrer aussi sur une fiche médicament et sur les cas
+      marquants (variantes douces).
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
 - [ ] Rubriques à remplir : chiffres de la région, cas marquants, priorités régionales,
       formations, liens d'intérêts.
@@ -102,9 +111,10 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] Les 52 figures marquées `FIGURE À FAIRE` (28/11/2026) : 48 dessinées (comprendre 5, bon
       usage 5, fiches de classe 23, maux courants 11, situations 3, carte des départements
       générée depuis les contours officiels), style et contrôle dans `docs/regles-redaction.md`
-      section 5 et `tools/checks/check_figures.py`. Quatre repères restent, inscrits plus haut
-      (À faire par les CRPV) ou ci-dessous.
-- [ ] RCP annoté interactif (comprendre/lire-un-rcp) : le tableau « Où chercher quoi ? » en donne
-      déjà le contenu ; choisir avec les relecteurs un médicament dont annoter le RCP réel.
+      section 5 et `tools/checks/check_figures.py`. Trois repères restent, inscrits plus haut
+      (À faire par les CRPV).
+- [x] RCP annoté interactif (comprendre/lire-un-rcp, 28/11/2026) : le RCP d'ADVIL 200 mg,
+      section par section ; chacune s'ouvre sur ce qu'on y cherche et ce qu'en dit ce RCP
+      (`assets/filters/rcp-annote.lua`). Choix du médicament à confirmer avec les relecteurs.
 - [ ] Contrôles automatiques : mode « site » dans manuscript-guard ou script séparé (décision).
 - [ ] Refaire le test avec de vrais utilisateurs normands après la relecture.

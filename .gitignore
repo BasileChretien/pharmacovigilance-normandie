@@ -26,3 +26,6 @@ bulletin/_output/
 bulletin/commun/
 # Vigiking issues downloaded from rfcrpv.fr for the survey of block types: local only
 data/vigiking-pdf/
+
+# Screenshots of tools/checks/check_mobile.mjs (CI artefact)
+_captures-mobile/
