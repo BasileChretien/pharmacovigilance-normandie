@@ -55,37 +55,49 @@ local function body_has_mascot(blocks)
   return found
 end
 
--- The file names in the variants' folder, found from the page's own path. Not io.open
--- either: on Windows, Quarto converts its path to the ANSI code page, and the render fails
--- under a folder whose name that code page cannot write. pandoc.system.list_directory takes
--- the UTF-8 path as it is.
+-- The file names in the variants' folder, found from the page's own path, or nil and the
+-- reason when it cannot be read. Not io.open either: on Windows, Quarto converts its path
+-- to the ANSI code page, and the render fails under a folder whose name that code page
+-- cannot write. pandoc.system.list_directory takes the UTF-8 path as it is.
 local function variant_files(input, offset)
   local folder = pandoc.path.join({ pandoc.path.directory(input), offset, DOSSIER })
   local ok, files = pcall(pandoc.system.list_directory, folder)
+  if not ok then
+    return nil, folder .. " : " .. tostring(files)
+  end
   local names = {}
-  if ok then
-    for _, name in ipairs(files) do
-      names[name] = true
-    end
+  for _, name in ipairs(files) do
+    names[name] = true
   end
   return names
+end
+
+local function unknown(name)
+  warn("mascotte « " .. name .. " » : variante inconnue (" .. DOSSIER .. ", tools/design/make_mascotte.py)")
+  return nil
 end
 
 -- The variant's file, or nil (with a warning) for a name that is not one. Outside a
 -- project (no offset), only the name is checked.
 local function variant(name)
+  if not name:match("^[%w-]+$") then
+    return unknown(name)
+  end
   local file = DOSSIER .. "mascotte-" .. name .. ".svg"
   local input = quarto and quarto.doc and quarto.doc.input_file
   local offset = project_offset()
-  local known = name:match("^[%w-]+$") ~= nil
-  if known and offset ~= nil and type(input) == "string" then
-    known = variant_files(input, offset)["mascotte-" .. name .. ".svg"] == true
-  end
-  if known then
+  if offset == nil or type(input) ~= "string" then
     return file
   end
-  warn("mascotte « " .. name .. " » : variante inconnue (" .. DOSSIER .. ", tools/design/make_mascotte.py)")
-  return nil
+  local names, reason = variant_files(input, offset)
+  if names == nil then
+    warn("mascotte : dossier des variantes illisible (" .. reason .. ")")
+    return nil
+  end
+  if not names["mascotte-" .. name .. ".svg"] then
+    return unknown(name)
+  end
+  return file
 end
 
 function Pandoc(doc)
