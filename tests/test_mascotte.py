@@ -10,8 +10,8 @@ dosages and serious harm get a gentle variant (make_mascotte.DOUX).
 
 from __future__ import annotations
 
+import os
 import re
-import shutil
 from pathlib import Path
 
 import make_mascotte as mm
@@ -19,6 +19,7 @@ import pytest
 import yaml
 from check_contrast import parse_scss_tokens
 from check_figures import check_svg
+from test_page_meta_filter import _quarto
 
 ROOT = Path(__file__).resolve().parents[1]
 MASCOTTE = ROOT / "assets" / "img" / "mascotte.svg"
@@ -43,6 +44,7 @@ SERIEUX = (
     "medicaments/",
     "actualites/",
     "normandie/cas-marquants.qmd",
+    "normandie/decryptages/",  # regional news about medicines: what happened, the risks
     "que-faire-effet-indesirable.qmd",
 )
 
@@ -178,14 +180,17 @@ def test_every_mascot_is_decorative():
 
 
 def _quarto_banner_partial() -> Path:
-    quarto = shutil.which("quarto")
-    if quarto is None:
-        pytest.skip("Quarto is not installed")
+    """Quarto's own banner partial. Skipped where Quarto is not installed, except in CI
+    (as in tests/test_page_meta_filter.py): a skip there would hide a Quarto upgrade."""
+    quarto = _quarto()
     for base in (Path(quarto).resolve().parents[1], Path(quarto).parents[1]):
         partial = base / "share/formats/html/templates/banner/title-block.html"
         if partial.exists():
             return partial
-    pytest.skip("Quarto's banner partial was not found")
+    message = f"Quarto's banner partial was not found next to {quarto}"
+    if os.environ.get("CI"):
+        pytest.fail(message)
+    pytest.skip(message)
 
 
 def test_the_banner_partial_is_quartos_with_the_mascot_added():
