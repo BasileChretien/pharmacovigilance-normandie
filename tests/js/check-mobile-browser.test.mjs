@@ -181,9 +181,17 @@ for (const engine of ["webkit", "chromium"]) {
     });
 
     test("a word may break at its own hyphen, and body text is not checked", async () => {
-      const result = await measure(`<h2 style="margin: 0 12px; font-size: 40px; overflow-wrap: break-word;">anti-inflammatoires</h2>
+      const result = await measure(`<h2 style="width: 260px; margin: 0; font-size: 24px; overflow-wrap: break-word;">anti-inflammatoires</h2>
         <p style="margin: 0 12px; font-size: 40px; overflow-wrap: break-word;">CPMP/EWP/QWP/1401/98 pharmacovigilance</p>`);
       assert.deepEqual(result.findings, []);
+    });
+
+    test("a part of a hyphenated word cut without a hyphen fails, and a non-breaking hyphen is no break", async () => {
+      const cut = await measure(`<h2 style="width: 150px; margin: 0; font-size: 40px; overflow-wrap: break-word;">anti-inflammatoires</h2>`);
+      assert.deepEqual(rules(cut), ["mot-coupe"]);
+      assert.match(cut.findings[0].detail, /^« inflammatoires » coupé sur \d+ lignes sans trait d'union$/);
+      const joined = await measure(`<h2 style="width: 150px; margin: 0; font-size: 40px; overflow-wrap: break-word;">non\u2011stéroïdiens</h2>`);
+      assert.deepEqual(rules(joined), ["mot-coupe"]);
     });
 
     test("a hyphen drawn by the browser at the break passes", async () => {

@@ -470,8 +470,9 @@
   }
 
   // Words of WORD_MIN letters or more spread over several lines with no hyphen drawn at a
-  // break. A word that holds a hyphen, a soft hyphen or a slash may break there. A hyphen
-  // the browser adds (hyphens: auto) widens the word's boxes by about a third of an em.
+  // break. A word may break at its hyphen, soft hyphen or slash, so each part between them
+  // is a word of its own (a non-breaking hyphen, U+2011, joins). A hyphen the browser adds
+  // (hyphens: auto) widens the word's boxes by about a third of an em.
   function splitWords(ctx, el) {
     const out = [];
     const walker = ctx.doc.createTreeWalker(el, ctx.win.NodeFilter.SHOW_TEXT);
@@ -480,9 +481,9 @@
       const parent = node.parentElement;
       if (!parent || parent.closest("code, pre, kbd, samp") || inSvg(parent) || !visible(parent, ctx)) continue;
       const size = parseFloat(ctx.style(parent).fontSize);
-      for (const m of node.data.matchAll(/\S+/g)) {
+      for (const m of node.data.matchAll(/[^\s\-\u2010\u00ad/]+/g)) {
         const word = m[0];
-        if (/[-‐‑­/]/.test(word) || (word.match(/\p{L}/gu) || []).length < WORD_MIN) continue;
+        if ((word.match(/\p{L}/gu) || []).length < WORD_MIN) continue;
         range.setStart(node, m.index);
         range.setEnd(node, m.index + word.length);
         const rects = Array.from(range.getClientRects()).filter((r) => r.width >= 1);
