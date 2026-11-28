@@ -29,6 +29,14 @@ vérifiée à 320 et à 390 px avec `npm run check:mobile`, après `quarto rende
 - **Cibles tactiles de 24×24 px au moins** (WCAG 2.5.8), 44 px de préférence, sauf un lien
   dans une phrase. Un bouton radio dans son `<label>` se touche par le libellé entier.
   L'exception d'espacement du WCAG n'est pas retenue : une cible trop petite s'agrandit.
+- **Un mot ne se coupe pas en deux dans un titre ou le menu.** Les titres du bandeau,
+  les titres h1 à h3 et les liens du menu gardent leurs mots entiers à 320 px (taille du
+  titre en `clamp()` sous 576 px) ; un mot trop long se coupe avec un trait d'union
+  (`hyphens: auto`), jamais sans. Le texte courant n'est pas concerné : un DOI ou un code
+  comme CPMP/EWP/QWP/1401/98 peut se couper.
+- **Rien ne dépasse de sa colonne.** Une icône après un lien (`a.external::after`) ou un
+  mot qui ne se coupe pas reste dans le bloc qui le contient, même quand la page ne
+  défile pas.
 - **Texte de 12 px au moins.** Le texte des figures : 12 px au moins à partir de 375 px
   (`docs/regles-redaction.md` §5) ; à 320 px il rétrécit avec la figure.
 
@@ -49,6 +57,8 @@ animation (`prefers-reduced-motion`). Le contrôle échoue (code de sortie 1) qu
 | `chevauchement` | deux textes se recouvrent (le contenu d'un `<details>` fermé est ignoré) |
 | `cible-tactile` | une cible fait moins de 24×24 px, hors lien dans une phrase |
 | `texte-petit` | un texte fait moins de 12 px |
+| `mot-coupe` | dans un titre du bandeau, un titre h1 à h3 ou un lien du menu ouvert, un mot de 8 lettres ou plus s'étale sur deux lignes sans trait d'union à la coupure ; un mot qui contient un trait d'union, un trait d'union conditionnel ou une barre oblique peut s'y couper |
+| `debord` | une ligne de texte ou une boîte en ligne dépasse de plus de 2 px le bord droit du contenu de son bloc, même quand la page ne défile pas (bloc qui défile et `text-overflow: ellipsis` exclus) |
 
 Le rapport regroupe les constats par règle et par élément, avec les profils, les pages et
 les tailles. Une capture de l'écran (pas de la page entière : WebKit refuse les images de
@@ -82,6 +92,11 @@ signalée à la fin du rapport : la retirer.
   malheureuses, hiérarchie confuse, image floue ou trop petite.
 - Un texte recouvert par une image, une icône ou un fond (seuls les textes entre eux sont
   comparés) ; un contenu coupé par un `overflow: hidden` voulu.
+- Le côté gauche pour `debord` : les retraits suspendus (`text-indent` négatif) y sont
+  voulus.
+- Une coupure avec un trait d'union posé par le navigateur (`hyphens: auto`) n'est
+  reconnue que si le navigateur du contrôle sait couper le français ; sans dictionnaire
+  de césure (WebKit sous Windows), un tel mot coupé est signalé.
 - Les états qu'il n'ouvre pas : recherche, `<details>` ouverts, onglets, info-bulles,
   orientation paysage, texte agrandi par le lecteur (zoom 200 %).
 - Les vrais navigateurs : barre d'outils de Safari (le premier écran de l'iPhone 13 y fait

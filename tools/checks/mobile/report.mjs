@@ -10,6 +10,8 @@ export const RULE_LABELS = {
   chevauchement: "Textes qui se chevauchent",
   "cible-tactile": "Cible tactile trop petite (WCAG 2.5.8)",
   "texte-petit": "Texte de moins de 12 px",
+  "mot-coupe": "Mot coupé en deux sans trait d'union (titres, menu)",
+  debord: "Contenu qui dépasse à droite de sa colonne",
 };
 
 export const RULES = Object.keys(RULE_LABELS);
