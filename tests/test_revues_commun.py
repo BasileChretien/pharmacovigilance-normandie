@@ -186,6 +186,8 @@ def test_a_doi_is_found_in_a_feed_link_or_identifier():
         ([], "Rétractation : X", "retractation"),
         ([], "Avis de rétractation de l'article « X »", "retractation"),
         # Titles that only look like notices.
+        ([], "Correction à domicile de l'hypokaliémie : étude de cohorte", None),
+        ([], "Correction de l'article dentaire", None),
         ([], "Correction-dose insulin: a trial", None),
         ([], "Erratum Records in pharmacy", None),
         ([], "Correction of hyponatraemia with tolvaptan: a cohort study", None),
@@ -207,9 +209,15 @@ def test_notices_are_recognised(types, titre, nature):
         (["correction"], "Some study", "corrige"),
         (["new_version"], "Some study", None),
         (["partial_retraction"], "Some study", "retracte-en-partie"),
-        # Reinstated: calling it retracted would be false.
-        (["retraction", "reinstatement"], "Some study", "retabli"),
-        (["correction", "reinstatement"], "Some study", "retabli"),
+        # Retracted and reinstated, in whatever order: the mark sends to the journal.
+        (["retraction", "reinstatement"], "Some study", "a-verifier"),
+        (["retraction", "reinstatement", "retraction"], "Some study", "a-verifier"),
+        (["reinstatement"], "RETRACTED: Some study", "a-verifier"),
+        (["partial_retraction", "reinstatement"], "Some study", "a-verifier"),
+        # A reinstatement alone says nothing of a retraction, and hides nothing.
+        (["correction", "reinstatement"], "Some study", "corrige"),
+        (["expression_of_concern", "reinstatement"], "Some study", "mise-en-garde"),
+        (["reinstatement"], "Some study", None),
         ([], "RETRACTED: Some study", "retracte"),
         ([], "RETRACTED ARTICLE: Some study", "retracte"),
         ([], "[Retracted] Some study", "retracte"),
@@ -247,6 +255,9 @@ def test_updated_articles_are_recognised(types, titre, etat):
         ("Hépatites médicamenteuses", "fr"),
         ("Vaccins : actualités", "fr"),
         ("Clozapine", "en"),
+        # The accents of a proper noun are not French.
+        ("Drug-induced Guillain-Barré syndrome: pharmacovigilance study", "en"),
+        ("Behçet disease, Ménière disease", "en"),
         ("Naïve Sjögren", "en"),
     ],
 )

@@ -141,7 +141,7 @@ def test_an_article_without_a_valid_doi_is_never_linked(doi):
         ({"etat": "mise-en-garde"}, "Article sous mise en garde de la revue"),
         ({"etat": "corrige"}, "Article corrigé depuis"),
         ({"etat": "retracte-en-partie"}, "Article rétracté en partie"),
-        ({"etat": "retabli"}, "Article rétracté puis rétabli"),
+        ({"etat": "a-verifier"}, "Rétractation et rétablissement signalés"),
         ({"nature": "retractation-partielle"}, "Avis de rétractation partielle"),
     ],
 )

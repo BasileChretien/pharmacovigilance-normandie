@@ -60,7 +60,7 @@ ETATS = {
     None,
     "retracte",
     "retracte-en-partie",
-    "retabli",
+    "a-verifier",
     "mise-en-garde",
     "corrige",
 }

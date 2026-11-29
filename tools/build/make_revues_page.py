@@ -34,7 +34,7 @@ NATURES = {
 ETATS = {
     "retracte": "Article rétracté par la revue",
     "retracte-en-partie": "Article rétracté en partie par la revue",
-    "retabli": "Article rétracté puis rétabli par la revue",
+    "a-verifier": "Rétractation et rétablissement signalés\xa0: voir la page de la revue",
     "mise-en-garde": "Article sous mise en garde de la revue",
     "corrige": "Article corrigé depuis sa parution",
 }

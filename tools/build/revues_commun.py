@@ -110,18 +110,25 @@ _RESERVES = {"expression_of_concern"}
 # Not a notice about an article's errors: the article itself, in a later state.
 _VERSIONS = {"new_version", "new_edition"}
 _RETABLI = {"reinstatement"}
-# What follows the word in a notice: punctuation, "to", "à", "de l'article"… A hyphen
-# joined to the next word is not a dash ("Correction-dose insulin").
-_FIN = r"\s*(?:[:.—–]|-(?=\s)|to\b|à\b|de l['’]article\b|$)"
+# What follows the word in a notice: punctuation or "to". A hyphen joined to the next
+# word is not a dash ("Correction-dose insulin").
+_FIN = r"\s*(?:[:.—–]|-(?=\s)|to\b|$)"
+# In French, only after words that name a notice: "Correction à domicile" is a subject.
+_FIN_FR = r"\s*(?:[:.—–]|-(?=\s)|to\b|à\b|de l['’]article\b|$)"
 _TITRE_RETRACTATION = re.compile(
-    r"(?:statement of retraction|notice of retraction|(?:avis de )?rétractation"
-    r"|retraction(?: note| notice| statement)?)" + _FIN,
+    r"(?:statement of retraction|notice of retraction"
+    r"|retraction(?: note| notice| statement)?)"
+    + _FIN
+    + r"|(?:avis de )?rétractation"
+    + _FIN_FR,
     re.IGNORECASE,
 )
 _TITRE_RESERVE = re.compile(r"(?:editorial )?expression of concern\b", re.IGNORECASE)
 _TITRE_CORRECTION = re.compile(
-    r"(?:(?:publisher|author)(?:'s|’s)? )?"
-    r"(?:correction|corrigendum|erratum|errata|addendum|rectificatif)" + _FIN,
+    r"(?:(?:publisher|author)(?:'s|’s)? )?correction"
+    + _FIN
+    + r"|(?:publisher |author )?(?:corrigendum|erratum|errata|addendum|rectificatif)"
+    + _FIN_FR,
     re.IGNORECASE,
 )
 _TITRE_RETRACTE = re.compile(
@@ -154,17 +161,20 @@ def nature(types: Iterable[object], titre: str) -> str | None:
 
 
 def etat(types: Iterable[object], titre: str) -> str | None:
-    """What has happened to an article since: "retracte", "retracte-en-partie", "retabli",
+    """What has happened to an article since: "retracte", "retracte-en-partie",
+    "a-verifier" (retracted and reinstated, in an order these types do not give),
     "mise-en-garde" or "corrige". types: its Crossref "updated-by" types; some publishers
     only change the title."""
-    vus = _types(types) - _VERSIONS
-    if vus & _RETABLI:
-        return "retabli"
+    tous = _types(types)
+    vus = tous - _VERSIONS - _RETABLI
+    retire = vus & (_RETRACTATIONS | _PARTIELLES) or _TITRE_RETRACTE.match(titre)
+    if retire and tous & _RETABLI:
+        return "a-verifier"
     if vus & _RETRACTATIONS:
         return "retracte"
     if vus & _PARTIELLES:
         return "retracte-en-partie"
-    if _TITRE_RETRACTE.match(titre):
+    if retire:
         return "retracte"
     if vus & _RESERVES:
         return "mise-en-garde"
@@ -185,16 +195,18 @@ _MOTS = {
 _MOT = re.compile(r"[^\W\d_]+")
 
 
-# Signs of French when no function word tells: its accents (not ï or ö, which English
-# titles have in names), a no-break space before a colon.
-_SIGNES_FR = re.compile(r"[éèêàâçùûîôœ]|\xa0[:?!;»]", re.IGNORECASE)
+# Signs of French when no function word tells: an accent in a common noun (an English
+# title has them in proper nouns: Guillain-Barré, Behçet), a no-break space before a colon.
+_ACCENT = re.compile(r"[éèêàâçùûîôœ]")
+_ESPACE_FR = re.compile(r"\xa0[:?!;»]")
 
 
 def langue_titre(titre: str) -> str:
     """ "fr" or "en", from the words of the title: the language Crossref gives is wrong for
     about half the titles of Therapies, and its API does not let one select it."""
-    mots = [m.lower() for m in _MOT.findall(titre)]
-    compte = {lg: sum(m in vus for m in mots) for lg, vus in _MOTS.items()}
+    mots = _MOT.findall(titre)
+    compte = {lg: sum(m.lower() in vus for m in mots) for lg, vus in _MOTS.items()}
     if compte["fr"] != compte["en"]:
         return max(compte, key=lambda lg: compte[lg])
-    return "fr" if _SIGNES_FR.search(titre) else "en"
+    accent = any(m.islower() and _ACCENT.search(m) for m in mots)
+    return "fr" if accent or _ESPACE_FR.search(titre) else "en"
