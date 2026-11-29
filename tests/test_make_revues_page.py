@@ -140,6 +140,9 @@ def test_an_article_without_a_valid_doi_is_never_linked(doi):
         ({"etat": "retracte"}, "Article rétracté"),
         ({"etat": "mise-en-garde"}, "Article sous mise en garde de la revue"),
         ({"etat": "corrige"}, "Article corrigé depuis"),
+        ({"etat": "retracte-en-partie"}, "Article rétracté en partie"),
+        ({"etat": "retabli"}, "Article rétracté puis rétabli"),
+        ({"nature": "retractation-partielle"}, "Avis de rétractation partielle"),
     ],
 )
 def test_retractions_and_corrections_are_marked_before_the_title(champs, texte_attendu):
@@ -151,13 +154,18 @@ def test_retractions_and_corrections_are_marked_before_the_title(champs, texte_a
 
 def test_a_failure_is_said_with_the_date_of_the_list_kept():
     texte = page(echec_le="2026-12-07")
-    assert "Crossref n'a pas répondu le" in texte and "07/12/2026" in texte
-    assert "liste précédente" in texte and "30/11/2026" in texte
+    # A failure may also be an answer that could not be read (a changed ISSN).
+    assert "lecture de Crossref a échoué le" in texte and "07/12/2026" in texte
+    assert "liste précédente est gardée" in texte and "30/11/2026" in texte
 
 
 def test_a_list_from_the_feed_says_so():
-    texte = page(origine="rss", echec_le="2026-11-30")
-    assert "flux RSS de l'éditeur" in texte and "Crossref n'a pas répondu" in texte
+    texte = page(origine="rss", echec_le="2026-11-30", repris=0)
+    assert "flux RSS de l'éditeur" in texte and "lecture de Crossref a échoué" in texte
+    assert "ne signale pas" in texte  # a feed does not say what was retracted
+    assert "liste précédente" not in texte
+    texte = page(origine="rss", echec_le="2026-11-30", repris=1)
+    assert "1 article repris de la liste précédente" in texte
 
 
 def test_a_journal_never_read_says_so_instead_of_an_empty_list():
@@ -260,6 +268,8 @@ def test_the_editorial_policy_and_the_news_page_say_it_is_not_reviewed():
         assert "à valider par les deux CRPV" in texte, nom
         assert "Seul le fil des alertes" not in texte, nom
         assert "Deux listes sont mises à jour" not in texte, nom
+        # Markup is removed and an endless title is cut: not "tels quels".
+        assert "tels quels" not in texte, nom
 
 
 def test_the_feed_cannot_break_the_pages_build():

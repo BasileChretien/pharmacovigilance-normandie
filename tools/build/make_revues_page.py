@@ -27,11 +27,14 @@ OUT = ROOT / "_includes" / "revues.md"
 
 NATURES = {
     "retractation": "Avis de rétractation d'un article déjà publié",
+    "retractation-partielle": "Avis de rétractation partielle d'un article déjà publié",
     "mise-en-garde": "Mise en garde de la revue sur un article déjà publié",
     "correction": "Correction d'un article déjà publié",
 }
 ETATS = {
     "retracte": "Article rétracté par la revue",
+    "retracte-en-partie": "Article rétracté en partie par la revue",
+    "retabli": "Article rétracté puis rétabli par la revue",
     "mise-en-garde": "Article sous mise en garde de la revue",
     "corrige": "Article corrigé depuis sa parution",
 }
@@ -91,14 +94,18 @@ def _releve(b: dict, montres: int) -> str:
     if montres < total:
         phrase += f" (seuls les {montres} plus récents sont affichés)"
     phrases = [phrase + "."]
+    if b.get("origine") == "rss":
+        if b.get("repris"):
+            repris = "repris" if b["repris"] < 2 else "sont repris"
+            phrases.append(
+                f"Dont {_pluriel(b['repris'])} {repris} de la liste précédente."
+            )
+        phrases.append("Ce flux ne signale pas toutes les rétractations.")
     if b.get("echec_le"):
-        suite = (
-            "la liste précédente est complétée par ce flux"
-            if b.get("origine") == "rss"
-            else "la liste précédente est gardée"
-        )
+        garde = b.get("origine") != "rss" or b["echec_le"] != b["releve_le"]
+        suite = "\xa0: la liste précédente est gardée" if garde else ""
         phrases.append(
-            f"Crossref n'a pas répondu le {_date(b['echec_le'])}\xa0: {suite}."
+            f"La lecture de Crossref a échoué le {_date(b['echec_le'])}{suite}."
         )
     return _p("fil-releve", " ".join(phrases))
 

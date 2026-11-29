@@ -49,8 +49,21 @@ TAILLE_MAX = 5_000_000
 DELAI = 30  # seconds, for each network operation
 PAUSE = 1.0  # seconds between requests (Crossref allows 5 a second)
 
-NATURES = {None, "retractation", "mise-en-garde", "correction"}
-ETATS = {None, "retracte", "mise-en-garde", "corrige"}
+NATURES = {
+    None,
+    "retractation",
+    "retractation-partielle",
+    "mise-en-garde",
+    "correction",
+}
+ETATS = {
+    None,
+    "retracte",
+    "retracte-en-partie",
+    "retabli",
+    "mise-en-garde",
+    "corrige",
+}
 LANGUES = {"fr", "en"}
 ORIGINES = {"crossref", "rss"}
 
@@ -184,8 +197,8 @@ def _jour(valeur: object) -> str | None:
         return None
 
 
-def _types(valeur: object) -> list[str]:
-    return [u["type"] for u in _liste(valeur) if isinstance(_dict(u).get("type"), str)]
+def _mises_a_jour(o: dict, cle: str) -> list[dict]:
+    return [u for u in map(_dict, _liste(o.get(cle))) if isinstance(u.get("type"), str)]
 
 
 def _ecarte(titre: str, titres: list[str]) -> bool:
@@ -203,21 +216,25 @@ def _ecarte(titre: str, titres: list[str]) -> bool:
 
 
 def article(o: object, conf: dict, revue: dict, aujourd_hui: dt.date) -> dict | None:
-    """What the page prints of a Crossref record, or None for a record left out."""
+    """What the page prints of a Crossref record of any date, or None for a record that is
+    not an article."""
     o = _dict(o)
     doi = doi_valide(o.get("DOI"))
     titre = titre_propre(next(iter(_liste(o.get("title"))), None))
     cree = str(_dict(o.get("created")).get("date-time"))[:10]
     if not (o.get("type") == "journal-article" and doi and titre and _date_iso(cree)):
         return None
-    depuis = aujourd_hui - dt.timedelta(days=conf["jours"])
-    if cree < depuis.isoformat() or _ecarte(titre, conf["titres_ecartes"]):
+    if _ecarte(titre, conf["titres_ecartes"]):
         return None
     annee = next(iter(_parties(o.get("published"))), None)
     if isinstance(annee, int) and annee < aujourd_hui.year - 1:
         return None  # an old article whose DOI is new
-    avis = nature(_types(o.get("update-to")), titre)
-    suite = etat(_types(o.get("updated-by")), titre)
+    # A record may update itself in place: its own DOI is then not another article's.
+    vers = _mises_a_jour(o, "update-to")
+    autres = [u["type"] for u in vers if doi_valide(u.get("DOI")) != doi]
+    sienne = [u["type"] for u in vers if doi_valide(u.get("DOI")) == doi]
+    avis = nature(autres, titre)
+    suite = etat(sienne + [u["type"] for u in _mises_a_jour(o, "updated-by")], titre)
     if not (_liste(o.get("author")) or avis or suite):
         return None  # a table of contents, an editorial board
     en_ligne = _jour(o.get("published-online"))
@@ -226,7 +243,7 @@ def article(o: object, conf: dict, revue: dict, aujourd_hui: dt.date) -> dict | 
         "titre": titre,
         # Some online dates are still to come when the DOI is registered.
         "date": en_ligne if en_ligne and en_ligne <= aujourd_hui.isoformat() else cree,
-        "langue": revue["langue"] or langue_titre(titre, o.get("language")),
+        "langue": revue["langue"] or langue_titre(titre),
         "nature": avis,
         "etat": suite,
     }
@@ -238,12 +255,14 @@ def lire_crossref(
     items = _dict(_dict(json.loads(texte)).get("message")).get("items")
     if not isinstance(items, list):
         raise ValueError("réponse inattendue de Crossref")
-    if not items:
+    lus = [a for o in items if (a := article(o, conf, revue, aujourd_hui))]
+    if not lus:
+        # Nothing at all, or records without what the page needs: not "no article".
         raise ValueError(
-            f"aucun article depuis {VEILLE} jours ; l'ISSN a-t-il changé ?"
+            f"aucun article lisible depuis {VEILLE} jours ; l'ISSN a-t-il changé ?"
         )
-    lus = (article(o, conf, revue, aujourd_hui) for o in items)
-    return [a for a in lus if a]
+    depuis = (aujourd_hui - dt.timedelta(days=conf["jours"])).isoformat()
+    return [a for a in lus if a["date"] >= depuis]
 
 
 # --- RSS, the backup ---------------------------------------------------------
@@ -313,10 +332,12 @@ def articles_du_flux(
             continue
         gardes[e["doi"]] = {
             **e,
-            "langue": revue["langue"] or langue_titre(e["titre"], None),
+            "langue": revue["langue"] or langue_titre(e["titre"]),
             "nature": nature([], e["titre"]),
             "etat": etat([], e["titre"]),
         }
+    if not gardes:
+        raise ValueError("aucun article récent dans le flux")
     return list(gardes.values())
 
 
@@ -357,6 +378,7 @@ def _secours(
             return {
                 **_bloc(revue, conf, aujourd_hui, lus),
                 "origine": "rss",
+                "repris": len({a["doi"] for a in lus} & {a["doi"] for a in anciens}),
                 **echec,
             }
         except PANNES as exc:

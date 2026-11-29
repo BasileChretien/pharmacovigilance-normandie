@@ -132,7 +132,7 @@
    "releve_le": "2026-11-29",
    "depuis": "2026-10-30",
    "echec_le": null,
-   "total": 16,
+   "total": 15,
    "articles": [
     {
      "doi": "10.1002/pds.70536",
@@ -250,14 +250,6 @@
      "doi": "10.1002/pds.70503",
      "titre": "Janus Kinase Inhibitor Use Among People With Inflammatory Disease in Australia",
      "date": "2026-10-30",
-     "langue": "en",
-     "nature": null,
-     "etat": null
-    },
-    {
-     "doi": "10.1002/pds.70516",
-     "titre": "Machine Learning Estimation of Gestational Age at Delivery Using Linked Mother–Infant Electronic Health Records Across Two Health Systems",
-     "date": "2026-10-29",
      "langue": "en",
      "nature": null,
      "etat": null

@@ -254,11 +254,8 @@ def test_the_language_is_fixed_by_the_list_or_read_from_the_title():
             oeuvre(
                 "10.1016/a",
                 titre="Vers une meilleure utilisation des données",
-                language="en",
             ),
-            oeuvre(
-                "10.1016/b", titre="Onset of vitiligo during treatment", language="fr"
-            ),
+            oeuvre("10.1016/b", titre="Onset of vitiligo during treatment"),
         ),
     }
     data, _ = relever(pages)
@@ -266,6 +263,56 @@ def test_the_language_is_fixed_by_the_list_or_read_from_the_title():
         "10.1016/a": "fr",
         "10.1016/b": "en",
     }
+
+
+def test_a_record_that_updates_itself_is_the_article_not_a_notice():
+    # Crossref allows a correction or a retraction made in place (its own DOI).
+    pages = {
+        **DEUX_OK,
+        "1099-1557": crossref(
+            oeuvre(
+                "10.1002/a",
+                **{"update-to": [{"type": "retraction", "DOI": "10.1002/A"}]},
+            ),
+            oeuvre(
+                "10.1002/b",
+                **{
+                    "update-to": [
+                        {"type": "correction", "DOI": "10.1002/b"},
+                        {"type": "retraction", "DOI": "10.1002/old"},
+                    ]
+                },
+            ),
+        ),
+    }
+    data, _ = relever(pages)
+    vus = {a["doi"]: (a["nature"], a["etat"]) for a in bloc(data, "pds")["articles"]}
+    assert vus["10.1002/a"] == (None, "retracte")
+    assert vus["10.1002/b"] == ("retractation", "corrige")
+
+
+def test_every_article_shown_is_dated_within_the_days_announced():
+    pages = {
+        **DEUX_OK,
+        "1099-1557": crossref(
+            # Registered in the window, online the day before: shown last week.
+            oeuvre(
+                "10.1002/a",
+                cree="2026-10-31",
+                **{"published-online": {"date-parts": [[2026, 10, 30]]}},
+            ),
+            # Registered before the window, online within it.
+            oeuvre(
+                "10.1002/b",
+                cree="2026-10-29",
+                **{"published-online": {"date-parts": [[2026, 11, 3]]}},
+            ),
+        ),
+    }
+    data, _ = relever(pages)
+    pds = bloc(data, "pds")
+    assert [a["doi"] for a in pds["articles"]] == ["10.1002/b"]
+    assert all(a["date"] >= pds["depuis"] for a in pds["articles"])
 
 
 def test_a_journal_without_a_recent_article_is_an_empty_list_not_a_failure():
@@ -287,6 +334,11 @@ PANNES = [
     '{"message": {"items": "x"}}',
     '{"message": null}',
     crossref(),  # nothing at all for 90 days: the ISSN has probably changed
+    # An answer without what the page needs must not read as "no article".
+    crossref({}),
+    crossref({**oeuvre("10.1002/a"), "created": None}),
+    crossref({**oeuvre("10.1002/a"), "author": None}),
+    crossref({**oeuvre("10.1002/a"), "title": None}),
 ]
 
 ANCIEN = {
@@ -443,6 +495,35 @@ def test_the_feed_completes_the_previous_list_when_crossref_fails():
     assert vus["10.1002/pds.70540"]["langue"] == "en"
     assert "Doe" not in json.dumps(data) and "abstract" not in json.dumps(data)
     assert len(erreurs) == 1  # the run still shows a warning
+
+
+def test_a_feed_without_a_recent_article_keeps_the_previous_list():
+    vieux = RSS2.replace("2026-11-2", "2026-01-2").replace("Nov 2026", "Jan 2026")
+    ancien = copy.deepcopy(ANCIEN)
+    ancien["pds"]["articles"][0]["date"] = "2026-08-01"
+    data, _ = relever(
+        {
+            "0040-5957": DEUX_OK["0040-5957"],
+            "api.crossref.org/journals/1099-1557": OSError("down"),
+            "onlinelibrary.wiley.com": vieux,
+        },
+        precedent=ancien,
+    )
+    pds = bloc(data, "pds")
+    assert pds["articles"] == ancien["pds"]["articles"]
+    assert pds["origine"] == "crossref" and pds["releve_le"] == "2026-11-23"
+
+
+def test_the_feed_list_says_how_many_articles_come_from_the_previous_one():
+    pages = {
+        "0040-5957": DEUX_OK["0040-5957"],
+        "api.crossref.org/journals/1099-1557": OSError("down"),
+        "onlinelibrary.wiley.com": RSS2,
+    }
+    data, _ = relever(pages, precedent=copy.deepcopy(ANCIEN))
+    assert bloc(data, "pds")["repris"] == 1
+    data, _ = relever(pages)
+    assert bloc(data, "pds")["repris"] == 0
 
 
 def test_previous_articles_out_of_the_window_are_not_carried_into_the_feed_list():

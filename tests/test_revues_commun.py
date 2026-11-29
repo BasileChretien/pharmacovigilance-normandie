@@ -158,7 +158,8 @@ def test_a_doi_is_found_in_a_feed_link_or_identifier():
         (["retraction"], "Retraction Note: Hydroxyethylstarch", "retractation"),
         (["withdrawal"], "Any title", "retractation"),
         (["removal"], "Any title", "retractation"),
-        (["partial_retraction"], "Any title", "retractation"),
+        (["partial_retraction"], "Any title", "retractation-partielle"),
+        (["partial_retraction", "retraction"], "Any title", "retractation"),
         (["correction"], "Correction: Medications and G6PD", "correction"),
         (["erratum"], "Any title", "correction"),
         (["corrigendum"], "Any title", "correction"),
@@ -178,7 +179,15 @@ def test_a_doi_is_found_in_a_feed_link_or_identifier():
         ([], "Corrigendum to “Thrombotic events”", "correction"),
         ([], "Erratum: Some study", "correction"),
         ([], "Publisher Correction: Some study", "correction"),
+        # In French (Therapies).
+        ([], "Erratum à « Thrombotic events after vaccine »", "correction"),
+        ([], "Corrigendum de l’article « X »", "correction"),
+        ([], "Rectificatif : X", "correction"),
+        ([], "Rétractation : X", "retractation"),
+        ([], "Avis de rétractation de l'article « X »", "retractation"),
         # Titles that only look like notices.
+        ([], "Correction-dose insulin: a trial", None),
+        ([], "Erratum Records in pharmacy", None),
         ([], "Correction of hyponatraemia with tolvaptan: a cohort study", None),
         ([], "Retraction of the gingiva under epinephrine", None),
         ([], "Drug Brand Switching: A Regulatory Perspective", None),
@@ -197,6 +206,10 @@ def test_notices_are_recognised(types, titre, nature):
         (["expression_of_concern"], "Some study", "mise-en-garde"),
         (["correction"], "Some study", "corrige"),
         (["new_version"], "Some study", None),
+        (["partial_retraction"], "Some study", "retracte-en-partie"),
+        # Reinstated: calling it retracted would be false.
+        (["retraction", "reinstatement"], "Some study", "retabli"),
+        (["correction", "reinstatement"], "Some study", "retabli"),
         ([], "RETRACTED: Some study", "retracte"),
         ([], "RETRACTED ARTICLE: Some study", "retracte"),
         ([], "[Retracted] Some study", "retracte"),
@@ -213,30 +226,29 @@ def test_updated_articles_are_recognised(types, titre, etat):
 
 
 @pytest.mark.parametrize(
-    ("titre", "crossref", "langue"),
+    ("titre", "langue"),
     [
-        # Crossref says "en" for these two French titles of Therapies.
+        # Two French titles of Therapies that Crossref says are in English.
         (
-            "QuizzOpio\xa0: une intervention éducative innovante pour réduire les risques",
-            "en",
+            "QuizzOpio : une intervention éducative innovante pour réduire les risques",
             "fr",
         ),
-        ("Évolution des impacts des informations institutionnelles", "en", "fr"),
+        ("Évolution des impacts des informations institutionnelles", "fr"),
         (
-            "Fentanyl transdermique\xa0: bilan national d’addictovigilance 2023–2025",
-            "fr",
+            "Fentanyl transdermique : bilan national d’addictovigilance 2023–2025",
             "fr",
         ),
         (
             "Secondary cancer after CAR-T cell therapy: A French pharmacovigilance analysis",
             "en",
-            "en",
         ),
-        ("Physiopathology of severe drug-induced skin reactions", "fr", "en"),
-        # No function word at all: Crossref decides, English if it says nothing.
-        ("Vaccins", "fr", "fr"),
-        ("Clozapine", None, "en"),
+        ("Physiopathology of severe drug-induced skin reactions", "en"),
+        # No function word: the accents, or a no-break space before a colon.
+        ("Hépatites médicamenteuses", "fr"),
+        ("Vaccins : actualités", "fr"),
+        ("Clozapine", "en"),
+        ("Naïve Sjögren", "en"),
     ],
 )
-def test_the_language_is_read_from_the_title(titre, crossref, langue):
-    assert rc.langue_titre(titre, crossref) == langue
+def test_the_language_is_read_from_the_title(titre, langue):
+    assert rc.langue_titre(titre) == langue

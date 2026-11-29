@@ -26,7 +26,7 @@ Revues suivies : Drug Safety (Springer), Pharmacoepidemiology and Drug Safety (
 ## Pharmaco&shy;epidemiology and Drug Safety {#revue-pharmacoepidemiology-and-drug-safety}
 
 ```{=html}
-<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref : 16 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref : 15 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
 <ul class="fil-alertes">
 <li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-24">24/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70536">Accessible Framework for Selecting Propensity Score Methods in Pharmacoepidemiology</a></p></li>
 <li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-23">23/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70537">Accounting for Uncertainty in the Standardized Mean Difference</a></p></li>
@@ -43,7 +43,6 @@ Revues suivies : Drug Safety (Springer), Pharmacoepidemiology and Drug Safety (
 <li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70518">Monoclonal Antibody Dispensing Around Pregnancy: A Descriptive Analysis Using Electronic Health Records in Italy</a></p></li>
 <li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70525">Validation of Diagnosis Code for Cardiogenic Shock in an Integrated Healthcare System</a></p></li>
 <li class="fil-alerte"><p class="fil-meta"><time datetime="2026-10-30">30/10/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70503">Janus Kinase Inhibitor Use Among People With Inflammatory Disease in Australia</a></p></li>
-<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-10-29">29/10/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70516">Machine Learning Estimation of Gestational Age at Delivery Using Linked Mother–Infant Electronic Health Records Across Two Health Systems</a></p></li>
 </ul>
 ```
 

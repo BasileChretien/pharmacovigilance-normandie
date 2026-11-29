@@ -21,6 +21,6 @@ sources:
 - Vous prenez un médicament et un titre vous inquiète ? Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien. Vous pouvez aussi [poser votre question au CRPV](../poser-une-question.qmd).
 :::
 
-La page donne le titre, la revue, la date et le lien DOI de chaque article, sans auteur ni résumé. La date est celle de la mise en ligne ou, si la revue ne l'indique pas, celle de l'enregistrement du DOI. Quand Crossref le signale, un article rétracté, un avis de rétractation ou une correction porte une mention avant son titre ; sans mention, vérifiez toujours la page de l'article. La plupart des titres sont en anglais.
+La page donne le titre, la revue, la date et le lien DOI de chaque article, sans la liste des auteurs ni le résumé. La date est celle de la mise en ligne ou, si la revue ne l'indique pas, celle de l'enregistrement du DOI. Quand Crossref le signale, un article rétracté, un avis de rétractation ou une correction porte une mention avant son titre ; sans mention, vérifiez toujours la page de l'article. La plupart des titres sont en anglais.
 
 {{< include ../_includes/revues.md >}}
