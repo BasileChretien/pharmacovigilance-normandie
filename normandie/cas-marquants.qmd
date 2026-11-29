@@ -33,16 +33,13 @@ En attendant, les listes ci-dessous renvoient vers des cas déjà publiés aille
 
 ## Dans Vigiking
 
-Titres de la rubrique « Cas d'ici et d'ailleurs », tels que publiés. Certains cas viennent d'autres régions. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
+Articles de la rubrique « Cas d'ici et d'ailleurs » qui partent de cas signalés aux CRPV de Caen ou de Rouen, avec leur titre tel que publié. Les articles de la rubrique sans cas, ou sur des cas d'autres régions, n'y sont pas. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
 
-- [Juillet 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2024/) : « Polyglobulie sous Inhibiteur de SGLT2 » ; « Balsolène ; ça passe par les poumons ».
-- [Janvier 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/janvier-2024/) : « Extravasation et erreurs médicamenteuses en lien avec la nutrition parentérale en pédiatrie ».
-- [Juin 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juin-2023/) : « Optimisation thérapeutique : rappel sur le STP des aminosides et de la vancomycine » ; « Oxygénothérapie et risque d'incendie/brûlure avec le tabac et les e-cigarettes ».
-- [Janvier 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/janvier-2023-2/) : « Risque d'acidocétose sous inhibiteur de SGLT2 : Un effet indésirable à ne pas méconnaître » ; « Ulcérations sous nicorandil : rappel sur un effet indésirable connu ».
-- [Novembre – décembre 2019](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/novembre-decembre-2019/) : « SELEXID® (pivmécillinam) dans la prise en charge de la cystite » ; « Migration des implants contraceptifs ».
-- [Septembre – octobre 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/septembre-octobre-2018/) : « Vaccination anti-grippale au sein de la population pédiatrique ».
-- [Juillet – août 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-aout-2018/) : « Inhibiteurs de la pompe à protons et fractures » ; « Réactions croisées aux quinolones » ; « Terbinafine et rétention urinaire ».
-- [Mai – juin 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/mai-juin-2018/) : « Omexel (tamsulosine) et syndrome coronarien » ; « Usage détourné du Baume Saint Bernard » ; « Doxycycline et Colite à Clostridium difficile » ; « Sangsues et infections cutanées ».
+- [Juillet 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2024/) : « Balsolène ; ça passe par les poumons ».
+- [Juin 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juin-2023/) : « Optimisation thérapeutique : rappel sur le STP des aminosides et de la vancomycine ».
+- [Janvier 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/janvier-2023-2/) : « Ulcérations sous nicorandil : rappel sur un effet indésirable connu ».
+- [Juillet – août 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-aout-2018/) : « Inhibiteurs de la pompe à protons et fractures » ; « Terbinafine et rétention urinaire ».
+- [Mai – juin 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/mai-juin-2018/) : « Doxycycline et Colite à Clostridium difficile ».
 
 ## Dans les revues médicales
 
