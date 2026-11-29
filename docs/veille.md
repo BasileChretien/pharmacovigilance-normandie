@@ -56,7 +56,8 @@ Pas d'apprentissage ni d'IA : des points, dont chaque raison est écrite sous l'
 | Revue suivie par le site (`data/revues.json`, d'après l'ISSN) | +1 |
 | France dans le titre, ou article en français | +1 |
 
-Le type vient de PubMed, sinon du titre (PubMed l'ajoute souvent plus tard). Un article
+Le type vient de PubMed, ou du titre quand PubMed n'en donne pas encore ou n'en donne qu'un
+général (« Review », « Case Reports ») : le plus favorable des deux est alors retenu. Un article
 trouvé par plusieurs pages (même PMID ou même DOI) est classé sous la page où il a le plus
 de points, et nommé sous les autres dans la liste HTML.
 

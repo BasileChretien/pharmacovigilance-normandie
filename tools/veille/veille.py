@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -64,10 +65,16 @@ def fichiers(
     fin: dt.date, jours: int, choix: tuple[str, ...], dossier: Path
 ) -> list[Path]:
     """The HTML and Markdown files of a list: its last day, its length and, for a partial
-    run, the pages asked for, so that it does not replace the full list of the day."""
-    mots = [re.sub(r"[^a-z0-9]+", "-", requetes.plier(m)).strip("-") for m in choix]
-    nom = "-".join([f"veille-{fin.isoformat()}-{jours}j", *filter(None, mots)])
-    return [dossier / f"{nom[:120]}{ext}" for ext in (".html", ".md")]
+    run, the pages asked for (readable, and a digest that tells two selections apart), so
+    that it does not replace another list of the day."""
+    nom = f"veille-{fin.isoformat()}-{jours}j"
+    if choix:
+        pages = sorted(set(choix))
+        mots = [re.sub(r"[^a-z0-9]+", "-", requetes.plier(m)).strip("-") for m in pages]
+        lisible = "-".join(filter(None, mots))[:60].strip("-")
+        empreinte = hashlib.sha256(json.dumps(pages).encode()).hexdigest()[:8]
+        nom = "-".join(filter(None, [nom, lisible, empreinte]))
+    return [dossier / f"{nom}{ext}" for ext in (".html", ".md")]
 
 
 def dossier_prive(dossier: Path, chemins: list[Path] | None = None) -> None:

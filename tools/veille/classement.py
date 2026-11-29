@@ -35,20 +35,28 @@ REGLES_TYPES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
     (-2, "protocole, sans résultat", ("Clinical Trial Protocol",)),
     (-1, "correction d'un article", ("Published Erratum",)),
 )
-# PubMed adds the types later: the title says some of them first. Read in this order, the
-# first that matches counts, and only when no type above does.
+# PubMed adds the types later, and its general ones ("Review") say less than a precise
+# title: the title decides when no precise type does. The first rule that matches counts.
 REGLES_TITRE: tuple[tuple[int, str, str], ...] = (
     (
         -2,
         "protocole, sans résultat",
-        r"\b(?:study|trial|review|research) protocol\b"
-        r"|\bprotocol (?:for|of) (?:an? |the )(?:[\w-]+ ){0,6}(?:trial|study|review|meta-analysis|cohort)\b",
+        r"\b(?:study|trial) protocol\b"
+        r"|\b(?:(?:systematic|scoping|umbrella) review|meta-analysis) protocol\b"
+        # "…: protocol for a trial", not "a tapering protocol for adults: a cohort study".
+        r"|(?:^|[:.?-]\s*)(?:an? |the )?protocol (?:for|of) [^:.?]*"
+        r"\b(?:trials?|stud(?:y|ies)|reviews?|meta-analys[ei]s|cohort)\b",
+    ),
+    (
+        -1,
+        "correction d'un article",
+        r"^\W*(?:correction|corrigendum|erratum)(?:\s*[:.]|\s+to\b|\W*$)",
     ),
     (
         -1,
         "lettre, éditorial ou commentaire",
-        r"^\W*(?:letter to the editor|comments? (?:on|to)|correspondence|correction|erratum)\b"
-        r"|^\W*(?:in )?reply\b|\W(?:reply|response)\W*$"
+        r"^\W*(?:letter to the editor|comments? (?:on|to))\b|^\W*correspondence(?:\s*[:.]|\W*$)"
+        r"|^\W*(?:in )?reply(?:\s+to\b|\s*[:.]|\W*$)|[-.:?!]\s*reply\W*$"
         r"|\b(?:response|reply) to (?:[\w-]+ ){1,3}(?:and (?:colleagues|coworkers)|et al)\b"
         r"|\b(?:response|reply) to (?:the )?(?:letter|comments?|editor)\b"
         r"|\bauthors?['’]?s?['’]? (?:reply|response)\b",
@@ -89,6 +97,9 @@ EFFICACITE = re.compile(
 PREVENTION = re.compile(
     r"\b(?:prevent(?:ion of|ing|s)|prophylaxis|treatment of) \S*-?induced\b"
 )
+RETIRE = re.compile(
+    r"withdrawn(?: article)?\s*:|[\[(]\s*withdrawn\s*[\])]", re.IGNORECASE
+)
 FRANCE = re.compile(r"\b(?:france|french|francais|francaise)\b")
 
 
@@ -118,7 +129,7 @@ def alerte(article: Article) -> str | None:
     if "Expression of Concern" in types or "expression of concern for" in avis:
         return "Mise en garde (« expression of concern ») sur un article"
     titre = re.sub(r"^\[([^\]]+)\]\s*", r"\1: ", article.titre)
-    if re.match(r"withdrawn\b", titre, re.IGNORECASE):
+    if RETIRE.match(article.titre):
         # Cochrane withdraws reviews that are out of date: not a retraction.
         return "Article retiré (« withdrawn »), d'après son titre"
     if etat([], titre) == "retracte" or etat([], article.titre) == "retracte":

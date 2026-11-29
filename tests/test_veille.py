@@ -482,6 +482,52 @@ def test_points_are_the_sum_of_the_reasons_given():
             "Letter to the Editor: ibuprofen",
             "lettre, éditorial ou commentaire (−1)",
         ),
+        (
+            [],
+            "A nationwide cohort of ibuprofen and immune response",
+            "étude observationnelle (+2)",
+        ),
+        (
+            [],
+            "Ibuprofen and bleeding: a dose-response meta-analysis",
+            "revue systématique ou méta-analyse (+3)",
+        ),
+        ([], "Ibuprofen and the dose-response", None),
+        ([], "Correspondence between ibuprofen levels and bleeding", None),
+        (
+            [],
+            "Correction of ibuprofen overdose: a cohort",
+            "étude observationnelle (+2)",
+        ),
+        ([], "Correction: Ibuprofen and bleeding", "correction d'un article (−1)"),
+        ([], "Erratum to: ibuprofen", "correction d'un article (−1)"),
+        ([], "Reply to comments on ibuprofen", "lettre, éditorial ou commentaire (−1)"),
+        (
+            [],
+            "Ibuprofen in migraine: protocol for a double-blind, placebo-controlled, randomised trial",
+            "protocole, sans résultat (−2)",
+        ),
+        (
+            [],
+            "Ibuprofen: protocol for two randomised trials",
+            "protocole, sans résultat (−2)",
+        ),
+        (
+            [],
+            "Ibuprofen: a systematic review and meta-analysis protocol",
+            "protocole, sans résultat (−2)",
+        ),
+        ([], "Ibuprofen: a scoping review protocol", "protocole, sans résultat (−2)"),
+        (
+            [],
+            "A medication review protocol for ibuprofen: a cohort study",
+            "étude observationnelle (+2)",
+        ),
+        (
+            [],
+            "Ibuprofen tapering protocol for adults: a cohort study",
+            "étude observationnelle (+2)",
+        ),
         # Not a guideline: an article about one.
         ([], "Ibuprofen use based on the 2026 guideline", None),
     ],
@@ -556,6 +602,9 @@ def test_a_subject_page_does_not_count_safety_words_twice():
         ({}, "[Retracted] Ibuprofen", "Article rétracté (d'après son titre)"),
         # Cochrane withdraws reviews that are out of date: not a retraction.
         ({}, "WITHDRAWN: Ibuprofen for stroke", "Article retiré (« withdrawn »)"),
+        ({}, "(WITHDRAWN) Ibuprofen for stroke", "Article retiré (« withdrawn »)"),
+        ({}, "[Withdrawn] Ibuprofen for stroke", "Article retiré (« withdrawn »)"),
+        ({}, "Withdrawn medicines in France: ibuprofen", None),
         ({}, "Retraction notice to “Ibuprofen”", "Avis de rétractation"),
         ({}, "[Expression of Concern] Ibuprofen", "Mise en garde"),
         ({}, "Ibuprofen and bleeding", None),
@@ -788,13 +837,34 @@ def test_a_partial_run_does_not_replace_the_full_list_of_the_day(tmp_path):
         "veille-2026-11-29-7j.html",
         "veille-2026-11-29-7j.md",
     ]
-    assert [p.name for p in partiel] == [
-        "veille-2026-11-29-7j-ipp-statines.html",
-        "veille-2026-11-29-7j-ipp-statines.md",
-    ]
+    assert re.fullmatch(
+        r"veille-2026-11-29-7j-statines-ipp-[0-9a-f]{8}\.html", partiel[0].name
+    )
+    assert partiel[1].name == partiel[0].with_suffix(".md").name
     assert all(p.parent == tmp_path for p in plein + partiel)
     for p in partiel:
         assert "seulement les pages" in p.read_text(encoding="utf-8").replace("\\", "")
+
+
+def test_different_runs_never_share_a_name(tmp_path):
+    longs = tuple(
+        f"medicaments/maux-courants/page-tres-longue-{i}.qmd" for i in range(4)
+    )
+    runs = [
+        (),
+        ("-",),
+        ("_",),
+        ("ipp", "statines"),
+        ("ipp-statines",),
+        longs,
+        (*longs[:3], longs[3] + "x"),
+    ]
+    noms = [veille.fichiers(FIN, 7, r, tmp_path)[0].name for r in runs]
+    assert len(set(noms)) == len(runs) and max(map(len, noms)) < 120
+    # The same pages in another order are the same list.
+    assert veille.fichiers(FIN, 7, ("b", "a"), tmp_path) == veille.fichiers(
+        FIN, 7, ("a", "b", "a"), tmp_path
+    )
 
 
 def test_nothing_of_a_reading_list_is_in_the_repository():
