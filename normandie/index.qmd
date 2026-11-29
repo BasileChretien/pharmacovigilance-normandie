@@ -35,7 +35,7 @@ Combien de boîtes, comparé à la moyenne française, à âge et sexe comparabl
 
 ::: {.carte}
 ### [Cas marquants](cas-marquants.qmd)
-Les cas déjà publiés par les équipes de Caen et de Rouen.
+Des cas déjà publiés par les équipes de Caen et de Rouen.
 :::
 
 ::: {.carte}

@@ -1,6 +1,6 @@
 ---
 title: "Cas marquants normands"
-description: "Les cas d'effets indésirables déjà publiés par les équipes de Caen et de Rouen, et la place des cas que les CRPV choisiront de présenter."
+description: "Des cas d'effets indésirables déjà publiés par les équipes de Caen et de Rouen, et la place des cas que les CRPV choisiront de présenter."
 mascotte: sobre
 type: institutionnel
 statut: brouillon
@@ -33,7 +33,7 @@ En attendant, les listes ci-dessous renvoient vers des cas déjà publiés aille
 
 ## Dans Vigiking
 
-Articles de la rubrique « Cas d'ici et d'ailleurs » qui partent de cas signalés aux CRPV de Caen ou de Rouen, avec leur titre tel que publié. Les articles de la rubrique sans cas, ou sur des cas d'autres régions, n'y sont pas. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
+Articles de la rubrique « Cas d'ici et d'ailleurs » qui partent de cas signalés aux CRPV de Caen ou de Rouen, avec leur titre tel que publié. Les autres articles de la rubrique et les cas parus ailleurs dans le bulletin n'y sont pas. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
 
 - [Juillet 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2024/) : « Balsolène ; ça passe par les poumons ».
 - [Juin 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juin-2023/) : « Optimisation thérapeutique : rappel sur le STP des aminosides et de la vancomycine ».

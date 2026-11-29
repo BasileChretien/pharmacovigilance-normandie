@@ -60,7 +60,7 @@ L'observatoire du médicament (OMéDIT) de Normandie, les CRPV de Caen et de Rou
 
 [à compléter : prochains webinaires et journées des CRPV, par les CRPV de Caen et de Rouen]
 
-En attendant, voici les rendez-vous régionaux de 2027 déjà annoncés par les autres structures normandes du médicament (relevé du 29 novembre 2026). Les CRPV n'en sont pas annoncés comme organisateurs. Vérifiez chaque date sur le site de la structure.
+En attendant, voici une partie des rendez-vous régionaux de 2027 déjà annoncés par les autres structures normandes du médicament (relevé du 29 novembre 2026). Les CRPV n'en sont pas annoncés comme organisateurs. Vérifiez chaque date sur le site de la structure.
 
 | Date | Rendez-vous | Lieu | Structure |
 |---|---|---|---|
@@ -68,8 +68,8 @@ En attendant, voici les rendez-vous régionaux de 2027 déjà annoncés par les 
 | Tous les mois sauf juillet, à partir du 26 janvier 2027 | « Mardi midi c'est infectiologie » | En ligne | [Normantibio](https://www.normantibio.fr/) |
 | 16 février 2027 | Atelier sur les pompes d'analgésie contrôlée par le patient, ouvert aux professionnels exerçant en Normandie | Pont-Audemer | [OMéDIT et ARS Normandie](https://www.omedit-normandie.fr/lettres-d-information/2026.11-newsletter-omedit-normandie,1782,20764.html) |
 | 23 mars 2027 | 3e journée régionale « Soins écoresponsables » | UFR Santé de Rouen | [OMéDIT et ARS Normandie](https://www.omedit-normandie.fr/actualite/toute-l-actualite/toute-l-actualite,1228,811.html) |
-| 6 avril 2027 | Journée régionale sur la prévention des infections et le bon usage des antibiotiques, pour les établissements de santé | CHU de Caen | [CPias Normandie](https://www.cpias-normandie.org/) et Normantibio |
-| 14 septembre 2027 | La même journée, pour les établissements et services médico-sociaux | CHU de Rouen | [CPias Normandie](https://www.cpias-normandie.org/) et Normantibio |
+| 6 avril 2027 | Journée régionale pour les professionnels de la prévention des infections et du bon usage des antibiotiques, en établissement de santé | CHU de Caen | [CPias Normandie](https://www.cpias-normandie.org/) et Normantibio |
+| 14 septembre 2027 | La même journée, en établissement et service médico-social | CHU de Rouen | [CPias Normandie](https://www.cpias-normandie.org/) et Normantibio |
 | 16 novembre 2027 | 9e journée normande de prévention des infections associées aux soins | Touques | [CPias Normandie](https://www.cpias-normandie.org/) |
 | 18 novembre 2027 | Webinaire « Datavisualisation » | En ligne | [Normantibio](https://www.normantibio.fr/) |
 
