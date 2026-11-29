@@ -145,6 +145,25 @@ def test_a_project_page_missing_from_the_pages_read_is_named_in_the_warning(tmp_
     assert "« medicaments/fiche.qmd » absente de data/bdpm-liens.json" in printed
 
 
+def test_a_project_under_a_folder_with_accents_finds_its_data_and_its_page(tmp_path):
+    """Under a folder such as C:/Users/Chrétien/, Quarto 1.10 hands Lua the project
+    directory in Latin-1, and on Windows its io.open wrapper made the render fail: the
+    data file and the page's key come from the page's own path. Seen on Windows; on Linux
+    CI this guards the path logic only."""
+    root = tmp_path / "Basile Chrétien – site"
+    root.mkdir()
+    html, printed = _render_project(
+        root,
+        {
+            **DONNEES,
+            "pages": {"medicaments/fiche.qmd": {"ibuprofène": ARROW}},
+            "pages_lues": ["medicaments/fiche.qmd"],
+        },
+    )
+    assert "IBUPROFENE ARROW 200 mg" in html
+    assert "bdpm-liens.json" not in printed
+
+
 BOLK = (
     "Bolk N et al. Arch Intern Med 2010;170:1996-2003. 0.5 mg. Note: voir. "
     "doi:10.1001/archinternmed.2010.436"

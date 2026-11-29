@@ -178,25 +178,49 @@ local function warn(message)
   end
 end
 
--- The page's path from the project root, as make_bdpm_liens.py writes it ("a/b.qmd").
-local function page_relative()
+-- Paths come from the page's own path and quarto.project.offset ("../..", or "." at the
+-- root), never from quarto.project.directory: under a folder with accents
+-- (C:/Users/Chrétien/), Quarto 1.10 hands that to Lua in Latin-1, and on Windows its
+-- io.open wrapper then failed the render (tests/test_page_meta_filter.py).
+local function page_and_offset()
   local input = quarto and quarto.doc and quarto.doc.input_file
-  local root = quarto and quarto.project and quarto.project.directory
-  if type(input) ~= "string" or type(root) ~= "string" then
+  local offset = quarto and quarto.project and quarto.project.offset
+  if type(input) ~= "string" or type(offset) ~= "string" then
+    return nil, nil
+  end
+  return input, offset
+end
+
+-- The page's path from the project root, as make_bdpm_liens.py writes it ("a/b.qmd"):
+-- its last folders, one per ".." of the offset, and its file name.
+local function page_relative()
+  local input, offset = page_and_offset()
+  if input == nil then
     return nil
   end
-  return (pandoc.path.make_relative(input, root):gsub("\\", "/"))
+  local _, depth = offset:gsub("%.%.", "")
+  local parts = pandoc.path.split(input)
+  if #parts <= depth then
+    return nil
+  end
+  return table.concat(parts, "/", #parts - depth, #parts)
 end
+
 local bdpm_cache = nil
 
+-- data/bdpm-liens.json, read with pandoc.mediabag.fetch (it takes the UTF-8 path as it
+-- is); outside a project, from the working folder.
 local function bdpm_data()
   if bdpm_cache == nil then
     bdpm_cache = false
-    local root = (quarto and quarto.project and quarto.project.directory) or "."
-    local f = io.open(pandoc.path.join({ root, "data", "bdpm-liens.json" }), "r")
-    if f then
-      local ok, data = pcall(pandoc.json.decode, f:read("a"), false)
-      f:close()
+    local input, offset = page_and_offset()
+    local file = pandoc.path.join({ "data", "bdpm-liens.json" })
+    if input ~= nil then
+      file = pandoc.path.join({ pandoc.path.directory(input), offset, file })
+    end
+    local read, _, text = pcall(pandoc.mediabag.fetch, file)
+    if read and type(text) == "string" then
+      local ok, data = pcall(pandoc.json.decode, text, false)
       if ok and type(data) == "table" and type(data.substances) == "table" then
         bdpm_cache = data
       end
