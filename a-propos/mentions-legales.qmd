@@ -16,34 +16,62 @@ sources:
   - titre: "CNIL, Cookies : solutions pour les outils de mesure d'audience (04/07/2025)"
     url: "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"
     consulte_le: 2026-11-28
+  - titre: "GitHub, déclaration de confidentialité (en vigueur le 27/04/2026) : adresses de l'entreprise"
+    url: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+    consulte_le: 2026-11-29
+  - titre: "GitHub, conditions d'utilisation (en vigueur le 27/04/2026) : pas d'assistance téléphonique"
+    url: "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+    consulte_le: 2026-11-29
+  - titre: "GitHub, Qu'est-ce que GitHub Pages ? : adresse IP des visiteurs"
+    url: "https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Caen Normandie, mentions légales (mise à jour du 16/11/2026)"
+    url: "https://www.chu-caen.fr/mentions-legales/"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Caen Normandie, entrepôt de données de santé (en anglais) : délégué à la protection des données"
+    url: "https://www.chu-caen.fr/en/health-data-warehouse/"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Rouen Normandie, vos données de santé : délégué à la protection des données"
+    url: "https://www.chu-rouen.fr/connaitre-vos-droits/vos-donnees-de-sante/"
+    consulte_le: 2026-11-29
 ---
 
-**Prototype non officiel.** Les mentions ci-dessous sont à compléter et à valider par les directions de la communication et des affaires juridiques des CHU de Caen et de Rouen.
+**Prototype non officiel.** Aucun CHU ne publie ce site. Les mentions ci-dessous sont à compléter et à valider par les directions de la communication et des affaires juridiques des CHU de Caen et de Rouen.
 
 ## Éditeur
 
-[À compléter : établissement éditeur (dénomination, siège social, numéro de téléphone) et nom du directeur de la publication.]
+[À compléter par les directions des CHU : établissement éditeur (dénomination, siège social, numéro de téléphone) et nom du directeur de la publication.]
 
 ## Hébergement
 
-Le prototype est publié sur GitHub Pages. [À compléter : nom, adresse et numéro de téléphone de l'hébergeur du site.]
+Le prototype est publié sur GitHub Pages. GitHub donne deux adresses :
+
+- GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis ;
+- GitHub B.V., Prins Bernhardplein 200, 1097JB Amsterdam, Pays-Bas.
+
+GitHub n'assure pas d'assistance par téléphone et ne donne pas de numéro ; il se joint par son [site d'assistance](https://support.github.com/). [à compléter par l'éditeur : numéro de téléphone de l'hébergeur, ou hébergeur définitif]
 
 Ces informations sont celles que demande l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.
 
 ## Données personnelles
 
-Le site ne collecte aucune donnée de santé. Le formulaire « Trouver votre centre » et la page « Chercher un médicament » fonctionnent sur votre appareil : ce que vous y tapez n'est envoyé nulle part. La recherche du site se fait aussi sur votre appareil, mais quand vous ouvrez un résultat, les mots cherchés figurent dans l'adresse de la page ouverte : l'hébergeur les reçoit avec la demande de cette page. Les polices sont hébergées sur le site, sans appel à un service extérieur. Le site ne dépose pas de cookie publicitaire. [À préciser avec l'hébergeur : les données de connexion, comme l'adresse IP, qu'il enregistre.]
+Le site ne collecte aucune donnée de santé. Le formulaire « Trouver votre centre » et la page « Chercher un médicament » fonctionnent sur votre appareil : ce que vous y tapez n'est envoyé nulle part. La recherche du site se fait aussi sur votre appareil, mais quand vous ouvrez un résultat, les mots cherchés figurent dans l'adresse de la page ouverte : l'hébergeur les reçoit avec la demande de cette page. Les polices sont hébergées sur le site, sans appel à un service extérieur. Le site ne dépose pas de cookie publicitaire. GitHub enregistre l'adresse IP des visiteurs des sites GitHub Pages, pour des raisons de sécurité. [à préciser par l'éditeur : durée de conservation, que GitHub ne chiffre pas]
 
-La mesure d'audience utilisera Matomo, réglé selon les conditions de la CNIL pour être dispensé de consentement : mesure de l'audience du seul site, statistiques anonymes, aucun recoupement avec d'autres données ni transmission à des tiers, information des visiteurs. Les traceurs auront une durée de vie de 13 mois au plus et les données seront conservées 25 mois au plus, comme le recommande la CNIL. [À mettre en place.]
+La mesure d'audience n'est pas en place. Proposition : Matomo, réglé selon les conditions de la CNIL pour être dispensé de consentement : mesure de l'audience du seul site, statistiques anonymes, aucun recoupement avec d'autres données ni transmission à des tiers, information des visiteurs. Les traceurs auraient une durée de vie de 13 mois au plus et les données seraient conservées 25 mois au plus, comme le recommande la CNIL. [à valider par l'éditeur et les délégués à la protection des données]
 
-L'inscription à Vigiking demandera seulement une adresse électronique, avec double confirmation et désinscription en un clic. [À mettre en place.]
+L'inscription à Vigiking par ce site n'est pas en place. Proposition : demander seulement une adresse électronique, avec double confirmation et désinscription en un clic. [à valider par l'éditeur et les délégués à la protection des données]
 
-Pour chaque traitement (inscription à Vigiking, mesure d'audience, messages reçus), cette page indiquera, comme le prévoit l'article 13 du règlement général sur la protection des données : le responsable du traitement et ses coordonnées, celles du délégué à la protection des données, la finalité et la base légale, les destinataires, la durée de conservation, vos droits (accès, rectification, effacement, limitation, opposition, et portabilité quand elle s'applique) et votre droit d'introduire une réclamation auprès de la CNIL. [À compléter avec les délégués à la protection des données.]
+Pour chaque traitement (inscription à Vigiking, mesure d'audience, messages reçus), cette page indiquera, comme le prévoit l'article 13 du règlement général sur la protection des données : le responsable du traitement et ses coordonnées, celles du délégué à la protection des données, la finalité et la base légale, les destinataires, la durée de conservation, vos droits (accès, rectification, effacement, limitation, opposition, et portabilité quand elle s'applique) et votre droit d'introduire une réclamation auprès de la CNIL. [À compléter par l'éditeur avec les délégués à la protection des données.]
 
-Délégués à la protection des données : [à compléter pour chaque CHU].
+Chaque CHU donne sur son site l'adresse de son délégué à la protection des données, pour les données que traite l'hôpital :
+
+- CHU de Caen : [dpd@chu-caen.fr](mailto:dpd@chu-caen.fr) ;
+- CHU de Rouen : [dpd@chu-rouen.fr](mailto:dpd@chu-rouen.fr), ou par courrier au délégué à la protection des données, direction des affaires juridiques, 1 rue de Germont, 76031 Rouen cedex.
+
+Ce prototype n'est pas un site des CHU : ces adresses ne valent pas pour lui aujourd'hui. [à confirmer par les CHU : délégué compétent pour le site]
 
 ## Propriété intellectuelle
 
-Les contenus du site sont publiés par les CRPV de Caen et de Rouen. Les sources reprises sont citées sur chaque page.
+Les contenus de ce prototype sont des brouillons, que les CRPV de Caen et de Rouen n'ont pas encore relus. Les sources reprises sont citées sur chaque page. [à compléter par l'éditeur : titulaire des droits]
 
 La carte de la page d'accueil utilise des données publiques sous Licence Ouverte (Etalab) : les contours des départements (IGN Admin Express, contours administratifs Etalab 2024) et les populations légales des communes de l'INSEE, obtenues par [geo.api.gouv.fr](https://geo.api.gouv.fr). La carte de la page [Les CRPV de Normandie](../normandie/carte.qmd) utilise les mêmes contours. La page [Les médicaments remboursés en Normandie](../normandie/medicaments-rembourses.qmd) utilise la base Open Medic de l'Assurance Maladie (Licence Ouverte) et les estimations de population de l'INSEE.

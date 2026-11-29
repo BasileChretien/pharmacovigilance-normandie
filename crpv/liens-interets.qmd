@@ -13,8 +13,24 @@ sources:
   - titre: "Arrêté du 14 novembre 2022 définissant les missions des centres et coordonnateurs régionaux sur les vigilances relatives aux produits de santé, annexe 1"
     url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000046566303"
     consulte_le: 2026-11-28
+  - titre: "DPI-Santé, site public des déclarations publiques d'intérêts (ministère chargé de la santé)"
+    url: "https://dpi.sante.gouv.fr/"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, Déclaration publique d'intérêts (mise à jour du 29/05/2026)"
+    url: "https://ansm.sante.fr/vos-demarches/professionel-de-sante/impression/21"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, Rapports d'enquêtes de vigilance (mis à jour le 18/11/2026)"
+    url: "https://ansm.sante.fr/page/rapports-denquetes-de-vigilance"
+    consulte_le: 2026-11-29
 ---
 
-Les personnes des centres qui peuvent participer aux missions d'expertise, notamment pour l'Agence nationale de sécurité du médicament (ANSM), sont soumises à la déclaration publique d'intérêts prévue par le code de la santé publique (article L. 1451-1 ; arrêté du 14 novembre 2022, annexe 1). Ces déclarations sont rendues publiques. Cette page renverra vers elles. [Liens à compléter.]
+Les personnes des centres qui peuvent participer aux missions d'expertise, notamment pour l'Agence nationale de sécurité du médicament (ANSM), sont soumises à la déclaration publique d'intérêts prévue par le code de la santé publique (article L. 1451-1 ; arrêté du 14 novembre 2022, annexe 1). L'ANSM en demande une aux experts des centres à qui elle confie une enquête nationale. Ces déclarations sont rendues publiques.
+
+## Où lire les déclarations
+
+- **[DPI-Santé](https://dpi.sante.gouv.fr/)**, le site unique du ministère chargé de la santé. Choisissez « Consulter les déclarations », puis cherchez par déclarant ou par instance. L'ANSM y renvoie pour ses experts.
+- **[Transparence Santé](https://www.transparence.sante.gouv.fr/)**, le site qui publie les avantages que les entreprises donnent aux professionnels de santé.
+
+## Auteurs et relecteurs du site
 
 Les auteurs et les relecteurs des pages du site déclarent aussi leurs liens d'intérêts, selon la [politique éditoriale](../a-propos/politique-editoriale.qmd).
