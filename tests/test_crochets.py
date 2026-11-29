@@ -359,7 +359,7 @@ def test_a_placeholder_without_a_badge_is_a_warning_on_a_draft_then_an_error():
 
 
 def test_a_placeholder_in_the_title_or_the_description_is_reported():
-    # The listings, the search and the browser tab show them without a badge.
+    # The browser tab and the search show them without a badge.
     attendu = [("warning", "CROCHETS")]
     assert constats(titre="Les [classe de médicaments]") == attendu
     assert constats(description="[Une phrase : ce que dit la fiche.]") == attendu

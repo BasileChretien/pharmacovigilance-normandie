@@ -261,7 +261,7 @@ def placeholder_rules(meta: dict, body: str, level: str) -> list[Finding]:
     for key in ("title", "subtitle", "description"):
         for crochet in crochets.trouver(str(meta.get(key) or "")):
             if crochets.est_a_completer(crochet):
-                findings.append(Finding(level, "CROCHETS", f"{key} : « {crochet.texte} » s'affiche tel quel dans les listes et la recherche"))
+                findings.append(Finding(level, "CROCHETS", f"{key} : « {crochet.texte} » s'affiche sans étiquette dans l'onglet et la recherche"))
     sources = meta.get("sources") or []
     for source in sources if isinstance(sources, list) else []:
         if isinstance(source, dict) and str(source.get("url") or "").startswith("["):
