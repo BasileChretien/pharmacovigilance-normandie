@@ -377,6 +377,18 @@ Phrases de #81 (bon usage, comprendre, Déclarer) oubliées dans son tableau, à
 | comprendre/generiques-biosimilaires (patients) | Refus du générique : le remboursement « peut » être limité au prix du générique le plus cher ; pas de limite si le médecin a exclu le remplacement pour une raison médicale | Légifrance, CSS L. 162-16, III et IV, et note sous l'article (lus le 29/11/2026) | Le délai d'un an n'est pas repris : la note le limite aux groupes récents |
 | bon-usage/quand-prendre (patients) | Pantoprazole : étude chez 21 personnes en bonne santé, sans pantoprazole, prise 15 minutes avant le petit-déjeuner, différence non significative hors petit-déjeuner | Hatlebakk 2000 (résumé PubMed) | « Pouvait être due au hasard » traduit « no longer statistically significant » |
 
+## Fil des revues de pharmacovigilance (29/11/2026) : actualites/revues
+
+Page pour les professionnels, nouvelle. Aucun contenu médical rédigé : titres, dates et liens DOI relevés par un programme, sans la liste des auteurs ni le résumé.
+
+| Point | Ce qui a été fait | À décider par les deux CRPV |
+|---|---|---|
+| Publication sans relecture | Encadré en tête de page ; textes proposés dans a-propos/politique-editoriale et actualites/index, marqués « à valider » | Accord sur le principe et sur les textes ; personne qui regarde la liste chaque semaine |
+| Choix des revues (`data/revues.json`) | Six revues : Drug Safety, Pharmacoepidemiology and Drug Safety, Expert Opinion on Drug Safety, Therapeutic Advances in Drug Safety, Drugs - Real World Outcomes, Therapies. Écartées : British Journal of Clinical Pharmacology, European Journal of Clinical Pharmacology, Fundamental & Clinical Pharmacology (pharmacologie générale). Le choix porte sur le domaine de la revue : sur 30 jours, un tri par mots du titre (sécurité, risque, effet, interaction…) retenait 35 %, 33 % et 0 % (sur 5) des articles des trois écartées, mais aussi 33 % de ceux de Pharmacoepidemiology and Drug Safety, 25 % de Drugs - Real World Outcomes et 26 % de Therapies : il ne sépare pas les revues | Garder ou non Therapies (47 articles en 30 jours, dont un numéro sur l'addictovigilance) et Drugs - Real World Outcomes ; ajouter d'autres revues |
+| Titres | Repris sans réécriture : balises retirées, titres de plus de 400 caractères coupés. Les lettres et réponses citent parfois des auteurs dans leur titre ; les titres qui commencent par « In Memoriam », « Obituary » ou « Hommage à » sont écartés | Garder ou non les lettres et réponses (`titres_ecartes`, par exemple « Authors’ Reply* ») |
+| Rétractations | Mention avant le titre d'après Crossref ou le titre ; l'absence de mention ne garantit rien, la page le dit | — |
+| Recherche du site | Exclue (`search: false`). Mesure : avec la page, l'index passe de 1 293 à 1 326 ko (410 à 418 entrées), ce qui serait sans effet ; mais « rosuvastatine » et « dabigatran » (2 des 76 substances des fiches), « vaccin » ou « antidépresseur » auraient renvoyé vers des titres non relus, et « cannabis » vers eux seuls. La page est liée depuis Actualités et la politique éditoriale | — |
+
 ## Contenu des pages des centres, mentions légales et Vigiking (29/11/2026)
 
 Informations cherchées dans des sources publiques, sites ouverts le 29/11/2026 ; ce qui n'a pas été trouvé reste en `[à compléter par…]`, qui nomme celui qui peut le fournir. Aucun nom de personne n'a été repris. Sites des CHU, de l'ANSM, du réseau des CRPV et des universités lus page par page ; aucun refus, sauf une page du CHU de Rouen (entrepôt EDSaN, 403), remplacée par une autre page du même CHU.
