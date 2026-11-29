@@ -11,8 +11,8 @@
   "use strict";
 
   const {
-    MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, inSvg,
-    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, meantSideways, clippers, view, visibleBox,
+    MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, withStyle, inSvg,
+    inClosedDetails, clipsAway, visible, overflows, meantSideways, scrollsDown, clippers, view, visibleBox,
     reachableBox, hasAncestorIn, outermost, deepest,
   } = P;
   // What a finger can tap (WCAG 2.5.8 targets).
@@ -29,6 +29,10 @@
   // zero-width space. A non-breaking hyphen (U+2011) joins.
   const WORD = /[^\s\-\u2010\u00ad\u2012-\u2014/\u200b]+/g;
   const OVERHANG = 2; // px past the block's content box
+  // What may need scrolling both ways (WCAG 1.4.10); a text may not. Table cells count anyway
+  // (coversNext).
+  const TWO_WAYS = "pre, math, img, svg, video, canvas, [role=table], [role=grid], [role=img]";
+  const SHOWN = "img, svg, video, canvas, iframe, object, button, input, select, textarea";
 
   // ---------- Elements past the edges of the screen ----------
 
@@ -226,26 +230,27 @@
     return b.left >= v.right - G.TOLERANCE || b.right <= v.left + G.TOLERANCE;
   }
 
-  // How far an element is moved sideways from its place, in px: by `transform`, `translate`,
-  // an offset at position: relative, or a negative left margin.
-  function shift(ctx, el) {
+  // Where `el` would stand without what moves it sideways: `translate`, the sideways part of
+  // `transform`, an offset at position: relative, a negative left margin.
+  function unmoved(ctx, el) {
     const s = ctx.style(el);
-    const x = s.translate && s.translate !== "none" ? s.translate.split(" ")[0] : "0px";
-    const own = x.endsWith("%") ? (parseFloat(x) / 100) * ctx.rect(el).width : parseFloat(x);
-    const offset = s.position === "relative" ? parseFloat(s.left) || -parseFloat(s.right) || 0 : 0;
-    const transform = s.transform === "none" ? 0 : new ctx.win.DOMMatrixReadOnly(s.transform).m41;
-    return own + offset + Math.min(0, parseFloat(s.marginLeft) || 0) + transform;
+    const props = { translate: "none" };
+    if (s.transform !== "none") {
+      const m = new ctx.win.DOMMatrix(s.transform);
+      m.m41 = 0;
+      props.transform = m.toString();
+    }
+    if (s.position === "relative") Object.assign(props, { left: "auto", right: "auto" });
+    if (parseFloat(s.marginLeft) < 0) props["margin-left"] = "0px";
+    return withStyle(el, props, () => G.fromRect(el.getBoundingClientRect()));
   }
 
   // A part of `el` moved past its edge on purpose, with the text in it: a closed drawer. A
-  // shift counts only if the part would show, in whole or not, without it.
+  // move counts only if the part would show, in whole or not, without it.
   function movedAside(ctx, el, from, v) {
     for (let node = from; node && node !== el; node = node.parentElement) {
-      const b = ctx.rect(node);
-      if (!past(b, v)) continue;
-      const dx = shift(ctx, node);
-      if (/absolute|fixed/.test(ctx.style(node).position)) return true;
-      if (dx && !past({ left: b.left - dx, right: b.right - dx }, v)) return true;
+      if (!past(ctx.rect(node), v)) continue;
+      if (/absolute|fixed/.test(ctx.style(node).position) || !past(unmoved(ctx, node), v)) return true;
     }
     return false;
   }
@@ -258,10 +263,10 @@
     const list = (own.x || own.y ? [{ node: item.el, ...own }] : []).concat(clippers(item.el, ctx));
     const at = list.findIndex((c) => c.node === el);
     const reach = at < 0 ? null : reachableBox(item.raw, list.slice(0, at), ctx);
-    if (!reach || !reachableBox(reach, list.slice(at).map((c) => ({ ...c, x: false })), ctx)) return false;
-    const v = view(list[at], ctx);
-    if (past(reach, v) && movedAside(ctx, el, item.el, v)) return false;
-    return reach.right > v.right + G.TOLERANCE || reach.left < v.left - G.TOLERANCE;
+    if (!reach || !reachableBox(item.raw, list.map((c, i) => (i < at ? c : { ...c, x: false })), ctx)) return false;
+    const shown = reachableBox(item.raw, list.slice(0, at).concat({ ...list[at], y: false }), ctx);
+    if (shown && shown.right >= reach.right - G.TOLERANCE && shown.left <= reach.left + G.TOLERANCE) return false;
+    return !movedAside(ctx, el, item.el, view(list[at], ctx));
   }
 
   // A box with overflow-x hidden or clip whose text runs past its sides: the reader cannot
@@ -326,7 +331,7 @@
   function canShow(ctx, el) {
     const r = ctx.rect(el);
     const b = G.box(r.left, r.top, Math.max(r.width, 1), Math.max(r.height, 1));
-    return reachableBox(b, clippers(el, ctx), ctx) != null;
+    return reachableBox(b, clippers(el, ctx), ctx, { page: true }) != null;
   }
 
   function smallPseudoFindings(ctx) {
@@ -348,10 +353,11 @@
 
   // ---------- Words cut in two, in titles and menus ----------
 
-  // In a box that scrolls sideways (the cytochrome grid), a word is cut on purpose.
+  // In a box made to scroll sideways (the cytochrome grid), a word is cut on purpose. The
+  // opened menu, which scrolls up and down, is not one.
   function inScrollBox(ctx, el) {
     for (let node = el.parentElement; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (scrollsSideways(ctx, node)) return true;
+      if (meantSideways(ctx, node)) return true;
     }
     return false;
   }
@@ -424,26 +430,43 @@
     return null;
   }
 
-  // Whether what reaches `right` past `el` covers the next table cell, or a box in the flow at
-  // its right.
+  // Whether `el` takes its place in the flow or, at position: absolute, shows something: a text,
+  // a picture, a control. An empty one is a decoration; a fixed one follows the screen.
+  function occupies(ctx, el) {
+    const position = ctx.style(el).position;
+    if (position === "fixed" || !visible(el, ctx)) return false;
+    if (position !== "absolute" || /\S/.test(el.innerText || "")) return true;
+    if ([el, ...el.querySelectorAll(SHOWN)].some((o) => o.matches(SHOWN) && visible(o, ctx))) return true;
+    return ["before", "after"].some((pseudo) => pseudoText(ctx.win.getComputedStyle(el, `::${pseudo}`)));
+  }
+
+  // Whether what reaches `right` past `el` covers a box at its right. A table cell always counts,
+  // the last of its row too: an icon in its padding is past its column, and no scrolling helps.
   function coversNext(ctx, el, right) {
     if (/^T[DH]$/.test(el.tagName)) return true;
     const r = ctx.rect(el);
     return Array.from(el.parentElement ? el.parentElement.children : []).some((other) => {
-      if (other === el || /absolute|fixed/.test(ctx.style(other).position) || !visible(other, ctx)) return false;
+      if (other === el) return false;
       const o = ctx.rect(other);
       return o.left >= r.right - G.TOLERANCE && o.left < right - G.TOLERANCE
-        && o.top < r.bottom - G.TOLERANCE && o.bottom > r.top + G.TOLERANCE;
+        && o.top < r.bottom - G.TOLERANCE && o.bottom > r.top + G.TOLERANCE && occupies(ctx, other);
     });
   }
 
-  // Whether what reaches `right` past `block` is reached by scrolling it or a box around it
-  // sideways: not if a box in between cuts it, nor if it covers the next column.
-  function reachable(ctx, block, right) {
+  // Whether `box` is there to be scrolled sideways to see `el`: its style asks for it and, if it
+  // scrolls down too, `el` is a picture or in code or a grid.
+  function scrolledFor(ctx, box, el) {
+    if (!meantSideways(ctx, box)) return false;
+    const content = el.closest(TWO_WAYS);
+    return !scrollsDown(ctx, box) || Boolean(content && box.contains(content));
+  }
+
+  // Whether what `el` shows up to `right`, past its block, is reached by scrolling the block or a
+  // box around it sideways: not if a box in between cuts it, nor if it covers the next column.
+  function reachable(ctx, el, block, right) {
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (meantSideways(ctx, node)) return true;
-      const s = ctx.style(node);
-      const cuts = /hidden|clip/.test(s.overflowX) && overflows(s).x
+      if (scrolledFor(ctx, node, el)) return true;
+      const cuts = overflows(ctx.style(node)).x
         && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
       if (cuts || coversNext(ctx, node, right)) return false;
     }
@@ -466,7 +489,7 @@
       const right = Math.max(...rects.map((r) => r.right));
       const over = right - contentRight(ctx, block);
       // An ellipsis is a choice.
-      if (over <= OVERHANG || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, block, right)) return false;
+      if (over <= OVERHANG || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, el, block, right)) return false;
       if (allowed(ctx, "debord", el)) return false;
       out.push(finding(ctx, "debord", el, `dépasse de ${G.px(over)} à droite de ${describe(block)}`, { text: text || textOf(el) }));
       return true;
