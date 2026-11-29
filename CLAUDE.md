@@ -24,6 +24,7 @@ reviews it.
 - `uv run python tools/build/fetch_vigiking.py` then `make_vigiking_page.py` — at each new issue: archive of Vigiking issues (links to rfcrpv.fr) for vigiking/archives.qmd.
 - `uv run python tools/build/fetch_alertes.py` then `make_alertes_page.py` — refresh the official alerts feed (ANSM, EMA); the Pages build also runs both every Monday, stdlib only (runner's python3).
 - `uv run python tools/build/fetch_revues.py` then `make_revues_page.py` — journal feed (actualites/revues.qmd, professionals only, never in search or patient sections): Crossref by ISSN, journals in `data/revues.json`; also run by the Pages build, stdlib only.
+- `uv run python tools/veille/veille.py` — private weekly reading list per page from PubMed (docs/veille.md; queries in `tools/veille/requetes.yml`): written to `_veille/` (gitignored), never committed or published.
 - `uv run python tools/build/fetch_publications.py` then `make_publications_page.py` — teams' recent publications (crpv/recherche.qmd): ORCID iDs of the member cards on crpv/equipe-*.qmd, then ORCID and OpenAlex; also run by the Pages build. No author names on the page.
 
 Status and open tasks: `docs/STATUS.md`. Points for medical reviewers: `docs/relecture.md`.

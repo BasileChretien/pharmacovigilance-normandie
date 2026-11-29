@@ -1,0 +1,345 @@
+# Requêtes de la veille bibliographique (tools/veille/veille.py, mode d'emploi : docs/veille.md).
+# Fichier à modifier par les pharmacologues : il ne contient que des mots à chercher.
+#
+# - substances : le nom écrit dans l'en-tête des fiches (substances:) -> ses noms dans PubMed.
+#   Une substance absente d'ici est cherchée sous son nom sans accents, et signalée.
+# - securite : un article d'une fiche n'est retenu que s'il a un de ces mots dans son titre
+#   (titre) ou, pour les plus précis, dans son résumé (resume).
+# - exclure : ajouté à toutes les requêtes, avec NOT (syntaxe de PubMed).
+# - pages : pour une fiche, « termes » ajoute des mots de la classe à ses substances ;
+#   « requete » remplace tout par une requête PubMed, et « mots » donne alors les mots du
+#   titre qui font monter l'article. * en fin de mot : toutes les terminaisons.
+#   « sauf » : mots du titre qui écartent un article de cette page (autre usage du même
+#   médicament).
+# - sans_veille : pages de contenu que la veille ne suit pas, avec la raison.
+
+substances:
+  acide valproïque: [valproic acid, valproate]
+  acénocoumarol: [acenocoumarol]
+  alprazolam: [alprazolam]
+  amitriptyline: [amitriptyline]
+  amlodipine: [amlodipine]
+  amoxicilline: [amoxicillin]
+  apixaban: [apixaban]
+  atorvastatine: [atorvastatin]
+  bisacodyl: [bisacodyl]
+  bisoprolol: [bisoprolol]
+  cefpodoxime: [cefpodoxime]
+  ciprofloxacine: [ciprofloxacin]
+  clarithromycine: [clarithromycin]
+  codéine: [codeine]
+  célécoxib: [celecoxib]
+  céfuroxime: [cefuroxime]
+  dabigatran: [dabigatran]
+  dapagliflozine: [dapagliflozin]
+  daridorexant: [daridorexant]
+  dextrométhorphane: [dextromethorphan]
+  diclofénac: [diclofenac]
+  diosmectite: [diosmectite, smectite]
+  escitalopram: [escitalopram]
+  fluindione: [fluindione]
+  fluoxétine: [fluoxetine]
+  fosfomycine: [fosfomycin]
+  gliclazide: [gliclazide]
+  hydrochlorothiazide: [hydrochlorothiazide]
+  ibuprofène: [ibuprofen]
+  isotrétinoïne: [isotretinoin]
+  ispaghul: [ispaghula, psyllium]
+  kétoprofène: [ketoprofen]
+  lactulose: [lactulose]
+  lansoprazole: [lansoprazole]
+  lopéramide: [loperamide]
+  lorazépam: [lorazepam]
+  lévofloxacine: [levofloxacin]
+  lévothyroxine: [levothyroxine]
+  macrogol: [macrogol, polyethylene glycol 3350]
+  metformine: [metformin]
+  mirtazapine: [mirtazapine]
+  morphine: [morphine]
+  moxifloxacine: [moxifloxacin]
+  mélatonine: [melatonin]
+  méthotrexate: [methotrexate]
+  naproxène: [naproxen]
+  nitrofurantoïne: [nitrofurantoin]
+  ofloxacine: [ofloxacin]
+  oméprazole: [omeprazole]
+  oxycodone: [oxycodone]
+  pantoprazole: [pantoprazole]
+  paracétamol: [paracetamol, acetaminophen]
+  pivmécillinam: [pivmecillinam]
+  pravastatine: [pravastatin]
+  prednisolone: [prednisolone]
+  prednisone: [prednisone]
+  rabéprazole: [rabeprazole]
+  racécadotril: [racecadotril]
+  ramipril: [ramipril]
+  rivaroxaban: [rivaroxaban]
+  rosuvastatine: [rosuvastatin]
+  sertraline: [sertraline]
+  simvastatine: [simvastatin]
+  sitagliptine: [sitagliptin]
+  sumatriptan: [sumatriptan]
+  sémaglutide: [semaglutide]
+  topiramate: [topiramate]
+  tramadol: [tramadol]
+  valproate de sodium: [valproate, divalproex]
+  valpromide: [valpromide]
+  valsartan: [valsartan]
+  venlafaxine: [venlafaxine]
+  warfarine: [warfarin]
+  zolpidem: [zolpidem]
+  zopiclone: [zopiclone, eszopiclone]
+  ésoméprazole: [esomeprazole]
+
+securite:
+  titre:
+    - abuse
+    - adverse
+    - "anaphyla*"
+    - "arrhythm*"
+    - "bleeding"
+    - "birth defect*"
+    - "cancer risk"
+    - "contraindicat*"
+    - "death*"
+    - "dependence"
+    - "deprescrib*"
+    - "discontinu*"
+    - "drug-induced"
+    - "fracture*"
+    - "haemorrhag*"
+    - "hemorrhag*"
+    - "hepatotox*"
+    - "hypersensitiv*"
+    - "hypoglyc*"
+    - "inappropriate"
+    - "injury"
+    - "intoxication*"
+    - "interaction*"
+    - "malformation*"
+    - "medication error*"
+    - "misuse"
+    - "mortality"
+    - "nephrotox*"
+    - "overdose*"
+    - "pharmacovigilance"
+    - "poisoning*"
+    - "pregnan*"
+    - "breastfe*"
+    - "risk of"
+    - "risks of"
+    - "increased risk"
+    - "safety signal*"
+    - "safety"
+    - "side effect*"
+    - "suicid*"
+    - "teratogen*"
+    - "tolerab*"
+    - "toxic*"
+    - "withdrawal"
+  resume:
+    - "adverse drug reaction*"
+    - disproportionality
+    - FAERS
+    - VigiBase
+    - EudraVigilance
+    - pharmacovigilance
+    - "drug interaction*"
+
+exclure: >-
+  (animals[mh] NOT humans[mh]) OR rat[ti] OR rats[ti] OR mice[ti] OR mouse[ti] OR murine[ti]
+  OR zebrafish[ti] OR rabbit*[ti] OR pigs[ti] OR dogs[ti] OR cats[ti] OR horses[ti]
+  OR "in vitro"[ti] OR "in silico"[ti] OR nanoparticle*[ti] OR nanocarrier*[ti]
+  OR "molecular docking"[ti] OR "molecular dynamics"[ti] OR wastewater[ti] OR adsorption[ti]
+  OR degradation[ti] OR chromatograph*[ti] OR spectrometr*[ti] OR cells[ti] OR cell[ti]
+  OR attenuat*[ti] OR ameliorat*[ti] OR mitigates[ti] OR alleviat*[ti] OR "protective effect*"[ti]
+  OR hepatoprotect*[ti] OR nephroprotect*[ti] OR neuroprotect*[ti] OR cardioprotect*[ti]
+  OR bibliometric[ti] OR fish[ti] OR carp[ti] OR zebra*[ti]
+  OR "oxidative stress"[ti] OR ferroptosis[ti] OR apoptosis[ti] OR autophagy[ti] OR signaling[ti]
+  OR axis[ti] OR upregulat*[ti] OR downregulat*[ti] OR plant[ti] OR plants[ti] OR seedling*[ti]
+  OR rodent*[ti] OR "animal model*"[ti] OR "experimental study"[ti] OR veterinary[ti] OR sheep[ti]
+  OR soil[ti] OR scaffold*[ti] OR nanohybrid*[ti] OR phytochemical*[ti] OR hydrogel*[ti]
+
+pages:
+  # --- fiches de classe : mots de la classe, en plus des substances de l'en-tête
+  medicaments/classes/ains.qmd:
+    termes: ["NSAID*", "nonsteroidal anti-inflammatory", "non-steroidal anti-inflammatory", "nonsteroidal antiinflammatory", "cyclooxygenase-2 inhibitor*"]
+  medicaments/classes/anticoagulants-oraux.qmd:
+    termes: ["oral anticoagulant*", "oral anticoagulation", "direct oral anticoagulant*", DOAC, DOACs, NOAC, NOACs, "vitamin K antagonist*"]
+  medicaments/classes/antidepresseurs.qmd:
+    termes: ["antidepressant*", SSRI, SSRIs, SNRI, SNRIs, "serotonin reuptake inhibitor*"]
+  medicaments/classes/antidiabetiques.qmd:
+    termes: ["SGLT2 inhibitor*", "SGLT-2 inhibitor*", "GLP-1 receptor agonist*", "GLP-1RA*", "DPP-4 inhibitor*", "sulfonylurea*", "antidiabetic drug*", "glucose-lowering drug*", "glucose-lowering medication*", metformin]
+  medicaments/classes/antihypertenseurs.qmd:
+    termes: ["antihypertensive*", "ACE inhibitor*", "angiotensin-converting enzyme inhibitor*", "angiotensin receptor blocker*", "calcium channel blocker*", "thiazide*", "beta-blocker*", spironolactone]
+  medicaments/classes/benzodiazepines-apparentes.qmd:
+    termes: ["benzodiazepine*", "z-drug*", "hypnotics"]
+  medicaments/classes/corticoides-oraux.qmd:
+    termes: ["oral corticosteroid*", "oral glucocorticoid*", "systemic corticosteroid*", "systemic glucocorticoid*", "glucocorticoid-induced"]
+    sauf: ["leucine zipper", inhaled, topical]
+  medicaments/classes/fluoroquinolones.qmd:
+    termes: ["fluoroquinolone*", "quinolone*"]
+  medicaments/classes/ipp.qmd:
+    termes: ["proton pump inhibitor*"]
+  medicaments/classes/isotretinoine.qmd:
+    termes: ["retinoid*", acitretin, alitretinoin]
+  medicaments/classes/levothyroxine.qmd:
+    termes: ["thyroid hormone replacement", "L-thyroxine"]
+  medicaments/classes/methotrexate.qmd:
+    termes: []
+    sauf: [ectopic, cesarean, caesarean, intravitreal, "high-dose", leukemia, leukaemia, lymphoma, osteosarcoma]
+  medicaments/classes/opioides.qmd:
+    termes: ["prescription opioid*", "opioid analgesic*", "opioid prescri*", "opioid-related", naloxone]
+    sauf: [homeless, illicit, heroin]
+  medicaments/classes/statines.qmd:
+    termes: ["statin", "statins", "HMG-CoA reductase inhibitor*"]
+  medicaments/classes/valproate-teratogenes.qmd:
+    termes: ["antiseizure medication*", "antiepileptic drug*"]
+
+  # --- maux courants : le traitement, pas la maladie
+  medicaments/maux-courants/constipation.qmd:
+    termes: ["laxative*"]
+  medicaments/maux-courants/migraine.qmd:
+    termes: ["triptan*", "medication overuse headache", "medication-overuse headache"]
+  medicaments/maux-courants/rhume-toux.qmd:
+    termes: [pseudoephedrine, phenylephrine, oxomemazine, "cough medicine*", "cough and cold", "decongestant*", pholcodine]
+  medicaments/maux-courants/insomnie.qmd:
+    termes: ["orexin receptor antagonist*", doxylamine]
+  medicaments/maux-courants/rhinite-allergique.qmd:
+    termes: ["antihistamine*", cetirizine, desloratadine, loratadine, fexofenadine, bilastine, "intranasal corticosteroid*", "nasal corticosteroid*", "allergen immunotherapy", "oxymetazoline"]
+
+  # --- situations
+  medicaments/situations/grossesse-allaitement.qmd:
+    requete: >-
+      (pregnan*[ti] OR breastfe*[ti] OR lactation[ti] OR "in utero"[ti] OR prenatal[ti] OR gestational[ti]
+      OR "first trimester"[ti] OR "human milk"[ti] OR "breast milk"[ti])
+      AND (medication*[ti] OR medicines[ti] OR drug[ti] OR drugs[ti] OR "drug exposure"[ti] OR teratogen*[ti]
+      OR "in utero exposure"[ti] OR "prenatal exposure"[ti] OR "exposure during pregnancy"[ti]
+      OR malformation*[ti] OR antidepressant*[ti] OR antiseizure[ti] OR antiepileptic*[ti] OR opioid*[ti]
+      OR antibiotic*[ti] OR antihypertensive*[ti] OR inhibitor*[ti] OR agonist*[ti] OR corticosteroid*[ti]
+      OR acetaminophen[ti] OR paracetamol[ti] OR NSAID*[ti] OR benzodiazepine*[ti] OR stimulant*[ti]
+      OR antipsychotic*[ti] OR metformin[ti] OR statin*[ti] OR biologic*[ti] OR psychotropic*[ti])
+      NOT (alkyl[ti] OR phthalate*[ti] OR pesticide*[ti] OR particulate*[ti] OR bisphenol*[ti] OR virus[ti] OR viral[ti]
+      OR contraceptive*[ti] OR ultrasound[ti] OR air[ti] OR pollut*[ti] OR metal*[ti] OR smoking[ti]
+      OR alcohol[ti] OR cannabis[ti] OR resistance[ti] OR "checkpoint"[ti] OR kinase activity[ti]
+      OR "gestational diabetes"[ti] OR "gestational age"[ti])
+    mots: ["pregnan*", "breastfe*", "lactation", "in utero", "prenatal", "teratogen*", "malformation*"]
+  medicaments/situations/sujet-age.qmd:
+    requete: >-
+      (older[ti] OR elderly[ti] OR geriatric*[ti] OR "nursing home*"[ti] OR frail*[ti] OR "long-term care"[ti])
+      AND (polypharmacy[ti] OR "potentially inappropriate"[ti] OR deprescrib*[ti] OR "adverse drug"[ti]
+      OR anticholinergic*[ti] OR "medication review*"[ti] OR "medication-related"[ti] OR "drug-related"[ti]
+      OR "Beers criteria"[ti] OR STOPP[ti] OR "prescribing cascade*"[ti])
+    mots: [polypharmacy, "potentially inappropriate", "deprescrib*", "adverse drug", "anticholinergic*", "medication-related", "drug-related"]
+  medicaments/situations/enfant.qmd:
+    requete: >-
+      (child*[ti] OR pediatric*[ti] OR paediatric*[ti] OR infant*[ti] OR neonat*[ti])
+      AND ("adverse drug"[ti] OR "medication error*"[ti] OR "dosing error*"[ti] OR "off-label"[ti]
+      OR pharmacovigilance[ti] OR "drug safety"[ti] OR "medication safety"[ti] OR "unlicensed"[ti]
+      OR "drug poisoning*"[ti] OR "medication poisoning*"[ti])
+    mots: ["adverse drug", "medication error*", "dosing error*", "off-label", pharmacovigilance, "drug safety", "medication safety"]
+  medicaments/situations/conduite.qmd:
+    requete: >-
+      ("driving performance"[ti] OR "driving ability"[ti] OR "driving impairment"[ti] OR "impaired driving"[ti]
+      OR "drug driving"[ti] OR "drugged driving"[ti] OR "drug-impaired"[ti] OR "fitness to drive"[ti]
+      OR "car driving"[ti] OR "simulated driving"[ti] OR "driving simulator"[ti] OR "under the influence"[ti]
+      OR "road traffic"[ti] OR "traffic crash*"[ti] OR "traffic accident*"[ti] OR "motor vehicle"[ti]
+      OR "car crash*"[ti] OR "vehicle crash*"[ti])
+      AND (medication*[ti] OR medicine*[ti] OR "prescription drug*"[ti] OR drug[ti] OR drugs[ti]
+      OR benzodiazepine*[ti] OR hypnotic*[ti] OR opioid*[ti] OR antidepressant*[ti] OR antihistamine*[ti]
+      OR psychotropic*[ti] OR zolpidem[ti] OR zopiclone[ti] OR antiseizure[ti])
+      NOT (message*[ti] OR policy[ti])
+    mots: ["driving", "driver*", "road traffic", "motor vehicle", "crash*"]
+
+  # --- bon usage
+  bon-usage/interactions.qmd:
+    requete: >-
+      ("drug interaction*"[ti] OR "drug-drug interaction*"[ti] OR "food-drug interaction*"[ti]
+      OR "drug-food interaction*"[ti] OR "herb-drug interaction*"[ti] OR "drug-herb interaction*"[ti]
+      OR "contraindicated combination*"[ti])
+    mots: ["drug interaction*", "drug-drug interaction*", "food-drug interaction*", "herb-drug interaction*"]
+  bon-usage/cytochromes.qmd:
+    requete: >-
+      (CYP3A4[ti] OR CYP3A[ti] OR CYP2D6[ti] OR CYP2C19[ti] OR CYP2C9[ti] OR CYP1A2[ti] OR CYP2C8[ti]
+      OR CYP2B6[ti] OR "cytochrome P450"[ti] OR "P-glycoprotein"[ti])
+      AND (inhibitor*[tiab] OR inducer*[tiab] OR induction[ti] OR inhibition[ti] OR interaction*[ti])
+      AND ("healthy volunteers"[tiab] OR "healthy participants"[tiab] OR "healthy subjects"[tiab]
+      OR patients[ti] OR "case report"[ti] OR guideline*[ti] OR "systematic review"[ti])
+    mots: ["CYP*", "cytochrome P450", "P-glycoprotein", "inhibitor*", "inducer*", "interaction*"]
+  bon-usage/ecraser-couper.qmd:
+    requete: >-
+      (((crush*[ti] OR splitting[ti] OR chew*[ti] OR "opening capsules"[ti])
+      AND (tablet*[tiab] OR capsule*[tiab] OR medication*[ti] OR medicine*[ti]))
+      OR ((dysphagia[ti] OR swallow*[ti] OR "feeding tube*"[ti] OR "enteral tube*"[ti] OR "nasogastric"[ti])
+      AND (tablet*[ti] OR capsule*[ti] OR medication*[ti] OR medicine*[ti] OR "drug administration"[ti]
+      OR "oral dosage"[ti])))
+    mots: ["crush*", "splitting", "dysphagia", "swallow*", "feeding tube*", "enteral"]
+  bon-usage/quand-prendre.qmd:
+    requete: >-
+      (chronotherap*[ti] OR "dosing time"[ti] OR "administration time"[ti] OR "time-of-day"[ti]
+      OR "bedtime dosing"[ti] OR "evening dosing"[ti] OR "morning dosing"[ti] OR "bedtime administration"[ti]
+      OR "morning versus evening"[ti] OR "timing of administration"[ti])
+      AND (drug*[tiab] OR medication*[tiab] OR tablet*[tiab] OR dosing[tiab])
+      NOT (exercise[ti] OR training[ti] OR immunotherap*[ti] OR radiotherap*[ti] OR circadian[ti]
+      OR surgery[ti] OR vaccin*[ti])
+    mots: ["chronotherap*", "dosing time", "time-of-day", "bedtime", "evening", "morning", "food effect", "effect of food"]
+
+  # --- comprendre, déclarer
+  comprendre/pourquoi-declarer.qmd:
+    requete: >-
+      ((("adverse drug reaction*"[ti] OR "adverse event*"[ti] OR "side effect*"[ti] OR pharmacovigilance[ti])
+      AND (reporting[ti] OR reports[ti] OR underreporting[ti] OR "under-reporting"[ti] OR notification*[ti]))
+      AND (underreporting[ti] OR "under-reporting"[ti] OR knowledge[ti] OR attitude*[ti] OR barrier*[ti]
+      OR pharmacist*[ti] OR pharmacies[ti] OR pharmacy*[ti] OR nurse*[ti] OR physician*[ti] OR professionals[ti]
+      OR practitioner*[ti] OR consumer*[ti] OR "patient reporting"[ti] OR "by patients"[ti] OR students[ti]
+      OR intervention*[ti] OR "spontaneous reporting"[ti] OR app[ti] OR digital[ti] OR completeness[ti]))
+      NOT (disproportionality[ti] OR "reporting system"[ti] OR FAERS[ti] OR trial*[ti] OR veterinary[ti])
+    mots: ["reporting", "underreporting", "under-reporting", "pharmacovigilance"]
+  comprendre/generiques-biosimilaires.qmd:
+    requete: >-
+      (biosimilar*[ti] OR "generic drug*"[ti] OR "generic medicine*"[ti] OR "generic medication*"[ti]
+      OR "generic substitution"[ti] OR "nocebo effect*"[ti])
+      AND (switch*[ti] OR nocebo[ti] OR substitut*[ti] OR interchang*[ti] OR perception*[ti] OR acceptance[ti]
+      OR adherence[ti] OR attitude*[ti] OR "generic substitution"[ti]
+      OR "systematic review"[ti] OR discontinuation[ti])
+    mots: ["biosimilar*", "generic*", "nocebo*", "switch*", "substitution"]
+  comprendre/frequences.qmd:
+    requete: >-
+      ("risk communication"[ti] OR "communicating risk*"[ti] OR "side effect information"[ti]
+      OR "verbal descriptor*"[ti] OR "natural frequenc*"[ti] OR "numerical risk"[ti] OR "framing"[ti])
+      AND ("side effect*"[tiab] OR "adverse effect*"[tiab] OR "medicines"[tiab] OR "medication"[tiab]
+      OR "medications"[tiab])
+      NOT (emergenc*[ti] OR outbreak*[ti])
+    mots: ["risk communication", "communicating", "verbal descriptor*", "natural frequenc*", "framing"]
+  comprendre/lire-une-notice.qmd:
+    requete: >-
+      ("package leaflet*"[ti] OR "patient information leaflet*"[ti] OR "patient leaflet*"[ti]
+      OR "package insert*"[ti] OR "medication information"[ti] OR "medicines information"[ti]
+      OR "drug labeling"[ti] OR "drug labelling"[ti])
+    mots: ["leaflet*", "package insert*", "medicine information", "medication information"]
+  comprendre/lire-un-rcp.qmd:
+    requete: >-
+      ("summary of product characteristics"[ti] OR "summaries of product characteristics"[ti] OR SmPC[ti]
+      OR SmPCs[ti] OR "product labels"[ti])
+    mots: ["summary of product characteristics", "summaries of product characteristics", SmPC, SmPCs]
+  comprendre/triangle-noir.qmd:
+    requete: >-
+      ("additional monitoring"[ti] OR "black triangle"[tiab] OR "risk minimisation*"[ti]
+      OR "risk minimization*"[ti] OR "post-authorisation safety"[ti] OR "post-authorization safety"[ti]
+      OR "risk management plan*"[ti])
+      AND (medicin*[tiab] OR drug*[tiab] OR pharmacovigilance[tiab])
+    mots: ["additional monitoring", "risk minimi*", "post-authori*", "risk management plan*"]
+
+  # --- en France
+  normandie/decryptages/index.qmd:
+    requete: >-
+      (France[ti] OR French[ti] OR Normandy[ti])
+      AND (pharmacovigilance[tiab] OR addictovigilance[tiab] OR "adverse drug"[ti] OR "drug safety"[ti]
+      OR pharmacoepidemiolog*[tiab] OR "drug-induced"[ti] OR "medication safety"[ti])
+    mots: [France, French, Normandy, pharmacovigilance, addictovigilance]
+
+sans_veille:
+  bon-usage/ecraser-fiche.qmd: "même sujet que bon-usage/ecraser-couper.qmd"
+  bon-usage/interactions-ville.qmd: "même sujet que bon-usage/interactions.qmd"
+  comprendre/benefice-risque.qmd: "notion générale : la requête essayée ne trouvait rien d'utile"
+  medicaments/chercher.qmd: "outil de recherche, sans contenu médical"

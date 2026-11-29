@@ -21,3 +21,6 @@ data/openmedic/
 
 # Screenshots of tools/checks/check_mobile.mjs (CI artefact)
 _captures-mobile/
+
+# Private reading lists of tools/veille/veille.py: never committed (docs/veille.md)
+_veille/
