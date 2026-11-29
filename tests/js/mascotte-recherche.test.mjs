@@ -12,7 +12,7 @@ const VIDE = ".quarto-search-no-results:not(.no-query)";
 const OFFSET = 'meta[name="quarto:offset"]';
 
 // JavaScript's own names (Array, Object…), which the script may use freely. Not globalThis,
-// which is the page, nor eval and Function, whose code would not go through the proxy.
+// which is the page, nor eval and Function: the code they run may skip the proxy.
 const JS = new Set(vm.runInNewContext("Object.getOwnPropertyNames(globalThis)"));
 ["globalThis", "eval", "Function"].forEach((name) => JS.delete(name));
 
@@ -35,7 +35,7 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
         return typeof value === "function" ? value.bind(target) : value;
       },
       getOwnPropertyDescriptor(target, key) {
-        reads.push(`${name}.${String(key)}`);
+        if (!allowed.includes(key)) { reads.push(`${name}.${String(key)}`); }
         return Reflect.getOwnPropertyDescriptor(target, key);
       },
       set: (target, key, value) => Reflect.set(target, key, value), // a write is no read
@@ -80,6 +80,7 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
     { window, document, location: address, self: window, top: window, globalThis: window },
     "global", ["window", "document"], (target, key) => !JS.has(key),
   );
+  new vm.Script(script); // must parse as the page's <script>, not only inside the function below
   vm.runInNewContext(`(function () { with (this) {${script}
 } }).call(globals)`, { globals });
   return {
@@ -140,7 +141,9 @@ test("every page shows it: the script never reads the page's address", () => {
   ]) {
     const p = page({ path, offset });
     const box = p.addBox();
+    box.children.push({ className: "texte", baseURI: `https://example.org${path}` });
     p.observer().fn();
+    p.observer().fn(); // a redraw, with the mascot in place
     assert.equal(box.children[0].attrs.src, `${offset}assets/img/mascotte/mascotte-recherche.svg`, path);
     assert.deepEqual(p.reads(), [], path);
   }
@@ -166,6 +169,7 @@ test("the fake page lists what else a script reads, so the test above sees the a
     ["document.querySelector('link[rel=canonical]')", "selector link[rel=canonical]"],
     ["document.querySelector('meta[property=\"og:url\"]')", 'selector meta[property="og:url"]'],
     ["(0, eval)('typeof location')", "global.eval"],
+    ["Function('return typeof location')()", "global.Function"],
     ["history.state", "global.history"],
   ]) {
     const p = page({ script: `try { ${read}; } catch (e) { /* absent from the fake page */ }` });
