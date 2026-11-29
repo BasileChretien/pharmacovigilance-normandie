@@ -118,13 +118,27 @@ for (const engine of ["webkit", "chromium"]) {
       // Text written straight into an inner box that scrolls.
       assert.deepEqual((await measure(box(`<p style="overflow-x: auto; white-space: nowrap;">${long}</p>`))).findings, []);
       // A closed drawer, moved aside on purpose.
-      for (const move of ["transform: translateX(100%)", "position: absolute; top: 0; left: 100%; width: 100%"]) {
+      for (const move of ["transform: translateX(100%)", "translate: 100%", "position: absolute; top: 0; left: 100%; width: 100%",
+        "position: relative; left: 100%", "position: relative; right: 100%", "margin-left: -100%; width: 100%"]) {
         assert.deepEqual((await measure(box(`<div style="${move};"><p>Le tiroir fermé</p></div>`, "min-height: 60px;"))).findings, [], move);
+      }
+      // A transform that moves nothing sideways excuses nothing.
+      for (const still of ["transform: translateZ(0)", "transform: translateY(-2px)", "transform: scaleX(-1)", "translate: 0px 2px"]) {
+        const column = await measure(`<main style="padding: 0 12px;"><div style="overflow: hidden;"><table style="width: 600px; table-layout: fixed;">
+          <tr><td style="width: 350px;">Molécule</td><td><div style="${still};">Effet</div></td></tr></table></div></main>`);
+        assert.deepEqual(column.findings.map((f) => [f.rule, f.text]), [["coupe", "Effet"]], still);
       }
       // A line below the fold of an outer box.
       const fold = `<div style="max-height: 60px; overflow: hidden;"><div style="overflow-x: hidden;"><p style="margin: 0; height: 100px;">Début</p>
         <span style="white-space: nowrap;">${long}</span></div></div>`;
       assert.ok(!rules(await measure(`<main style="padding: 0 12px;">${fold}</main>`)).includes("coupe"));
+      // A text that its scroll box brings into sight, although the end of that box is hidden.
+      const inner = (text, padding) => `<main style="padding: 0 12px;"><div style="overflow: hidden;"><div style="width: 310px; overflow-x: auto; padding-right: ${padding}px;">
+        <div style="width: 500px; height: 10px;"></div>${text}</div></div></main>`;
+      const last = `<div style="width: 500px; text-align: right;">Fin</div>`;
+      assert.deepEqual((await measure(inner("Ok", 20))).findings, []);
+      assert.deepEqual((await measure(inner(last, 20))).findings, []); // the padding brings it in
+      assert.deepEqual((await measure(inner(last, 0))).findings.map((f) => [f.rule, f.text]), [["coupe", "Fin"]]);
       // A cell to scroll to cuts its text once there.
       const cell = await measure(`<main style="padding: 0 12px;"><div style="overflow-x: auto;"><table style="width: 900px; table-layout: fixed;">
         <tr><td>Un</td><td>Deux</td><td class="trois" style="overflow: hidden; white-space: nowrap;">${"Trop long pour la cellule ".repeat(4)}</td></tr></table></div></main>`);
@@ -201,6 +215,20 @@ for (const engine of ["webkit", "chromium"]) {
         ["texte-petit", "p.cell::before", "texte de 11.0 px (12 px au moins)"],
       ]);
       assert.deepEqual([result.findings[0].text, result.findings[2].text], ["étiquette", "Dose :"]);
+    });
+
+    test("the text of a pseudo-element to scroll to is measured, folded away it is not", async () => {
+      const css = `<style>.l::before { content: "Dose"; font-size: 8px; } .abs::before { position: absolute; }</style>`;
+      const cases = {
+        "a column to scroll to": `<div style="overflow-x: auto;"><table style="width: 900px; table-layout: fixed;"><tr><td>A</td><td>B</td><td class="l">C</td></tr></table></div>`,
+        "a line to scroll to": `<div style="overflow-y: auto; max-height: 40px;"><p style="height: 100px;">A</p><p class="l">B</p></div>`,
+        "an empty element": `<div style="overflow: hidden; height: 40px;"><div class="l abs"></div></div>`,
+      };
+      for (const [name, body] of Object.entries(cases)) {
+        assert.ok(rules(await measure(css + body)).includes("texte-petit"), name);
+      }
+      const folded = `<div style="overflow: hidden; height: 10px;"><div style="height: 40px;"></div><p class="l">Plié</p></div>`;
+      assert.deepEqual((await measure(css + folded)).findings, []);
     });
 
     test("a fixed header taller than 20 % of the first screen fails", async () => {
@@ -330,6 +358,31 @@ for (const engine of ["webkit", "chromium"]) {
       const column = await measure(`<div style="overflow-x: auto; width: 300px;"><div style="display: flex; width: 400px;">
         <div class="un" style="flex: 0 0 100px; min-width: 0;"><p style="margin: 0;">${nowrap}</p></div><div style="flex: 0 0 300px; height: 24px;"></div></div></div>`);
       assert.ok(rules(column).includes("debord"), JSON.stringify(column.findings));
+      // The vertical box itself: its own text, too.
+      const own = await measure(`<div style="overflow-y: auto; max-height: 60px; width: 200px;">${nowrap}<br>2<br>3<br>4</div>`);
+      assert.ok(rules(own).includes("debord"), JSON.stringify(own.findings));
+      // A box meant to scroll sideways too, in a style attribute, a class or a media query.
+      for (const style of ["overflow: auto", "overflow: scroll", "overflow-x: auto", "overflow-y: auto; overflow-x: auto"]) {
+        const both = await measure(`<div style="${style}; max-height: 60px; width: 200px;"><p style="margin: 0;">${nowrap}</p><p>2</p><p>3</p></div>`);
+        assert.deepEqual(both.findings, [], style);
+      }
+      for (const css of [".b { overflow: auto; }", "@media (max-width: 500px) { .b { overflow: auto; } }", "@supports (display: grid) { .b { overflow-x: scroll; } }"]) {
+        const box = await measure(`<style>.b { width: 200px; max-height: 60px; } ${css}</style><div class="b"><p style="margin: 0;">${nowrap}</p><p>2</p><p>3</p></div>`);
+        assert.deepEqual(box.findings, [], css);
+      }
+      const elsewhere = await measure(`<style>.b { width: 200px; max-height: 60px; overflow-y: auto; } @media (min-width: 900px) { .b { overflow-x: auto; } }</style>
+        <div class="b"><p style="margin: 0;">${nowrap}</p><p>2</p><p>3</p></div>`);
+      assert.ok(rules(elsewhere).includes("debord"), JSON.stringify(elsewhere.findings));
+      // What passes the block but stays inside the hidden box, or short of the neighbour, covers nothing.
+      const short = `<p style="margin: 0; width: 100px;">${nowrap}</p>`;
+      const card = await measure(`<div style="overflow-x: auto; width: 300px;"><div style="overflow: hidden; width: 600px;">${short}</div></div>`);
+      assert.deepEqual(card.findings, []);
+      const far = await measure(`<div style="overflow-x: auto; width: 300px;"><div style="display: flex; width: 900px;">
+        <div style="flex: 0 0 100px; min-width: 0;"><p style="margin: 0;">${nowrap}</p></div><div style="flex: 0 0 100px; margin-left: 500px; height: 24px;"></div></div></div>`);
+      assert.deepEqual(far.findings, []);
+      const decoration = await measure(`<div style="overflow-x: auto; width: 300px; position: relative;"><p style="margin: 0; width: 100px;">${nowrap}</p>
+        <div style="position: absolute; left: 120px; top: 0; width: 20px; height: 24px;"></div></div>`);
+      assert.deepEqual(decoration.findings, []);
       // The last column has no neighbour: what passes it is reached by scrolling.
       const last = await measure(`<div style="overflow-x: auto; width: 300px;"><div style="display: flex; width: 300px;">
         <div style="flex: 0 0 200px; height: 24px;"></div><div style="flex: 0 0 100px; min-width: 0;"><p style="margin: 0;">${nowrap}</p></div></div></div>`);
@@ -380,8 +433,24 @@ for (const engine of ["webkit", "chromium"]) {
       const allow = [{ index: 2, rule: "menu", selector: ".navbar-toggler" }];
       assert.deepEqual(await menuPage(CLICK, COVER, allow), { findings: [], used: [2] });
       assert.deepEqual(await menuPage("", "", allow), { findings: [], used: [2] });
-      const other = [{ index: 3, rule: "menu", selector: ".autre" }];
-      assert.equal((await menuPage(CLICK, COVER, other)).findings.length, 1);
+      // One for an element around the button, written for a link of the menu, does not.
+      for (const selector of [".autre", "body"]) {
+        const other = [{ index: 3, rule: "menu", selector }];
+        assert.equal((await menuPage(CLICK, COVER, other)).findings.length, 1, selector);
+        assert.equal((await menuPage("", "", other)).findings.length, 1, selector);
+      }
+    });
+
+    test("the links of a menu that opens late are still checked", async () => {
+      const script = `document.querySelector("#menu a").style.cssText = "display: block; width: 10px; height: 10px; overflow: hidden;";
+        document.querySelector("button").addEventListener("click", () => setTimeout(open, 1500));`;
+      const late = await menuPage(script);
+      assert.equal(late.findings.length, 2);
+      assert.match(late.findings[0].detail, /^le menu met /);
+      assert.equal(late.findings[1].detail, "10×10 px (24×24 px au moins)");
+      const allowed = await menuPage(script, "", [{ index: 2, rule: "menu", selector: ".navbar-toggler" }]);
+      assert.deepEqual(allowed.findings.map((f) => f.text), ["Bon usage"]);
+      assert.deepEqual(allowed.used, [2]);
     });
 
     test("a menu that opens late, or never, fails", async () => {

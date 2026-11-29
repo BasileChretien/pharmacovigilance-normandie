@@ -1,7 +1,7 @@
 // In-page measurements of the phone-layout check (tools/checks/check_mobile.mjs,
 // docs/mobile.md). The check loads geometry.js, page.js then this file in each page and calls
 // CheckMobile.measure(window, options), then (menu.mjs) menuButton before the tap on the
-// menu button, and menu once the menu is open or menuError if it did not open. Each returns
+// menu button, menuError if the menu did not open, or late, and menu once it is open. Each returns
 // plain findings {rule, element, text, detail} and marks the elements it reports with
 // data-check-mobile="<rule>" for the screenshots.
 (function (root, factory) {
@@ -12,7 +12,7 @@
 
   const {
     MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, inSvg,
-    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, clippers, view, visibleBox,
+    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, meantSideways, clippers, view, visibleBox,
     reachableBox, hasAncestorIn, outermost, deepest,
   } = P;
   // What a finger can tap (WCAG 2.5.8 targets).
@@ -226,12 +226,26 @@
     return b.left >= v.right - G.TOLERANCE || b.right <= v.left + G.TOLERANCE;
   }
 
-  // A part of `el` moved past its edge on purpose, with the text in it: a closed drawer.
+  // How far an element is moved sideways from its place, in px: by `transform`, `translate`,
+  // an offset at position: relative, or a negative left margin.
+  function shift(ctx, el) {
+    const s = ctx.style(el);
+    const x = s.translate && s.translate !== "none" ? s.translate.split(" ")[0] : "0px";
+    const own = x.endsWith("%") ? (parseFloat(x) / 100) * ctx.rect(el).width : parseFloat(x);
+    const offset = s.position === "relative" ? parseFloat(s.left) || -parseFloat(s.right) || 0 : 0;
+    const transform = s.transform === "none" ? 0 : new ctx.win.DOMMatrixReadOnly(s.transform).m41;
+    return own + offset + Math.min(0, parseFloat(s.marginLeft) || 0) + transform;
+  }
+
+  // A part of `el` moved past its edge on purpose, with the text in it: a closed drawer. A
+  // shift counts only if the part would show, in whole or not, without it.
   function movedAside(ctx, el, from, v) {
     for (let node = from; node && node !== el; node = node.parentElement) {
-      const s = ctx.style(node);
-      const moved = s.transform !== "none" || (s.translate && s.translate !== "none") || /absolute|fixed/.test(s.position);
-      if (moved && past(ctx.rect(node), v)) return true;
+      const b = ctx.rect(node);
+      if (!past(b, v)) continue;
+      const dx = shift(ctx, node);
+      if (/absolute|fixed/.test(ctx.style(node).position)) return true;
+      if (dx && !past({ left: b.left - dx, right: b.right - dx }, v)) return true;
     }
     return false;
   }
@@ -308,6 +322,13 @@
     return out;
   }
 
+  // Whether a reader can bring `el` into view; an empty one may still hold a pseudo-element.
+  function canShow(ctx, el) {
+    const r = ctx.rect(el);
+    const b = G.box(r.left, r.top, Math.max(r.width, 1), Math.max(r.height, 1));
+    return reachableBox(b, clippers(el, ctx), ctx) != null;
+  }
+
   function smallPseudoFindings(ctx) {
     const out = [];
     for (const el of ctx.doc.body.querySelectorAll("*")) {
@@ -318,7 +339,7 @@
         if (!(size > 0) || size >= G.TEXT_MIN - 0.01 || s.visibility !== "visible" || s.opacity === "0") continue;
         if (clipsAway(s, parseFloat(s.width), parseFloat(s.height))) continue;
         const text = pseudoText(s);
-        if (!text || !visibleBox(el, ctx.rect(el), ctx) || allowed(ctx, "texte-petit", el)) continue;
+        if (!text || !canShow(ctx, el) || allowed(ctx, "texte-petit", el)) continue;
         out.push(finding(ctx, "texte-petit", el, `texte de ${size.toFixed(1)} px (12 px au moins)`, { text, pseudo }));
       }
     }
@@ -403,31 +424,28 @@
     return null;
   }
 
-  // overflow-y: auto makes overflow-x auto too, but a box that scrolls up and down is not
-  // meant to be scrolled sideways.
-  function scrollsDown(ctx, el) {
-    const s = ctx.style(el);
-    return s.overflowX !== "scroll" && (s.maxHeight !== "none" || el.scrollHeight > el.clientHeight + G.TOLERANCE);
-  }
-
-  // A table cell, or a box with another one at its right: what passes it covers the next.
-  function besideAnother(ctx, el) {
+  // Whether what reaches `right` past `el` covers the next table cell, or a box in the flow at
+  // its right.
+  function coversNext(ctx, el, right) {
     if (/^T[DH]$/.test(el.tagName)) return true;
     const r = ctx.rect(el);
     return Array.from(el.parentElement ? el.parentElement.children : []).some((other) => {
-      if (other === el || !visible(other, ctx)) return false;
+      if (other === el || /absolute|fixed/.test(ctx.style(other).position) || !visible(other, ctx)) return false;
       const o = ctx.rect(other);
-      return o.left >= r.right - G.TOLERANCE && o.top < r.bottom - G.TOLERANCE && o.bottom > r.top + G.TOLERANCE;
+      return o.left >= r.right - G.TOLERANCE && o.left < right - G.TOLERANCE
+        && o.top < r.bottom - G.TOLERANCE && o.bottom > r.top + G.TOLERANCE;
     });
   }
 
-  // Whether what passes `block` is reached by scrolling it or a box around it sideways: not
-  // if a box in between cuts it, nor if it covers the next column.
-  function reachable(ctx, block) {
+  // Whether what reaches `right` past `block` is reached by scrolling it or a box around it
+  // sideways: not if a box in between cuts it, nor if it covers the next column.
+  function reachable(ctx, block, right) {
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (scrollsSideways(ctx, node) && (node === block || !scrollsDown(ctx, node))) return true;
+      if (meantSideways(ctx, node)) return true;
       const s = ctx.style(node);
-      if ((/hidden|clip/.test(s.overflowX) && overflows(s).x) || besideAnother(ctx, node)) return false;
+      const cuts = /hidden|clip/.test(s.overflowX) && overflows(s).x
+        && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
+      if (cuts || coversNext(ctx, node, right)) return false;
     }
     return false;
   }
@@ -445,9 +463,10 @@
     const flagged = new Set();
     const range = ctx.doc.createRange();
     const report = (el, block, rects, text) => {
-      const over = Math.max(...rects.map((r) => r.right)) - contentRight(ctx, block);
+      const right = Math.max(...rects.map((r) => r.right));
+      const over = right - contentRight(ctx, block);
       // An ellipsis is a choice.
-      if (over <= OVERHANG || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, block)) return false;
+      if (over <= OVERHANG || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, block, right)) return false;
       if (allowed(ctx, "debord", el)) return false;
       out.push(finding(ctx, "debord", el, `dépasse de ${G.px(over)} à droite de ${describe(block)}`, { text: text || textOf(el) }));
       return true;
@@ -569,8 +588,9 @@
     win.__checkMobileMenu = times;
   }
 
+  // An exception for the button names it: one for an element around it is for its links.
   function buttonFindings(ctx, button, detail) {
-    return allowed(ctx, "menu", button) ? [] : [finding(ctx, "menu", button, detail)];
+    return allowed(ctx, "menu", button, { self: true }) ? [] : [finding(ctx, "menu", button, detail)];
   }
 
   // The menu button must be free within `menuMax` ms: the header's own transition may cover
@@ -591,7 +611,7 @@
     return { findings, used: Array.from(ctx.used), blocked: Boolean(problem) };
   }
 
-  // The finding for a menu that the tap did not open (options.detail), unless it is allowed.
+  // The finding for a menu that the tap did not open, or late (options.detail), unless allowed.
   function menuError(win, options) {
     const ctx = context(win, options);
     const findings = buttonFindings(ctx, ctx.doc.querySelector(options.button), options.detail);

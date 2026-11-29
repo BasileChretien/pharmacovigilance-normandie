@@ -68,9 +68,11 @@
     return ctx;
   }
 
-  function allowed(ctx, rule, el) {
+  // Whether an exception covers `el`: its selector matches the element or, unless `self`, one
+  // around it.
+  function allowed(ctx, rule, el, { self = false } = {}) {
     for (const entry of ctx.allow[rule] || []) {
-      if (el.closest && el.closest(entry.selector)) {
+      if (self ? el.matches(entry.selector) : el.closest && el.closest(entry.selector)) {
         ctx.used.add(entry.index);
         return true;
       }
@@ -144,6 +146,36 @@
     return { x: s.overflowX !== "visible" && !NO_OVERFLOW.test(s.display), y: s.overflowY !== "visible" && !NO_OVERFLOW.test(s.display) };
   }
 
+  // Selectors of the style rules in force that make overflow-x scroll. A style sheet of
+  // another site cannot be read: its rules are not counted.
+  function sidewaysSelectors(ctx) {
+    const out = [];
+    const inForce = (rule) => (rule.media ? ctx.win.matchMedia(rule.media.mediaText).matches
+      : rule.constructor.name !== "CSSSupportsRule" || ctx.win.CSS.supports(rule.conditionText));
+    const walk = (rules) => {
+      for (const rule of Array.from(rules).filter(inForce)) {
+        if (rule.selectorText && /auto|scroll/.test(rule.style.overflowX)) out.push(rule.selectorText);
+        if (rule.cssRules) walk(rule.cssRules);
+      }
+    };
+    for (const sheet of Array.from(ctx.doc.styleSheets).filter((s) => !s.disabled)) {
+      try {
+        walk(sheet.cssRules);
+      } catch (e) {
+        if (e.name !== "SecurityError") throw e;
+      }
+    }
+    return out;
+  }
+
+  // Whether `el` is made to scroll sideways by its own style: overflow-y: auto alone makes
+  // overflow-x compute to auto too, but nobody means to scroll such a box sideways.
+  function meantSideways(ctx, el) {
+    if (!scrollsSideways(ctx, el)) return false;
+    ctx.sideways = ctx.sideways || sidewaysSelectors(ctx);
+    return /auto|scroll/.test(el.style.overflowX) || ctx.sideways.some((selector) => el.matches(selector));
+  }
+
   function scrollsSideways(ctx, el) {
     const s = ctx.style(el);
     return (s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x;
@@ -188,19 +220,29 @@
     return out;
   }
 
+  // Where scrolling can bring [from, to] inside [start, end]: as near to the start as the
+  // scroll left (`rest`) allows. What is longer than the box fills it.
+  function scrolledTo(from, to, start, end, rest) {
+    if (to - from > end - start) return [start, end];
+    const at = Math.max(start, from - rest);
+    return [at, at + to - from];
+  }
+
   // The part of box `b` a reader can bring into view through `list` (clippers, from the
-  // inside out): an axis that scrolls shows all of it, a hidden one cuts it. Null: nothing.
+  // inside out): an axis that scrolls brings it in, a hidden one cuts it. Null: nothing.
   function reachableBox(b, list, ctx) {
-    // overflow-x: hidden makes overflow-y auto: only a box larger inside than out scrolls.
-    const scrolls = (overflow, inside, outside) => /auto|scroll/.test(overflow) && inside > outside + G.TOLERANCE;
     let out = b;
     for (const c of list) {
       const v = view(c, ctx);
       const s = ctx.style(c.node);
       const n = c.node;
-      const x = c.x && scrolls(s.overflowX, n.scrollWidth, n.clientWidth) ? { left: v.left, right: v.right } : {};
-      const y = c.y && scrolls(s.overflowY, n.scrollHeight, n.clientHeight) ? { top: v.top, bottom: v.bottom } : {};
-      out = G.intersect({ ...out, ...x, ...y }, v);
+      // overflow-x: hidden makes overflow-y auto: only a box larger inside than out scrolls.
+      const x = n.scrollWidth - n.clientWidth - n.scrollLeft;
+      const y = n.scrollHeight - n.clientHeight - n.scrollTop;
+      let { left, right, top, bottom } = out;
+      if (c.x && /auto|scroll/.test(s.overflowX) && n.scrollWidth > n.clientWidth + G.TOLERANCE) [left, right] = scrolledTo(left, right, v.left, v.right, x);
+      if (c.y && /auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight + G.TOLERANCE) [top, bottom] = scrolledTo(top, bottom, v.top, v.bottom, y);
+      out = G.intersect({ left, right, top, bottom }, v);
       if (!out) return null;
     }
     return out;
@@ -221,7 +263,7 @@
 
   return {
     MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, inSvg,
-    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, clippers, view, visibleBox,
+    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, meantSideways, clippers, view, visibleBox,
     reachableBox, hasAncestorIn, outermost, deepest,
   };
 });
