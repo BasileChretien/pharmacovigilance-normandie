@@ -290,6 +290,34 @@ def test_what_the_check_reports_gets_no_badge_from_the_filter(
     assert "a-completer" not in html
 
 
+HTML_BRUT = [
+    ("<p>[Prénom Nom]<br>Pharmacologue</p>", ["[Prénom Nom]"]),
+    ("<p>Contact<br>[Prénom Nom]</p>", ["[Prénom Nom]"]),
+    ("<p>[Prénom<br>Nom]</p>", ["[Prénom Nom]"]),
+    # ]( and ][ make no Markdown link in HTML
+    ("<p><b>[Prénom Nom]</b><small>(pharmacien)</small></p>", ["[Prénom Nom]"]),
+    (
+        "<span>[Prénom]</span><span>[Nom de famille]</span>",
+        ["[Prénom]", "[Nom de famille]"],
+    ),
+    ("<span>Contact</span><span>[Prénom Nom]</span>", ["[Prénom Nom]"]),
+    ("<p>[Réponse, voir\n<br>\nla fiche]</p>", ["[Réponse, voir la fiche]"]),
+    (
+        "<p>[Réunion du <time>1er mai</time> à Caen]</p>",
+        ["[Réunion du 1er mai à Caen]"],
+    ),
+    ("<p>REMEDI<em>[e]</em>S et REMEDI[e]S</p>", []),
+    ("<ul><li>[12]</li><li>[1,2 ; 3,4]</li></ul>", []),
+    ("<p>De [0 ; 5[ ans à la</p><p>fin [12]</p>", []),
+]
+
+
+@pytest.mark.parametrize(("html", "attendus"), HTML_BRUT)
+def test_the_tags_of_raw_html_neither_hide_nor_join_placeholders(html, attendus):
+    source = f"```{{=html}}\n{html}\n```\n"
+    assert crochets.sans_badge(source, maquette=False) == attendus
+
+
 def test_scripts_and_comments_are_not_read():
     source = (
         "<!-- [Prénom Nom] -->\n"

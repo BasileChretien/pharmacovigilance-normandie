@@ -49,12 +49,17 @@ _RACCOURCI = re.compile(r"\{\{<.*?>\}\}", re.DOTALL)
 _BOITE = re.compile(r"^:{3,}\s*\{[^}]*\}", re.MULTILINE)
 _ARGUMENT = re.compile(r'\b(alt|legende|description)="([^"]*)"')
 _SCRIPT = re.compile(r"<(script|style)\b.*?</\1>", re.DOTALL | re.IGNORECASE)
-# A tag inside a sentence leaves it whole; any other tag ends the block of text.
-_BALISE_EN_LIGNE = re.compile(
-    r"</?(?:a|abbr|b|br|cite|code|em|i|img|mark|small|span|strong|sub|sup|u|wbr)\b[^>]*>",
+# Raw HTML: the tag of a block ends a text, a line break is a space, any other tag is a
+# joint, neither text (no word goes on past it) nor space.
+_BALISE_DE_BLOC = re.compile(
+    r"</?(?:address|article|aside|blockquote|caption|dd|details|div|dl|dt|figcaption"
+    r"|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|section|summary|table|tbody"
+    r"|td|tfoot|th|thead|tr|ul)\b[^>]*>",
     re.IGNORECASE,
 )
+_SAUT_DE_LIGNE = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
 _BALISE = re.compile(r"<[^>]+>")
+_JOINT = ""
 _MOT = re.compile(r"[^\W_]+")
 _DECIMALE = re.compile(r"\d[,.]\d")
 _EMPHASE = re.compile(r"\*+")
@@ -145,11 +150,16 @@ def trouver(texte: str) -> list[Crochet]:
     return trouves
 
 
-def _html_brut(corps: str) -> str:
-    """The text of the raw HTML blocks, where the filter reads nothing."""
-    blocs = _HTML_BRUT.findall(_COMMENT.sub("", corps))
-    textes = (_BALISE_EN_LIGNE.sub("", _SCRIPT.sub("", bloc)) for bloc in blocs)
-    return "\n\n".join(_BALISE.sub("\n\n", texte) for texte in textes)
+def _trouver_html(corps: str) -> list[Crochet]:
+    """The brackets of the raw HTML blocks, where the filter reads nothing."""
+    trouves: list[Crochet] = []
+    for bloc in _HTML_BRUT.findall(_COMMENT.sub("", corps)):
+        for texte in _BALISE_DE_BLOC.split(_SCRIPT.sub("", bloc)):
+            texte = _BALISE.sub(_JOINT, _SAUT_DE_LIGNE.sub(" ", texte))
+            for debut, fin in _paires(texte):
+                texte_lu = " ".join(texte[debut:fin].replace(_JOINT, "").split())
+                trouves.append(Crochet(texte_lu, texte[:debut], texte[fin:]))
+    return trouves
 
 
 def _arguments(corps: str) -> str:
@@ -160,7 +170,7 @@ def _arguments(corps: str) -> str:
 
 def sans_badge(corps: str, maquette: bool) -> list[str]:
     """The placeholders of a page's body that would render without their badge."""
-    hors_filtre = trouver(_html_brut(corps)) + trouver(_arguments(corps))
+    hors_filtre = _trouver_html(corps) + trouver(_arguments(corps))
     trouves = [c.texte for c in hors_filtre if est_a_completer(c)]
     if maquette:
         return trouves
