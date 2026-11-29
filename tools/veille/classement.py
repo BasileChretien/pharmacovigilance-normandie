@@ -100,6 +100,10 @@ PREVENTION = re.compile(
 RETIRE = re.compile(
     r"withdrawn(?: article)?\s*:|[\[(]\s*withdrawn\s*[\])]", re.IGNORECASE
 )
+# Any other title that begins with "withdrawn" and a mark of punctuation: a person checks.
+RETRAIT_A_VERIFIER = re.compile(
+    r"\W*withdrawn(?: article| paper)?(?:\s*[:.\])–—]|\s+-|-\s)", re.IGNORECASE
+)
 FRANCE = re.compile(r"\b(?:france|french|francais|francaise)\b")
 
 
@@ -132,6 +136,8 @@ def alerte(article: Article) -> str | None:
     if RETIRE.match(article.titre):
         # Cochrane withdraws reviews that are out of date: not a retraction.
         return "Article retiré (« withdrawn »), d'après son titre"
+    if RETRAIT_A_VERIFIER.match(article.titre):
+        return "Retrait à vérifier (titre « withdrawn »)"
     if etat([], titre) == "retracte" or etat([], article.titre) == "retracte":
         return "Article rétracté (d'après son titre)"
     if nature([], titre) == "retractation":

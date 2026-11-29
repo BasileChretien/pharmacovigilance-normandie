@@ -64,8 +64,22 @@ de points, et nommé sous les autres dans la liste HTML.
 Les **rétractations** et les **mises en garde** (expressions of concern), avis comme
 articles, sont en tête de liste, sans classement : types et liens de PubMed d'abord, titre
 ensuite. Un titre « WITHDRAWN: » est dit retiré, pas rétracté (Cochrane retire ainsi ses
-revues dépassées). L'absence de mention ne prouve rien. L'outil ne vérifie pas les articles déjà cités
-par le site.
+revues dépassées) ; écrit autrement (« [WITHDRAWN: …] », « WITHDRAWN - … »), il est marqué
+« retrait à vérifier ». L'absence de mention ne prouve rien. L'outil ne vérifie pas les
+articles déjà cités par le site.
+
+## Limites connues du classement
+
+Le type d'un article que PubMed n'a pas encore indexé est lu dans son titre, par quelques
+mots : il peut être faux, ce qui place l'article trop haut ou trop bas. Mal classé, il reste
+dans la liste HTML, replié au-delà des huit premiers de sa page ; la version Markdown ne
+montre que ces huit. Trois cas relevés à la relecture du code et laissés tels quels :
+
+- **des protocoles pris pour des études** : « Rationale and protocol of the … randomised
+  trial », « Design and protocol for a cohort study », « a rapid review protocol » ;
+- **des lettres non reconnues** : « Correspondence on '…' », « Reply from the authors: … » ;
+- **des études prises pour des protocoles** : « Protocol for deprescribing PPIs – a cohort
+  study ».
 
 ## Ce qu'elle vaut (mesure du 29/11/2026)
 
