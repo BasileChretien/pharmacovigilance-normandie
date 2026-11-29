@@ -276,6 +276,7 @@ def fichiers_concernes(message: str, numero: assembler.Numero) -> list[str]:
             for nom, texte in numero.origines.items()
             for t in verifier.ARTICLE.finditer(texte)
         ]
+        titres += [(n, _plat(assembler.titre_provisoire(n))) for n in numero.sans_titre]
         exacts = [nom for nom, titre in titres if titre == cherche]
         debuts = [nom for nom, titre in titres if coupe and titre.startswith(cherche)]
         return (exacts or debuts)[:1]
@@ -565,8 +566,8 @@ def ecarter_apres_echec(
     note = ecarter_anciens(dossier, stem) if stem else ""
     if isinstance(erreur, (Echec, SystemExit)):
         return type(erreur)(str(erreur) + note)
-    if note:
-        erreur.add_note(note)
+    if note:  # add_note, which Python 3.10 doesn't have
+        erreur.__notes__ = [*getattr(erreur, "__notes__", []), note]
     return erreur
 
 
@@ -582,6 +583,19 @@ def stem_prevu(
     except (Exception, SystemExit):  # noqa: BLE001 — the first error is the one to report
         return None
     return f"vigiking-{mois}"
+
+
+def _fichier_abime(
+    erreur: Echec, source: Path, mois: str | None
+) -> tuple[Echec, Path, str | None]:
+    """What ecarter_apres_echec needs when the dropped Word file can't be read: the month
+    is then only in its name or its folder's. (A PDF or a web page dropped by mistake may
+    be the good one: nothing is set aside.)"""
+    if not (source.is_file() and source.suffix.lower() == ".docx"):
+        return erreur, source.parent, None
+    noms = (source.stem.replace("_", " "), source.parent.name.replace("_", " "))
+    trouve = mois or next((m for m in map(lire_mois, noms) if m), None)
+    return erreur, source.parent, f"vigiking-{trouve}" if trouve else None
 
 
 def preparer(
@@ -604,7 +618,10 @@ def fabriquer(
 ) -> Resultat:
     """Run every step; return the report, the verdict and the files made."""
     sources = [sources] if isinstance(sources, Path) else list(sources)
-    fichiers, dossier = entrees(sources)
+    try:
+        fichiers, dossier = entrees(sources)
+    except Echec as erreur:
+        raise ecarter_apres_echec(*_fichier_abime(erreur, sources[0], mois)) from None
     depuis_word = fichiers[0].suffix.lower() == ".docx"
     depose = len(sources) == 1 and sources[0].is_dir()
     en_dossier = depose or len(fichiers) > 1
@@ -649,11 +666,12 @@ def message_d_erreur(erreur: BaseException, dossier: Path) -> str:
         return str(erreur)
     if isinstance(erreur, SystemExit):  # importer.py, verifier.py: « module : message »
         return re.sub(r"^\w+ : ", "", str(erreur))
+    notes = "".join(getattr(erreur, "__notes__", []))
     if isinstance(erreur, PermissionError):
         nom = Path(erreur.filename).name if erreur.filename else "un des fichiers"
         return (
             f"Le fichier « {nom} » est ouvert dans un autre programme (lecteur de PDF, "
-            "navigateur, Word). Fermez-le, puis recommencez le dépôt sur l'icône."
+            f"navigateur, Word). Fermez-le, puis recommencez le dépôt sur l'icône.{notes}"
         )
     journal = dossier / JOURNAL
     try:
@@ -667,7 +685,6 @@ def message_d_erreur(erreur: BaseException, dossier: Path) -> str:
         if journal
         else ""
     )
-    notes = "".join(getattr(erreur, "__notes__", []))
     return (
         f"Un problème inattendu est survenu ; rien n'est abîmé. {detail}envoyez-le à la "
         f"personne qui gère le bulletin.{notes}"

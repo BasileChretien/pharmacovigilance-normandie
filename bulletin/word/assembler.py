@@ -96,12 +96,16 @@ def _avant_les_articles(texte: str) -> tuple[str, str]:
     return texte[: premier.start()].strip(), texte[premier.start() :].strip()
 
 
+def titre_provisoire(nom: str) -> str:
+    """The title of what an author put before their first one, with their file's name."""
+    return f"[à compléter : titre de l'article du fichier {echapper(Path(nom).stem)}]"
+
+
 def _texte_d_auteur(nom: str, image: str, avant: str, articles: str) -> str:
     """An author's text, which starts with a title: what they put before their first one
     would otherwise be printed in the previous author's article."""
     if avant or (image and not articles):
-        fichier = echapper(Path(nom).stem)
-        titre = f"## [à compléter : titre de l'article du fichier {fichier}]"
+        titre = f"## {titre_provisoire(nom)}"
         return "\n\n".join(m.strip() for m in (titre, image, avant, articles) if m)
     if not image:
         return articles

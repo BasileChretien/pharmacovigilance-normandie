@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -53,6 +54,17 @@ def _pandoc(markdown: str, filtre: Path, sortie: str) -> str:
     ).stdout  # fmt: skip
 
 
+def _pandoc_modele(markdown: str, modele: str) -> str:
+    with tempfile.TemporaryDirectory() as dossier:
+        fichier = Path(dossier) / "modele.typ"
+        fichier.write_text(modele, encoding="utf-8")
+        return subprocess.run(
+            [*imp.commande_pandoc(), "-f", "markdown", "-t", "typst", "--standalone",
+             f"--template={fichier}", f"--lua-filter={FILTRE_RENDU}"],
+            input=markdown, capture_output=True, text=True, encoding="utf-8", check=True,
+        ).stdout  # fmt: skip
+
+
 # --- References -----------------------------------------------------------------------
 
 
@@ -86,6 +98,11 @@ def test_citations_inside_a_hand_made_list_stay_in_place(tmp_path):
         (r"\[DOI [10.1136/x](https://doi.org/10.1136/x)\]", "Titre 10.1136"),
         (r"\[PMID [14999113](https://a.fr/1); DOI [10.1136/x](https://doi.org/10.1136/x)\]", "Titre 14999113"),
         (r"\[10.1136/x\]", "Titre 10.1136"),
+        (r"\[DOI [lien](https://doi.org/10.1136/x)\]", "Titre 10.1136"),
+        (r"\[DOI : [https://doi.org/10.1136/x](https://doi.org/10.1136/x)\]", "Titre 10.1136"),
+        (r"\[PMID [ici](https://pubmed.ncbi.nlm.nih.gov/14999113/)\]", "Titre 14999113"),
+        ("[PMIDs 14999113, 33122410]", "Titre 33122410"),
+        ("[DOIs 10.1136/x]", "Titre 10.1136"),
         ("[https://pubmed.ncbi.nlm.nih.gov/14999113/]", "Titre 14999113"),
         (r"\[Réf : [www.ansm.fr](http://www.ansm.fr)\]", "[www.ansm.fr](http://www.ansm.fr)"),
         (r"\[Réf : ANSM, [page](https://a.fr/p_(2).html), 2025\]", "ANSM, [page](https://a.fr/p_(2).html), 2025"),
@@ -119,20 +136,59 @@ def test_several_pmids_after_one_word_are_still_read():
     assert cles == ["pmid:31234567", "pmid:14999113", "pmid:33122410"]
 
 
-@pytest.mark.parametrize("tape", ["1,73 m²", "1,73 m^2^", "30 kg/m²", "5 cm³", "10⁹ par litre", "10⁻⁹ mol"])
+@pytest.mark.parametrize("tape", ["1,73 m²", "1,73m²", "1,73 m^2^", "30 kg/m²", "5cm³", "10⁹ par litre", "10¹² par litre", "10⁻⁹ mol"])
 def test_units_and_powers_are_not_hand_typed_citations(tape, tmp_path):
     _, alertes = _resoudre(f"Une valeur de {tape} et un texte [PMID 33122410].\n", tmp_path)
     assert alertes == []
 
 
-@pytest.mark.parametrize("tape", ["un effet¹", "un effet^3^", "un effet^1,2^"])
+@pytest.mark.parametrize("tape", ["un effet¹", "un effet^3^", "un effet^1,2^", "en 2020¹", "CYP2D6¹", "au 2010¹"])
 def test_hand_typed_citations_are_still_reported(tape, tmp_path):
     _, alertes = _resoudre(f"Il y a {tape} et un texte [PMID 33122410].\n", tmp_path)
     assert alertes == [ref.MELANGE]
 
 
-def test_a_word_that_starts_like_an_identifier_is_not_a_citation(tmp_path):
-    texte = "Ils [doivent être surveillés].\n"
+@pytest.mark.parametrize("mot", ["doivent être surveillés", "doit", "dois-je arrêter ?", "doigts bleus"])
+def test_a_word_that_starts_like_an_identifier_is_not_a_citation(mot, tmp_path):
+    texte = f"Ils [{mot}].\n"
+    assert _resoudre(texte, tmp_path) == (texte, [])
+
+
+@pytest.mark.parametrize("tape", ["[PMID abc]", "[PMID]", "[PMIDx 123]", "[DOI à compléter]", "[doi.org/x]"])
+def test_a_bracket_that_looks_like_a_citation_is_never_left_without_a_word(tape, tmp_path):
+    _, alertes = _resoudre(f"Un texte {tape}.\n", tmp_path)
+    assert any("Citation non comprise" in a for a in alertes)
+
+
+def test_a_list_of_citations_without_numbers_is_resolved_in_place(tmp_path):
+    texte, alertes = _resoudre(
+        "Texte.\n\n::: references\n[PMID 14999113]\n\n\\[DOI 10.1136/x\\]\n:::\n", tmp_path
+    )
+    assert "::: references\nNom A. Titre 14999113." in texte and "Titre 10.1136" in texte
+    assert "[PMID" not in texte and alertes == []
+
+
+def test_citations_on_consecutive_lines_of_a_list_are_resolved_too(tmp_path):
+    texte, alertes = _resoudre("::: references\n[PMID 14999113]\n[PMID 33122410]\n:::\n", tmp_path)
+    assert "Titre 14999113" in texte and "Titre 33122410" in texte
+    assert "[PMID" not in texte and alertes == []
+
+
+def test_every_citation_in_a_hand_made_list_is_resolved_or_reported(tmp_path):
+    texte, alertes = _resoudre(
+        "Texte.\n\n::: references\n1. [PMID 14999113; PMID 33122410]\n2. [Réf : ANSM, 2025]\n"
+        "3. [PMID abc]\n4. [PMID 12345] [PMID 12346]\n:::\n",
+        tmp_path,
+    )
+    assert re.search(r"(?m)^1\. Nom A\. Titre 14999113\..* Nom A\. Titre 33122410\.", texte)
+    assert "2. ANSM, 2025\n" in texte
+    assert re.search(r"(?m)^4\. Nom A\. Titre 12345\..* Nom A\. Titre 12346\.", texte)
+    (alerte,) = alertes
+    assert "Citation non comprise : [PMID abc]" in alerte
+
+
+def test_a_wrapped_reference_is_not_taken_for_a_list_item(tmp_path):
+    texte = "::: references\n1. Dupont A. Titre. J. 2020.\n[PMID 14999113]\n:::\n"
     assert _resoudre(texte, tmp_path) == (texte, [])
 
 
@@ -159,6 +215,16 @@ def test_two_author_lines_name_both_authors():
     assert 'relecture="C. Roy, D. Bel"' in texte
 
 
+@avec_pandoc
+def test_the_templates_author_beside_a_real_one_is_to_fix(tmp_path):
+    texte = _pandoc(
+        "# Article\n\nAuteur : Initiale. Nom\n\nAuteur : A. Dupont\n\nTexte.\n", FILTRE_IMPORT, "markdown"
+    )
+    qmd = tmp_path / "n.qmd"
+    qmd.write_text("---\ntitle: T\n---\n\n" + texte, encoding="utf-8")
+    assert [a.niveau for a in ver.verifier_numero(qmd) if "Initiale" in a.message] == ["corriger"]
+
+
 @pytest.mark.parametrize("tape", ["[A compléter]", "[à completer : dose]", r"\[À compléter\]", "[a compléter]"])
 def test_a_placeholder_is_found_with_or_without_accents(tape):
     assert ver.A_COMPLETER.search(f"Texte {tape}.")
@@ -175,8 +241,17 @@ def test_a_superscript_in_a_key_figure_stays_one():
     assert '([10#super[9]], "bactéries")' in typst
     assert '("3", "patients")' in typst
     assert '("66 %", [#link(' in typst
+    retour = _pandoc("::: chiffres\n66 %\\\ndes cas\n:::\n", FILTRE_RENDU, "typst")
+    assert '("66 %", "des cas")' in retour
     web = _pandoc("::: chiffres\n66 % des cas, n = 150^1^\n:::\n", FILTRE_RENDU, "html")
     assert '<span class="nombre">66 %</span> <span class="libelle">des cas, n = 150<sup>1</sup></span>' in web
+
+
+@avec_pandoc
+def test_an_empty_cover_is_no_cover():
+    modele = "$if(couverture)$[$couverture$]$else$aucune$endif$ $if(couverture-alt)$[$couverture-alt$]$endif$"
+    rendu = _pandoc_modele('---\ncouverture: ""\ncouverture-alt: "a"\n---\n\nTexte.\n', modele)
+    assert rendu.split("\n")[0].strip() == 'aucune ["a"]'
 
 
 def test_any_cover_text_and_file_name_make_a_pdf(tmp_path):
@@ -293,6 +368,13 @@ def test_an_alert_names_the_article_with_exactly_that_title(tmp_path):
     assert fabriquer.fichiers_concernes("Article « Statines et… » : trop long.", numero) == ["01.docx"]
 
 
+def test_an_alert_about_a_file_without_a_title_names_that_file(tmp_path):
+    nom = "02 Martin_B.docx"
+    numero = assembler.Numero(tmp_path / "n.qmd", None, {"01.docx": "## A\n", nom: "Texte."}, (), (nom,))
+    titre = ver._extrait(assembler.titre_provisoire(nom), 60)
+    assert fabriquer.fichiers_concernes(f"Article « {titre} » (page 4) : trop long.", numero) == [nom]
+
+
 def test_a_layout_that_could_not_be_measured_is_to_check(tmp_path, monkeypatch):
     qmd = tmp_path / "n.qmd"
     qmd.write_text('---\ntitle: T\n---\n\n## A {auteur="A. Bé"}\n\nTexte.\n', encoding="utf-8")
@@ -302,7 +384,7 @@ def test_a_layout_that_could_not_be_measured_is_to_check(tmp_path, monkeypatch):
     assert not fabriquer.verdict([alerte], "n.pdf", "n.txt").startswith("✔")
 
 
-@pytest.mark.parametrize("erreur", [fabriquer.Echec("pas de titre"), SystemExit("verifier : illisible"), ValueError("?")])
+@pytest.mark.parametrize("erreur", [fabriquer.Echec("pas de titre"), SystemExit("verifier : illisible"), ValueError("?"), PermissionError(13, "ouvert")])
 def test_a_failure_in_the_first_steps_sets_the_previous_pdf_aside(tmp_path, monkeypatch, erreur):
     docx = tmp_path / "Vigiking octobre 2099.docx"
     docx.write_bytes(b"x")
@@ -320,6 +402,24 @@ def test_a_failure_in_the_first_steps_sets_the_previous_pdf_aside(tmp_path, monk
     assert not ancien.exists()
     assert (tmp_path / "vigiking-2099-10 (ancienne version).pdf").exists()
     assert "ancienne version" in fabriquer.message_d_erreur(leve.value, tmp_path)
+
+
+def test_a_damaged_word_file_sets_the_previous_pdf_aside(tmp_path):
+    docx = tmp_path / "Vigiking octobre 2099.docx"
+    docx.write_bytes(b"pas un docx")
+    ancien = tmp_path / "vigiking-2099-10.pdf"
+    ancien.write_bytes(b"ancien")
+    with pytest.raises(fabriquer.Echec, match="ancienne version"):
+        fabriquer.fabriquer(docx, None, False)
+    assert not ancien.exists()
+
+
+def test_the_bulletins_own_pdf_dropped_by_mistake_is_left_alone(tmp_path):
+    pdf = tmp_path / "vigiking-2099-10.pdf"
+    pdf.write_bytes(b"le bon")
+    with pytest.raises(fabriquer.Echec, match="C'est un PDF"):
+        fabriquer.fabriquer(pdf, None, False)
+    assert pdf.exists()
 
 
 def test_a_folder_with_one_file_is_built_as_a_folder(tmp_path, monkeypatch):

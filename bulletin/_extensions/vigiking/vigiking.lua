@@ -150,12 +150,15 @@ end
 -- Key figures (::: chiffres, one paragraph each): the leading number, then what it counts.
 local NOMBRE = "^%s*([%+%-<>~]?%s*%d[%d%s.,]*%s*%%?)"
 
--- Plain text, spaces and superscripts kept as they are; bold and italics dropped.
+-- Plain text, spaces and superscripts kept as they are; bold, italics and line breaks dropped.
 local function sans_emphase(inlines)
   local function contenu(el)
     return el.content
   end
-  return inlines:walk({ Strong = contenu, Emph = contenu, Underline = contenu, Span = contenu })
+  return inlines:walk({
+    Strong = contenu, Emph = contenu, Underline = contenu, Span = contenu,
+    LineBreak = function() return pandoc.Space() end,
+  })
 end
 
 local function reste(inlines, debut, texte)
@@ -432,8 +435,8 @@ local function chaines_typst(meta)
   if TYPST then
     for _, cle in ipairs(CHAINES) do
       if meta[cle] then
-        local valeur = chaine(pandoc.utils.stringify(meta[cle]))
-        meta[cle] = pandoc.MetaInlines({ pandoc.RawInline("typst", valeur) })
+        local valeur = pandoc.utils.stringify(meta[cle])
+        meta[cle] = valeur ~= "" and pandoc.MetaInlines({ pandoc.RawInline("typst", chaine(valeur)) }) or nil
       end
     end
   end

@@ -39,8 +39,10 @@ MELANGE = (
     "vont se mélanger. Gardez une seule façon de faire."
 )
 
+# How a citation starts ("doit", "doigt", "doive" and "dois-je" don't: French words).
 _DEBUT = (
-    r"(?:pmid(?![a-z])|doi(?![a-zà-ÿ])|10\.\d{4,9}/|<?https?://(?:dx\.)?doi\.org/"
+    r"(?:pmid|doi(?![tgv]|s(?!\s*:?\s*(?:\[|10\.|<?https?:)))|10\.\d{4,9}/"
+    r"|<?https?://(?:dx\.)?doi\.org/"
     r"|<?https?://pubmed\.ncbi\.nlm\.nih\.gov/|r[ée]f\s*[.:])"
 )
 # A Markdown link: what pandoc makes of Word's hyperlinks, automatic ones included.
@@ -64,13 +66,19 @@ REF_LIBRE = re.compile(r"r[ée]f\s*[.:]\s*(?P<texte>.+)", re.IGNORECASE | re.DOT
 SEPARATEUR = re.compile(r"(?i)\s*[;,]\s*(?=(?:pmid|doi|<?https?://|10\.|\d))")
 _DOI = r"(10\.\d{4,9}/[^\s>]+)"
 IDENTIFIANTS = [
-    ("pmid", re.compile(r"pmid\s*:?\s*(\d{1,9})", re.IGNORECASE)),
-    ("doi", re.compile(rf"doi\s*:?\s*{_DOI}", re.IGNORECASE)),
-    ("doi", re.compile(rf"<?https?://(?:dx\.)?doi\.org/{_DOI}>?", re.IGNORECASE)),
+    ("pmid", re.compile(r"pmids?\s*:?\s*(\d{1,9})", re.IGNORECASE)),
+    ("doi", re.compile(rf"dois?\s*:?\s*{_DOI}", re.IGNORECASE)),
+    (
+        "doi",
+        re.compile(
+            rf"(?:dois?\s*:?\s*)?<?https?://(?:dx\.)?doi\.org/{_DOI}>?", re.IGNORECASE
+        ),
+    ),
     (
         "pmid",
         re.compile(
-            r"<?https?://pubmed\.ncbi\.nlm\.nih\.gov/(\d{1,9})/?>?", re.IGNORECASE
+            r"(?:pmids?\s*:?\s*)?<?https?://pubmed\.ncbi\.nlm\.nih\.gov/(\d{1,9})/?>?",
+            re.IGNORECASE,
         ),
     ),
     ("doi", re.compile(_DOI)),
@@ -80,12 +88,12 @@ PMID_NU = re.compile(r"(\d{5,9})")
 # "(PMID 123)" or "(PMID 1; PMID 2)", as authors type them: read as a citation bracket.
 # (Not DOIs: a DOI may itself hold parentheses.)
 PARENTHESES_PMID = re.compile(
-    r"\((\s*pmid\s*:?\s*\d{1,9}(?:\s*[;,]\s*(?:pmid\s*:?\s*\d{1,9}|\d{5,9}))*\s*)\)",
+    r"\((\s*pmids?\s*:?\s*\d{1,9}(?:\s*[;,]\s*(?:pmids?\s*:?\s*\d{1,9}|\d{5,9}))*\s*)\)",
     re.IGNORECASE,
 )
 # An identifier typed outside any bracket ("PMID:123", "doi: 10.x/y"): left unnumbered.
-NU_PMID = re.compile(r"(?i)\bpmid\s*:?\s*(\d{4,9})")
-NU_DOI = re.compile(r"(?i)\bdoi\s*:?\s*(10\.\d{4,9}/[^\s>)\]]+)")
+NU_PMID = re.compile(r"(?i)\bpmids?\s*:?\s*(\d{4,9})")
+NU_DOI = re.compile(r"(?i)\bdois?\s*:?\s*(10\.\d{4,9}/[^\s>)\]]+)")
 ECHAPPE = re.compile(r"\\([^A-Za-z0-9\s])")
 SPECIAUX = re.compile(r"([\\`*_{}\[\]<>^~$@|#])")
 BALISE = re.compile(r"<[^>]+>")
@@ -93,15 +101,16 @@ FRONT_MATTER = re.compile(r"\A---\n.*?\n(?:---|\.\.\.)\n", re.DOTALL)
 BLOC_REFS = re.compile(r"(?m)^:{3,}\s*(?:references|\{[^}]*\.references\b.*\})\s*$")
 FIN_BLOC = re.compile(r"^:{3,}\s*$")
 ITEM = re.compile(r"^(\s*\d+\\?\.\s+)(\S.*?)\s*$")
+SANS_NUMERO = re.compile(r"^(\s*)(\\?\[.*?)\s*$")
 DOS = re.compile(
     r"^(?:\{\{<\s*include\s[^>]*dos\.md\s*>\}\}|#{1,2}\s.*\{[^}]*\.dos\b[^}]*\})\s*$",
     re.MULTILINE,
 )
-# A reference number typed by hand: not a unit (m², cm^3^) nor a power (10⁹, 10⁻⁹).
-_PAS_UNITE = r"(?<!\bm)(?<!\b[cdkmµ]m)"
+# A reference number typed by hand: not a unit (m², cm^3^) nor a power of ten (10⁹, 10⁻⁹).
+_PAS_UNITE = r"(?<!\bm)(?<!\dm)(?<!\b[cdkmµ]m)(?<!\d[cdkmµ]m)"
 APPEL_MAIN = re.compile(
     rf"(?<![\d^]){_PAS_UNITE}\^\d[\d,\s–-]*\^"
-    rf"|(?<![\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]){_PAS_UNITE}[⁰¹²³⁴⁵⁶⁷⁸⁹]"
+    rf"|(?<!\b10)(?<![⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]){_PAS_UNITE}[⁰¹²³⁴⁵⁶⁷⁸⁹]"
 )
 
 Chercher = Callable[[str], dict]
@@ -182,14 +191,15 @@ def _dans(position: int, zones: list[tuple[int, int]]) -> bool:
     return any(debut <= position < fin for debut, fin in zones)
 
 
-def _source_de_l_item(texte: str) -> tuple[str, str] | None:
-    """The identifier that makes up a list item, as typed, linked or in brackets."""
-    texte = LIEN.sub(_texte_du_lien, texte)
-    if crochet := CITATION.fullmatch(texte):
-        sources = lire_crochet(crochet.group("corps")) or []
-        seule = len(sources) == 1 and not sources[0][0].startswith("ref:")
-        return sources[0] if seule else None
-    return identifiant(texte)
+def _sources_de_l_item(texte: str) -> list[tuple[str, str]] | None:
+    """The sources of a list item made only of citation brackets, or of one identifier
+    (typed or linked); None when it is a reference written out."""
+    crochets = [c.group("corps") for c in CITATION.finditer(texte)]
+    if crochets and not CITATION.sub("", texte).strip(" .;,"):
+        lus = [lire_crochet(c) for c in crochets]
+        return None if None in lus else [s for sources in lus for s in sources]
+    source = identifiant(LIEN.sub(_texte_du_lien, texte))
+    return [source] if source else None
 
 
 def lire_crochet(corps: str) -> list[tuple[str, str]] | None:
@@ -207,10 +217,22 @@ def lire_crochet(corps: str) -> list[tuple[str, str]] | None:
     return sources
 
 
-def items_manuels(corps: str) -> list[tuple[int, str, str, str]]:
-    """Items of hand-made reference blocks that are only an identifier.
+def _seule(lignes: list[str], i: int) -> bool:
+    """Is this line of a reference block apart from any reference written out: between
+    blank lines, the block's ends or other lines of citation brackets?"""
+    avant, apres = lignes[i - 1], lignes[i + 1] if i + 1 < len(lignes) else ""
+    bornes = (BLOC_REFS, FIN_BLOC, SANS_NUMERO)
+    return all(
+        not voisine.strip() or any(b.match(voisine) for b in bornes)
+        for voisine in (avant, apres)
+    )
 
-    Returns (line index, item prefix, key, as typed).
+
+def items_manuels(corps: str) -> list[tuple[int, str, list[tuple[str, str]]]]:
+    """Items of hand-made reference blocks that hold only identifiers or citations.
+
+    Returns (line index, item prefix, sources). Without a number, only a paragraph made of
+    citation brackets: a reference written out may end on a line with just its DOI.
     """
     lignes, trouves, dedans = corps.split("\n"), [], False
     for i, ligne in enumerate(lignes):
@@ -218,10 +240,13 @@ def items_manuels(corps: str) -> list[tuple[int, str, str, str]]:
             dedans = True
         elif dedans and FIN_BLOC.match(ligne):
             dedans = False
-        elif dedans and (item := ITEM.match(ligne)):
-            source = _source_de_l_item(item.group(2))
-            if source:
-                trouves.append((i, item.group(1), *source))
+        elif dedans:
+            item = ITEM.match(ligne)
+            if not item and _seule(lignes, i):
+                item = SANS_NUMERO.match(ligne)
+            sources = _sources_de_l_item(item.group(2)) if item else None
+            if sources:
+                trouves.append((i, item.group(1), sources))
     return trouves
 
 
@@ -441,14 +466,14 @@ def _groupes(corps: str) -> tuple[list[tuple[int, int, list]], list[str]]:
     groupes, avertissements = [], []
     zones = _zones_refs(corps)
     for trouve in CITATION.finditer(corps):
-        if _dans(trouve.start(), zones):
-            continue
         sources = lire_crochet(trouve.group("corps"))
         if sources is None:
             avertissements.append(
                 f"Citation non comprise : [{_desechapper(trouve.group('corps'))}] — "
                 "écrivez par exemple [PMID 12345678] ou [DOI 10.xxxx/yyyy]."
             )
+            continue
+        if _dans(trouve.start(), zones):  # in place (items_manuels), not a citation
             continue
         debut = trouve.start()
         if groupes and not corps[groupes[-1][1] : debut].strip(" \t"):
@@ -524,9 +549,9 @@ def _remplacer(
         for (debut, fin, _), numeros in zip(groupes, appels, strict=True)
     ]
     lignes = corps.split("\n")
-    for i, prefixe, cle, tape in manuels:
+    for i, prefixe, sources in manuels:
         debut = sum(len(ligne) + 1 for ligne in lignes[:i])
-        nouveau = prefixe + _texte_entree(cle, tape, trouvees)
+        nouveau = prefixe + " ".join(_texte_entree(*s, trouvees) for s in sources)
         modifs.append((debut, debut + len(lignes[i]), nouveau))
     # From the end, so that each position still refers to the text as it was read.
     for debut, fin, nouveau in sorted(modifs, reverse=True):
@@ -585,7 +610,7 @@ def resoudre(
     if groupes and (APPEL_MAIN.search(corps) or BLOC_REFS.search(corps)):
         avertissements.append(MELANGE)
     cles = {c: t for _, _, s in groupes for c, t in s}
-    cles.update({c: t for *_, c, t in manuels})
+    cles.update({c: t for *_, sources in manuels for c, t in sources})
     connues, alerte_cache = lire_cache(cache)
     a_chercher = [c for c in cles if not c.startswith("ref:")]
     nouvelles, hors_ligne = chercher_tout(a_chercher, connues, chercher)
