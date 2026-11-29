@@ -12,12 +12,13 @@ const VIDE = ".quarto-search-no-results:not(.no-query)";
 const OFFSET = 'meta[name="quarto:offset"]';
 
 // JavaScript's own names (Array, Object…), which the script may use freely. Not globalThis,
-// which is the page.
+// which is the page, nor eval and Function, whose code would not go through the proxy.
 const JS = new Set(vm.runInNewContext("Object.getOwnPropertyNames(globalThis)"));
-JS.delete("globalThis");
+["globalThis", "eval", "Function"].forEach((name) => JS.delete(name));
 
 // A page with Quarto's offset <meta>, and the "no results" boxes the search draws. The script
-// gets only what it needs to place the mascot; whatever else it reads is listed in reads().
+// gets only what it needs to place the mascot; what else it reads on the page is listed in
+// reads().
 function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html", offset = "../", script = SCRIPT } = {}) {
   const boxes = [];
   let observer = null;
@@ -33,6 +34,11 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
         const value = Reflect.get(target, key);
         return typeof value === "function" ? value.bind(target) : value;
       },
+      getOwnPropertyDescriptor(target, key) {
+        reads.push(`${name}.${String(key)}`);
+        return Reflect.getOwnPropertyDescriptor(target, key);
+      },
+      set: (target, key, value) => Reflect.set(target, key, value), // a write is no read
     });
     raw.set(watched, object);
     return watched;
@@ -47,7 +53,9 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
   const body = { tag: "body", baseURI: address.href };
   const document = watch({
     body: element(body, []),
-    querySelector: (sel) => (expected(sel, OFFSET) ? { getAttribute: () => offset } : null),
+    querySelector: (sel) => (expected(sel, OFFSET)
+      ? element({ getAttribute: () => offset, baseURI: address.href }, ["getAttribute"])
+      : null),
     querySelectorAll: (sel) => (expected(sel, VIDE) ? boxes : []),
     createElement: (tag) => element(
       { tag, className: "", attrs: {}, href: address.href, setAttribute(k, v) { this.attrs[k] = v; } },
@@ -66,13 +74,14 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
       observe(target, options) { this.target = bare(target); this.options = options; }
     },
   }, "window", ["document", "MutationObserver"]);
-  // `with` sends every bare name of the script through the proxy, `typeof location` included.
+  // `with` sends the script's bare names through the proxy, `typeof location` included, and
+  // its top-level `this` is the proxy too.
   const globals = watch(
     { window, document, location: address, self: window, top: window, globalThis: window },
     "global", ["window", "document"], (target, key) => !JS.has(key),
   );
-  vm.runInNewContext(`with (globals) {${script}
-}`, { globals });
+  vm.runInNewContext(`(function () { with (this) {${script}
+} }).call(globals)`, { globals });
   return {
     observer: () => observer,
     reads: () => reads,
@@ -85,7 +94,8 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
           this.children.splice(at, 0, bare(el));
         },
         querySelector(sel) {
-          return (expected(sel, ".mascotte") && this.children.find((c) => c.className === "mascotte")) || null;
+          const found = expected(sel, ".mascotte") && this.children.find((c) => c.className === "mascotte");
+          return found ? element(found, []) : null;
         },
       };
       boxes.push(element(box, ["firstChild", "insertBefore", "querySelector"]));
@@ -136,25 +146,29 @@ test("every page shows it: the script never reads the page's address", () => {
   }
 });
 
-test("the fake page lists every other read, so the test above sees the address", () => {
-  for (const read of [
-    "location.href",
-    "typeof location",
-    "self.location",
-    "top.location",
-    "globalThis.location",
-    "window.location",
-    "document.location",
-    "document.URL",
-    "document.documentURI",
-    "document.baseURI",
-    "document.body.baseURI",
-    "document.createElement('a').href",
-    "document.querySelector('link[rel=canonical]')",
-    "document.querySelector('meta[property=\"og:url\"]')",
-    "history.state",
+test("the fake page lists what else a script reads, so the test above sees the address", () => {
+  for (const [read, listed] of [
+    ["location.href", "global.location"],
+    ["typeof location", "global.location"],
+    ["this.location", "global.location"],
+    ["self.location", "window.location"],
+    ["top.location", "window.location"],
+    ["globalThis.location", "window.location"],
+    ["window.location", "window.location"],
+    ["Object.getOwnPropertyDescriptor(window, 'location')", "window.location"],
+    ["document.location", "document.location"],
+    ["document.URL", "document.URL"],
+    ["document.documentURI", "document.documentURI"],
+    ["document.baseURI", "document.baseURI"],
+    ["document.body.baseURI", "element.baseURI"],
+    ["document.createElement('a').href", "element.href"],
+    [`document.querySelector('${OFFSET}').baseURI`, "element.baseURI"],
+    ["document.querySelector('link[rel=canonical]')", "selector link[rel=canonical]"],
+    ["document.querySelector('meta[property=\"og:url\"]')", 'selector meta[property="og:url"]'],
+    ["(0, eval)('typeof location')", "global.eval"],
+    ["history.state", "global.history"],
   ]) {
-    const p = page({ script: `try { ${read}; } catch (e) { /* a read on something absent */ }` });
-    assert.notEqual(p.reads().length, 0, read);
+    const p = page({ script: `try { ${read}; } catch (e) { /* absent from the fake page */ }` });
+    assert.ok(p.reads().includes(listed), `${read}: ${p.reads()}`);
   }
 });
