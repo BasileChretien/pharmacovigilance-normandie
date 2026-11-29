@@ -1,7 +1,8 @@
 ---
 title: "L'équipe de Caen"
-description: "Les membres du centre régional de pharmacovigilance de Caen, leur fonction et leur parcours."
+description: "Page de démonstration : le format des cartes des membres du centre régional de pharmacovigilance de Caen, à remplir avec leur accord."
 type: institutionnel
+maquette: true
 statut: brouillon
 relu_par: null
 relu_le: null
@@ -25,7 +26,7 @@ Chaque carte est publiée avec l'accord écrit du membre, qui peut le retirer à
 
 *Expertise :* [trois à cinq mots-clés]
 
-[Page SigmaCV](https://sigmacv.org) · [ORCID](https://orcid.org)
+[Page SigmaCV](#) · [ORCID](#)
 :::
 :::
 
@@ -40,7 +41,7 @@ Chaque carte est publiée avec l'accord écrit du membre, qui peut le retirer à
 
 *Expertise :* [trois à cinq mots-clés]
 
-[Page SigmaCV](https://sigmacv.org) · [ORCID](https://orcid.org)
+[Page SigmaCV](#) · [ORCID](#)
 :::
 :::
 

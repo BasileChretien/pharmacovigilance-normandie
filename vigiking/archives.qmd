@@ -1,6 +1,6 @@
 ---
 title: "Les anciens numéros de Vigiking"
-description: "Les numéros de Vigiking publiés sur le site du réseau des CRPV depuis 2017, avec leur sommaire, à filtrer par sujet ou par médicament."
+description: "Les numéros de Vigiking publiés sur le site du réseau des CRPV et sur celui du CHU de Caen depuis 2017, avec leur sommaire, à filtrer par sujet ou par médicament."
 type: institutionnel
 statut: brouillon
 relu_par: null
@@ -9,6 +9,13 @@ prochaine_relecture: null
 sources:
   - titre: "Réseau français des centres régionaux de pharmacovigilance, Vigiking (CRPV de Rouen et de Caen)"
     url: "https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/"
+    consulte_le: 2026-11-27
+  - titre: "Vigiking, mars 2018 (éditorial du premier numéro commun)"
+    url: "https://www.rfcrpv.fr/wp-content/uploads/2017/12/VIGIKING-2018-03.pdf"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Caen Normandie, pharmacologie : bulletins de pharmacovigilance"
+    url: "https://www.chu-caen.fr/page-services/pharmacologie/"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "CRPVue : un outil de recherche qui change l'accès aux bulletins de pharmacovigilance !"
     url: "https://www.rfcrpv.fr/crpvue-un-outil-de-recherche-qui-change-lacces-aux-bulletins-de-pharmacovigilance/"
@@ -18,7 +25,7 @@ pour_aller_plus_loin:
 ::: {.vigiking-entete}
 <img class="mascotte" src="../assets/img/mascotte/mascotte-vigiking.svg" alt="" aria-hidden="true" width="84" height="98">
 
-Tapez un mot pour retrouver les numéros qui en parlent, par exemple *benzodiazépines*, *opioïdes* ou *vaccin*. Chaque numéro s'ouvre en PDF sur le site du réseau des CRPV. Pour chercher dans les bulletins de tous les centres de France, utilisez CRPVue (lien plus bas).
+Tapez un mot pour retrouver les numéros qui en parlent, par exemple *benzodiazépines*, *opioïdes* ou *vaccin*. Chaque numéro s'ouvre en PDF sur le site du réseau des CRPV ou du CHU de Caen. Pour chercher dans les bulletins de tous les centres de France, utilisez CRPVue (lien plus bas).
 :::
 
 {{< include ../_includes/vigiking-releve.md >}}
@@ -27,6 +34,6 @@ Tapez un mot pour retrouver les numéros qui en parlent, par exemple *benzodiaz�
 {{< include ../_includes/vigiking-archives.md >}}
 :::
 
-Les sommaires sont repris tels que le réseau des CRPV les publie : certains réunissent plusieurs sujets sur une même ligne, et les numéros de juillet 2017 à février 2019 n'en ont pas. [à compléter : sommaires des numéros de juillet 2017 à février 2019, et liste complète des numéros, à fournir par les CRPV]
+Les sommaires sont repris tels que le réseau des CRPV les publie : certains réunissent plusieurs sujets sur une même ligne. Pour les numéros de juillet 2017 à février 2019, que le réseau publie sans sommaire, et pour ceux du CHU de Caen, ils sont lus dans les PDF (le numéro de juillet 2017 n'en a pas : ce sont les titres de ses articles). Les numéros de 2017 et de février 2018 sont ceux du seul centre de Rouen : le bulletin est commun aux deux centres depuis mars 2018. [à compléter par les CRPV : liste complète des numéros]
 
 <script src="../assets/js/table-filter.js" defer></script>

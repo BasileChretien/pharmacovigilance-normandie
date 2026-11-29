@@ -1,4 +1,6 @@
 ---
+# Tout texte entre crochets s'affiche comme une étiquette « à compléter » tant qu'il n'est
+# pas remplacé (docs/regles-redaction.md, section 6).
 title: "[Maladie ou symptôme] : quels médicaments ?"
 description: "[Une phrase : traitements, comment ils agissent, comment on choisit, précautions.]"
 public: [patients, professionnels]

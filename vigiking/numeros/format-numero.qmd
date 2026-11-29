@@ -3,13 +3,12 @@ title: "Format d'un numéro (démonstration)"
 description: "À quoi ressemblera un numéro de Vigiking sur le site : articles courts, cas du mois, liens vers les fiches."
 date: 2026-11-25
 type: institutionnel
+maquette: true
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
 ---
-
-**Page de démonstration** : elle montre la forme d'un numéro, pas un vrai numéro.
 
 ## Au sommaire
 
@@ -21,12 +20,12 @@ prochaine_relecture: null
 
 [Description courte d'un cas anonymisé.] Quel médicament est en cause selon vous ?
 
-```{=html}
 <details>
-  <summary>Voir la réponse</summary>
-  <p>[Réponse et explication, avec un lien vers la fiche du médicament.]</p>
+<summary>Voir la réponse</summary>
+
+[Réponse et explication, avec un lien vers la fiche du médicament.]
+
 </details>
-```
 
 ## La question d'un lecteur
 

@@ -186,3 +186,94 @@ def test_a_block_whose_class_only_starts_with_content_is_not_the_content():
 def test_content_among_other_classes_is_the_content():
     article = _article("<p>Sujet</p>", classe="entry content wp-block")
     assert fv.parse_numeros(article)[0]["sujets"] == ["Sujet"]
+
+
+# --- data/vigiking-complements.json, kept by hand -------------------------------------
+
+RESEAU = {
+    "source": fv.SOURCE,
+    "consulte_le": "2026-11-27",
+    "numeros": [
+        {
+            "titre": "Avril 2025",
+            "mois": "2025-04",
+            "page": fv.SOURCE + "avril-2025/",
+            "pdf": fv.PDF_PREFIX + "2025/11/Vigiking-2025-04.pdf",
+            "sujets": ["Un sujet du réseau"],
+        },
+        {
+            "titre": "Avril 2018",
+            "mois": "2018-04",
+            "page": fv.SOURCE + "avril-2018/",
+            "pdf": fv.PDF_PREFIX + "2017/08/VIGIKING-2018-04.pdf",
+            "sujets": [],
+        },
+    ],
+}
+COMPLEMENTS = {
+    "consulte_le": "2026-11-29",
+    "source": "https://www.chu-caen.fr/page-services/pharmacologie/",
+    "sommaires": {
+        fv.PDF_PREFIX + "2025/11/Vigiking-2025-04.pdf": ["Jamais à la place du réseau"],
+        fv.PDF_PREFIX + "2017/08/VIGIKING-2018-04.pdf": ["Warfarine et calciphylaxie"],
+    },
+    "numeros": [
+        {
+            "titre": "Juin 2019",
+            "mois": "2019-06",
+            "page": "https://www.chu-caen.fr/page-services/pharmacologie/",
+            "pdf": "https://www.chu-caen.fr/wp-content/uploads/2023/06/VIGIKING-2019-06.pdf",
+            "sujets": ["Fibrates"],
+        }
+    ],
+}
+
+
+def test_topics_read_in_the_pdf_fill_an_issue_without_topics_only():
+    numeros = mp.completer(RESEAU, COMPLEMENTS)
+    sujets = {n["mois"]: n["sujets"] for n in numeros}
+    assert sujets["2018-04"] == ["Warfarine et calciphylaxie"]
+    assert sujets["2025-04"] == ["Un sujet du réseau"]  # the network's own list wins
+
+
+def test_an_issue_of_the_chu_takes_its_place_by_date():
+    assert [n["mois"] for n in mp.completer(RESEAU, COMPLEMENTS)] == [
+        "2025-04",
+        "2019-06",
+        "2018-04",
+    ]
+
+
+def test_an_issue_the_network_lists_is_not_listed_twice():
+    doublon = {**COMPLEMENTS["numeros"][0], "mois": "2025-04"}
+    numeros = mp.completer(RESEAU, {**COMPLEMENTS, "numeros": [doublon]})
+    assert [n["mois"] for n in numeros] == ["2025-04", "2018-04"]
+
+
+def test_completing_the_list_leaves_the_network_s_data_as_it_was():
+    avant = repr(RESEAU)
+    mp.completer(RESEAU, COMPLEMENTS)
+    assert repr(RESEAU) == avant
+
+
+def test_the_page_says_which_issues_come_from_the_chu():
+    texte = mp.releve(RESEAU, COMPLEMENTS)
+    assert "2 numéros, de avril 2018 à avril 2025" in texte  # the network's own span
+    assert "S’y ajoute le numéro de juin 2019, lu le 29/11/2026 sur" in texte
+    assert f'href="{COMPLEMENTS["source"]}"' in texte
+
+
+def test_several_issues_of_the_chu_are_named_together():
+    autre = {**COMPLEMENTS["numeros"][0], "titre": "Juin 2026", "mois": "2026-06"}
+    texte = mp.releve(RESEAU, {**COMPLEMENTS, "numeros": [autre, *COMPLEMENTS["numeros"]]})
+    assert "S’y ajoutent les numéros de juin 2026 et de juin 2019, lus le 29/11/2026" in texte
+
+
+def test_the_kept_summaries_match_the_network_s_list():
+    data, complements = mp.charger()
+    pdfs = {n["pdf"] for n in data["numeros"]}
+    assert set(complements["sommaires"]) <= pdfs, "a summary's PDF is no longer in the list"
+    assert all(n["sujets"] for n in mp.completer(data, complements))
+    for numero in complements["numeros"]:
+        assert numero["page"].startswith("https://www.chu-caen.fr/")
+        assert numero["pdf"].startswith("https://www.chu-caen.fr/wp-content/uploads/")
