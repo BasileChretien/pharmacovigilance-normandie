@@ -181,7 +181,9 @@ end
 -- Paths come from the page's own path and quarto.project.offset ("../..", or "." at the
 -- root), never from quarto.project.directory: under a folder with accents
 -- (C:/Users/Chrétien/), Quarto 1.10 hands that to Lua in Latin-1, and on Windows its
--- io.open wrapper then failed the render (tests/test_page_meta_filter.py).
+-- io.open wrapper then failed the render. io.open takes a correct path literally;
+-- pandoc.mediabag.fetch would decode a %41 in it (tests/test_page_meta_filter.py). A lone
+-- file outside a project has offset ".": its own folder, as before.
 local function page_and_offset()
   local input = quarto and quarto.doc and quarto.doc.input_file
   local offset = quarto and quarto.project and quarto.project.offset
@@ -206,10 +208,9 @@ local function page_relative()
   return table.concat(parts, "/", #parts - depth, #parts)
 end
 
-local bdpm_cache = nil
+-- data/bdpm-liens.json (outside Quarto, from the working folder), or nil and why not.
+local bdpm_cache, bdpm_reason = nil, nil
 
--- data/bdpm-liens.json, read with pandoc.mediabag.fetch (it takes the UTF-8 path as it
--- is); outside a project, from the working folder.
 local function bdpm_data()
   if bdpm_cache == nil then
     bdpm_cache = false
@@ -218,21 +219,31 @@ local function bdpm_data()
     if input ~= nil then
       file = pandoc.path.join({ pandoc.path.directory(input), offset, file })
     end
-    local read, _, text = pcall(pandoc.mediabag.fetch, file)
-    if read and type(text) == "string" then
-      local ok, data = pcall(pandoc.json.decode, text, false)
+    local opened, f = pcall(io.open, file, "r")
+    if not opened or not f then
+      bdpm_reason = "introuvable (" .. file .. ")"
+    else
+      local ok, data = pcall(pandoc.json.decode, f:read("a"), false)
+      f:close()
       if ok and type(data) == "table" and type(data.substances) == "table" then
         bdpm_cache = data
+      else
+        bdpm_reason = "sans liste de substances lisible"
       end
     end
   end
-  return bdpm_cache or nil
+  return bdpm_cache or nil, bdpm_reason
 end
 
 local function notices_block(meta)
   local liste = meta.substances
-  local data = bdpm_data()
-  if type(liste) ~= "table" or #liste == 0 or not data then
+  if type(liste) ~= "table" or #liste == 0 then
+    return nil
+  end
+  local data, reason = bdpm_data()
+  if not data then
+    warn("page-meta : « Notices et RCP officiels » omis, data/bdpm-liens.json illisible : "
+      .. reason .. " (tools/build/make_bdpm_liens.py)")
     return nil
   end
   -- Examples of this page's own (a product it cites), before the site-wide ones.

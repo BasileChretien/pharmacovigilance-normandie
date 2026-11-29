@@ -24,8 +24,9 @@ end
 
 -- A project file's path, from the page's own folder. Not quarto.project.directory: under a
 -- folder with accents (C:/Users/Chrétien/), Quarto 1.10 hands it to Lua in Latin-1, and
--- on Windows its io.open wrapper then failed the render. pandoc.mediabag.fetch reads the
--- UTF-8 path as it is (tests/test_figure_svg_shortcode.py).
+-- on Windows its io.open wrapper then failed the render. io.open takes a correct path
+-- literally; pandoc.mediabag.fetch would decode a %41 in it
+-- (tests/test_figure_svg_shortcode.py).
 local function project_file(relative)
   local input = quarto and quarto.doc and quarto.doc.input_file
   local offset = quarto and quarto.project and quarto.project.offset
@@ -36,10 +37,12 @@ local function project_file(relative)
 end
 
 local function read_svg(name)
-  local ok, _, svg = pcall(pandoc.mediabag.fetch, project_file(FOLDER .. name .. ".svg"))
-  if not ok or type(svg) ~= "string" then
+  local opened, file = pcall(io.open, project_file(FOLDER .. name .. ".svg"), "rb")
+  if not opened or not file then
     error("figure-svg : fichier introuvable " .. FOLDER .. name .. ".svg")
   end
+  local svg = file:read("a")
+  file:close()
   local start = svg:find("<svg", 1, true)
   if not start then
     error("figure-svg : pas d'élément <svg> dans " .. FOLDER .. name .. ".svg")
