@@ -1390,6 +1390,8 @@ body {
 // The gold of the Normandy leopards, as a marker under one word of the title.
 .surligne {
   background: linear-gradient(transparent 64%, rgba($pv-surligne, 0.6) 64%, rgba($pv-surligne, 0.6) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   padding: 0 0.04em;
 }
 .hero-chapo {

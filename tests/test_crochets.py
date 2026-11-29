@@ -199,7 +199,7 @@ def test_a_demonstration_page_says_so_before_the_draft_banner(tmp_path):
     assert positions == sorted(positions)
     notice = html[positions[0] : positions[1]]
     assert 'role="note"' in notice and 'aria-label="Page de démonstration"' in notice
-    assert "aucune information réelle" in notice
+    assert "entre crochets ne sont pas des informations réelles" in notice
 
 
 @pytest.mark.parametrize("entete", ["", "maquette: false\n", "maquette: null\n"])
@@ -261,6 +261,12 @@ SANS_BADGE = [
     (
         "```{=html}\n<p>[Réponse et explication]</p>\n```\n",
         "[Réponse et explication]",
+    ),
+    # … with tags inside the bracket too
+    (
+        '```{=html}\n<ul><li>[Réponse, voir <a href="x.html">la <em>fiche</em></a>.]'
+        "</li></ul>\n```\n",
+        "[Réponse, voir la fiche.]",
     ),
     # words the filter takes for a table value
     (TABLEAU.format("[nom du service]"), "[nom du service]"),

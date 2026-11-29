@@ -49,6 +49,11 @@ _RACCOURCI = re.compile(r"\{\{<.*?>\}\}", re.DOTALL)
 _BOITE = re.compile(r"^:{3,}\s*\{[^}]*\}", re.MULTILINE)
 _ARGUMENT = re.compile(r'\b(alt|legende|description)="([^"]*)"')
 _SCRIPT = re.compile(r"<(script|style)\b.*?</\1>", re.DOTALL | re.IGNORECASE)
+# A tag inside a sentence leaves it whole; any other tag ends the block of text.
+_BALISE_EN_LIGNE = re.compile(
+    r"</?(?:a|abbr|b|br|cite|code|em|i|img|mark|small|span|strong|sub|sup|u|wbr)\b[^>]*>",
+    re.IGNORECASE,
+)
 _BALISE = re.compile(r"<[^>]+>")
 _MOT = re.compile(r"[^\W_]+")
 _DECIMALE = re.compile(r"\d[,.]\d")
@@ -143,7 +148,8 @@ def trouver(texte: str) -> list[Crochet]:
 def _html_brut(corps: str) -> str:
     """The text of the raw HTML blocks, where the filter reads nothing."""
     blocs = _HTML_BRUT.findall(_COMMENT.sub("", corps))
-    return "\n\n".join(_BALISE.sub("\n\n", _SCRIPT.sub("", bloc)) for bloc in blocs)
+    textes = (_BALISE_EN_LIGNE.sub("", _SCRIPT.sub("", bloc)) for bloc in blocs)
+    return "\n\n".join(_BALISE.sub("\n\n", texte) for texte in textes)
 
 
 def _arguments(corps: str) -> str:
