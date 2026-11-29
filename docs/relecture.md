@@ -369,3 +369,20 @@ Phrases de #81 (bon usage, comprendre, Déclarer) oubliées dans son tableau, à
 | comprendre/generiques-biosimilaires (pro) | Remboursement limité à la base la plus chère des génériques du groupe un an après la publication du prix du premier générique, sauf exclusion médicale par le prescripteur ; l'art. L. 162-16-7 vise aussi les groupes biologiques similaires depuis le 01/09/2026 ; lacosamide et oxcarbazépine ajoutés le 20/07/2022 | Légifrance, CSS L. 162-16 (III, IV) et L. 162-16-7 ; arrêté du 20/07/2022 | Le texte patient ne dit ni la condition d'un an ni l'exception médicale : le nuancer (revue de #81) |
 | comprendre/pourquoi-declarer (pro) | « demande une déclaration immédiate au CRPV » | Légifrance, CSP R. 5121-161 | — |
 | bon-usage/quand-prendre (pro) | Explication avancée pour la classe : pompes à protons en train de sécréter | Hatlebakk 2000 (contexte du résumé PubMed) | À attribuer à l'article dans la page ; texte patient à compléter de ses limites (revue de #81) |
+
+## Pages « En Normandie » remplies depuis des sources publiques (29/11/2026)
+
+Sources lues le 29/11/2026, sauf mention contraire. Rien ne vient des dossiers des centres.
+
+| Page | À vérifier |
+|---|---|
+| normandie/chiffres | Caen 2010-2020 : article lu en entier (accès libre). Le nombre d'effets ostéo-musculaires (92, soit 10,1 % selon l'article, 9,2 % recalculé) n'est pas repris. Caen 2018-2022 : thèse d'exercice, non relue par les pairs ; ses tableaux diffèrent de 6 déclarations pour les libéraux (1 995 ou 2 001) et les catégories « hors vaccins COVID » totalisent 2 475 et non 2 481 ; les pourcentages de cette colonne sont calculés sur 2 481 ; la thèse date le début de la campagne de vaccination au 20/12/2020. Rouen : une phrase d'une thèse de 2019 (figure sans valeurs). Manche 2019 : lu en résumé |
+| normandie/chiffres | « Ce que vos déclarations ont permis » : trois exemples tirés de Vigiking, qui sont des informations aux professionnels, pas des mesures nationales. Écartés : miansérine et allongement de QT (le CRPV à l'origine n'est pas nommé), Balsolène (la mention agrandie date de 2022, avant les déclarations de juin 2023), nutrition parentérale (cas nationaux) |
+| normandie/chiffres | Figure chiffres-1 : valeurs du texte de l'article ; déclarations de généralistes seulement |
+| normandie/priorites | Données présentées sans choix. EHPAD 2016 : diaporama de l'ARS, dix ans, sans comparaison nationale ; garder ou retirer. « 2023 » pour les opiacés en CSAPA : année de la file active, l'ORS-CREAI ne la répète pas sur ces deux lignes. Place d'hébergement : année des places non donnée dans l'extrait lu (publication d'avril 2025) |
+| normandie/priorites | Pistes sans donnée régionale publique : polymédication des 75 ans ou plus, premier professionnel consulté en zone rurale, mésusage des médicaments opioïdes |
+| normandie/formations | Dates de 2027 relevées sur les sites de l'OMéDIT, de Normantibio et du CPias ; l'année du 16 février (Pont-Audemer) est déduite d'une lettre de novembre 2026. La rubrique vieillit : la mettre à jour ou la retirer fin 2027. Aucune journée organisée par les CRPV n'a été trouvée |
+| normandie/cas-marquants | Listes de titres publiés, sans auteur ni récit : accord des centres à confirmer sur le principe, le critère de choix (premier auteur dans un hôpital de Caen ou de Rouen, un auteur de la pharmacovigilance ou de la pharmacologie du CHU) et les titres qui décrivent la personne. Deux articles de 2014 et les cas d'addictovigilance sont exclus ; le numéro de Vigiking de mars-avril-mai 2019 aussi (cas signés par d'autres CRPV) |
+| normandie/qui-contacter | CPias : téléphone et courriel de sa page de contact. Normantibio : le numéro d'avis téléphonique trouvé (document de l'ARS non daté) n'est pas repris. OMéDIT : sa page de contact et sa page d'accueil donnent des téléphones différents, aucun n'est repris. Annuaire d'addictologie : DAPA Normandie, vers lequel renvoie l'ARS |
+| normandie/en | « [to confirm with each centre] » conservé : aucune source ne dit si les centres répondent en anglais |
+| normandie/decryptages | Laissée vide, comme demandé ; la marque dit qui peut la remplir |

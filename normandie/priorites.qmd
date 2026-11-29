@@ -1,20 +1,85 @@
 ---
 title: "Priorités régionales"
-description: "Les sujets sur lesquels les CRPV de Normandie concentrent leur information, choisis à partir des données de santé de la région."
+description: "Les données de santé de la région qui aideront les CRPV de Normandie à choisir les sujets sur lesquels informer en priorité."
 type: institutionnel
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "INSEE, La Normandie en chiffres, édition 2025 (recensement de 2022)"
+    url: "https://www.insee.fr/fr/statistiques/fichier/2018628/normandie_bref.pdf"
+    consulte_le: 2026-11-29
+  - titre: "INSEE Analyses Normandie n° 141, avril 2025 : en Normandie, 737 000 personnes sont âgées de 65 ans ou plus en 2021"
+    url: "https://www.insee.fr/fr/statistiques/8564018"
+    consulte_le: 2026-11-29
+  - titre: "ARS Normandie, indicateurs de prévention de la iatrogénie en EHPAD, 3e trimestre 2016 (données de l'Assurance Maladie)"
+    url: "https://www.normandie.ars.sante.fr/media/9043/download"
+    consulte_le: 2026-11-29
+  - titre: "INSEE Analyses Normandie n° 92, avril 2021 : un Normand sur deux vit dans une commune rurale"
+    url: "https://www.insee.fr/fr/statistiques/5359151"
+    consulte_le: 2026-11-29
+  - titre: "Ordre national des pharmaciens, démographie des pharmaciens, panorama 2025, Normandie"
+    url: "https://www.ordre.pharmacien.fr/mediatheque/fichiers/brochure-regionale-2025/brochure-regionale-2025-normandie"
+    consulte_le: 2026-11-29
+  - titre: "Assurance Maladie, Open Medic, année 2025, et INSEE, Estimations localisées de population (calculs de la page « Les médicaments remboursés en Normandie »)"
+    url: "https://www.data.gouv.fr/fr/datasets/open-medic-base-complete-sur-les-depenses-de-medicaments-interregimes/"
+    consulte_le: 2026-11-27
+  - titre: "ORS-CREAI Normandie, Les addictions en Normandie : état des lieux régional, synthèse, décembre 2025"
+    url: "https://orscreainormandie.org/wp-content/uploads/2026/04/Synthese-regionale.pdf"
+    consulte_le: 2026-11-29
+  - titre: "Santé publique France, Consommation d'antibiotiques en secteur de ville en France, 2015-2025 (novembre 2026)"
+    url: "https://www.santepubliquefrance.fr/resistance-aux-antibiotiques/rapportsynthese/consommation-dantibiotiques-en-secteur-de-ville-en-france-2015-2025"
+    consulte_le: 2026-11-29
+  - titre: "Santé publique France, Odissé, antibiotiques : consommation en EHPAD sans pharmacie à usage intérieur, par région"
+    url: "https://odisse.santepubliquefrance.fr/explore/dataset/antibiotiques-consommation-en-ehpad_reg/"
+    consulte_le: 2026-11-29
 ---
 
-Les priorités sont choisies à partir de données, pas d'impressions. Un premier travail avec l'observatoire régional de la santé et l'ARS Normandie fixera les trois ou quatre sujets de la première année.
+Les priorités se choisissent à partir de données, pas d'impressions. Ce choix revient aux CRPV de Caen et de Rouen. Cette page présente les données publiques sur quatre pistes. Elle ne classe pas les pistes et n'en retient aucune.
 
-## Pistes à confirmer par les données
+[à compléter : priorités de la première année et méthode de choix, par les CRPV, avec l'ARS Normandie et l'ORS-CREAI Normandie]
 
-- Les personnes âgées qui prennent beaucoup de médicaments, à domicile et en EHPAD (établissements d'hébergement pour personnes âgées dépendantes).
-- Les territoires ruraux, où le pharmacien est souvent le premier interlocuteur.
-- Les opioïdes et le mésusage des médicaments, avec le centre d'addictovigilance de Caen.
-- Le bon usage des antibiotiques.
+## Les personnes âgées qui prennent beaucoup de médicaments
 
-[À compléter après l'analyse des données régionales.]
+| Donnée | Normandie | Comparaison |
+|---|---|---|
+| Personnes de 75 ans ou plus, 2022 | 348 382, soit 10,4 % des habitants ; 13,2 % dans l'Orne, 12,5 % dans la Manche | France métropolitaine : 9,9 % |
+| Places d'hébergement pour personnes âgées (résidences autonomie, EHPAD, unités de soins de longue durée) pour 1 000 personnes de 75 ans ou plus, publication d'avril 2025 | 158, 2e rang des régions métropolitaines | France métropolitaine : 137 |
+| Résidents d'EHPAD recevant au moins trois psychotropes délivrés le même jour, 3e trimestre 2016 | 1 960 sur 12 880 résidents ayant eu un médicament remboursé, soit 15,2 % | Pas de comparaison dans la source |
+| Résidents d'EHPAD recevant une benzodiazépine à demi-vie longue, 3e trimestre 2016 | 895 sur 12 880, soit 6,9 % | Pas de comparaison dans la source |
+
+EHPAD : établissement d'hébergement pour personnes âgées dépendantes. Les deux dernières lignes ne portent que sur les EHPAD sans pharmacie à usage intérieur, et elles ont dix ans.
+
+**Ce que disent ces données.** La Normandie compte un peu plus de personnes âgées que la moyenne, et plus de places en établissement. Elles ne disent pas combien de médicaments prennent les personnes âgées de la région. [à compléter : part des Normands de 75 ans ou plus qui prennent cinq ou dix médicaments ou plus, par l'Assurance Maladie ou l'OMéDIT]
+
+## Les territoires ruraux
+
+| Donnée | Normandie | Comparaison |
+|---|---|---|
+| Part de la population vivant dans une commune rurale, 2017 | 49 % : Orne 73 %, Manche 68 %, Eure 62 %, Calvados 44 %, Seine-Maritime 34 % | France de province : 40 % |
+| Pharmacies d'officine, 2025 | 884, soit 26 pour 100 000 habitants | France : 29 pour 100 000 |
+
+**Ce que disent ces données.** La Normandie est plus rurale que la moyenne et compte moins de pharmacies par habitant. Elles ne montrent pas que le pharmacien y est plus souvent le premier interlocuteur qu'ailleurs. [à compléter : source sur le premier professionnel consulté dans les territoires ruraux normands, par l'ORS-CREAI ou l'ARS]
+
+## Les opioïdes et le mésusage des médicaments
+
+| Donnée | Normandie | Comparaison |
+|---|---|---|
+| Boîtes d'antalgiques opioïdes remboursées pour 1 000 habitants, 2025, à âge et sexe comparables | 1 248,6 | France : 889,3 ; écart de +40 % ([détail et précautions de lecture](medicaments-rembourses.qmd)) |
+| Personnes accompagnées dans les 25 centres de soins, d'accompagnement et de prévention en addictologie (CSAPA), 2023 | 19 076 | Pas de comparaison dans la source |
+| Part des personnes accompagnées en CSAPA pour lesquelles les opiacés sont le premier produit en cause, 2023 | 12,2 % | Alcool : 53,4 % ; cannabis : 15,5 % |
+| Personnes ayant en CSAPA une prescription de traitement de substitution aux opiacés (méthadone ou buprénorphine), 2023 | Environ 3 000 | Pas de comparaison dans la source |
+
+**Ce que disent ces données.** Les remboursements d'antalgiques opioïdes sont nettement au-dessus de la moyenne. Une boîte remboursée n'est pas un mésusage, et la synthèse sur les CSAPA ne sépare pas les médicaments opioïdes des autres opiacés. [à compléter : déclarations normandes d'abus, de dépendance et d'usage détourné de médicaments, par le centre d'addictovigilance de Caen]
+
+## Le bon usage des antibiotiques
+
+| Donnée | Normandie | Comparaison |
+|---|---|---|
+| Prescriptions d'antibiotiques en ville pour 1 000 habitants, 2025 | 743 (997 en 2015) | France : 741 |
+| Consommation en ville, en doses définies journalières pour 1 000 habitants et par jour, 2025 | 20,2 (25,05 en 2015) | France : 19,98 |
+| Prescriptions par les chirurgiens-dentistes, 2025 | Parmi les régions où elles sont les plus faibles | – |
+| Prescriptions en EHPAD sans pharmacie à usage intérieur, pour 1 000 journées d'hébergement, 2023 | 4,46 | France : 4,14 |
+
+**Ce que disent ces données.** En ville, la Normandie est au niveau de la moyenne française, après une baisse d'un quart des prescriptions en dix ans. L'objectif national est de 650 prescriptions pour 1 000 habitants en 2027. En EHPAD, la consommation était un peu au-dessus de la moyenne en 2023.

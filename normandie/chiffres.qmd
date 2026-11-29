@@ -1,31 +1,113 @@
 ---
 title: "Les chiffres de la région"
-description: "Les déclarations d'effets indésirables reçues chaque année par les CRPV de Caen et de Rouen, et ce qu'elles ont permis."
+description: "Ce que les publications disent des déclarations d'effets indésirables reçues par les CRPV de Caen et de Rouen, et ce qu'elles ont permis."
 type: institutionnel
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "Evaluation of a simplified pharmacovigilance tool for general practitioners: 5 years of insight (Scientific Reports, 2024)"
+    url: "https://doi.org/10.1038/s41598-024-51753-w"
+    consulte_le: 2026-11-29
+  - titre: "Impact de la campagne de vaccination contre la COVID-19 sur les déclarations d'effets indésirables médicamenteux en région ex-Basse-Normandie (thèse de pharmacie, université de Caen Normandie, 2024)"
+    url: "https://dumas.ccsd.cnrs.fr/dumas-04937772v1"
+    consulte_le: 2026-11-29
+  - titre: "Cabinets de médecine générale et notification des effets indésirables médicamenteux : expertise d'un délégué de l'Assurance maladie (Santé publique, 2022), lu en résumé"
+    url: "https://doi.org/10.3917/spub.226.0795"
+    consulte_le: 2026-11-29
+  - titre: "Démarche qualité à l'officine : place de la pharmacovigilance ? (thèse de pharmacie, université de Rouen Normandie, 2019)"
+    url: "https://dumas.ccsd.cnrs.fr/dumas-02277016v1"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, rapport d'activité 2025, annexes"
+    url: "https://ansm.sante.fr/uploads/2026/07/08/20260702-ra-2025-annexes.pdf"
+    consulte_le: 2026-11-29
+  - titre: "Vigiking, janvier 2023 (ulcérations sous nicorandil)"
+    url: "https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/janvier-2023-2/"
+    consulte_le: 2026-11-29
+  - titre: "Vigiking, juin 2023 (suivi des aminosides)"
+    url: "https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juin-2023/"
+    consulte_le: 2026-11-29
+  - titre: "Vigiking, mars à octobre 2020 (clozapine)"
+    url: "https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/octobre-2020/"
+    consulte_le: 2026-11-29
+  - titre: "Haematologic malignancies associated with clozapine v. all other antipsychotic agents (Psychological Medicine, 2021), lu en résumé"
+    url: "https://doi.org/10.1017/S0033291720000161"
+    consulte_le: 2026-11-29
 ---
 
-Cette page présentera chaque année une infographie de l'activité des deux centres. Elle sera remplie à partir des rapports d'activité des CRPV. Les règles de publication des données issues de la base nationale de pharmacovigilance sont à vérifier avec l'ANSM avant toute mise en ligne.
+Aucun rapport d'activité des deux centres n'a été trouvé en ligne. Cette page rassemble les chiffres déjà publiés sur les déclarations normandes : ils viennent surtout de Caen, et aucun ne couvre toute la région. Ce ne sont pas des fréquences d'effets indésirables : une déclaration ne prouve pas que le médicament est en cause, et beaucoup d'effets ne sont jamais déclarés.
 
 Pour la consommation de médicaments dans la région, voir [les médicaments remboursés en Normandie](medicaments-rembourses.qmd).
 
-## Ce que l'infographie montrera
+## Le CRPV de Caen, de 2010 à 2020
 
-- le nombre de déclarations reçues, par département et par année ;
-- la part des déclarations faites par les patients et par les professionnels ;
-- les classes de médicaments les plus souvent en cause ;
-- la part des cas graves ;
-- l'évolution sur cinq ans.
+De juin 2010 à mai 2020, le CRPV de Caen (Calvados, Manche, Orne) a enregistré 11 645 déclarations. Les médecins généralistes en ont fait 1 004, soit 8,6 %.
 
-[Données à compléter à partir des rapports d'activité des CRPV.]
+Depuis juin 2015, les généralistes de l'ouest de la Normandie peuvent déclarer par un formulaire en ligne simplifié, sur le site de l'Union régionale des médecins libéraux. L'étude compare les cinq années d'avant aux cinq années suivantes, sur 920 déclarations d'effets indésirables faites par 307 des 1 290 généralistes :
+
+| | De juin 2010 à mai 2015 | De juin 2015 à mai 2020 |
+|---|---|---|
+| Déclarations de généralistes | 198 | 722 |
+| Généralistes ayant déclaré | 144 | 204 |
+| Part des généralistes dans les déclarations au centre | 4,8 % | 9,5 % |
+| Part de déclarations graves, parmi celles des généralistes | 41,4 % | 22,2 % |
+
+{{< figure-svg chiffres-1 alt="Déclarations des médecins généralistes au CRPV de Caen, de juin à mai. Avant le formulaire simplifié : 35 en 2010-2011, 27 en 2011-2012, 49 en 2012-2013, 50 en 2013-2014, 37 en 2014-2015. Depuis le formulaire simplifié de juin 2015 : 131 en 2015-2016, 132 en 2016-2017, 151 en 2017-2018, 156 en 2018-2019, 152 en 2019-2020." legende="Déclarations d'effets indésirables faites par les médecins généralistes au CRPV de Caen (Calvados, Manche, Orne), par année. Les autres déclarants n'y sont pas." >}}
+
+Sur les dix ans, toujours pour les seules déclarations de généralistes :
+
+- **Médicaments suspectés le plus souvent** (sur 1 203) : système cardiovasculaire, 21,5 % ; système nerveux, 18,8 % ; anti-infectieux, 17,1 %.
+- **Effets le plus souvent déclarés** (sur 997) : peau, 16,6 % ; appareil digestif, 12,2 % ; système nerveux, 11,1 %.
+- **Personnes concernées** : 58,2 % de femmes, âge moyen 55 ans.
+
+Dans la Manche, 2019 est la première année où les délégués de l'Assurance Maladie ont présenté la pharmacovigilance aux généralistes. Leurs déclarations y ont doublé par rapport à 2017 et à 2018. Ce doublement n'a pas été observé dans le Calvados ni dans l'Orne, où cette information n'était pas donnée.
+
+## Qui déclare à Caen, de 2018 à 2022
+
+Une thèse de pharmacie a analysé les 9 340 déclarations reçues à Caen du 27 décembre 2018 au 27 décembre 2022, avant puis pendant la vaccination contre la COVID-19.
+
+| Déclarants | Avant (2 692 déclarations) | Pendant, hors vaccins contre la COVID-19 (2 481 déclarations) |
+|---|---|---|
+| Professionnels hospitaliers | 2 008 (74,6 %) | 1 928 (77,7 %) |
+| Professionnels libéraux | 471 (17,5 %) | 283 (11,4 %) |
+| – dont médecins généralistes | 286 (10,6 %) | 123 (5,0 %) |
+| – dont pharmaciens d'officine | 97 (3,6 %) | 93 (3,7 %) |
+| Patients | 202 (7,5 %) | 242 (9,8 %) |
+| Autres | 11 (0,4 %) | 22 (0,9 %) |
+
+« Avant » va du 27 décembre 2018 au 19 décembre 2020, « pendant » du 20 décembre 2020 au 27 décembre 2022. Les pourcentages de la colonne « pendant » sont calculés ici ; les catégories de cette colonne totalisent 2 475 déclarations et non 2 481, un écart qui est dans la thèse.
+
+S'y ajoutent 4 167 déclarations sur les vaccins contre la COVID-19, dont 847 graves (20 %). Les patients en ont fait 1 689, soit 40,5 %.
+
+## À Rouen
+
+Le nombre de déclarations faites par des pharmaciens au CRPV de Rouen (Eure, Seine-Maritime) a été multiplié par cinq en sept ans, de 2010 à 2017. Les pharmaciens d'officine en faisaient 40 %, d'après une thèse de 2019.
+
+Aucun autre chiffre publié n'a été trouvé. [à compléter : déclarations reçues à Rouen par année, par le CRPV de Rouen]
+
+## Repère national
+
+En 2025, les CRPV de France ont enregistré 58 934 cas d'effets indésirables (cas initiaux et suivis), dont 34 197 graves et 8 065 déclarés par des patients. Ils ont transmis à l'Agence nationale de sécurité du médicament et des produits de santé (ANSM) 724 cas marquants, suivis de 905 mesures de réduction du risque. Ces totaux ne sont pas publiés par centre : ils ne disent rien de la Normandie.
+
+## Ce qui reste à compléter
+
+Les CRPV de Caen et de Rouen peuvent fournir ces chiffres, tirés de leurs rapports d'activité. Les règles de publication des données de la base nationale de pharmacovigilance sont à vérifier avec l'ANSM avant toute mise en ligne.
+
+- [à compléter : nombre de déclarations par département et par année, par les deux CRPV]
+- [à compléter : part des patients et des professionnels, par les deux CRPV ; seul Caen est publié, jusqu'en 2022]
+- [à compléter : classes de médicaments les plus souvent en cause, tous déclarants, par les deux CRPV]
+- [à compléter : part des cas graves, tous déclarants, par les deux CRPV]
+- [à compléter : évolution sur les cinq dernières années, par les deux CRPV]
 
 <!-- FIGURE À FAIRE : graphique en barres des déclarations par département et par année, à partir des rapports d'activité -->
 
 ## Ce que vos déclarations ont permis
 
-Des exemples concrets, anonymisés, de déclarations normandes qui ont conduit à une mesure : une mise en garde, une modification de la notice, une information des professionnels.
+Les exemples ci-dessous sont déjà publiés. Dans chacun, la source dit que l'information est partie de déclarations reçues à Caen.
 
-[Exemples à compléter par les CRPV.]
+- **Clozapine.** Après une déclaration de leucémie, le CRPV de Caen a étudié la base mondiale de pharmacovigilance. L'étude a observé plus de déclarations de leucémies et de lymphomes avec la clozapine qu'avec les autres antipsychotiques. Vigiking en a informé les professionnels en 2020 et a rappelé la surveillance régulière de la numération sanguine.
+- **Nicorandil.** Après plusieurs déclarations d'ulcérations reçues à Caen, Vigiking a rappelé cet effet connu en janvier 2023.
+- **Aminosides.** Après deux déclarations liées à ces antibiotiques, analysées à Caen, Vigiking a rappelé en juin 2023 comment suivre leurs taux sanguins.
+
+Aucune source publique trouvée n'attribue aux seules déclarations normandes une mesure nationale ou européenne, comme une modification de la notice : ces mesures s'appuient sur les déclarations de toute la France ou de toute l'Europe. [à compléter : exemples de mesures nationales auxquelles des déclarations normandes ont contribué, par les deux CRPV]

@@ -46,8 +46,10 @@ par page (`docs/relecture.md`).
       toutes les pages, animée : la montrer aussi sur une fiche médicament et sur les cas
       marquants (variantes douces).
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
-- [ ] Rubriques à remplir : chiffres de la région, cas marquants, priorités régionales,
-      formations, liens d'intérêts.
+- [ ] Rubriques à remplir : chiffres de la région (les données publiées sont en ligne depuis le
+      29/11/2026 ; manquent les rapports d'activité des centres), cas marquants (récits), choix
+      des priorités régionales (données présentées), dates et modalités d'intervention des CRPV
+      (formations), liens d'intérêts.
 - [ ] Réponse des centres en anglais (page *Medicines safety in Normandy*).
 - [ ] Usage du DSFR ou de la charte des CHU.
 - [ ] Figures qui attendent des documents des centres : pictogrammes officiels de conduite
