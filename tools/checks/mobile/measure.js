@@ -23,7 +23,9 @@
   // alone: DOIs and codes such as CPMP/EWP/QWP/1401/98 are meant to break.
   const WORD_SCOPE = ".quarto-title-banner .title, h1, h2, h3, .navbar-title, .navbar .nav-link";
   const WORD_MIN = 8; // letters
-  const HYPHEN_MIN = 0.2; // em: the width a drawn hyphen adds at each break
+  // Where a word may break: space, hyphen, soft hyphen, dashes (U+2012 to U+2014), slash,
+  // zero-width space. A non-breaking hyphen (U+2011) joins.
+  const WORD = /[^\s\-\u2010\u00ad\u2012-\u2014/\u200b]+/g;
   const OVERHANG = 2; // px past the block's content box
 
   // ---------- Report labels ----------
@@ -157,6 +159,11 @@
     return { x: s.overflowX !== "visible" && !NO_OVERFLOW.test(s.display), y: s.overflowY !== "visible" && !NO_OVERFLOW.test(s.display) };
   }
 
+  function scrollsSideways(ctx, el) {
+    const s = ctx.style(el);
+    return (s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x;
+  }
+
   // Ancestors whose overflow cuts or scrolls `el`, following containing blocks: an
   // absolute box escapes its static ancestors, a fixed box all but a transformed one.
   // <html> and <body> are left out: what they cut is lost, not scrollable.
@@ -176,9 +183,9 @@
   }
 
   // The part of box `b` of `el` left visible by the ancestors that clip it, or null.
-  function visibleBox(el, b, ctx) {
+  function visibleBox(el, b, ctx, list = clippers(el, ctx)) {
     let out = b;
-    for (const c of clippers(el, ctx)) {
+    for (const c of list) {
       const r = ctx.rect(c.node);
       const left = c.x ? r.left + c.node.clientLeft : -1e9;
       const top = c.y ? r.top + c.node.clientTop : -1e9;
@@ -243,6 +250,18 @@
       out.push({ el, content: el.scrollWidth, inner: el.clientWidth });
     }
     return out;
+  }
+
+  // Text a ::before or ::after writes: its strings without the alternative text ("…" / "alt"),
+  // or its counter. Empty for an icon (a private-use character) or a decoration.
+  function pseudoText(style) {
+    if (!style.content || style.content === "none" || style.content === "normal" || style.display === "none") return "";
+    const strings = [];
+    const rest = style.content.replace(/"((?:[^"\\]|\\.)*)"/g, (_, s) => `${strings.push(s) - 1}#`);
+    const shown = rest.split(" / ")[0];
+    const text = (shown.match(/\d+(?=#)/g) || []).map((n) => strings[n]).join("");
+    if (/[\p{L}\p{N}]/u.test(text)) return text;
+    return /counters?\(/.test(shown) ? shown.replace(/\d+#/g, "").trim() : "";
   }
 
   // The ::before or ::after whose removal makes the content fit, if any.
@@ -362,6 +381,7 @@
 
   // ---------- Text: overlaps and size ----------
 
+  // Every line of shown text; `box` is null when its clippers hide it whole.
   function textItems(ctx) {
     const items = [];
     const walker = ctx.doc.createTreeWalker(ctx.doc.body, ctx.win.NodeFilter.SHOW_TEXT);
@@ -373,14 +393,28 @@
       for (const r of range.getClientRects()) {
         if (r.width < 1 || r.height < 1) continue;
         const raw = G.fromRect(r);
-        const b = visibleBox(el, raw, ctx);
-        if (b) items.push({ el, node, box: b, raw });
+        items.push({ el, node, box: visibleBox(el, raw, ctx), raw });
       }
     }
     return items;
   }
 
   // ---------- Content cut by a box that does not scroll ----------
+
+  // Whether `el` cuts a line of text on a side, wholly or not. What a box inside `el` hides or
+  // scrolls is that box's business, and text folded away below `el` is not cut on a side.
+  function cutsText(ctx, el, item) {
+    const list = clippers(item.el, ctx);
+    const at = item.el === el ? 0 : list.findIndex((c) => c.node === el);
+    const reach = at < 0 ? null : visibleBox(item.el, item.raw, ctx, list.slice(0, at));
+    if (!reach) return false;
+    const r = ctx.rect(el);
+    const top = r.top + el.clientTop;
+    const folds = /hidden|clip/.test(ctx.style(el).overflowY);
+    if (folds && (reach.top >= top + el.clientHeight || reach.bottom <= top)) return false;
+    const left = r.left + el.clientLeft;
+    return reach.right > left + el.clientWidth + G.TOLERANCE || reach.left < left - G.TOLERANCE;
+  }
 
   // A box with overflow-x hidden or clip whose text runs past its sides: the reader cannot
   // scroll to it (a table at overflow: hidden). An ellipsis is a choice, not a cut.
@@ -390,10 +424,8 @@
       const s = ctx.style(el);
       if ((s.overflowX !== "hidden" && s.overflowX !== "clip") || !overflows(s).x || s.textOverflow === "ellipsis") continue;
       if (el.scrollWidth <= el.clientWidth + G.TOLERANCE || !visible(el, ctx)) continue;
-      const r = ctx.rect(el);
-      const left = r.left + el.clientLeft;
-      const right = left + el.clientWidth;
-      const cut = items.find((i) => el.contains(i.el) && (i.raw.right > right + G.TOLERANCE || i.raw.left < left - G.TOLERANCE));
+      if (!visibleBox(el, ctx.rect(el), ctx)) continue;
+      const cut = items.find((i) => el.contains(i.el) && cutsText(ctx, el, i));
       if (!cut || allowed(ctx, "coupe", el)) continue;
       const detail = `contenu de ${G.px(el.scrollWidth)} coupé à ${G.px(el.clientWidth)}, sans défilement (overflow-x: ${s.overflowX})`;
       out.push(finding(ctx, "coupe", el, detail, { text: cut.node.data }));
@@ -441,13 +473,28 @@
     return out;
   }
 
+  function smallPseudoFindings(ctx) {
+    const out = [];
+    for (const el of ctx.doc.body.querySelectorAll("*")) {
+      if (inSvg(el) || !visible(el, ctx)) continue;
+      for (const pseudo of ["before", "after"]) {
+        const s = ctx.win.getComputedStyle(el, `::${pseudo}`);
+        const size = parseFloat(s.fontSize);
+        if (!(size > 0) || size >= G.TEXT_MIN - 0.01 || s.visibility !== "visible" || s.opacity === "0") continue;
+        const text = pseudoText(s);
+        if (!text || allowed(ctx, "texte-petit", el)) continue;
+        out.push(finding(ctx, "texte-petit", el, `texte de ${size.toFixed(1)} px (12 px au moins)`, { text, pseudo }));
+      }
+    }
+    return out;
+  }
+
   // ---------- Words cut in two, in titles and menus ----------
 
   // In a box that scrolls sideways (the cytochrome grid), a word is cut on purpose.
   function inScrollBox(ctx, el) {
     for (let node = el.parentElement; node && node !== ctx.doc.body; node = node.parentElement) {
-      const s = ctx.style(node);
-      if ((s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x) return true;
+      if (scrollsSideways(ctx, node)) return true;
     }
     return false;
   }
@@ -470,9 +517,8 @@
   }
 
   // Words of WORD_MIN letters or more spread over several lines with no hyphen drawn at a
-  // break. A word may break at its hyphen, soft hyphen or slash, so each part between them
-  // is a word of its own (a non-breaking hyphen, U+2011, joins). A hyphen the browser adds
-  // (hyphens: auto) widens the word's boxes by about a third of an em.
+  // break (G.hyphensDrawn). WORD cuts the text where a word may break, so each part between
+  // is a word of its own.
   function splitWords(ctx, el) {
     const out = [];
     const walker = ctx.doc.createTreeWalker(el, ctx.win.NodeFilter.SHOW_TEXT);
@@ -481,7 +527,7 @@
       const parent = node.parentElement;
       if (!parent || parent.closest("code, pre, kbd, samp") || inSvg(parent) || !visible(parent, ctx)) continue;
       const size = parseFloat(ctx.style(parent).fontSize);
-      for (const m of node.data.matchAll(/[^\s\-\u2010\u00ad/]+/g)) {
+      for (const m of node.data.matchAll(WORD)) {
         const word = m[0];
         if ((word.match(/\p{L}/gu) || []).length < WORD_MIN) continue;
         range.setStart(node, m.index);
@@ -490,7 +536,7 @@
         const lines = lineCount(rects, size);
         if (lines < 2) continue;
         const added = rects.reduce((sum, r) => sum + r.width, 0) - unbrokenWidth(ctx, parent, word);
-        if (added >= (lines - 1) * HYPHEN_MIN * size) continue;
+        if (G.hyphensDrawn(added, lines, size)) continue;
         out.push({ parent, word, lines });
       }
     }
@@ -521,12 +567,21 @@
     return null;
   }
 
-  // Right edge of the content box of `block`; null when what passes it can be reached
-  // (the block scrolls) or is cut on purpose (ellipsis).
+  // What passes `block` is reached by scrolling it or a box around it. A table cell is the
+  // exception: what passes it covers the next cell, even in a box that scrolls.
+  function reachable(ctx, block) {
+    for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
+      if (scrollsSideways(ctx, node)) return true;
+      if (/^T[DH]$/.test(node.tagName)) return false;
+    }
+    return false;
+  }
+
+  // Right edge of the content box of `block`; null when what passes it can be reached or
+  // is cut on purpose (ellipsis).
   function contentRight(ctx, block) {
     const s = ctx.style(block);
-    const scrolls = (s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x;
-    if (scrolls || s.textOverflow === "ellipsis") return null;
+    if (s.textOverflow === "ellipsis" || reachable(ctx, block)) return null;
     return ctx.rect(block).left + block.clientLeft + block.clientWidth - parseFloat(s.paddingRight);
   }
 
@@ -552,6 +607,14 @@
         const rects = Array.from(el.getClientRects()).filter((r) => r.width >= 1);
         if (block && rects.length && report(el, block, rects)) flagged.add(el);
         continue;
+      }
+      // An inline-block (or inline-flex, …) sits in a line of its parent's block.
+      if (ctx.style(el).display.startsWith("inline-")) {
+        const block = blockOf(ctx, el.parentElement);
+        if (block && ctx.rect(el).width >= 1 && report(el, block, [ctx.rect(el)])) {
+          flagged.add(el);
+          continue;
+        }
       }
       // Text written straight into a block (inside an inline, the inline's boxes count).
       for (const node of el.childNodes) {
@@ -610,29 +673,65 @@
     if (ctx.errors.length) return { errors: ctx.errors };
     const offenders = edgeOffenders(ctx);
     const items = textItems(ctx);
+    const shown = items.filter((i) => i.box);
     const findings = [
       ...sideScroll(ctx, offenders),
       ...offenders.filter((o) => !allowed(ctx, "hors-ecran", o.el)).map((o) => edgeFinding(ctx, o)),
       ...cutFindings(ctx, items),
       ...(options.header ? headerFindings(ctx) : []),
-      ...overlapFindings(ctx, items),
+      ...overlapFindings(ctx, shown),
       ...targetFindings(ctx),
-      ...smallTextFindings(ctx, items),
+      ...smallTextFindings(ctx, shown),
+      ...smallPseudoFindings(ctx),
       ...wordFindings(ctx, ctx.doc.body),
       ...overhangFindings(ctx),
     ];
     return { findings, used: Array.from(ctx.used), dark: win.document.body.classList.contains("quarto-dark") };
   }
 
-  function menuProblem(ctx, link, b) {
+  function reachProblem(ctx, link, b) {
     if (!G.insideViewport(b, ctx.vw, ctx.vh)) {
       return `${G.size(b)} hors de l'écran (de x ${Math.round(b.left)} à ${Math.round(b.right)}, de y ${Math.round(b.top)} à ${Math.round(b.bottom)})`;
     }
     const c = G.center(b);
     const hit = ctx.doc.elementFromPoint(c.x, c.y);
     if (!hit || !(hit === link || link.contains(hit))) return `caché par ${hit ? describe(hit) : "rien"} à l'endroit du doigt`;
-    if (G.tooSmall(b)) return `${G.size(b)} (24×24 px au moins)`;
     return null;
+  }
+
+  function menuProblem(ctx, link, b) {
+    return reachProblem(ctx, link, b) || (G.tooSmall(b) ? `${G.size(b)} (24×24 px au moins)` : null);
+  }
+
+  // Times, in the page, from the tap on the menu button to the opened panel.
+  function timeOpening(win, button, panel) {
+    const times = { tapped: null, opened: null };
+    const tap = () => { if (times.opened == null) times.tapped = win.performance.now(); };
+    for (const type of ["touchstart", "click"]) button.addEventListener(type, tap, { capture: true });
+    if (panel) {
+      new win.MutationObserver(() => {
+        const open = panel.classList.contains("show") && !panel.classList.contains("collapsing");
+        if (open && times.opened == null) times.opened = win.performance.now();
+      }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+    }
+    win.__checkMobileMenu = times;
+  }
+
+  // The menu button must be free within `menuMax` ms: the header's own transition may cover
+  // it for a moment, a cover that waits for a timer may not. Timed in the page, so a busy
+  // runner does not count.
+  async function menuButton(win, options) {
+    const ctx = context(win, options);
+    const button = ctx.doc.querySelector(options.button);
+    const start = win.performance.now();
+    let problem = reachProblem(ctx, button, G.fromRect(button.getBoundingClientRect()));
+    while (problem && win.performance.now() - start < options.menuMax) {
+      await new Promise((done) => win.setTimeout(done, 50));
+      problem = reachProblem(ctx, button, G.fromRect(button.getBoundingClientRect()));
+    }
+    timeOpening(win, button, ctx.doc.querySelector(options.panel));
+    const findings = problem && !allowed(ctx, "menu", button) ? [finding(ctx, "menu", button, `bouton du menu ${problem}`)] : [];
+    return { findings, used: Array.from(ctx.used) };
   }
 
   // Each link of the opened menu, brought into view, must be on screen and on top.
@@ -651,5 +750,5 @@
     return { findings, used: Array.from(ctx.used) };
   }
 
-  return { RULES, TARGETS, MARK, excerpt, label, describe, inClosedDetails, measure, menu };
+  return { RULES, TARGETS, MARK, excerpt, label, describe, inClosedDetails, measure, menu, menuButton };
 });

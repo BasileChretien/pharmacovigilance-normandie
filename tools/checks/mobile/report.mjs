@@ -1,6 +1,8 @@
 // Exceptions and report of the phone-layout check (tools/checks/check_mobile.mjs).
 // Pure functions: tests/js/check-mobile.test.mjs.
 
+import { DEVICES, PROFILES, THEMES, matchesProfile } from "./profiles.mjs";
+
 export const RULE_LABELS = {
   defilement: "La page défile de côté",
   "hors-ecran": "Élément qui sort de l'écran, sans défilement pour l'atteindre",
@@ -16,6 +18,8 @@ export const RULE_LABELS = {
 
 export const RULES = Object.keys(RULE_LABELS);
 const KEYS = new Set(["regle", "selecteur", "pages", "profils", "raison"]);
+const PROFILE_NAMES = new Set([...DEVICES, ...PROFILES].map((p) => p.id));
+const PROFILE_HELP = `${DEVICES.map((d) => d.id).join(", ")}, seuls ou suivis de ${THEMES.map((t) => `-${t.id}`).join(" ou ")}`;
 
 /** "bon-usage/*.html" → RegExp; "*" stays within a folder, "**" crosses folders. */
 export function globToRegExp(glob) {
@@ -43,6 +47,9 @@ function entryErrors(raw, n) {
     const list = raw[key];
     if (list !== undefined && (!Array.isArray(list) || !list.length || list.some((s) => typeof s !== "string" || !s))) {
       errors.push(`${where} : ${key} doit être une liste de textes`);
+    } else if (key === "profils" && list) {
+      const unknown = list.filter((name) => !PROFILE_NAMES.has(name));
+      errors.push(...unknown.map((name) => `${where} : profil « ${name} » inconnu (${PROFILE_HELP})`));
     }
   }
   return errors;
@@ -72,7 +79,7 @@ export function parseAllowlist(data) {
 export function entriesFor(entries, page, profile) {
   return entries
     .filter((e) => e.pages.some((re) => re.test(page)))
-    .filter((e) => !e.profiles || e.profiles.some((p) => profile === p || profile.startsWith(`${p}-`)))
+    .filter((e) => !e.profiles || e.profiles.some((p) => matchesProfile(profile, p)))
     .map(({ index, rule, selector }) => ({ index, rule, selector }));
 }
 
