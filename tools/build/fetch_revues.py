@@ -428,7 +428,7 @@ def _article_sain(a: object) -> bool:
         and doi_valide(a["doi"]) == a["doi"]
         and titre_propre(a.get("titre")) is not None
         and _date_iso(a.get("date"))
-        and a.get("langue") in LANGUES | {None}
+        and a.get("langue", "") in LANGUES | {None}
         and a.get("nature") in NATURES
         and a.get("etat") in ETATS
     )
