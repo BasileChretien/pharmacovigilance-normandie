@@ -22,9 +22,10 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
     },
     createElement: (tag) => ({ tag, className: "", attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }),
   };
+  let reads = 0; // how often the script looks at the page's address
   const window = {
     document,
-    location: { pathname: path },
+    get location() { reads += 1; return { pathname: path }; },
     MutationObserver: class {
       constructor(fn) { this.fn = fn; observer = this; }
       observe(target, options) { this.target = target; this.options = options; }
@@ -33,6 +34,7 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
   vm.runInNewContext(SCRIPT, { window, document });
   return {
     observer: () => observer,
+    reads: () => reads,
     addBox() {
       const box = {
         children: [],
@@ -71,8 +73,10 @@ test("the 404 page, served at any address, gives an absolute offset", () => {
   assert.equal(box.children[0].attrs.src, "/pharmacovigilance-normandie/assets/img/mascotte/mascotte-recherche.svg");
 });
 
-test("every page shows it, medicine and alert pages included (gentle variant)", () => {
-  // Each page with the offset Quarto writes for it (as in the rendered _site/).
+test("every page shows it: the script never reads the page's address", () => {
+  // A list of addresses once kept the mascot off medicine and alert pages; its variant is
+  // a gentle one, fit for every page (tests/test_mascotte.py). Each page has the offset
+  // Quarto writes for it (as in the rendered _site/).
   for (const [path, offset] of [
     ["/pharmacovigilance-normandie/medicaments/classes/ains.html", "../../"],
     ["/pharmacovigilance-normandie/actualites/posts/alertes-officielles.html", "../../"],
@@ -82,5 +86,6 @@ test("every page shows it, medicine and alert pages included (gentle variant)", 
     const box = p.addBox();
     p.observer().fn();
     assert.equal(box.children[0].attrs.src, `${offset}assets/img/mascotte/mascotte-recherche.svg`, path);
+    assert.equal(p.reads(), 0, path);
   }
 });
