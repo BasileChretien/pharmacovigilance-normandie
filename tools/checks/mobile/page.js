@@ -176,8 +176,8 @@
     return ctx.sideways.get(el);
   }
 
-  // Whether there is more to see below in `el`. A line or less is not: tight lines pass the
-  // bottom of their box by a few pixels.
+  // Whether there is more to see below in `el`. Less than a letter is not: tight lines pass
+  // the bottom of their box by a few pixels.
   function scrollsDown(ctx, el) {
     const s = ctx.style(el);
     return /auto|scroll/.test(s.overflowY) && overflows(s).y && el.scrollHeight > el.clientHeight + parseFloat(s.fontSize);
@@ -247,13 +247,13 @@
 
   // The part of box `b`, as it stands, that a reader can bring into view through `list`
   // (clippers, from the inside out): an axis that scrolls brings it in, a hidden one cuts it.
-  // `page`: `list` is whole, and what stands before the start of the page is out of reach.
-  function reachableBox(b, list, ctx, { page = false } = {}) {
+  // `page`: with a whole `list`, the box of the page where a reader can go.
+  function reachableBox(b, list, ctx, page = null) {
     const boxes = list.map((c) => {
       const range = scrollRange(ctx, c.node);
       return { view: view(c, ctx), x: c.x ? range.x : STILL, y: c.y ? range.y : STILL };
     });
-    if (page) boxes.push({ view: { left: -ctx.win.scrollX, top: -ctx.win.scrollY, right: Infinity, bottom: Infinity }, x: STILL, y: STILL });
+    if (page) boxes.push({ view: page, x: STILL, y: STILL });
     const across = G.reachableSpan(b.left, b.right, boxes.map((o) => ({ start: o.view.left, end: o.view.right, ...o.x })));
     const down = G.reachableSpan(b.top, b.bottom, boxes.map((o) => ({ start: o.view.top, end: o.view.bottom, ...o.y })));
     return across && down ? G.box(across[0], down[0], across[1] - across[0], down[1] - down[0]) : null;

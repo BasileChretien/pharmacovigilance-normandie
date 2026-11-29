@@ -32,7 +32,7 @@
   // What may need scrolling both ways (WCAG 1.4.10); a text may not. Table cells count anyway
   // (coversNext).
   const TWO_WAYS = "pre, math, img, svg, video, canvas, [role=table], [role=grid], [role=img]";
-  const SHOWN = "img, svg, video, canvas, iframe, object, button, input, select, textarea";
+  const CONTENT = "img, svg, video, canvas, iframe, object, button, input, select, textarea";
 
   // ---------- Elements past the edges of the screen ----------
 
@@ -76,17 +76,31 @@
     return out;
   }
 
-  // Text a ::before or ::after writes: its strings without the alternative text ("…" / "alt"),
-  // or its counter. Empty for an icon (a private-use character) or a decoration.
-  function pseudoText(style) {
-    if (!style.content || style.content === "none" || style.content === "normal" || style.display === "none") return "";
+  // What a ::before or ::after writes, without the alternative text ("…" / "alt"): its strings,
+  // and the rest of its content (a counter, a picture).
+  function pseudoContent(style) {
+    if (!style.content || style.content === "none" || style.content === "normal" || style.display === "none") return { text: "", rest: "" };
     const strings = [];
     const plain = (s) => s.replace(/\\([0-9a-f]{1,6})\s?|\\(.)/gi, (_, hex, c) => (hex ? String.fromCodePoint(parseInt(hex, 16)) : c));
-    const rest = style.content.replace(/"((?:[^"\\]|\\.)*)"/g, (_, s) => `${strings.push(plain(s)) - 1}#`);
-    const shown = rest.split(" / ")[0];
+    const shown = style.content.replace(/url\("(?:[^"\\]|\\.)*"\)/g, "url()")
+      .replace(/"((?:[^"\\]|\\.)*)"/g, (_, s) => `${strings.push(plain(s)) - 1}#`).split(" / ")[0];
     const text = (shown.match(/\d+(?=#)/g) || []).map((n) => strings[n]).join("");
+    return { text, rest: shown.replace(/\d+#/g, "").trim() };
+  }
+
+  // The text of a ::before or ::after: its strings, or its counter. Empty for an icon (a
+  // private-use character), a picture or a decoration.
+  function pseudoText(style) {
+    const { text, rest } = pseudoContent(style);
     if (/[\p{L}\p{N}]/u.test(text)) return text;
-    return /counters?\(/.test(shown) ? shown.replace(/\d+#/g, "").trim() : "";
+    return /counters?\(/.test(rest) ? rest : "";
+  }
+
+  // Whether a ::before or ::after shows a text, an icon or a picture.
+  function pseudoShows(style) {
+    const { text, rest } = pseudoContent(style);
+    return (/\S/.test(text) || rest !== "") && style.visibility === "visible" && style.opacity !== "0"
+      && !clipsAway(style, parseFloat(style.width), parseFloat(style.height));
   }
 
   // The ::before or ::after whose removal makes the content fit, if any.
@@ -266,7 +280,8 @@
     if (!reach || !reachableBox(item.raw, list.map((c, i) => (i < at ? c : { ...c, x: false })), ctx)) return false;
     const shown = reachableBox(item.raw, list.slice(0, at).concat({ ...list[at], y: false }), ctx);
     if (shown && shown.right >= reach.right - G.TOLERANCE && shown.left <= reach.left + G.TOLERANCE) return false;
-    return !movedAside(ctx, el, item.el, view(list[at], ctx));
+    const whole = !shown || shown.width <= G.TOLERANCE;
+    return !(whole && movedAside(ctx, el, item.el, view(list[at], ctx)));
   }
 
   // A box with overflow-x hidden or clip whose text runs past its sides: the reader cannot
@@ -327,11 +342,14 @@
     return out;
   }
 
-  // Whether a reader can bring `el` into view; an empty one may still hold a pseudo-element.
+  // Whether a reader can bring `el` into view; an empty one may still hold a pseudo-element. A
+  // fixed one shows on the screen alone, the rest from the start of the page on.
   function canShow(ctx, el) {
     const r = ctx.rect(el);
     const b = G.box(r.left, r.top, Math.max(r.width, 1), Math.max(r.height, 1));
-    return reachableBox(b, clippers(el, ctx), ctx, { page: true }) != null;
+    const page = inFixed(ctx, el) ? { left: 0, top: 0, right: ctx.vw, bottom: ctx.vh }
+      : { left: -ctx.win.scrollX, top: -ctx.win.scrollY, right: Infinity, bottom: Infinity };
+    return reachableBox(b, clippers(el, ctx), ctx, page) != null;
   }
 
   function smallPseudoFindings(ctx) {
@@ -430,26 +448,30 @@
     return null;
   }
 
-  // Whether `el` takes its place in the flow or, at position: absolute, shows something: a text,
-  // a picture, a control. An empty one is a decoration; a fixed one follows the screen.
+  // Whether `el` itself shows a text, a picture, a control, or a ::before or ::after that does.
+  function shows(ctx, el) {
+    return visible(el, ctx) && (el.matches(CONTENT)
+      || Array.from(el.childNodes).some((node) => node.nodeType === 3 && /\S/.test(node.data))
+      || ["before", "after"].some((pseudo) => pseudoShows(ctx.win.getComputedStyle(el, `::${pseudo}`))));
+  }
+
+  // Whether `el` takes its place in the flow or, at position: absolute, shows something, itself
+  // or inside. An empty one is a decoration; a fixed one follows the screen.
   function occupies(ctx, el) {
     const position = ctx.style(el).position;
     if (position === "fixed" || !visible(el, ctx)) return false;
-    if (position !== "absolute" || /\S/.test(el.innerText || "")) return true;
-    if ([el, ...el.querySelectorAll(SHOWN)].some((o) => o.matches(SHOWN) && visible(o, ctx))) return true;
-    return ["before", "after"].some((pseudo) => pseudoText(ctx.win.getComputedStyle(el, `::${pseudo}`)));
+    return position !== "absolute" || [el, ...el.querySelectorAll("*")].some((o) => shows(ctx, o));
   }
 
-  // Whether what reaches `right` past `el` covers a box at its right. A table cell always counts,
+  // Whether `lines` (boxes) that pass `el` cover a box at its right. A table cell always counts,
   // the last of its row too: an icon in its padding is past its column, and no scrolling helps.
-  function coversNext(ctx, el, right) {
+  function coversNext(ctx, el, lines) {
     if (/^T[DH]$/.test(el.tagName)) return true;
-    const r = ctx.rect(el);
+    const edge = ctx.rect(el).right - G.TOLERANCE;
     return Array.from(el.parentElement ? el.parentElement.children : []).some((other) => {
-      if (other === el) return false;
       const o = ctx.rect(other);
-      return o.left >= r.right - G.TOLERANCE && o.left < right - G.TOLERANCE
-        && o.top < r.bottom - G.TOLERANCE && o.bottom > r.top + G.TOLERANCE && occupies(ctx, other);
+      return other !== el && o.left >= edge && occupies(ctx, other) && lines.some((line) => o.left < line.right - G.TOLERANCE
+        && o.top < line.bottom - G.TOLERANCE && o.bottom > line.top + G.TOLERANCE);
     });
   }
 
@@ -458,18 +480,19 @@
   function scrolledFor(ctx, box, el, right) {
     if (!meantSideways(ctx, box)) return false;
     const content = el.closest(TWO_WAYS);
-    if (!scrollsDown(ctx, box) || (content && box.contains(content))) return true;
+    if (!scrollsDown(ctx, box) || (content && (content.tagName === "PRE" || box.contains(content)))) return true;
     return Array.from(el.querySelectorAll(TWO_WAYS)).some((o) => ctx.rect(o).right > right - G.TOLERANCE);
   }
 
-  // Whether what `el` shows up to `right`, past its block, is reached by scrolling the block or a
-  // box around it sideways: not if a box in between cuts it, nor if it covers the next column.
-  function reachable(ctx, el, block, right) {
+  // Whether the `lines` of `el` that pass its block are reached by scrolling the block or a box
+  // around it sideways: not if a box in between cuts them, nor if they cover the next column.
+  function reachable(ctx, el, block, lines) {
+    const right = Math.max(...lines.map((line) => line.right));
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
       if (scrolledFor(ctx, node, el, right)) return true;
       const cuts = overflows(ctx.style(node)).x
         && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
-      if (cuts || coversNext(ctx, node, right)) return false;
+      if (cuts || coversNext(ctx, node, lines)) return false;
     }
     return false;
   }
@@ -487,10 +510,11 @@
     const flagged = new Set();
     const range = ctx.doc.createRange();
     const report = (el, block, rects, text) => {
-      const right = Math.max(...rects.map((r) => r.right));
-      const over = right - contentRight(ctx, block);
+      const edge = contentRight(ctx, block);
+      const lines = rects.filter((r) => r.right - edge > OVERHANG);
       // An ellipsis is a choice.
-      if (over <= OVERHANG || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, el, block, right)) return false;
+      if (!lines.length || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, el, block, lines)) return false;
+      const over = Math.max(...lines.map((r) => r.right)) - edge;
       if (allowed(ctx, "debord", el)) return false;
       out.push(finding(ctx, "debord", el, `dépasse de ${G.px(over)} à droite de ${describe(block)}`, { text: text || textOf(el) }));
       return true;

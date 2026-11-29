@@ -122,7 +122,7 @@ for (const engine of ["webkit", "chromium"]) {
       // A closed drawer, moved aside on purpose.
       for (const move of ["transform: translateX(100%)", "translate: 100%", "position: absolute; top: 0; left: 100%; width: 100%",
         "position: relative; left: 100%", "position: relative; right: 100%", "margin-left: -100%; width: 100%",
-        "translate: calc(100% + 10px)", "translate: min(100%, 400px) 2px", "transform: translateX(110%) scale(.9)"]) {
+        "translate: calc(100% + 10px)", "translate: calc(100% - 0.5px)", "translate: min(100%, 400px) 2px", "transform: translateX(110%) scale(.9)"]) {
         assert.deepEqual((await measure(box(`<div style="${move};"><p>Le tiroir fermé</p></div>`, "min-height: 60px;"))).findings, [], move);
       }
       // A transform that moves nothing sideways excuses nothing.
@@ -136,6 +136,12 @@ for (const engine of ["webkit", "chromium"]) {
       const scaled = await measure(`<main style="padding: 0 12px;"><div style="overflow: hidden;"><table style="width: 600px; table-layout: fixed; border-spacing: 0;">
         <tr><td style="width: 290px;">Molécule</td><td><div style="transform: scale(.9);">Effet</div></td></tr></table></div></main>`);
       assert.deepEqual(scaled.findings.map((f) => [f.rule, f.text]), [["coupe", "Effet"]]);
+      // A text in sight, in part, is cut even if the box that holds it is past the edge.
+      const spills = ["position: absolute; left: 0; width: 0;", "margin-left: -40px; width: 40px;"];
+      for (const style of spills) {
+        const label = await measure(box(`<div style="${style} white-space: nowrap;">${long}</div>`, "min-height: 60px;"));
+        assert.ok(rules(label).includes("coupe"), style);
+      }
       // A line below the fold of an outer box.
       const fold = `<div style="max-height: 60px; overflow: hidden;"><div style="overflow-x: hidden;"><p style="margin: 0; height: 100px;">Début</p>
         <span style="white-space: nowrap;">${long}</span></div></div>`;
@@ -244,6 +250,7 @@ for (const engine of ["webkit", "chromium"]) {
         .count::before { counter-increment: n; content: counter(n) ". "; font-size: 9px; }
         .cell::before { content: attr(data-label) " :"; font-size: 11px; }
         .icon::before { content: "\\f4b1"; font-size: 10px; }
+        .icon::after { content: url("data:image/gif;base64,R0lGODlhAQABAAAAACw="); font-size: 10px; }
         .large::after { content: "note"; font-size: 12px; }
         .gone::after { content: "absent"; font-size: 8px; display: none; }
         .break::after { content: "\\a"; white-space: pre; font-size: 8px; }
@@ -268,6 +275,7 @@ for (const engine of ["webkit", "chromium"]) {
         "an empty element": `<div style="overflow: hidden; height: 40px;"><div class="l abs"></div></div>`,
         "a line in sight of a box whose top is hidden": `<div style="overflow: hidden; height: 100px;"><div style="overflow-y: auto; height: 150px; margin-top: -60px;">
           <div style="height: 80px;"></div><p class="l" style="margin: 0;">A</p><div style="height: 400px;"></div></div></div>`,
+        "further down the page": `<div style="height: 2000px;"></div><p class="l">A</p>`,
         "a box that starts at its end": `<div style="display: flex; flex-direction: column-reverse; overflow-y: auto; height: 40px;">
           <p style="flex: none; height: 100px;">A</p><p class="l" style="flex: none;">B</p></div>`,
       };
@@ -283,9 +291,15 @@ for (const engine of ["webkit", "chromium"]) {
         "before the page": `<p class="l" style="position: absolute; left: -9999px;">A</p>`,
         "above the page": `<p class="l" style="position: absolute; top: -9999px;">A</p>`,
       };
+      // In a fixed drawer, the screen is all there is.
+      for (const side of ["left: -300px; top: 0", "left: 320px; top: 0", "left: 0; top: 568px"]) {
+        away[`a drawer at ${side}`] = `<div style="position: fixed; ${side}; width: 200px; height: 100px;"><p class="l">A</p></div>`;
+      }
       for (const [name, body] of Object.entries(away)) {
         assert.ok(!rules(await measure(css + body)).includes("texte-petit"), name);
       }
+      const opened = `<div style="position: fixed; left: 0; top: 0; width: 200px; height: 100px;"><p class="l">A</p></div>`;
+      assert.deepEqual(rules(await measure(css + opened)), ["texte-petit"]);
     });
 
     test("a fixed header taller than 20 % of the first screen fails", async () => {
@@ -483,7 +497,15 @@ for (const engine of ["webkit", "chromium"]) {
       const wrapped = [picture(400), `<a href="#i">${picture(400)}</a>`, `<picture>${picture(400)}</picture>`, `<span><a href="#i">${picture(400)}</a></span>`];
       for (const content of wrapped) assert.ok(!rules(await measure(both(`<p>${content}</p>`))).includes("debord"), content);
       // Beside a picture that fits, the text is still what passes the block.
-      assert.ok(rules(await measure(both(`<p><a href="#i">${picture(30)}${NOTICE}</a></p>`))).includes("debord"));
+      assert.ok(rules(await measure(both(`<p><a href="#i" style="white-space: nowrap;">${picture(30)}Une longue notice officielle</a></p>`))).includes("debord"));
+      assert.deepEqual((await measure(both(grid.replace("grid", "table")))).findings, []);
+      // A box of code that scrolls inside its <pre>; a <code> out of one is a text.
+      const code = `<code style="display: block; overflow: auto; max-height: 60px; width: 200px; white-space: pre;">${"Un code très long et sans coupure\n".repeat(5)}</code>`;
+      assert.deepEqual((await measure(`<pre style="margin: 0;">${code}</pre>`)).findings, []);
+      assert.deepEqual(rules(await measure(code)), ["debord"]);
+      // A line to scroll to is enough to scroll both ways.
+      const two = `<div style="overflow: auto; max-height: 24px; width: 200px; line-height: 24px;">${NOTICE}<br>Deux</div>`;
+      assert.deepEqual(rules(await measure(two)), ["debord"]);
       // A grid around the box is not in it.
       const around = `<div role="grid">${both(`<p>${NOTICE}</p><p>2</p><p>3</p>`)}</div>`;
       assert.deepEqual(rules(await measure(around)), ["debord"]);
@@ -497,16 +519,31 @@ for (const engine of ["webkit", "chromium"]) {
       const cells = { first: `<tr><td>${NOTICE}</td><td></td></tr>`, last: `<tr><td></td><td>${NOTICE}</td></tr>`,
         "in the padding": `<tr><td></td><td style="padding-right: 20px;"><span style="display: inline-block; width: 190px; height: 20px;"></span></td></tr>` };
       for (const [name, rows] of Object.entries(cells)) assert.deepEqual(rules(await measure(table(rows))), ["debord"], name);
+      const ellipsis = `<tr><td></td><td style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${NOTICE}</td></tr>`;
+      assert.deepEqual((await measure(table(ellipsis))).findings, []);
     });
 
     test("text past its block fails over an absolute box that shows something, not over a decoration", async () => {
-      const beside = (other) => `<style>.mot::before { content: "Nouveau"; }</style><div style="overflow-x: auto; width: 300px; position: relative;">
-        <p style="margin: 0; width: 100px;">${NOTICE}</p>${other}</div>`;
+      const css = `<style>.mot::before { content: "Nouveau"; } .icone::before { content: "\\f4b1"; } .image::after { content: url("data:image/gif;base64,R0lGODlhAQABAAAAACw="); }
+        .trait::before { content: ""; } .saut::before { content: "\\a"; } .sans::before { content: "Nouveau"; visibility: hidden; }</style>`;
+      const beside = (other, lines = "") => `${css}<div style="overflow-x: auto; width: 300px; position: relative;">
+        <p style="margin: 0; width: 100px;">${lines}${NOTICE}</p>${other}</div>`;
       const place = "position: absolute; left: 120px; top: 0; width: 60px; height: 24px;";
-      const shown = { text: `<div style="${place}">Note</div>`, icon: `<div style="${place}"><svg width="20" height="20"></svg></div>`, label: `<div class="mot" style="${place}"></div>` };
+      const shown = { text: `<div style="${place}">Note</div>`, icon: `<div style="${place}"><svg width="20" height="20"></svg></div>`, label: `<div class="mot" style="${place}"></div>`,
+        "label in it": `<div style="${place}"><i class="mot"></i></div>`, glyph: `<div style="${place}"><i class="icone"></i></div>`, image: `<div class="image" style="${place}"></div>` };
       for (const [name, other] of Object.entries(shown)) assert.ok(rules(await measure(beside(other))).includes("debord"), name);
-      const bare = { empty: `<div style="${place}"></div>`, hidden: `<div style="${place}"><span style="display: none;">Note</span></div>`, fixed: `<svg style="${place} position: fixed;"></svg>` };
+      const bare = { empty: `<div style="${place}"></div>`, hidden: `<div style="${place}"><span style="display: none;">Note</span></div>`, fixed: `<svg style="${place} position: fixed;"></svg>`,
+        "screen reader": `<div style="${place}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);">Note</span></div>`,
+        transparent: `<div style="${place}"><span style="opacity: 0;">Note</span></div>`, rule: `<div class="trait" style="${place}"></div>`,
+        break: `<div class="saut" style="${place}"></div>`, "hidden label": `<div class="sans" style="${place}"></div>` };
       for (const [name, other] of Object.entries(bare)) assert.deepEqual((await measure(beside(other))).findings, [], name);
+      // Beside another line of the block than the one that passes it, nothing is covered.
+      const lines = "Un<br>Deux<br>Trois<br>Quatre<br>";
+      const icon = (top) => `<svg width="20" height="20" style="position: absolute; left: 120px; top: ${top}px;"></svg>`;
+      assert.deepEqual((await measure(beside(icon(0), lines))).findings, []);
+      const inOne = beside(icon(0)).replace(NOTICE, NOTICE.replace("Une", `${lines}Une`));
+      assert.deepEqual((await measure(inOne)).findings, []);
+      assert.deepEqual(rules(await measure(beside(icon(98), lines))), ["debord"]);
     });
 
     test("an inline-block past the right edge of its column fails, and passes once it fits", async () => {
