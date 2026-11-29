@@ -49,6 +49,10 @@ par page (`docs/relecture.md`).
       avant la mise en ligne, comme les logos (`docs/mascotte/README.md`). Elle est sur
       toutes les pages, animée : la montrer aussi sur une fiche médicament et sur les cas
       marquants (variantes douces).
+- [ ] Fil des revues (actualites/revues, pour les professionnels) : approuver sa publication sans
+      relecture (textes proposés dans a-propos/politique-editoriale et actualites/index, marqués
+      « à valider »), approuver la liste des revues (`data/revues.json`, remplir `approuvee_par`
+      et `approuvee_le`) et nommer la personne qui le regarde chaque semaine.
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
 - [ ] Rubriques à remplir : chiffres de la région (les données publiées sont en ligne depuis le
       29/11/2026 ; manquent les rapports d'activité des centres), cas marquants (récits), choix
@@ -82,6 +86,11 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       médicamenteux ») et résumés du PRAC de l'EMA, relevés à la construction et chaque lundi
       (titre, date, lien, sans réécriture), date de relevé visible. Les flux RSS de l'ANSM ne
       contiennent que les actualités du jour : la liste est lue sur la page elle-même.
+- [x] Fil des revues de pharmacovigilance (actualites/revues.qmd, 29/11/2026) : titres, dates et
+      liens DOI des 30 derniers jours pour six revues, relevés sur Crossref à la construction et
+      chaque lundi ; secours par le flux RSS de l'éditeur pour trois d'entre elles (le flux de
+      Springer demande une vérification anti-robot, celui d'Elsevier ne donne pas de DOI). Page
+      pour les professionnels, hors de la recherche du site (mesure : `docs/relecture.md`).
 - [ ] Nommer le responsable du fil des alertes (CRPV et personne qui le vérifie chaque semaine).
 - [x] Liens « notice officielle » et « RCP » sur les 15 fiches de classe (`substances:`),
       générés depuis les fichiers ouverts de la base de données publique des médicaments
@@ -119,7 +128,8 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       section par section ; chacune s'ouvre sur ce qu'on y cherche et ce qu'en dit ce RCP
       (`assets/filters/rcp-annote.lua`). Choix du médicament à confirmer avec les relecteurs.
 - [x] Marques `[à compléter]` de bon-usage, comprendre, medicaments et Déclarer reprises avec
-      leur source (29/11/2026) ; phrases à relire : fin de `docs/relecture.md`. Restent : dose de
+      leur source (29/11/2026) ; phrases à relire : `docs/relecture.md`, sections du 29/11/2026
+      sur ces marques et « Deux phrases patients corrigées ». Restent : dose de
       clozapine à l'arrêt du tabac (cytochromes), lieu et matériel pour écraser un médicament CMR
       (ecraser-couper), durée du pivmécillinam (cystite), « qui s'aggrave » (constipation), recommandation pour
       l'adulte (diarrhee-aigue), « Pièges fréquents » des 15 fiches de

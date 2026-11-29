@@ -366,9 +366,28 @@ Phrases de #81 (bon usage, comprendre, Déclarer) oubliées dans son tableau, à
 
 | Page | Phrase ajoutée ou changée | Source (passage) | Reste à vérifier |
 |---|---|---|---|
-| comprendre/generiques-biosimilaires (pro) | Remboursement limité à la base la plus chère des génériques du groupe un an après la publication du prix du premier générique, sauf exclusion médicale par le prescripteur ; l'art. L. 162-16-7 vise aussi les groupes biologiques similaires depuis le 01/09/2026 ; lacosamide et oxcarbazépine ajoutés le 20/07/2022 | Légifrance, CSS L. 162-16 (III, IV) et L. 162-16-7 ; arrêté du 20/07/2022 | Le texte patient ne dit ni la condition d'un an ni l'exception médicale : le nuancer (revue de #81) |
+| comprendre/generiques-biosimilaires (pro) | Remboursement limité à la base la plus chère des génériques du groupe un an après la publication du prix du premier générique, sauf exclusion médicale par le prescripteur ; l'art. L. 162-16-7 vise aussi les groupes biologiques similaires depuis le 01/09/2026 ; lacosamide et oxcarbazépine ajoutés le 20/07/2022 | Légifrance, CSS L. 162-16 (III, IV) et L. 162-16-7 ; arrêté du 20/07/2022 | Le délai d'un an (dernier alinéa du III) ne vise, d'après la note sous l'article, que les groupes dont le prix du premier générique est publié à partir du 01/09/2026 : le préciser dans le texte professionnel, et chercher la règle des groupes plus anciens |
 | comprendre/pourquoi-declarer (pro) | « demande une déclaration immédiate au CRPV » | Légifrance, CSP R. 5121-161 | — |
-| bon-usage/quand-prendre (pro) | Explication avancée pour la classe : pompes à protons en train de sécréter | Hatlebakk 2000 (contexte du résumé PubMed) | À attribuer à l'article dans la page ; texte patient à compléter de ses limites (revue de #81) |
+| bon-usage/quand-prendre (pro) | Explication avancée pour la classe : pompes à protons en train de sécréter | Hatlebakk 2000 (contexte du résumé PubMed) | À attribuer à l'article dans la page (revue de #81) |
+
+## Deux phrases patients corrigées après revue (29/11/2026)
+
+| Page | Phrase changée | Source (passage) | Reste à vérifier |
+|---|---|---|---|
+| comprendre/generiques-biosimilaires (patients) | Refus du générique : le remboursement « peut » être limité au prix du générique le plus cher ; pas de limite si le médecin a exclu le remplacement pour une raison médicale | Légifrance, CSS L. 162-16, III et IV, et note sous l'article (lus le 29/11/2026) | Le délai d'un an n'est pas repris : la note le limite aux groupes récents |
+| bon-usage/quand-prendre (patients) | Pantoprazole : étude chez 21 personnes en bonne santé, sans pantoprazole, prise 15 minutes avant le petit-déjeuner, différence non significative hors petit-déjeuner | Hatlebakk 2000 (résumé PubMed) | « Pouvait être due au hasard » traduit « no longer statistically significant » |
+
+## Fil des revues de pharmacovigilance (29/11/2026) : actualites/revues
+
+Page pour les professionnels, nouvelle. Aucun contenu médical rédigé : titres, dates et liens DOI relevés par un programme, sans la liste des auteurs ni le résumé.
+
+| Point | Ce qui a été fait | À décider par les deux CRPV |
+|---|---|---|
+| Publication sans relecture | Encadré en tête de page ; textes proposés dans a-propos/politique-editoriale et actualites/index, marqués « à valider » | Accord sur le principe et sur les textes ; personne qui regarde la liste chaque semaine |
+| Choix des revues (`data/revues.json`) | Six revues : Drug Safety, Pharmacoepidemiology and Drug Safety, Expert Opinion on Drug Safety, Therapeutic Advances in Drug Safety, Drugs - Real World Outcomes, Therapies. Écartées : British Journal of Clinical Pharmacology, European Journal of Clinical Pharmacology, Fundamental & Clinical Pharmacology (pharmacologie générale). Le choix porte sur le domaine de la revue : sur 30 jours, un tri par mots du titre (sécurité, risque, effet, interaction…) retenait 35 %, 33 % et 0 % (sur 5) des articles des trois écartées, mais aussi 33 % de ceux de Pharmacoepidemiology and Drug Safety, 25 % de Drugs - Real World Outcomes et 26 % de Therapies : il ne sépare pas les revues | Garder ou non Therapies (47 articles en 30 jours, dont un numéro sur l'addictovigilance) et Drugs - Real World Outcomes ; ajouter d'autres revues |
+| Titres | Repris sans réécriture : balises retirées, titres de plus de 400 caractères coupés. Les lettres et réponses citent parfois des auteurs dans leur titre ; les titres qui commencent par « In Memoriam », « Obituary » ou « Hommage à » sont écartés | Garder ou non les lettres et réponses (`titres_ecartes`, par exemple « Authors’ Reply* ») |
+| Rétractations | Mention avant le titre d'après Crossref ou le titre ; l'absence de mention ne garantit rien, la page le dit | — |
+| Recherche du site | Exclue (`search: false`). Mesure : avec la page, l'index passe de 1 293 à 1 326 ko (410 à 418 entrées), ce qui serait sans effet ; mais « rosuvastatine » et « dabigatran » (2 des 76 substances des fiches), « vaccin » ou « antidépresseur » auraient renvoyé vers des titres non relus, et « cannabis » vers eux seuls. La page est liée depuis Actualités et la politique éditoriale | — |
 
 ## Pages « En Normandie » remplies depuis des sources publiques (29/11/2026)
 

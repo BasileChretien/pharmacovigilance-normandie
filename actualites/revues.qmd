@@ -1,0 +1,26 @@
+---
+title: "Les revues de pharmacovigilance"
+description: "Pour les professionnels : les titres des articles récents de revues de pharmacovigilance, avec leur lien DOI. Liste automatique, non relue."
+public: [professionnels]
+type: institutionnel
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+search: false
+sources:
+  - titre: "Crossref, base de métadonnées des articles (interface REST)"
+    url: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+---
+
+::: {.callout-warning}
+## Liste automatique, non relue
+
+- Cette page est destinée aux professionnels de santé. Un programme reprend chaque semaine les titres que publient ces revues. Personne ne relit la liste avant sa mise en ligne : y figurer n'est ni un avis ni une recommandation des CRPV.
+- Un titre seul ne doit jamais faire modifier un traitement. Un effet cité dans un titre n'est pas un effet établi : lisez l'article, puis le résumé des caractéristiques du produit.
+- Vous prenez un médicament et un titre vous inquiète ? Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien. Vous pouvez aussi [poser votre question au CRPV](../poser-une-question.qmd).
+:::
+
+La page donne le titre, la revue, la date et le lien DOI de chaque article, sans la liste des auteurs ni le résumé. La date est celle de la mise en ligne ou, si la revue ne l'indique pas, celle de l'enregistrement du DOI. Quand Crossref le signale, un article rétracté, un avis de rétractation ou une correction porte une mention avant son titre ; sans mention, vérifiez toujours la page de l'article. La plupart des titres sont en anglais.
+
+{{< include ../_includes/revues.md >}}
