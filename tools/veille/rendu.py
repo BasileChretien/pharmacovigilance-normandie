@@ -24,6 +24,14 @@ AVERTISSEMENT = (
 _MD = re.compile(r"([\\`*_{}\[\]()#+!|~$^@-])")
 
 
+def _titre(liste: Liste) -> str:
+    periode = f"du {_jour(liste.debut.isoformat())} au {_jour(liste.fin.isoformat())}"
+    seulement = (
+        f" (seulement les pages : {', '.join(liste.choix)})" if liste.choix else ""
+    )
+    return f"Veille {periode}{seulement}"
+
+
 def lien_pubmed(pmid: str) -> str:
     if not re.fullmatch(r"[0-9]{1,9}", pmid):
         raise ValueError(f"PMID refusé : {pmid!r}")
@@ -101,9 +109,7 @@ def _section_html(s: Section) -> str:
 
 
 def html_page(liste: Liste) -> str:
-    titre = (
-        f"Veille du {_jour(liste.debut.isoformat())} au {_jour(liste.fin.isoformat())}"
-    )
+    titre = _titre(liste)
     alertes = "".join(
         _li(r, f"<strong>{_e(texte)}</strong> ({_e(' ; '.join(pages))})<br>")
         for texte, r, pages in liste.alertes
@@ -155,9 +161,7 @@ def _section_md(s: Section) -> str:
 
 
 def markdown(liste: Liste) -> str:
-    titre = (
-        f"Veille du {_jour(liste.debut.isoformat())} au {_jour(liste.fin.isoformat())}"
-    )
+    titre = _titre(liste)
     alertes = [
         _ligne_md(r, f"**{_m(texte)}** ({_m(' ; '.join(pages))}) ")
         for texte, r, pages in liste.alertes
@@ -167,5 +171,5 @@ def markdown(liste: Liste) -> str:
         tete = ["Aucune rétractation ni mise en garde repérée sur la période."]
     sections = [_section_md(s) for s in liste.sections]
     return "\n".join(
-        [f"# {titre}", "", f"**{AVERTISSEMENT}**", "", *tete, "", *sections]
+        [f"# {_m(titre)}", "", f"**{AVERTISSEMENT}**", "", *tete, "", *sections]
     )

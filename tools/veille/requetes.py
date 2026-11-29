@@ -78,14 +78,20 @@ def _verifier(conf: dict, nom: str) -> None:
     manquent = [k for k in cles if not conf.get(k)]
     if manquent:
         raise ValueError(f"{nom} : manque {', '.join(manquent)}")
-    termes = [t for liste in conf["substances"].values() for t in liste]
-    termes += conf["securite"]["titre"] + conf["securite"]["resume"]
+    listes = [*conf["substances"].values(), conf["securite"]["titre"]]
+    listes.append(conf["securite"]["resume"])
     for page in conf["pages"].values():
-        termes += (page.get("termes") or []) + (page.get("sauf") or [])
-        termes += page.get("mots") or []
+        listes += [page.get(cle) or [] for cle in ("termes", "sauf", "mots")]
         if page.get("requete") and not page.get("mots"):
             raise ValueError(f"{nom} : une requête sans « mots »")
-    mauvais = [t for t in termes if not _TERME.fullmatch(str(t))]
+        if not isinstance(page.get("requete", ""), str):
+            raise ValueError(f"{nom} : une requête qui n'est pas un texte")
+    # A word instead of a list would be read letter by letter.
+    pas_listes = [x for x in listes if not isinstance(x, list)]
+    if pas_listes:
+        raise ValueError(f"{nom} : liste attendue {pas_listes}")
+    termes = [t for liste in listes for t in liste]
+    mauvais = [t for t in termes if not (isinstance(t, str) and _TERME.fullmatch(t))]
     if mauvais:
         raise ValueError(f"{nom} : terme refusé {mauvais}")
 

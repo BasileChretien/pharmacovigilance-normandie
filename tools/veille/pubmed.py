@@ -9,6 +9,7 @@ concern, erratum). Authors and abstracts are never read.
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
 import re
 import time
@@ -29,6 +30,7 @@ PAR_LOT = 100  # records per esummary request
 MAX_PAR_PAGE = 100  # articles read per page: the most recent
 
 _PMID = re.compile(r"[0-9]{1,9}")
+_ISSN = re.compile(r"[0-9]{4}-[0-9]{3}[0-9X]")
 _JOUR = re.compile(r"([0-9]{4})/([0-9]{2})/([0-9]{2})")
 
 Appel = Callable[[str, dict[str, str]], dict]
@@ -49,6 +51,7 @@ class Article:
     langues: tuple[str, ...]
     doi: str | None
     avis: tuple[str, ...]  # "retraction in", "expression of concern for"…
+    issns: tuple[str, ...] = ()  # printed and electronic
 
 
 def appeler(service: str, params: dict[str, str]) -> dict:
@@ -77,7 +80,7 @@ def _appeler(service: str, params: dict[str, str]) -> dict:
         if len(octets) > TAILLE_MAX:
             raise ErreurPubMed("réponse trop longue")
         data = json.loads(octets.decode("utf-8"), strict=False)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, http.client.HTTPException) as exc:
         raise ErreurPubMed(f"{service} : {type(exc).__name__} {exc}") from exc
     if not isinstance(data, dict):
         raise ErreurPubMed(f"{service} : réponse inattendue")
@@ -126,9 +129,11 @@ def _jour(valeur: object) -> str | None:
     return "-".join(trouve.groups()) if trouve else None
 
 
-def _textes(valeur: object) -> tuple[str, ...]:
+def _textes(valeur: object, forme: re.Pattern[str] | None = None) -> tuple[str, ...]:
     if not isinstance(valeur, list):
         return ()
+    if forme:
+        return tuple(v for v in valeur if isinstance(v, str) and forme.fullmatch(v))
     return tuple(t for v in valeur if (t := titre_propre(v)))
 
 
@@ -170,6 +175,7 @@ def lire_notice(brut: object) -> Article | None:
         langues=_textes(brut.get("lang")),
         doi=next((d for d in dois if d), None),
         avis=tuple(avis),
+        issns=_textes([brut.get("issn"), brut.get("essn")], _ISSN),
     )
 
 

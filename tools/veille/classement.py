@@ -38,12 +38,20 @@ REGLES_TYPES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
 # PubMed adds the types later: the title says some of them first. Read in this order, the
 # first that matches counts, and only when no type above does.
 REGLES_TITRE: tuple[tuple[int, str, str], ...] = (
-    (-2, "protocole, sans résultat", r"\bprotocol\b"),
+    (
+        -2,
+        "protocole, sans résultat",
+        r"\b(?:study|trial|review|research) protocol\b"
+        r"|\bprotocol (?:for|of) (?:an? |the )(?:[\w-]+ ){0,6}(?:trial|study|review|meta-analysis|cohort)\b",
+    ),
     (
         -1,
         "lettre, éditorial ou commentaire",
-        r"^\W*(?:author.?s.? )?(?:reply|response|comment|letter|correspondence|correction|erratum)\b"
-        r"|\breply\W*$|\bauthor.?s.? (?:reply|response)\b",
+        r"^\W*(?:letter to the editor|comments? (?:on|to)|correspondence|correction|erratum)\b"
+        r"|^\W*(?:in )?reply\b|\W(?:reply|response)\W*$"
+        r"|\b(?:response|reply) to (?:[\w-]+ ){1,3}(?:and (?:colleagues|coworkers)|et al)\b"
+        r"|\b(?:response|reply) to (?:the )?(?:letter|comments?|editor)\b"
+        r"|\bauthors?['’]?s?['’]? (?:reply|response)\b",
     ),
     (
         4,
@@ -55,7 +63,7 @@ REGLES_TITRE: tuple[tuple[int, str, str], ...] = (
         "revue systématique ou méta-analyse",
         r"\bsystematic review\b|\bmeta-analys[ei]s\b|\bumbrella review\b",
     ),
-    (3, "essai randomisé", r"\brandomi[sz]ed\b.*\btrial\b"),
+    (3, "essai randomisé", r"(?<!non-)(?<!non )(?<!\bnon)\brandomi[sz]ed\b.*\btrial\b"),
     (
         2,
         "étude de pharmacovigilance",
@@ -110,6 +118,9 @@ def alerte(article: Article) -> str | None:
     if "Expression of Concern" in types or "expression of concern for" in avis:
         return "Mise en garde (« expression of concern ») sur un article"
     titre = re.sub(r"^\[([^\]]+)\]\s*", r"\1: ", article.titre)
+    if re.match(r"withdrawn\b", titre, re.IGNORECASE):
+        # Cochrane withdraws reviews that are out of date: not a retraction.
+        return "Article retiré (« withdrawn »), d'après son titre"
     if etat([], titre) == "retracte" or etat([], article.titre) == "retracte":
         return "Article rétracté (d'après son titre)"
     if nature([], titre) == "retractation":
@@ -120,18 +131,19 @@ def alerte(article: Article) -> str | None:
 
 
 def _type(article: Article) -> tuple[int, str] | None:
-    """The points and the name of the article's kind: PubMed's types, else the title.
-    Letters, preprints, protocols and errata lose points whatever else they are."""
+    """The points and the name of the article's kind: PubMed's types (a letter, a
+    preprint, a protocol or an erratum loses points whatever else it is), else the title."""
     connus = [
         (p, nom) for p, nom, types in REGLES_TYPES if set(types) & set(article.types)
     ]
     baisse = [c for c in connus if c[0] < 0]
     if baisse:
         return min(baisse)
+    # PubMed's general types say less than a precise title ("Review" for a meta-analysis).
+    if connus and max(connus)[0] > 1:
+        return max(connus)
     plie = plier(article.titre)
     titre = [(p, nom) for p, nom, m in REGLES_TITRE if re.search(m, plie)]
-    if titre and titre[0][0] < 0:
-        return titre[0]
     return max([*connus, *titre[:1]], default=None, key=lambda c: c[0])
 
 
@@ -156,11 +168,16 @@ def classer(
     plie = plier(article.titre)
     if page.fiche:
         surete = [m for m in trouves(securite, article.titre) if m not in mots]
-        cause = [m for m in mots if re.search(motif(m).pattern + "[ -]induced", plie)]
+        cause = [
+            m
+            for m in mots
+            if m.endswith("-induced")
+            or re.search(motif(m).pattern + "[ -]induced", plie)
+        ]
         if cause:
-            ajouter(2, f"effet attribué : {cause[0]}-induced")
+            ajouter(2, f"effet attribué : {cause[0].removesuffix('-induced')}-induced")
         elif EFFICACITE.search(plie):
-            ajouter(-1, "porte d'abord sur l'efficacité, d'après son titre")
+            ajouter(-1, "titre « efficacité et tolérance »")
         elif PREVENTION.search(plie):
             ajouter(-1, "médicament donné contre un effet d'un autre")
         elif surete:
@@ -172,8 +189,8 @@ def classer(
     genre = _type(article)
     if genre:
         ajouter(*genre)
-    if plier(article.revue) in revues:
+    if revues & set(article.issns):
         ajouter(1, "revue de pharmacovigilance suivie par le site")
-    if FRANCE.search(plier(article.titre)) or "French" in article.langues:
+    if FRANCE.search(plier(article.titre)) or "fre" in article.langues:
         ajouter(1, "France ou en français")
     return Retenu(article, points, tuple(raisons))

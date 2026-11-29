@@ -4,7 +4,9 @@ Everything here is made up: no real search result is stored in the repository.
 """
 
 import copy
+import dataclasses
 import datetime as dt
+import http.client
 import re
 import subprocess
 import urllib.error
@@ -27,7 +29,10 @@ def notice(
     return {
         "uid": pmid,
         "title": titre,
-        "source": "J Test",
+        "source": "Drug Saf",
+        "fulljournalname": "Drug safety",
+        "issn": "0114-5916",
+        "essn": "1179-1942",
         "pubdate": "2026 Nov 27",
         "pubtype": ["Journal Article"],
         "lang": ["eng"],
@@ -57,13 +62,14 @@ def test_only_what_the_list_prints_is_kept_of_a_record():
     assert a == pubmed.Article(
         pmid="43104580",
         titre="Ibuprofen and the risk of bleeding: a cohort study",
-        revue="J Test",
+        revue="Drug Saf",
         parution="2026 Nov 27",
         ajoute_le="2026-11-28",
         types=("Journal Article",),
         langues=("eng",),
         doi="10.1234/a.43104580",
         avis=(),
+        issns=("0114-5916", "1179-1942"),
     )
     assert "Doe" not in repr(a)
 
@@ -231,6 +237,12 @@ def test_a_busy_server_is_asked_again_later_twice_at_most(monkeypatch):
     assert len(demandes) == 1
 
 
+def test_a_connection_cut_mid_read_is_an_error_not_a_crash(monkeypatch):
+    _reseau(monkeypatch, [http.client.IncompleteRead(b"")])
+    with pytest.raises(pubmed.ErreurPubMed):
+        pubmed.appeler("e", {})
+
+
 @pytest.mark.parametrize("octets", [b"<html>", b"[]", b"x" * 50])
 def test_an_unreadable_or_endless_answer_is_an_error(monkeypatch, octets):
     monkeypatch.setattr(pubmed, "TAILLE_MAX", 40)
@@ -341,6 +353,13 @@ def test_words_are_found_whole_whatever_the_hyphen(terme, titre, trouve):
         lambda c: c["pages"]["bon-usage/interactions.qmd"].pop("mots"),
         lambda c: c["pages"]["bon-usage/interactions.qmd"].update(mots=["(a"]),
         lambda c: c.update(substances=["ibuprofène"]),
+        # A word instead of a list would be read letter by letter.
+        lambda c: c["substances"].update({"ibuprofène": "ibuprofen"}),
+        lambda c: c["substances"].update({"ibuprofène": [1234]}),
+        lambda c: c["pages"]["bon-usage/interactions.qmd"].update(mots="driving"),
+        lambda c: c["pages"]["medicaments/classes/ains.qmd"].update(termes="NSAID"),
+        lambda c: c["securite"].update(titre="safety"),
+        lambda c: c["pages"]["bon-usage/interactions.qmd"].update(requete=["x"]),
         lambda c: c["securite"].pop("resume"),
         lambda c: c["pages"].update({"x.qmd": None}),
     ],
@@ -370,7 +389,7 @@ def classer(titre, page=FICHE, revues=frozenset(), **autres):
 def test_points_are_the_sum_of_the_reasons_given():
     r = classer(
         "Ibuprofen and the risk of bleeding: a nationwide cohort in France",
-        revues={"j test"},
+        revues={"1179-1942"},
     )
     assert r.raisons == (
         "dans le titre : ibuprofen (+2)",
@@ -435,6 +454,34 @@ def test_points_are_the_sum_of_the_reasons_given():
             "Ibuprofen: a meta-analysis-Reply",
             "lettre, éditorial ou commentaire (−1)",
         ),
+        # PubMed's types win over the title.
+        (
+            ["Randomized Controlled Trial"],
+            "Ibuprofen tapering protocol: a trial",
+            "essai randomisé (+3)",
+        ),
+        (
+            ["Meta-Analysis"],
+            "Authors' reply: ibuprofen",
+            "revue systématique ou méta-analyse (+3)",
+        ),
+        # Titles that only look like a protocol, a letter or a randomised trial.
+        ([], "Ibuprofen tapering protocol in children", None),
+        ([], "Response to ibuprofen in migraine", None),
+        ([], "Commented prescriptions of ibuprofen", None),
+        ([], "A non-randomized trial of ibuprofen", None),
+        ([], "Ibuprofen: study protocol", "protocole, sans résultat (−2)"),
+        (
+            [],
+            "Response to Han et al., ibuprofen",
+            "lettre, éditorial ou commentaire (−1)",
+        ),
+        ([], "Comment on: ibuprofen", "lettre, éditorial ou commentaire (−1)"),
+        (
+            [],
+            "Letter to the Editor: ibuprofen",
+            "lettre, éditorial ou commentaire (−1)",
+        ),
         # Not a guideline: an article about one.
         ([], "Ibuprofen use based on the 2026 guideline", None),
     ],
@@ -453,8 +500,9 @@ def test_the_kind_of_article_counts_once(types, titre, attendu):
         ("NSAID-induced enteropathy", "effet attribué : NSAID*-induced (+2)"),
         (
             "Efficacy and safety of ibuprofen",
-            "porte d'abord sur l'efficacité, d'après son titre (−1)",
+            "titre « efficacité et tolérance » (−1)",
         ),
+        ("Safety and efficacy of ibuprofen", "titre « efficacité et tolérance » (−1)"),
         (
             "Ibuprofen for prevention of cisplatin-induced bleeding",
             "médicament donné contre un effet d'un autre (−1)",
@@ -463,6 +511,28 @@ def test_the_kind_of_article_counts_once(types, titre, attendu):
 )
 def test_the_medicine_as_cause_or_as_treatment(titre, attendu):
     assert attendu in classer(titre).raisons
+
+
+def test_a_page_word_that_already_says_induced_is_the_cause():
+    page = requetes.Page("x.qmd", "X", "q", ("glucocorticoid-induced",), True)
+    for titre in (
+        "Glucocorticoid-induced osteoporosis",
+        "Prevention of glucocorticoid‐induced fractures",
+    ):
+        assert (
+            "effet attribué : glucocorticoid-induced (+2)"
+            in classer(titre, page).raisons
+        )
+
+
+def test_a_french_article_and_a_followed_journal_are_seen_as_pubmed_writes_them():
+    assert "France ou en français (+1)" in classer("Ibuprofen", lang=["fre"]).raisons
+    assert "France ou en français (+1)" not in classer("Ibuprofen").raisons
+    suivie = "revue de pharmacovigilance suivie par le site (+1)"
+    # Known by its ISSN, printed or electronic: PubMed abbreviates the names.
+    assert suivie in classer("Ibuprofen", revues={"0114-5916"}).raisons
+    assert suivie not in classer("Ibuprofen", revues={"1099-1557"}).raisons
+    assert "1179-1942" in veille.revues_suivies()
 
 
 def test_a_subject_page_does_not_count_safety_words_twice():
@@ -484,6 +554,8 @@ def test_a_subject_page_does_not_count_safety_words_twice():
         ({"references": [{"reftype": "Expression of concern in"}]}, "Ibuprofen", "Article sous mise en garde"),
         ({}, "RETRACTED: Ibuprofen", "Article rétracté (d'après son titre)"),
         ({}, "[Retracted] Ibuprofen", "Article rétracté (d'après son titre)"),
+        # Cochrane withdraws reviews that are out of date: not a retraction.
+        ({}, "WITHDRAWN: Ibuprofen for stroke", "Article retiré (« withdrawn »)"),
         ({}, "Retraction notice to “Ibuprofen”", "Avis de rétractation"),
         ({}, "[Expression of Concern] Ibuprofen", "Mise en garde"),
         ({}, "Ibuprofen and bleeding", None),
@@ -566,6 +638,16 @@ def test_a_retraction_goes_to_the_head_once_with_every_page_it_concerns():
     assert all(not s.retenus and not s.ailleurs for s in liste.sections)
 
 
+def test_a_notice_is_not_lost_behind_the_article_whose_doi_it_shares():
+    avis = notice("9", "Retraction: Ibuprofen", pubtype=["Retraction Notice"])
+    avis["articleids"] = [{"idtype": "doi", "value": "10.1234/a.1"}]
+    liste = relever(
+        {"qa": ["1", "9"], "qb": []}, [notice("1", "Ibuprofen and bleeding"), avis]
+    )
+    assert [r.article.pmid for _, r, _ in liste.alertes] == ["9"]
+    assert [r.article.pmid for r in liste.sections[0].retenus] == ["1"]
+
+
 def test_a_page_that_fails_is_said_and_the_others_go_on():
     liste = relever(
         {"qa": pubmed.ErreurPubMed("502"), "qb": ["2"]},
@@ -635,25 +717,84 @@ def test_the_list_says_it_is_private_and_gives_every_reason():
     for texte in (rendu.html_page(liste), rendu.markdown(liste).replace("\\", "")):
         assert "Ne pas publier" in texte and "22/11/2026" in texte
         assert "dans le titre : ibuprofen (+2)" in texte
-        assert "28/11/2026" in texte and "J Test" in texte
+        assert "28/11/2026" in texte and "Drug Saf" in texte
     assert 'content="noindex' in rendu.html_page(liste)
 
 
+def _depot(dossier, ignore):
+    subprocess.run(["git", "init", "-q", str(dossier)], check=True)
+    (dossier / ".gitignore").write_text(ignore, encoding="utf-8")
+    return dossier
+
+
 def test_the_list_goes_to_a_folder_git_ignores(tmp_path):
-    liste = relever({"qa": ["1"], "qb": []}, [notice("1", "Ibuprofen and bleeding")])
-    noms = [p.name for p in veille.ecrire(liste, tmp_path / "x")]
-    assert noms == ["veille-2026-11-29-7j.html", "veille-2026-11-29-7j.md"]
     veille.dossier_prive(veille.SORTIE)  # the default folder is ignored…
     for expose in ("docs", "assets", "actualites/veille", "."):  # …these are not
         with pytest.raises(ValueError):
             veille.dossier_prive(veille.ROOT / expose)
     veille.dossier_prive(tmp_path / "pas" / "encore")  # in no repository
     # Another checkout, or another repository: the same rule.
-    subprocess.run(["git", "init", "-q", str(tmp_path / "autre")], check=True)
-    (tmp_path / "autre" / ".gitignore").write_text("prive/\n", encoding="utf-8")
-    veille.dossier_prive(tmp_path / "autre" / "prive")
+    autre = _depot(tmp_path / "autre", "prive/\n")
+    veille.dossier_prive(autre / "prive")
     with pytest.raises(ValueError):
-        veille.dossier_prive(tmp_path / "autre" / "public")
+        veille.dossier_prive(autre / "public")
+
+
+def test_every_file_of_the_list_must_be_ignored_not_only_one(tmp_path):
+    with pytest.raises(ValueError):  # the Markdown would be taken
+        veille.dossier_prive(_depot(tmp_path / "html", "*.html\n"))
+    # An ignored folder that holds a file added by force: git follows that one.
+    depot = _depot(tmp_path / "force", "prive/\n")
+    nom = veille.fichiers(dt.date(2026, 11, 29), 7, (), depot / "prive")[1]
+    nom.parent.mkdir()
+    nom.write_text("x", encoding="utf-8")
+    subprocess.run(["git", "-C", str(depot), "add", "-f", str(nom)], check=True)
+    with pytest.raises(ValueError):
+        veille.dossier_prive(depot / "prive", [nom])
+
+
+@pytest.mark.parametrize(
+    "reponse",
+    [
+        subprocess.CompletedProcess(
+            [], 128, "", "fatal: detected dubious ownership in repository"
+        ),
+        subprocess.CompletedProcess(
+            [], 128, "", "fatal: Pathspec 'x' is in submodule 'y'"
+        ),
+        subprocess.CompletedProcess([], 3, "", ""),
+    ],
+)
+def test_when_git_cannot_tell_the_folder_is_refused(tmp_path, monkeypatch, reponse):
+    monkeypatch.setattr(veille.subprocess, "run", lambda *a, **k: reponse)
+    with pytest.raises(ValueError):
+        veille.dossier_prive(tmp_path)
+
+
+def test_a_folder_on_no_existing_drive_is_refused(monkeypatch):
+    monkeypatch.setattr(veille.Path, "is_dir", lambda self: False)
+    with pytest.raises(ValueError):
+        veille.dossier_prive(veille.ROOT / "x")
+
+
+def test_a_partial_run_does_not_replace_the_full_list_of_the_day(tmp_path):
+    liste = relever({"qa": ["1"], "qb": []}, [notice("1", "Ibuprofen and bleeding")])
+    plein = veille.ecrire(liste, veille.fichiers(FIN, 7, (), tmp_path))
+    partiel = veille.ecrire(
+        dataclasses.replace(liste, choix=("ipp", "../statines")),
+        veille.fichiers(FIN, 7, ("ipp", "../statines"), tmp_path),
+    )
+    assert [p.name for p in plein] == [
+        "veille-2026-11-29-7j.html",
+        "veille-2026-11-29-7j.md",
+    ]
+    assert [p.name for p in partiel] == [
+        "veille-2026-11-29-7j-ipp-statines.html",
+        "veille-2026-11-29-7j-ipp-statines.md",
+    ]
+    assert all(p.parent == tmp_path for p in plein + partiel)
+    for p in partiel:
+        assert "seulement les pages" in p.read_text(encoding="utf-8").replace("\\", "")
 
 
 def test_nothing_of_a_reading_list_is_in_the_repository():
@@ -671,12 +812,17 @@ def test_the_command_writes_the_list_and_names_the_failures(
     liste = relever(
         {"qa": ["1"], "qb": pubmed.ErreurPubMed("502")}, [notice("1", "Ibuprofen")]
     )
+    periodes = []
     monkeypatch.setattr(veille.requetes, "pages", lambda conf: PAGES)
-    monkeypatch.setattr(veille, "relever", lambda *a, **k: liste)
+    monkeypatch.setattr(
+        veille, "relever", lambda *a, **k: periodes.append(a[3:5]) or liste
+    )
     assert veille.main(["--sortie", str(tmp_path), "--fin", "2026-11-29"]) == 1
     sortie = capsys.readouterr()
     assert "1 articles pour 2 pages" in sortie.out and "medicaments/b.qmd" in sortie.err
     assert len(list(tmp_path.iterdir())) == 2
+    # Seven days, both ends included.
+    assert periodes == [(dt.date(2026, 11, 23), dt.date(2026, 11, 29))]
 
 
 @pytest.mark.parametrize(
