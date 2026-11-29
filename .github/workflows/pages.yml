@@ -7,7 +7,8 @@ on:
   push:
     branches: [main]
   # Mondays: rebuilds the site so the official alerts feed
-  # (actualites/posts/alertes-officielles.qmd) and the teams' publications are read again.
+  # (actualites/posts/alertes-officielles.qmd), the teams' publications and the journal
+  # feed (actualites/revues.qmd) are read again.
   # GitHub pauses schedules after 60 days without activity on the repository: re-enable
   # it from the Actions tab.
   schedule:
@@ -46,6 +47,16 @@ jobs:
         run: |
           python3 tools/build/fetch_publications.py || echo "::warning::Publications: not every member's works could be read; the reason is in this step's log."
           python3 tools/build/make_publications_page.py
+      # Reads Crossref again for the journals of data/revues.json (actualites/revues.qmd),
+      # else the publisher's feed. A journal that does not answer keeps the list committed
+      # in data/revues-articles.json, and the page says so. Titles come from outside: this
+      # step can be slow or fail without stopping the build.
+      - name: Refresh the journal feed
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          python3 tools/build/fetch_revues.py || echo "::warning::Journal feed: not every journal could be read; the reason is in this step's log."
+          python3 tools/build/make_revues_page.py || echo "::warning::Journal feed: the page keeps the list committed in _includes/revues.md."
       # The post-render script (tools/build/search_postprocess.py) uses the runner's python3.
       - name: Render the site
         run: quarto render

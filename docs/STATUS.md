@@ -45,6 +45,10 @@ par page (`docs/relecture.md`).
       avant la mise en ligne, comme les logos (`docs/mascotte/README.md`). Elle est sur
       toutes les pages, animée : la montrer aussi sur une fiche médicament et sur les cas
       marquants (variantes douces).
+- [ ] Fil des revues (actualites/revues, pour les professionnels) : approuver sa publication sans
+      relecture (textes proposés dans a-propos/politique-editoriale et actualites/index, marqués
+      « à valider »), approuver la liste des revues (`data/revues.json`, remplir `approuvee_par`
+      et `approuvee_le`) et nommer la personne qui le regarde chaque semaine.
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
 - [ ] Rubriques à remplir : chiffres de la région, cas marquants, priorités régionales,
       formations, liens d'intérêts.
@@ -76,6 +80,11 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       médicamenteux ») et résumés du PRAC de l'EMA, relevés à la construction et chaque lundi
       (titre, date, lien, sans réécriture), date de relevé visible. Les flux RSS de l'ANSM ne
       contiennent que les actualités du jour : la liste est lue sur la page elle-même.
+- [x] Fil des revues de pharmacovigilance (actualites/revues.qmd, 29/11/2026) : titres, dates et
+      liens DOI des 30 derniers jours pour six revues, relevés sur Crossref à la construction et
+      chaque lundi ; secours par le flux RSS de l'éditeur pour trois d'entre elles (le flux de
+      Springer demande une vérification anti-robot, celui d'Elsevier ne donne pas de DOI). Page
+      pour les professionnels, hors de la recherche du site (mesure : `docs/relecture.md`).
 - [ ] Nommer le responsable du fil des alertes (CRPV et personne qui le vérifie chaque semaine).
 - [x] Liens « notice officielle » et « RCP » sur les 15 fiches de classe (`substances:`),
       générés depuis les fichiers ouverts de la base de données publique des médicaments

@@ -1,0 +1,74 @@
+{
+ "a_lire": "Liste des revues suivies par la page actualites/revues.qmd. Pour ajouter une revue : copier un bloc de « revues », avec l'ISSN tel que Crossref le connaît (api.crossref.org/journals/ISSN doit répondre) ; « langue » vaut « en », « fr » ou null (langue lue dans chaque titre) ; « rss » est le flux de l'éditeur, ou null. « jours » : ancienneté des articles ; « maximum » : articles par revue ; « titres_ecartes » : titres qui ne sont pas des articles (avec * à la fin : tout titre qui commence ainsi) ; « non_suivies » : revues écartées, citées sur la page. Quand les deux CRPV approuvent la liste : remplir « approuvee_par » et « approuvee_le » (AAAA-MM-JJ). Vérifier avec : python tools/build/fetch_revues.py",
+ "approuvee_par": null,
+ "approuvee_le": null,
+ "jours": 30,
+ "maximum": 60,
+ "revues": [
+  {
+   "id": "drug-safety",
+   "nom": "Drug Safety",
+   "editeur": "Springer",
+   "issn": "1179-1942",
+   "langue": "en",
+   "rss": null
+  },
+  {
+   "id": "pharmacoepidemiology-and-drug-safety",
+   "nom": "Pharmacoepidemiology and Drug Safety",
+   "editeur": "Wiley",
+   "issn": "1099-1557",
+   "langue": "en",
+   "rss": "https://onlinelibrary.wiley.com/feed/10991557/most-recent"
+  },
+  {
+   "id": "expert-opinion-on-drug-safety",
+   "nom": "Expert Opinion on Drug Safety",
+   "editeur": "Taylor & Francis",
+   "issn": "1744-764X",
+   "langue": "en",
+   "rss": "https://www.tandfonline.com/feed/rss/ieds20"
+  },
+  {
+   "id": "therapeutic-advances-in-drug-safety",
+   "nom": "Therapeutic Advances in Drug Safety",
+   "editeur": "SAGE",
+   "issn": "2042-0994",
+   "langue": "en",
+   "rss": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=taw&type=etoc&feed=rss"
+  },
+  {
+   "id": "drugs-real-world-outcomes",
+   "nom": "Drugs - Real World Outcomes",
+   "editeur": "Springer",
+   "issn": "2198-9788",
+   "langue": "en",
+   "rss": null
+  },
+  {
+   "id": "therapies",
+   "nom": "Therapies",
+   "editeur": "Elsevier",
+   "issn": "0040-5957",
+   "langue": null,
+   "rss": null
+  }
+ ],
+ "titres_ecartes": [
+  "Issue Information",
+  "Contents",
+  "Sommaire",
+  "Editorial board",
+  "Comité de rédaction",
+  "Acknowledgement to Referees",
+  "Thanks to reviewers",
+  "Index",
+  "In Memoriam*",
+  "Obituary*"
+ ],
+ "non_suivies": [
+  { "nom": "British Journal of Clinical Pharmacology", "raison": "Pharmacologie clinique générale." },
+  { "nom": "European Journal of Clinical Pharmacology", "raison": "Pharmacologie clinique générale." },
+  { "nom": "Fundamental & Clinical Pharmacology", "raison": "Pharmacologie fondamentale et clinique." }
+ ]
+}

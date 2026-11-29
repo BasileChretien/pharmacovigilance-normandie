@@ -1,0 +1,844 @@
+{
+ "approuvee_par": null,
+ "approuvee_le": null,
+ "jours": 30,
+ "non_suivies": [
+  "British Journal of Clinical Pharmacology",
+  "European Journal of Clinical Pharmacology",
+  "Fundamental & Clinical Pharmacology"
+ ],
+ "revues": [
+  {
+   "id": "drug-safety",
+   "nom": "Drug Safety",
+   "editeur": "Springer",
+   "origine": "crossref",
+   "releve_le": "2026-11-29",
+   "depuis": "2026-10-30",
+   "echec_le": null,
+   "total": 13,
+   "articles": [
+    {
+     "doi": "10.1007/s40264-026-01756-5",
+     "titre": "Adverse Drug Reaction Requiring Transfer of Psychiatric Inpatients to a General Hospital: The IATROPSY Study",
+     "date": "2026-11-27",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01748-5",
+     "titre": "The Drug-RElated Hospitalizations for Nursing HOme Residents (RENHO 2) Study: A Nationwide Study in the French National Health data System (SNDS)",
+     "date": "2026-11-27",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01754-7",
+     "titre": "AskDrugTox: A Multi-agent System for Automated Drug Safety Classification Based on FDA-Approved Drug Labeling",
+     "date": "2026-11-25",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01745-8",
+     "titre": "Real-World Occurrence of Early-Onset Pulmonary Events in Patients with Advanced Anaplastic Lymphoma Kinase-Positive (ALK+) Non-small Cell Lung Cancer Treated with Brigatinib: A Post-Authorization Safety Study",
+     "date": "2026-11-25",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01757-4",
+     "titre": "A Comparison of Characteristics and Completeness of Pregnancy-Related Adverse Event Reports from Healthcare Professionals and Consumers: A Contribution of the ConcePTION Project",
+     "date": "2026-11-24",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01750-x",
+     "titre": "Filgotinib Safety Profile: A Pharmacovigilance Study Using Data from the VigiBase and Food and Drug Administration Adverse Event Reporting System",
+     "date": "2026-11-23",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01751-w",
+     "titre": "Assessing Barriers and Facilitators to Implementation of Risk Minimization Programs in the USA and Europe: An Application of the Consolidated Framework for Implementation Research",
+     "date": "2026-11-19",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01718-x",
+     "titre": "In Utero Exposure to Acetazolamide and Pregnancy Outcomes: A Cohort Study",
+     "date": "2026-11-18",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01746-7",
+     "titre": "Medication-Related Osteonecrosis of the Jaw: An Unmasking Disproportionality Analysis of VigiBase, the WHO Spontaneous Reporting Database",
+     "date": "2026-11-18",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01749-4",
+     "titre": "Discontinuation of Additional Risk Minimisation Measure Tools Implemented at Authorisation for Centrally Authorised Medicinal Products in the EU",
+     "date": "2026-11-15",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01742-x",
+     "titre": "A Data-Mining Study of the Safety of the 20-Valent Pneumococcal Conjugate Vaccine in Adults in the Vaccine Safety Datalink",
+     "date": "2026-11-10",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01725-y",
+     "titre": "Pharmacovigilance of Maternal Vaccines in Africa: An Analysis of Reporting Patterns from VigiBase®, 2010–2024",
+     "date": "2026-11-10",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40264-026-01710-5",
+     "titre": "Understanding the Relationship between Causality Assessment and Drug Labeling Practices: An Evaluation of US Regulations and FDA Policy Documents",
+     "date": "2026-10-30",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    }
+   ]
+  },
+  {
+   "id": "pharmacoepidemiology-and-drug-safety",
+   "nom": "Pharmacoepidemiology and Drug Safety",
+   "editeur": "Wiley",
+   "origine": "crossref",
+   "releve_le": "2026-11-29",
+   "depuis": "2026-10-30",
+   "echec_le": null,
+   "total": 16,
+   "articles": [
+    {
+     "doi": "10.1002/pds.70536",
+     "titre": "Accessible Framework for Selecting Propensity Score Methods in Pharmacoepidemiology",
+     "date": "2026-11-24",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70537",
+     "titre": "Accounting for Uncertainty in the Standardized Mean Difference",
+     "date": "2026-11-23",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70520",
+     "titre": "Antidepressants and Pregnancy: Mixed Conclusions or an Ostrich Policy?",
+     "date": "2026-11-18",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70527",
+     "titre": "Follow‐Up Questionnaires in Pharmacovigilance: A Quantitative Evaluation Based on Completeness Score",
+     "date": "2026-11-18",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70519",
+     "titre": "Letter to the Editor Regarding “Antidepressant Use During Pregnancy and Birth Outcomes: Analysis From the UK, Norway, and Sweden” by Martin et al. (2026)",
+     "date": "2026-11-18",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70532",
+     "titre": "Disentangling the Link Between Testosterone, Oestrogen, Thyroid Replacement and Mood: Interrupted Time‐Series Analyses of the Australian Pharmaceutical Benefits Scheme Database",
+     "date": "2026-11-15",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70523",
+     "titre": "Which Marginal Estimator to Apply for External Comparator Studies: The ATT, ATE, ATU, or ATO?",
+     "date": "2026-11-15",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70526",
+     "titre": "HEalth Data Research OMOP Network (HERON‐UK), A Real‐World Evidence Federated Network of Hospital and Primary Care Electronic Health Records Including 57 Million Individuals and 7 Data Partners in the United Kingdom",
+     "date": "2026-11-13",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70531",
+     "titre": "Validation of ICD‐10‐CM Codes for Bleeding in Patients With an Indication for Antithrombotic Therapy",
+     "date": "2026-11-13",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70522",
+     "titre": "Correction to “Risk of Heart Failure Hospitalization Associated With Hypoxia‐Inducible Factor Prolyl Hydroxylase Inhibitors Versus Erythropoiesis‐Stimulating Agents: A Nationwide Claims‐Based Cohort Study”",
+     "date": "2026-11-11",
+     "langue": "en",
+     "nature": "correction",
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70530",
+     "titre": "Antiseizure Medication Dispensing Before and After Initiation of Antidementia Medicines: A Population‐Based Matched Cohort Study",
+     "date": "2026-11-10",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70524",
+     "titre": "Response to Gungor et al. Regarding Morishita et al., “Association of Quinolone Exposure in the First Trimester of Pregnancy and the Risk of Major Congenital Malformations: A Health Administrative Database Study in Japan”",
+     "date": "2026-11-08",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70518",
+     "titre": "Monoclonal Antibody Dispensing Around Pregnancy: A Descriptive Analysis Using Electronic Health Records in Italy",
+     "date": "2026-11-05",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70525",
+     "titre": "Validation of Diagnosis Code for Cardiogenic Shock in an Integrated Healthcare System",
+     "date": "2026-11-05",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70503",
+     "titre": "Janus Kinase Inhibitor Use Among People With Inflammatory Disease in Australia",
+     "date": "2026-10-30",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1002/pds.70516",
+     "titre": "Machine Learning Estimation of Gestational Age at Delivery Using Linked Mother–Infant Electronic Health Records Across Two Health Systems",
+     "date": "2026-10-29",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    }
+   ]
+  },
+  {
+   "id": "expert-opinion-on-drug-safety",
+   "nom": "Expert Opinion on Drug Safety",
+   "editeur": "Taylor & Francis",
+   "origine": "crossref",
+   "releve_le": "2026-11-29",
+   "depuis": "2026-10-30",
+   "echec_le": null,
+   "total": 7,
+   "articles": [
+    {
+     "doi": "10.1080/14740338.2026.2758532",
+     "titre": "Ocular hyperemia with netarsudil/latanoprost fixed combination in glaucoma: an exploratory association analysis of tolerability outcomes by prior topical therapy and baseline ocular hyperemia",
+     "date": "2026-11-17",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1080/14740338.2026.2763268",
+     "titre": "A learning pharmacovigilance system for frail patients: integrating real-world data, artificial intelligence, clinical pharmacology and medicines optimization to prevent medication-related harm",
+     "date": "2026-11-14",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1080/14740338.2026.2760111",
+     "titre": "A safety profile on idarucizumab for dabigatran reversal: an update",
+     "date": "2026-11-13",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1080/14740338.2026.2759573",
+     "titre": "Artificial intelligence–driven pharmacovigilance: transforming signal detection, real-world drug safety monitoring, and regulatory decision-making",
+     "date": "2026-11-09",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1080/14740338.2026.2759574",
+     "titre": "Long-term safety of etrasimod in ulcerative colitis: a narrative review",
+     "date": "2026-11-05",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1080/14740338.2026.2756129",
+     "titre": "Momelotinib for the treatment of myelofibrosis in patients with moderate-to-severe anemia: a drug safety evaluation",
+     "date": "2026-11-04",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1080/14740338.2026.2753935",
+     "titre": "A look into adverse renal effects of proton pump inhibitors",
+     "date": "2026-11-01",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    }
+   ]
+  },
+  {
+   "id": "therapeutic-advances-in-drug-safety",
+   "nom": "Therapeutic Advances in Drug Safety",
+   "editeur": "SAGE",
+   "origine": "crossref",
+   "releve_le": "2026-11-29",
+   "depuis": "2026-10-30",
+   "echec_le": null,
+   "total": 4,
+   "articles": [
+    {
+     "doi": "10.1177/20420986261510924",
+     "titre": "Recovery profiles and safety of remimazolam compared with propofol and sevoflurane for general anaesthesia in paediatric patients undergoing laparoscopic day-case surgery: A randomised controlled trial",
+     "date": "2026-11-25",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1177/20420986261510926",
+     "titre": "Burden of drug related problems among cancer patients in Ethiopia: A systematic review and meta-analysis study",
+     "date": "2026-11-23",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1177/20420986261505945",
+     "titre": "Comparative ocular adverse events across immune checkpoint and targeted therapies in melanoma: A FAERS-based pharmacovigilance analysis",
+     "date": "2026-11-05",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1177/20420986261506131",
+     "titre": "Goserelin-triggered immune-mediated rhabdomyolysis in a patient receiving long-term rosuvastatin therapy: A case report",
+     "date": "2026-11-03",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    }
+   ]
+  },
+  {
+   "id": "drugs-real-world-outcomes",
+   "nom": "Drugs - Real World Outcomes",
+   "editeur": "Springer",
+   "origine": "crossref",
+   "releve_le": "2026-11-29",
+   "depuis": "2026-10-30",
+   "echec_le": null,
+   "total": 8,
+   "articles": [
+    {
+     "doi": "10.1007/s40801-026-00597-z",
+     "titre": "Asthma Medication Use Among Pregnant Women in Japan: A Large-Scale Claims Database Study",
+     "date": "2026-11-25",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00600-7",
+     "titre": "Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review",
+     "date": "2026-11-25",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00580-8",
+     "titre": "Temporal Profile of Hypofibrinogenemia and Related Coagulation Abnormalities in Patients Receiving Eravacycline: A Retrospective Cohort Study",
+     "date": "2026-11-17",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00592-4",
+     "titre": "Adjunctive Brivaracetam in Early Treatment Line Combinations: 12-Month Real-World Experience and Impact on Health Outcomes in Adult Patients with Focal Seizures",
+     "date": "2026-11-11",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00588-0",
+     "titre": "Health and Economic Burden of Severe Respiratory Syncytial Virus Infections Among Older Adults in Japan: A Retrospective Administrative Database Study",
+     "date": "2026-11-10",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00585-3",
+     "titre": "Real-World Effectiveness and Utilisation of Anti-CGRP Monoclonal Antibodies for Migraine Prevention in a Public Healthcare System",
+     "date": "2026-11-03",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00595-1",
+     "titre": "Caregiver Experiences with Daily and Weekly Growth Hormone Injections in Japanese Children: A Cross-sectional Survey",
+     "date": "2026-11-02",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1007/s40801-026-00590-6",
+     "titre": "Characterization of Patients Living with Generalized Myasthenia Gravis Initiating Rozanolixizumab in the USA",
+     "date": "2026-11-02",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    }
+   ]
+  },
+  {
+   "id": "therapies",
+   "nom": "Therapies",
+   "editeur": "Elsevier",
+   "origine": "crossref",
+   "releve_le": "2026-11-29",
+   "depuis": "2026-10-30",
+   "echec_le": null,
+   "total": 47,
+   "articles": [
+    {
+     "doi": "10.1016/j.therap.2026.11.006",
+     "titre": "Successful reintroduction of imatinib after severe agranulocytosis in chronic myeloid leukemia: a case report highlighting hematology-pharmacovigilance collaboration*",
+     "date": "2026-11-28",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.11.005",
+     "titre": "What evidence-based medicine for complementary therapies?",
+     "date": "2026-11-26",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.11.003",
+     "titre": "De la donnée à sa valorisation : quelle qualité des données de santé en vie réelle pour un usage secondaire robuste dans le cadre de l’évaluation d’un produit de santé ?",
+     "date": "2026-11-13",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.11.002",
+     "titre": "Intoxication pédiatrique au delta-8-tétrahydrocannabinol : à propos d’un cas de coma chez un enfant de deux ans",
+     "date": "2026-11-13",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.11.004",
+     "titre": "The skin at the heart of translational pharmacology: Understanding mechanisms, developing treatments, and assessing risks",
+     "date": "2026-11-13",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.006",
+     "titre": "Analyse de drogues avec un FTIR – Crash test CEID – ATP IdF drogues de rue et préparations",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.023",
+     "titre": "Cannabidiol adultéré par des cannabinoïdes synthétiques et hémi-synthétiques : analyse d’une série de cas",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.028",
+     "titre": "Caractéristiques des notifications impliquant le fentanyl dans Vigibase™ : focus sur les issues fatales",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.007",
+     "titre": "Connaissance et diffusion de la naloxone dans le réseau officinal et des microstructures médicales addiction : résultats de l’enquête NAL-OFF",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.008",
+     "titre": "Continuité des traitements de substitution aux opioïdes au cours de l’hospitalisation : audit des pratiques de prescription et de sécurisation",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.020",
+     "titre": "Différences entre les sexes concernant les intoxications mortelles chez les usagers de substances en France : une analyse exploratoire du registre DRAMES",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.027",
+     "titre": "Fentanyl transdermique : bilan national d’addictovigilance 2023–2025",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.003",
+     "titre": "Identification d’un trouble de l’usage de GHB/GBL chez des patients ayant un trouble lié à l’utilisation de ces produits",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.011",
+     "titre": "Impact de la mise en place d’une équipe spécialisée en addictologie sur les prescriptions de traitements addictolytiques en milieu carcéral",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.025",
+     "titre": "Impact des informations institutionnelles sur la connaissance du risque de prescription hors AMM du fentanyl transmuqueux : étude auprès des pharmaciens d’officine du Grand Est et de Bourgogne Franche-Comté",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.029",
+     "titre": "Infections bactériennes post-injection de substances psychoactives : analyse des données du CEIP-A de Montpellier de 2019–2025",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.031",
+     "titre": "Intoxications aiguës prises en charge par le SMUR de Lariboisière : changement de regard",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.014",
+     "titre": "Intoxications aux cannabinoïdes de synthèse : cluster de cas liés au vapotage de 5F-ADB",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.015",
+     "titre": "Intoxications graves aux cannabinoïdes de synthèse : état de mal épileptique avec atteinte cardiaque, à propos d’une série de trois cas",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.002",
+     "titre": "Intérêt de l’analyse toxicologique dans les intoxications de nouveau-nés à la cocaïne : à propos de deux observations mère-enfant",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.005",
+     "titre": "Mésusage des antipsychotiques de seconde génération en France : analyse des notifications spontanées d’addictovigilance et des données OPPIDUM, 2015–2024",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.018",
+     "titre": "Méthadone : état des lieux des connaissances, pratiques, difficultés et besoins sur la co-consommation avec la cocaïne et les effets cardiaques",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.022",
+     "titre": "Opioïdes et sujets âgés : une population à haut risque de surdose insuffisamment identifiée – Étude OPERA à partir des données du SNDS",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.032",
+     "titre": "Où en est la consommation des puffs depuis leur interdiction en France ? Éléments de réponse en Pays de la Loire à travers les signalements d’addictovigilance",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.013",
+     "titre": "POMI : et après ? Mésusage des opioïdes de palier II, que font les pharmaciens après le repérage : données en vie réelle des Pays de la Loire",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.033",
+     "titre": "Produits « dits au CBD », à propos des notifications reçues en Bretagne-Normandie entre le 1er janvier 2023 et le 30 juin 2026",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.034",
+     "titre": "Profil de pharmacovigilance en vie réelle des produits à base de cannabis en France : analyse d’une base de données nationale de surveillance",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.004",
+     "titre": "Profils des usagers de kétamine pris en charge en structures spécialisées en addictologie en France : analyse à partir du programme OPPIDUM de 2015 à 2024",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.035",
+     "titre": "Programme POP PACA : un programme régional multidisciplinaire de prévention des surdoses liées aux opioïdes en Provence-Alpes-Côte d’Azur",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.036",
+     "titre": "Progression des recours hospitaliers codés cocaïne en France : mise à jour 2012–2025 à partir des données PMSI MCO et psychiatrie",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.037",
+     "titre": "Proposition d’un nouveau cut-off sur la methémoglobinémie permettant la détection de cas de consommation de poppers via les données biologiques",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.038",
+     "titre": "QuizzOpio : une intervention éducative innovante pour réduire les risques de surdoses d’opioïdes et promouvoir l’utilisation de la naloxone",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.039",
+     "titre": "Rôle du pharmacien d’officine dans la prise en charge de la pharmacodépendance aux opioïdes",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.012",
+     "titre": "Surveillance des ordonnances suspectes de falsification par le Réseau français d’addictovigilance : à 25 ans, le programme national OSIAP se réinvente",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.040",
+     "titre": "Sémiologie et évolution temporelle des manifestations psychotiques associées à l’usage de cathinones de synthèse en contexte de chemsex : symptômes psychotiques aigus induits par une substance ou émergence de troubles psychotiques persistants ?",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.041",
+     "titre": "Troubles acido-basiques associés à la consommation de GHB et de ses précurseurs : série de 18 cas",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.042",
+     "titre": "Utilisation d’un entrepôt de données de santé hospitalier pour la détection des cas d’addictovigilance",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.021",
+     "titre": "Émergence d’une consommation de cathinones de synthèse à La Réunion : caractéristiques cliniques, implications criminelles et enjeux politiques",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.009",
+     "titre": "État des lieux sur la naloxone dans les structures d’addictologie et de la douleur en régions Est",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.010",
+     "titre": "Étude des pratiques d’injection en région parisienne par l’analyse des fonds de seringues usagées : focus 2023 et 2025",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.019",
+     "titre": "Évaluation des manifestations cliniques associées à l’usage de substances psychédéliques en France à partir de l’approche multisources en addictovigilance",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.030",
+     "titre": "Évaluation du risque de trouble de l’usage des antalgiques opioïdes stupéfiants au cours de l’enquête ASOS 2025",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.026",
+     "titre": "Évolution des délivrances de fentanyl transmuqueux en France de 2012 à 2026 : analyse par régression joinpoint et impact des communications institutionnelles sur la trajectoire observée",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.09.017",
+     "titre": "Évolution des impacts des informations institutionnelles",
+     "date": "2026-11-10",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.11.001",
+     "titre": "Vers une meilleure utilisation des données de valeur dans les processus d’accès au marché des dispositifs médicaux en France",
+     "date": "2026-11-07",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.10.007",
+     "titre": "Intelligence artificielle pour les revues systématiques et méta-analyses: recommandations pour un usage responsable et acceptable*",
+     "date": "2026-11-05",
+     "langue": "fr",
+     "nature": null,
+     "etat": null
+    },
+    {
+     "doi": "10.1016/j.therap.2026.10.008",
+     "titre": "Drug-induced mast cell–mediated angioedema: Mechanisms and management",
+     "date": "2026-11-04",
+     "langue": "en",
+     "nature": null,
+     "etat": null
+    }
+   ]
+  }
+ ]
+}

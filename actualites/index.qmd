@@ -9,6 +9,6 @@ listing:
   fields: [date, title, description, categories]
 ---
 
-Trois formats, du plus automatique au plus rédigé. Seul le fil des alertes officielles est publié sans relecture, car il ne contient que des titres et des liens vers les sources officielles. Tout texte rédigé est relu par un pharmacologue avant publication.
+Quatre formats, du plus automatique au plus rédigé. Deux listes sont publiées sans relecture, car elles ne contiennent que ce qui vient de leurs sources (titres, dates, résumés d'une ligne de l'Agence européenne des médicaments) et des liens : le fil des alertes officielles et, pour les professionnels, [les articles des revues de pharmacovigilance](revues.qmd). [Publication de cette seconde liste à valider par les deux CRPV] Tout texte rédigé est relu par un pharmacologue avant publication.
 
 ## Les derniers billets
