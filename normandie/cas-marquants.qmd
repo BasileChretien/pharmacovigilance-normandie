@@ -1,21 +1,82 @@
 ---
 title: "Cas marquants normands"
-description: "Des cas d'effets indésirables anonymisés, choisis par les CRPV pour ce qu'ils apprennent aux professionnels."
+description: "Des cas d'effets indésirables et d'erreurs médicamenteuses déjà publiés par les équipes de Caen et de Rouen, et la place des cas que les CRPV choisiront de présenter."
 mascotte: sobre
 type: institutionnel
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "PubMed, articles de cas (recherche du 29/11/2026)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/?term=%28Case+Reports%5BPublication+Type%5D%29+AND+Pharmacovigilance%5BAffiliation%5D+AND+%28Caen%5BAffiliation%5D+OR+Rouen%5BAffiliation%5D%29"
+    consulte_le: 2026-11-29
+  - titre: "Réseau français des centres régionaux de pharmacovigilance, Vigiking (CRPV de Rouen et de Caen)"
+    url: "https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Caen Normandie, pharmacologie : bulletins de pharmacovigilance (Vigiking de juin – octobre 2019 et de juin 2026)"
+    url: "https://www.chu-caen.fr/page-services/pharmacologie/"
+    consulte_le: 2026-11-29
 ---
+
+## Les cas rédigés pour ce site
 
 Chaque cas est anonymisé : aucun nom, aucune date précise, aucun lieu ni détail qui permettrait de reconnaître la personne. Il est publié avec l'accord du CRPV qui l'a analysé, souvent après sa parution dans [Vigiking](../vigiking/index.qmd).
 
-## Format d'un cas
+Aucun cas n'est encore publié ici. [à compléter : premiers cas, à choisir et à rédiger par les CRPV de Caen et de Rouen]
+
+Un cas suivra ce format :
 
 1. **Le cas** : âge approximatif, contexte, médicaments, effet, évolution.
 2. **L'analyse** : chronologie, autres causes possibles, données connues sur le médicament.
 3. **Ce qu'il faut retenir** : trois points au plus pour la pratique.
 4. **Références.**
 
-[Les premiers cas seront choisis par les CRPV de Caen et de Rouen.]
+En attendant, les listes ci-dessous renvoient vers des cas déjà publiés ailleurs. Un cas rapporté ne prouve pas que le médicament est en cause. Il ne dit pas non plus si l'effet est fréquent.
+
+## Dans Vigiking
+
+Articles de la rubrique « Cas d'ici et d'ailleurs » qui partent d'un cas, effet indésirable ou erreur médicamenteuse, signalé aux CRPV de Caen ou de Rouen, avec leur titre tel que publié (numéros trouvés, jusqu'à juin 2026). Plusieurs disent « nous » ou « le CRPV » sans nommer Caen ou Rouen : le bulletin est commun aux deux centres.
+
+N'y sont pas : les articles sans cas, les cas d'un autre centre ou que le texte ne rattache pas à l'un des deux, et la rubrique « Vos cas » des numéros de juillet 2017 à avril 2018. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
+
+- [Juillet 2025](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2025/) : « Ketoconazole et Gaviscon®, une erreur encore trop fréquente ».
+- [Octobre 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/octobre-2024-2/) : « Baclofène : comprendre et gérer les risques de syndrome de sevrage et surdosage en pratique clinique » ; « Erreur médicamenteuse EVEROLIMUS – ENVARSUS ».
+- [Juillet 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2024/) : « Balsolène ; ça passe par les poumons ».
+- [Septembre 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/septembre-2023/) : « Metformine et acidose lactique ».
+- [Juin 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juin-2023/) : « Optimisation thérapeutique : rappel sur le STP des aminosides et de la vancomycine ».
+- [Janvier 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/janvier-2023-2/) : « Ulcérations sous nicorandil : rappel sur un effet indésirable connu ».
+- [Mars – octobre 2020](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/octobre-2020/) : « Clozapine et hémopathies malignes » ; « Fluoroquinolones : effets indésirables invalidants, durables voire irréversibles ».
+- [Juin – octobre 2019](https://www.chu-caen.fr/wp-content/uploads/2023/06/VIGIKING-2019-06-10.pdf) : « Syndrome de Cushing, corticoïdes et “booster” ».
+- [Juillet – août 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-aout-2018/) : « Inhibiteurs de la pompe à protons et fractures » ; « Terbinafine et rétention urinaire ».
+- [Mai – juin 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/mai-juin-2018/) : « Doxycycline et Colite à Clostridium difficile ».
+
+## Dans les revues médicales
+
+Articles de cas parus depuis 2015, trouvés dans PubMed, dont le premier auteur travaille dans un hôpital de Caen ou de Rouen et dont un auteur appartient à la pharmacovigilance ou à la pharmacologie du CHU. La liste n'est pas complète ; les cas d'addictovigilance n'y sont pas.
+
+| Année | Titre de l'article | Revue | Ville |
+|---|---|---|---|
+| 2026 | [[Clozapine and Mirabegron, a case report of drug-drug interaction with severe consequences in a geriatric patient]{lang="en"}](https://doi.org/10.1007/s00228-025-03983-8) | European Journal of Clinical Pharmacology | Caen |
+| 2021 | [[First observation of inhibitor development against efmoroctocog alfa in France]{lang="en"}](https://doi.org/10.1016/j.transci.2021.103128) | Transfusion and Apheresis Science | Rouen |
+| 2021 | [[A case of delayed antihistamine cutaneous drug eruption and piperidine derivative cross-reaction]{lang="en"}](https://doi.org/10.1111/jdv.17511) | Journal of the European Academy of Dermatology and Venereology | Rouen |
+| 2021 | [[Acute Ischemic Stroke Revealing ChAdOx1 nCov-19 Vaccine-Induced Immune Thrombotic Thrombocytopenia: Impact on Recanalization Strategy]{lang="en"}](https://doi.org/10.1016/j.jstrokecerebrovasdis.2021.105942) | Journal of Stroke and Cerebrovascular Diseases | Rouen |
+| 2020 | [[Severe bone pain with teriflunomide: Five case reports and review of the French pharmacovigilance database]{lang="en"}](https://doi.org/10.1016/j.therap.2019.07.006) | Therapies | Caen |
+| 2020 | [Infarctus du myocarde chez une patiente traitée par immunoglobulines](https://doi.org/10.1016/j.annder.2020.06.018) | Annales de dermatologie et de vénéréologie | Rouen |
+| 2020 | [Effet indésirable rare d'un anti-IL-1RA](https://doi.org/10.1016/j.revmed.2019.11.008) | La Revue de médecine interne | Rouen |
+| 2019 | [[Benzylthiouracil-induced ANCA-associated Vasculitis: A Case Report and Literature Review]{lang="en"}](https://doi.org/10.12890/2019_001283) | European Journal of Case Reports in Internal Medicine | Rouen |
+| 2019 | [Lymphome cérébral primitif après immunothérapie d'un mélanome métastatique](https://doi.org/10.1016/j.annder.2019.04.021) | Annales de dermatologie et de vénéréologie | Rouen |
+| 2019 | [[Atazanavir urolithiasis without recent intake of atazanavir]{lang="en"}](https://doi.org/10.1684/abc.2019.1471) | Annales de biologie clinique | Rouen |
+| 2018 | [Hypercalcémie sous étanercept : à quoi faut-il penser ?](https://doi.org/10.1016/j.therap.2017.08.001) | Therapies | Caen |
+| 2018 | [[Possible role of CYP2B6 genetic polymorphisms in ifosfamide-induced encephalopathy: report of three cases]{lang="en"}](https://doi.org/10.1111/fcp.12345) | Fundamental &amp; Clinical Pharmacology | Rouen |
+| 2016 | [[Multiple cranial neuropathies following zoledronic acid infusion: a relationship? Clinical features and pathogenic discussion concerning a case]{lang="en"}](https://doi.org/10.1007/s00198-016-3567-x) | Osteoporosis International | Caen |
+| 2016 | [Pseudo-phéochromocytome médicamenteux sous iproniazide : à propos d'un cas](https://doi.org/10.1016/j.revmed.2015.07.004) | La Revue de médecine interne | Caen |
+| 2016 | [[Successful treatment with ceritinib after crizotinib induced hepatitis]{lang="en"}](https://doi.org/10.1016/j.lungcan.2016.02.008) | Lung Cancer | Caen |
+| 2016 | [[Fatal Cardiac Arrest Associated with Concomitant Bisoprolol and Verapamil Overdose]{lang="en"}](https://doi.org/10.1111/jgs.13972) | Journal of the American Geriatrics Society | Caen |
+| 2016 | [[Combination of paroxetine and rasagiline induces serotonin syndrome in a parkinsonian patient]{lang="en"}](https://doi.org/10.1016/j.neurol.2016.10.002) | Revue neurologique | Rouen |
+| 2016 | [Agranulocytose à la fluindione : à propos d'un cas](https://doi.org/10.1016/j.revmed.2015.05.013) | La Revue de médecine interne | Rouen |
+| 2015 | [[Rivaroxaban-induced hair loss]{lang="en"}](https://doi.org/10.1007/s00228-015-1927-7) | European Journal of Clinical Pharmacology | Caen |
+| 2015 | [[QT prolongation induced by hydroxyzine: a pharmacovigilance case report]{lang="en"}](https://doi.org/10.1007/s00228-014-1804-9) | European Journal of Clinical Pharmacology | Caen |
+| 2015 | [Pneumopathie médicamenteuse induite par le dasatinib ? Un exemple de démarche de pharmacovigilance](https://doi.org/10.1016/j.rmr.2014.08.002) | Revue des maladies respiratoires | Caen |
+| 2015 | [[Occurrence of Sweet syndrome under anti-TNF]{lang="en"}](https://doi.org/10.1007/s10067-015-3054-3) | Clinical Rheumatology | Rouen |
+| 2015 | [[Severe dizziness following rivaroxaban introduction in a parkinsonian patient: Drug-drug interaction?]{lang="en"}](https://doi.org/10.1016/j.lpm.2015.09.007) | La Presse médicale | Rouen |

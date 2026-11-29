@@ -54,8 +54,10 @@ par page (`docs/relecture.md`).
       « à valider »), approuver la liste des revues (`data/revues.json`, remplir `approuvee_par`
       et `approuvee_le`) et nommer la personne qui le regarde chaque semaine.
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
-- [ ] Rubriques à remplir : chiffres de la région, cas marquants, priorités régionales,
-      formations.
+- [ ] Rubriques à remplir : chiffres de la région (les données publiées sont en ligne depuis le
+      29/11/2026 ; manquent les rapports d'activité des centres), cas marquants (récits), choix
+      des priorités régionales (données présentées), dates et modalités d'intervention des CRPV
+      (formations).
 - [ ] Réponse des centres en anglais (page *Medicines safety in Normandy*).
 - [ ] Usage du DSFR ou de la charte des CHU.
 - [ ] Figures qui attendent des documents des centres : pictogrammes officiels de conduite
