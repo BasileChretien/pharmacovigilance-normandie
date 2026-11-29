@@ -463,12 +463,12 @@ def _signature(lieu: str, attributs: str, texte: str) -> list[Alerte]:
     text, rubric outside the usual three."""
     auteur = re.search(r'\bauteur\s*=\s*"([^"]*)"', attributs)
     nom = auteur.group(1).strip() if auteur else ""
-    noms = [n.strip() for n in nom.split(",")]
+    noms = [n.strip() for n in nom.split(",") if n.strip()] or [""]
     alertes = []
-    if any(n in SANS_AUTEUR for n in noms):
-        alertes.append(_alerte("verifier", "auteur", lieu))
-    elif any(n.casefold() in AUTEURS_MODELE for n in noms):
+    if any(n.casefold() in AUTEURS_MODELE for n in noms):
         alertes.append(_alerte("corriger", "auteur modele", lieu, nom))
+    elif any(n in SANS_AUTEUR for n in noms):
+        alertes.append(_alerte("verifier", "auteur", lieu))
     for m in LIGNE_EGAREE.finditer(texte):
         alertes.append(_alerte("verifier", "ligne egaree", lieu, _extrait(m.group(1))))
     rubrique = re.search(r'\brubrique\s*=\s*"([^"]*)"', attributs)

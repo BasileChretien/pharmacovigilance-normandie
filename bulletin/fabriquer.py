@@ -17,7 +17,9 @@ file giving the title, the month and the editorial.
 
 Written for people who are not at ease with computers: every failure ends in a plain
 French message saying what to do (the technical detail goes to a log next to the Word
-file), and a failed build renames the previous PDF so that nobody sends it as new.
+file). A build that fails once the Word files could be read and the month known renames
+the previous PDF so that nobody sends it as new (a dropped folder: as soon as its month is
+known, even if one of its files can't be read); an earlier failure leaves it alone.
 
 A Markdown issue (numeros/AAAA-MM/vigiking-AAAA-MM.qmd) can be given instead: it is
 rendered and checked as it is.
@@ -68,7 +70,13 @@ MOIS_EN_LETTRES = re.compile(
 MOIS_ISO = re.compile(r"\b(20\d{2})-(0[1-9]|1[0-2])\b")
 MOIS_EN_CHIFFRES = re.compile(r"\b(0?[1-9]|1[0-2])\s*[/.-]\s*(20\d{2})\b")
 # Reference warnings that leave the bulletin wrong (raw text, "non trouvée"): to fix.
-A_CORRIGER = ("introuvable", "connexion", "non comprise", "entre crochets")
+A_CORRIGER = (
+    "introuvable",
+    "connexion",
+    "non comprise",
+    "entre crochets",
+    "pas mise en forme",
+)
 
 
 class Echec(Exception):
@@ -585,19 +593,6 @@ def stem_prevu(
     return f"vigiking-{mois}"
 
 
-def _fichier_abime(
-    erreur: Echec, source: Path, mois: str | None
-) -> tuple[Echec, Path, str | None]:
-    """What ecarter_apres_echec needs when the dropped Word file can't be read: the month
-    is then only in its name or its folder's. (A PDF or a web page dropped by mistake may
-    be the good one: nothing is set aside.)"""
-    if not (source.is_file() and source.suffix.lower() == ".docx"):
-        return erreur, source.parent, None
-    noms = (source.stem.replace("_", " "), source.parent.name.replace("_", " "))
-    trouve = mois or next((m for m in map(lire_mois, noms) if m), None)
-    return erreur, source.parent, f"vigiking-{trouve}" if trouve else None
-
-
 def preparer(
     fichiers: list[Path], dossier: Path, mois: str | None, en_dossier: bool
 ) -> tuple[Path, assembler.Numero | None, list[Alerte]]:
@@ -618,10 +613,7 @@ def fabriquer(
 ) -> Resultat:
     """Run every step; return the report, the verdict and the files made."""
     sources = [sources] if isinstance(sources, Path) else list(sources)
-    try:
-        fichiers, dossier = entrees(sources)
-    except Echec as erreur:
-        raise ecarter_apres_echec(*_fichier_abime(erreur, sources[0], mois)) from None
+    fichiers, dossier = entrees(sources)
     depuis_word = fichiers[0].suffix.lower() == ".docx"
     depose = len(sources) == 1 and sources[0].is_dir()
     en_dossier = depose or len(fichiers) > 1

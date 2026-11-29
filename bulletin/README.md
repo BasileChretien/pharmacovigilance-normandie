@@ -35,11 +35,13 @@ qui fabrique le bulletin (installer, déposer, vérifier).
 Les messages s'adressent à des personnes qui ne sont pas informaticiennes : toute erreur
 (fichier PDF ou .doc déposé, document encore ouvert dans Word, PDF ouvert ailleurs, mise en
 page qui échoue) finit par une phrase en français qui dit quoi faire ; le détail technique
-va dans `Vigiking - journal technique.txt`, à côté des fichiers Word, et le PDF d'une
-fabrication précédente est renommé « (ancienne version) » pour ne pas être envoyé par
-erreur. Les formes courantes sont acceptées : « oct. 2025 » ou « 10/2025 » en sous-titre,
-« Par A. Nom » comme ligne d'auteur, « Litterature » ou « Cas d'ici » comme rubrique,
-« (PMID 123) » comme citation.
+va dans `Vigiking - journal technique.txt`, à côté des fichiers Word. Quand la fabrication
+échoue après que les fichiers Word ont pu être lus et le mois reconnu (pour un dossier
+déposé, dès que son mois est reconnu, même si un de ses fichiers ne peut pas être lu), le PDF
+d'une fabrication précédente est renommé « (ancienne version) » pour ne pas être envoyé par
+erreur ; un échec plus tôt n'y touche pas. Les formes courantes sont acceptées :
+« oct. 2025 » ou « 10/2025 » en sous-titre, « Par A. Nom » comme ligne d'auteur,
+« Litterature » ou « Cas d'ici » comme rubrique, « (PMID 123) » comme citation.
 
 ## Ce qui se fait tout seul
 

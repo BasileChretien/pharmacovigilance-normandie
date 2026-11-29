@@ -136,60 +136,135 @@ def test_several_pmids_after_one_word_are_still_read():
     assert cles == ["pmid:31234567", "pmid:14999113", "pmid:33122410"]
 
 
-@pytest.mark.parametrize("tape", ["1,73 m²", "1,73m²", "1,73 m^2^", "30 kg/m²", "5cm³", "10⁹ par litre", "10¹² par litre", "10⁻⁹ mol"])
+@pytest.mark.parametrize("tape", ["1,73 m²", "1,73m²", "1,73 m^2^", "30 kg/m²", "5cm³", "10⁹ par litre", "10¹² par litre", "10⁻⁹ mol", "150x10⁹/L", "10⁹", "2⁵", "10⁻⁹"])
 def test_units_and_powers_are_not_hand_typed_citations(tape, tmp_path):
     _, alertes = _resoudre(f"Une valeur de {tape} et un texte [PMID 33122410].\n", tmp_path)
     assert alertes == []
 
 
-@pytest.mark.parametrize("tape", ["un effet¹", "un effet^3^", "un effet^1,2^", "en 2020¹", "CYP2D6¹", "au 2010¹"])
+def test_a_platelet_count_beside_a_citation_is_not_a_hand_typed_one(tmp_path):
+    texte, alertes = _resoudre("Plaquettes à 150x10⁹/L [PMID 33122410].\n", tmp_path)
+    assert "150x10⁹/L^1^." in texte and alertes == []
+
+
+@pytest.mark.parametrize("tape", ["un effet¹", "un effet^3^", "un effet^1,2^"])
 def test_hand_typed_citations_are_still_reported(tape, tmp_path):
     _, alertes = _resoudre(f"Il y a {tape} et un texte [PMID 33122410].\n", tmp_path)
     assert alertes == [ref.MELANGE]
 
 
-@pytest.mark.parametrize("mot", ["doivent être surveillés", "doit", "dois-je arrêter ?", "doigts bleus"])
+@pytest.mark.parametrize("mot", ["doivent être surveillés", "doit", "dois-je arrêter ?", "Dois-je arrêter ?", "doigts bleus"])
 def test_a_word_that_starts_like_an_identifier_is_not_a_citation(mot, tmp_path):
     texte = f"Ils [{mot}].\n"
     assert _resoudre(texte, tmp_path) == (texte, [])
 
 
-@pytest.mark.parametrize("tape", ["[PMID abc]", "[PMID]", "[PMIDx 123]", "[DOI à compléter]", "[doi.org/x]"])
+@pytest.mark.parametrize("tape", ["[PMID abc]", "[PMID]", "[PMIDx 123]", "[DOI à compléter]", "[DOIs à compléter]", "[doi.org/x]"])
 def test_a_bracket_that_looks_like_a_citation_is_never_left_without_a_word(tape, tmp_path):
     _, alertes = _resoudre(f"Un texte {tape}.\n", tmp_path)
     assert any("Citation non comprise" in a for a in alertes)
 
 
-def test_a_list_of_citations_without_numbers_is_resolved_in_place(tmp_path):
-    texte, alertes = _resoudre(
-        "Texte.\n\n::: references\n[PMID 14999113]\n\n\\[DOI 10.1136/x\\]\n:::\n", tmp_path
-    )
-    assert "::: references\nNom A. Titre 14999113." in texte and "Titre 10.1136" in texte
-    assert "[PMID" not in texte and alertes == []
+def _liste_a_la_main(contenu: str) -> str:
+    return f"Texte.\n\n::: references\n{contenu}\n:::\n"
 
 
-def test_citations_on_consecutive_lines_of_a_list_are_resolved_too(tmp_path):
-    texte, alertes = _resoudre("::: references\n[PMID 14999113]\n[PMID 33122410]\n:::\n", tmp_path)
-    assert "Titre 14999113" in texte and "Titre 33122410" in texte
-    assert "[PMID" not in texte and alertes == []
+def _corriger(alerte: str) -> bool:
+    return any(m in alerte.lower() for m in fabriquer.A_CORRIGER)
 
 
-def test_every_citation_in_a_hand_made_list_is_resolved_or_reported(tmp_path):
-    texte, alertes = _resoudre(
-        "Texte.\n\n::: references\n1. [PMID 14999113; PMID 33122410]\n2. [Réf : ANSM, 2025]\n"
-        "3. [PMID abc]\n4. [PMID 12345] [PMID 12346]\n:::\n",
-        tmp_path,
-    )
-    assert re.search(r"(?m)^1\. Nom A\. Titre 14999113\..* Nom A\. Titre 33122410\.", texte)
-    assert "2. ANSM, 2025\n" in texte
-    assert re.search(r"(?m)^4\. Nom A\. Titre 12345\..* Nom A\. Titre 12346\.", texte)
+@pytest.mark.parametrize(
+    "tape",
+    [
+        "[PMID 14999113]",
+        "1) [PMID 14999113]",
+        "- [PMID 14999113]",
+        r"\- \[PMID 14999113\]",
+        r"• \[PMID 14999113\]",
+        "\\[PMID 14999113\\]\\",
+        "1. [PMID 14999113]\\",
+        "1. [PMID 14999113].",
+        "1. Dupont A. Titre. [PMID 14999113]",
+        "1. [PMID 14999113; PMID 33122410]",
+        "1. [Réf : ANSM]",
+        r"1. \[Réf : ANSM, [page](https://a.fr/p)\]",
+        r"\[[PMID 14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)\]",
+        r"1\. Dupont A. \[PMID [14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)\]",
+    ],
+)
+def test_any_other_citation_in_a_hand_made_list_is_left_and_reported(tape, tmp_path):
+    source = _liste_a_la_main(tape)
+    texte, alertes = _resoudre(source, tmp_path)
+    assert texte == source
     (alerte,) = alertes
-    assert "Citation non comprise : [PMID abc]" in alerte
+    assert _corriger(alerte) and "« 1. [PMID 12345678] »" in alerte
+    assert ("[Réf : ANSM" if "ANSM" in tape else "14999113") in alerte
 
 
-def test_a_wrapped_reference_is_not_taken_for_a_list_item(tmp_path):
-    texte = "::: references\n1. Dupont A. Titre. J. 2020.\n[PMID 14999113]\n:::\n"
-    assert _resoudre(texte, tmp_path) == (texte, [])
+def test_each_bracket_of_a_hand_made_list_has_its_alert(tmp_path):
+    source = "::: references\n1. Dupont A. Titre.\n[DOI 10.1136/x]\n[PMID 14999113]\n:::\n"
+    texte, alertes = _resoudre(source, tmp_path)
+    assert texte == source
+    assert ["[DOI 10.1136/x]" in a for a in alertes] == [True, False]
+    assert ["[PMID 14999113]" in a for a in alertes] == [False, True]
+
+
+def test_several_brackets_on_a_line_have_an_alert_each(tmp_path):
+    source = _liste_a_la_main("1. [PMID 14999113] [PMID 33122410]")
+    texte, alertes = _resoudre(source, tmp_path)
+    assert texte == source and len(alertes) == 2
+
+
+@pytest.mark.parametrize("tape", ["1. [PMID abc]", "[PMID abc]", r"\[PMID [abc](https://a.fr)\]"])
+def test_a_bracket_that_cannot_be_read_has_one_alert_in_a_list_too(tape, tmp_path):
+    source = _liste_a_la_main(tape)
+    texte, alertes = _resoudre(source, tmp_path)
+    (alerte,) = alertes
+    assert texte == source and "Citation non comprise : [PMID" in alerte
+
+
+@pytest.mark.parametrize(
+    "tape",
+    [
+        "1\\. Dupont A. Titre. J. 2020.\n\n[doi:10.1136/x](https://doi.org/10.1136/x)",
+        "1. Dupont A. Titre. (PMID 14999113)",
+        "1. Dupont A. Titre. PMID: 14999113",
+        "PMID 14999113",
+        "1. Dupont A. Titre\nsur deux lignes. doi:10.1136/x",
+    ],
+)
+def test_the_rest_of_a_hand_made_list_is_neither_touched_nor_reported(tape, tmp_path):
+    source = _liste_a_la_main(tape)
+    assert _resoudre(source, tmp_path) == (source, [])
+
+
+@pytest.mark.parametrize(
+    "tape",
+    [
+        "1. PMID 14999113",
+        "1. [PMID 14999113]",
+        r"1\. \[PMID 14999113\]",
+        "1. https://pubmed.ncbi.nlm.nih.gov/14999113/",
+        "1. [PMID 14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)",
+        r"1. \[PMID [14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)\]",
+        "1. [PMID [14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)]",
+    ],
+)
+def test_a_numbered_line_that_is_one_identifier_is_formatted_in_place(tape, tmp_path):
+    texte, alertes = _resoudre(_liste_a_la_main(tape), tmp_path)
+    numero = tape.split(" ")[0]
+    assert f"::: references\n{numero} Nom A. Titre 14999113. J. 2020;1(1):1-2.\n:::" in texte
+    assert alertes == []
+
+
+def test_a_list_with_formatted_lines_keeps_the_others_as_typed(tmp_path):
+    reste = r"2. Dupont A. \[PMID [33122410](https://a.fr/1)\]"
+    texte, alertes = _resoudre(
+        f"Un texte [PMID 12345678].\n\n{_liste_a_la_main('1. [PMID 14999113]' + chr(10) + reste)}", tmp_path
+    )
+    assert "1. Nom A. Titre 14999113." in texte and reste in texte
+    assert "Un texte^1^." in texte
+    assert len(alertes) == 2 and ref.MELANGE in alertes
 
 
 # --- The Word import ------------------------------------------------------------------
@@ -223,6 +298,25 @@ def test_the_templates_author_beside_a_real_one_is_to_fix(tmp_path):
     qmd = tmp_path / "n.qmd"
     qmd.write_text("---\ntitle: T\n---\n\n" + texte, encoding="utf-8")
     assert [a.niveau for a in ver.verifier_numero(qmd) if "Initiale" in a.message] == ["corriger"]
+
+
+@pytest.mark.parametrize(
+    ("auteur", "niveaux"),
+    [
+        ("A. Dupont,", []),
+        (", A. Dupont", []),
+        ("A. Dupont, B. Martin", []),
+        ("", ["verifier"]),
+        (" , ", ["verifier"]),
+        ("A. Dupont, [auteur]", ["verifier"]),
+        ("Initiale. Nom", ["corriger"]),
+        ("[auteur], Initiale. Nom", ["corriger"]),
+        ("Initiale. Nom, A. Dupont", ["corriger"]),
+    ],
+)
+def test_the_author_is_checked_part_by_part(auteur, niveaux):
+    alertes = ver._signature("Article « A »", f'auteur="{auteur}"', "Texte.")
+    assert [a.niveau for a in alertes] == niveaux
 
 
 @pytest.mark.parametrize("tape", ["[A compléter]", "[à completer : dose]", r"\[À compléter\]", "[a compléter]"])
@@ -404,14 +498,25 @@ def test_a_failure_in_the_first_steps_sets_the_previous_pdf_aside(tmp_path, monk
     assert "ancienne version" in fabriquer.message_d_erreur(leve.value, tmp_path)
 
 
-def test_a_damaged_word_file_sets_the_previous_pdf_aside(tmp_path):
+def test_files_that_cannot_be_read_set_nothing_aside(tmp_path):
     docx = tmp_path / "Vigiking octobre 2099.docx"
     docx.write_bytes(b"pas un docx")
     ancien = tmp_path / "vigiking-2099-10.pdf"
     ancien.write_bytes(b"ancien")
-    with pytest.raises(fabriquer.Echec, match="ancienne version"):
+    with pytest.raises(fabriquer.Echec) as leve:
         fabriquer.fabriquer(docx, None, False)
-    assert not ancien.exists()
+    assert ancien.exists() and "ancienne version" not in str(leve.value)
+
+
+def test_a_word_file_and_the_bulletins_pdf_dropped_together_set_nothing_aside(tmp_path):
+    dossier = tmp_path / "Vigiking octobre 2099"
+    dossier.mkdir()
+    docx, pdf = dossier / "01 Dupont.docx", dossier / "vigiking-2099-10.pdf"
+    docx.write_bytes(b"x")
+    pdf.write_bytes(b"le bon")
+    with pytest.raises(fabriquer.Echec, match="seulement des fichiers Word"):
+        fabriquer.fabriquer([docx, pdf], None, False)
+    assert pdf.exists()
 
 
 def test_the_bulletins_own_pdf_dropped_by_mistake_is_left_alone(tmp_path):
