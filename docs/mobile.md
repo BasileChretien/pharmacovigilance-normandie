@@ -51,14 +51,14 @@ animation (`prefers-reduced-motion`). Le contrôle échoue (code de sortie 1) qu
 |---|---|
 | `defilement` | la page défile de côté (`scrollWidth` > `clientWidth`) ; la cause est nommée : boîte trop large, contenu plus large que sa boîte (pseudo-élément ou mot sans coupure), sinon l'élément dont le retrait supprime le défilement |
 | `hors-ecran` | un élément visible sort de l'écran à gauche ou à droite sans ancêtre qui le coupe ou le fait défiler (éléments fixes compris) |
-| `coupe` | une boîte en `overflow-x: hidden` ou `clip` coupe du texte sur un côté, en partie ou tout entier (une colonne qui commence après le bord) : le lecteur ne peut pas défiler jusqu'à lui (un `text-overflow: ellipsis` est un choix, pas une coupure) |
+| `coupe` | une boîte en `overflow-x: hidden` ou `clip` coupe du texte sur un côté, en partie ou tout entier (une colonne qui commence après le bord) : le lecteur ne peut pas défiler jusqu'à lui (un `text-overflow: ellipsis` est un choix, pas une coupure ; un tiroir fermé, déplacé hors de la boîte (`transform`, `translate`, position, marge gauche négative), ou un texte replié plus bas n'en sont pas non plus) |
 | `entete` | à 390×844, les bandes fixes du haut couvrent plus de 20 % de l'écran |
 | `menu` | le bouton `.navbar-toggler` reste couvert plus de 3 s, le menu met plus de 3 s à s'ouvrir après le toucher (temps mesurés dans la page) ou ne s'ouvre pas ; un lien du menu reste hors de l'écran, est caché par un autre élément ou fait moins de 24×24 px |
-| `chevauchement` | deux textes se recouvrent (le contenu d'un `<details>` fermé est ignoré, le texte des figures SVG aussi : `check_figures.py` s'en charge) |
+| `chevauchement` | deux textes se recouvrent (le contenu d'un `<details>` fermé et le texte des figures SVG sont ignorés) |
 | `cible-tactile` | une cible fait moins de 24×24 px, hors lien dans une phrase |
 | `texte-petit` | un texte fait moins de 12 px, celui d'un `::before` ou d'un `::after` compris (pas une icône) |
 | `mot-coupe` | dans un titre du bandeau, un titre h1 à h3 ou un lien du menu ouvert, un mot de 8 lettres ou plus s'étale sur deux lignes sans trait d'union à la coupure ; un mot peut se couper à un trait d'union, un trait d'union conditionnel, un tiret, une barre oblique ou une espace de largeur nulle, et chaque partie entre deux est vérifiée comme un mot ; le trait d'union insécable (U+2011) n'est pas une coupure |
-| `debord` | une ligne de texte ou une boîte en ligne (`inline-block` compris) dépasse de plus de 2 px le bord droit du contenu de son bloc, même quand la page ne défile pas (exclus : `text-overflow: ellipsis`, et un bloc qui défile ou qui se trouve dans une boîte qui défile, sauf une cellule de tableau, dont le contenu couvrirait la cellule suivante) |
+| `debord` | une ligne de texte ou une boîte en ligne (`inline-block` compris) dépasse de plus de 2 px le bord droit du contenu de son bloc, même quand la page ne défile pas (exclus : `text-overflow: ellipsis`, et un bloc qui défile de côté ou qui se trouve dans une boîte qui défile de côté, sauf si une boîte entre les deux coupe ce qui dépasse ou si ce qui dépasse couvre la cellule ou la colonne suivante ; une boîte dont le style ne demande que le défilement de haut en bas, `overflow-y` sans `overflow-x`, ne compte pas) |
 
 Le rapport regroupe les constats par règle et par élément, avec les profils, les pages et
 les tailles. Une capture de l'écran (pas de la page entière : WebKit refuse les images de
@@ -83,7 +83,10 @@ Elle va dans `tools/checks/mobile_allowlist.json` avec sa raison :
 
 `selecteur` est un sélecteur CSS (l'élément ou un de ses ancêtres) ; `pages` (motifs,
 `*` dans un dossier, `**` partout) et `profils` (`iphone-se`, `iphone-13`, `pixel-7`, avec
-`-clair` ou `-sombre` au besoin) sont facultatifs. Un profil inconnu, comme une autre
+`-clair` ou `-sombre` au besoin) sont facultatifs. Une exception `menu` dont
+le sélecteur désigne le bouton lui-même (`.navbar-toggler`, pas un élément qui l'entoure)
+laisse passer un bouton couvert, un toucher qui échoue, un menu lent ou qui ne s'ouvre
+pas ; s'il ne s'ouvre pas, ses liens ne sont pas vérifiés. Un profil inconnu, comme une autre
 erreur dans ce fichier, arrête le contrôle (code de sortie 2). Une exception qui ne sert
 plus est signalée à la fin du rapport : la retirer.
 
@@ -93,6 +96,8 @@ plus est signalée à la fin du rapport : la retirer.
   malheureuses, hiérarchie confuse, image floue ou trop petite.
 - Un texte recouvert par une image, une icône ou un fond (seuls les textes entre eux sont
   comparés) ; un contenu coupé par un `overflow: hidden` voulu.
+- Deux textes l'un sur l'autre dans une figure SVG : aucun contrôle ne les compare
+  (`check_figures.py` ne regarde que les textes posés sur de petites formes).
 - Le côté gauche pour `debord` : les retraits suspendus (`text-indent` négatif) y sont
   voulus.
 - Une coupure avec un trait d'union posé par le navigateur (`hyphens: auto`) n'est

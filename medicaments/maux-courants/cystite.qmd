@@ -152,7 +152,7 @@ Cystite aiguë simple (HAS 2021, actualisation 2024) :
 - 2^e^ intention : pivmécillinam 400 mg 2 fois par jour pendant 3 jours.
 - Les autres antibiotiques ne sont pas indiqués.
 
-Écart entre recommandation et AMM : le RCP de Selexid (mis à jour le 27/05/2026) indique 400 mg 2 fois par jour pendant 5 jours dans la cystite aiguë non compliquée, contre 3 jours dans la fiche HAS. [à compléter : arbitrage du relecteur sur la durée à afficher]
+Écart entre recommandation et AMM : le RCP de Selexid (mis à jour le 27/05/2026) indique 400 mg 2 fois par jour pendant 5 jours dans la cystite aiguë non compliquée, contre 3 jours dans la fiche HAS. [à compléter : durée à afficher, 3 ou 5 jours, à trancher par le pharmacologue relecteur]
 
 Dispensation en officine sans ordonnance (depuis le 19 juin 2024) : femmes de 16 à 65 ans, cystite simple sans fièvre, bandelette positive, pharmacien formé ; attestation remise à la patiente, informations inscrites dans le DMP ou, à défaut, attestation adressée au médecin traitant. Antibio'Malin oriente vers le médecin plutôt que la pharmacie en cas de récidive dans les 2 semaines après un antibiotique ou de 4 cystites en moins d'un an.
 

@@ -114,5 +114,11 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] RCP annoté interactif (comprendre/lire-un-rcp, 28/11/2026) : le RCP d'ADVIL 200 mg,
       section par section ; chacune s'ouvre sur ce qu'on y cherche et ce qu'en dit ce RCP
       (`assets/filters/rcp-annote.lua`). Choix du médicament à confirmer avec les relecteurs.
+- [x] Marques `[à compléter]` de bon-usage, comprendre, medicaments et Déclarer reprises avec
+      leur source (29/11/2026) ; phrases à relire : fin de `docs/relecture.md`. Restent : dose de
+      clozapine à l'arrêt du tabac (cytochromes), lieu et matériel pour écraser un médicament CMR
+      (ecraser-couper), durée du pivmécillinam (cystite), « qui s'aggrave » (constipation), recommandation pour
+      l'adulte (diarrhee-aigue), « Pièges fréquents » des 15 fiches de
+      classe (cas anonymisés des CRPV).
 - [ ] Contrôles automatiques : mode « site » dans manuscript-guard ou script séparé (décision).
 - [ ] Refaire le test avec de vrais utilisateurs normands après la relecture.

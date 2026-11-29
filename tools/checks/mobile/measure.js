@@ -1,18 +1,20 @@
 // In-page measurements of the phone-layout check (tools/checks/check_mobile.mjs,
-// docs/mobile.md). The check loads geometry.js then this file in each page and calls
-// CheckMobile.measure(window, options), then CheckMobile.menu(window, options) once the
-// menu is open. Each returns plain findings {rule, element, text, detail} and marks the
-// elements it reports with data-check-mobile="<rule>" for the screenshots.
+// docs/mobile.md). The check loads geometry.js, page.js then this file in each page and calls
+// CheckMobile.measure(window, options), then (menu.mjs) menuButton before the tap on the
+// menu button, menuError if the menu did not open, or late, and menu once it is open. Each returns
+// plain findings {rule, element, text, detail} and marks the elements it reports with
+// data-check-mobile="<rule>" for the screenshots.
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./geometry.js"));
-  else root.CheckMobile = factory(root.CheckMobileGeometry);
-})(typeof self !== "undefined" ? self : this, function (G) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./geometry.js"), require("./page.js"));
+  else root.CheckMobile = factory(root.CheckMobileGeometry, root.CheckMobilePage);
+})(typeof self !== "undefined" ? self : this, function (G, P) {
   "use strict";
 
-  const MARK = "data-check-mobile";
-  const PSEUDO = "data-check-mobile-pseudo";
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "LINK", "META"]);
+  const {
+    MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, inSvg,
+    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, meantSideways, clippers, view, visibleBox,
+    reachableBox, hasAncestorIn, outermost, deepest,
+  } = P;
   // What a finger can tap (WCAG 2.5.8 targets).
   const TARGETS = [
     "a[href]", "button", "input:not([type=hidden])", "select", "textarea", "summary",
@@ -27,188 +29,6 @@
   // zero-width space. A non-breaking hyphen (U+2011) joins.
   const WORD = /[^\s\-\u2010\u00ad\u2012-\u2014/\u200b]+/g;
   const OVERHANG = 2; // px past the block's content box
-
-  // ---------- Report labels ----------
-
-  function excerpt(text, max = 40) {
-    const t = String(text || "").replace(/\s+/g, " ").trim();
-    return t.length > max ? `${t.slice(0, max - 1)}…` : t;
-  }
-
-  function label(el) {
-    if (!el || !el.tagName) return "?";
-    let s = el.tagName.toLowerCase();
-    if (el.id) s += `#${el.id}`;
-    for (const c of Array.from(el.classList || []).slice(0, 2)) s += `.${c}`;
-    return s;
-  }
-
-  // "parent > element::pseudo": stable from one page to the next, so findings group.
-  function describe(el, pseudo) {
-    const parent = el && el.parentElement;
-    const context = parent && parent.tagName !== "BODY" && parent.tagName !== "HTML" ? `${label(parent)} > ` : "";
-    return context + label(el) + (pseudo ? `::${pseudo}` : "");
-  }
-
-  function textOf(el) {
-    if (!el || el.tagName === "HTML" || el.tagName === "BODY") return "";
-    const get = (name) => (el.getAttribute ? el.getAttribute(name) : null);
-    return get("aria-label") || el.textContent || get("alt") || get("title") || el.value || "";
-  }
-
-  // ---------- Context: viewport, style cache, allowlist ----------
-
-  function context(win, options) {
-    const doc = win.document;
-    const styles = new Map();
-    const rects = new Map();
-    const ctx = {
-      win, doc, options, vw: options.width, vh: options.height,
-      visible: new Map(), hidden: new Map(), used: new Set(), errors: [], allow: {},
-      style: (el) => styles.get(el) || styles.set(el, win.getComputedStyle(el)).get(el),
-      rect: (el) => rects.get(el) || rects.set(el, G.fromRect(el.getBoundingClientRect())).get(el),
-    };
-    for (const entry of options.allow || []) {
-      try {
-        doc.querySelector(entry.selector);
-        (ctx.allow[entry.rule] = ctx.allow[entry.rule] || []).push(entry);
-      } catch (e) {
-        ctx.errors.push(`exception n° ${entry.index + 1} : sélecteur CSS invalide « ${entry.selector} »`);
-      }
-    }
-    if (!doc.getElementById("check-mobile-style")) {
-      const style = doc.createElement("style");
-      style.id = "check-mobile-style";
-      style.textContent = `[${PSEUDO}="after"]::after, [${PSEUDO}="before"]::before { display: none !important; }`;
-      doc.head.appendChild(style);
-    }
-    return ctx;
-  }
-
-  function allowed(ctx, rule, el) {
-    for (const entry of ctx.allow[rule] || []) {
-      if (el.closest && el.closest(entry.selector)) {
-        ctx.used.add(entry.index);
-        return true;
-      }
-    }
-    return false;
-  }
-
-  function finding(ctx, rule, el, detail, extra = {}) {
-    if (el && el.setAttribute) {
-      const marks = (el.getAttribute(MARK) || "").split(" ").filter(Boolean);
-      if (!marks.includes(rule)) el.setAttribute(MARK, marks.concat(rule).join(" "));
-    }
-    const text = extra.text != null ? extra.text : textOf(el);
-    return { rule, element: describe(el, extra.pseudo), text: excerpt(text), detail };
-  }
-
-  // ---------- What is shown ----------
-
-  function inSvg(el) {
-    return el.namespaceURI === SVG_NS && el.ownerSVGElement != null;
-  }
-
-  // Content of a closed <details> is not shown, except its <summary>.
-  function inClosedDetails(el) {
-    const details = el && el.closest ? el.closest("details:not([open])") : null;
-    if (!details) return false;
-    const summary = Array.from(details.children).find((c) => c.tagName === "SUMMARY");
-    if (el === details || (summary && summary.contains(el))) return inClosedDetails(details.parentElement);
-    return true;
-  }
-
-  // Screen-reader-only text: clipped to nothing (Bootstrap's .visually-hidden and the like).
-  function clippedAway(el, ctx) {
-    if (!el || el.tagName === "BODY") return false;
-    if (ctx.hidden.has(el)) return ctx.hidden.get(el);
-    const s = ctx.style(el);
-    const r = ctx.rect(el);
-    const own = (s.clip && s.clip !== "auto")
-      || /inset\(\s*50%|circle\(\s*0/.test(s.clipPath || "")
-      || ((r.width <= 1 || r.height <= 1) && s.overflow !== "visible");
-    const result = Boolean(own) || clippedAway(el.parentElement, ctx);
-    ctx.hidden.set(el, result);
-    return result;
-  }
-
-  function visible(el, ctx) {
-    if (ctx.visible.has(el)) return ctx.visible.get(el);
-    let result = !SKIP_TAGS.has(el.tagName) && el.getClientRects().length > 0;
-    if (result && el.checkVisibility) result = el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-    else if (result) result = ctx.style(el).visibility === "visible";
-    result = result && !inClosedDetails(el) && !clippedAway(el, ctx);
-    ctx.visible.set(el, result);
-    return result;
-  }
-
-  // ---------- Which ancestors clip or scroll an element ----------
-
-  function fixedContainer(s) {
-    const backdrop = s.backdropFilter || s.webkitBackdropFilter || "none";
-    return s.transform !== "none" || s.filter !== "none" || s.perspective !== "none" || backdrop !== "none"
-      || /paint|layout|strict|content/.test(s.contain || "") || /transform|filter|perspective/.test(s.willChange || "");
-  }
-
-  // overflow only applies to block, flex and grid boxes: a table at overflow: hidden,
-  // for one, still lets its rows spill (WebKit and Chromium).
-  const NO_OVERFLOW = /^(inline|contents|table|inline-table|table-row|table-row-group|table-header-group|table-footer-group|table-column|table-column-group)$/;
-
-  function overflows(s) {
-    return { x: s.overflowX !== "visible" && !NO_OVERFLOW.test(s.display), y: s.overflowY !== "visible" && !NO_OVERFLOW.test(s.display) };
-  }
-
-  function scrollsSideways(ctx, el) {
-    const s = ctx.style(el);
-    return (s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x;
-  }
-
-  // Ancestors whose overflow cuts or scrolls `el`, following containing blocks: an
-  // absolute box escapes its static ancestors, a fixed box all but a transformed one.
-  // <html> and <body> are left out: what they cut is lost, not scrollable.
-  function clippers(el, ctx) {
-    const out = [];
-    let position = ctx.style(el).position;
-    for (let node = el.parentElement; node && node !== ctx.doc.body && node !== ctx.doc.documentElement; node = node.parentElement) {
-      const s = ctx.style(node);
-      const contains = position === "fixed" ? fixedContainer(s)
-        : position === "absolute" ? s.position !== "static" || fixedContainer(s) : true;
-      if (!contains) continue;
-      position = s.position;
-      const { x, y } = overflows(s);
-      if (x || y) out.push({ node, x, y });
-    }
-    return out;
-  }
-
-  // The part of box `b` of `el` left visible by the ancestors that clip it, or null.
-  function visibleBox(el, b, ctx, list = clippers(el, ctx)) {
-    let out = b;
-    for (const c of list) {
-      const r = ctx.rect(c.node);
-      const left = c.x ? r.left + c.node.clientLeft : -1e9;
-      const top = c.y ? r.top + c.node.clientTop : -1e9;
-      const right = c.x ? left + c.node.clientWidth : 1e9;
-      const bottom = c.y ? top + c.node.clientHeight : 1e9;
-      out = G.intersect(out, { left, top, right, bottom });
-      if (!out) return null;
-    }
-    return out;
-  }
-
-  function hasAncestorIn(el, set) {
-    for (let node = el.parentElement; node; node = node.parentElement) if (set.has(node)) return true;
-    return false;
-  }
-
-  function outermost(list) {
-    return list.filter((a) => !list.some((b) => b !== a && b.el.contains(a.el)));
-  }
-
-  function deepest(list) {
-    return list.filter((a) => !list.some((b) => b !== a && a.el.contains(b.el)));
-  }
 
   // ---------- Elements past the edges of the screen ----------
 
@@ -257,7 +77,8 @@
   function pseudoText(style) {
     if (!style.content || style.content === "none" || style.content === "normal" || style.display === "none") return "";
     const strings = [];
-    const rest = style.content.replace(/"((?:[^"\\]|\\.)*)"/g, (_, s) => `${strings.push(s) - 1}#`);
+    const plain = (s) => s.replace(/\\([0-9a-f]{1,6})\s?|\\(.)/gi, (_, hex, c) => (hex ? String.fromCodePoint(parseInt(hex, 16)) : c));
+    const rest = style.content.replace(/"((?:[^"\\]|\\.)*)"/g, (_, s) => `${strings.push(plain(s)) - 1}#`);
     const shown = rest.split(" / ")[0];
     const text = (shown.match(/\d+(?=#)/g) || []).map((n) => strings[n]).join("");
     if (/[\p{L}\p{N}]/u.test(text)) return text;
@@ -401,19 +222,46 @@
 
   // ---------- Content cut by a box that does not scroll ----------
 
+  function past(b, v) {
+    return b.left >= v.right - G.TOLERANCE || b.right <= v.left + G.TOLERANCE;
+  }
+
+  // How far an element is moved sideways from its place, in px: by `transform`, `translate`,
+  // an offset at position: relative, or a negative left margin.
+  function shift(ctx, el) {
+    const s = ctx.style(el);
+    const x = s.translate && s.translate !== "none" ? s.translate.split(" ")[0] : "0px";
+    const own = x.endsWith("%") ? (parseFloat(x) / 100) * ctx.rect(el).width : parseFloat(x);
+    const offset = s.position === "relative" ? parseFloat(s.left) || -parseFloat(s.right) || 0 : 0;
+    const transform = s.transform === "none" ? 0 : new ctx.win.DOMMatrixReadOnly(s.transform).m41;
+    return own + offset + Math.min(0, parseFloat(s.marginLeft) || 0) + transform;
+  }
+
+  // A part of `el` moved past its edge on purpose, with the text in it: a closed drawer. A
+  // shift counts only if the part would show, in whole or not, without it.
+  function movedAside(ctx, el, from, v) {
+    for (let node = from; node && node !== el; node = node.parentElement) {
+      const b = ctx.rect(node);
+      if (!past(b, v)) continue;
+      const dx = shift(ctx, node);
+      if (/absolute|fixed/.test(ctx.style(node).position)) return true;
+      if (dx && !past({ left: b.left - dx, right: b.right - dx }, v)) return true;
+    }
+    return false;
+  }
+
   // Whether `el` cuts a line of text on a side, wholly or not. What a box inside `el` hides or
-  // scrolls is that box's business, and text folded away below `el` is not cut on a side.
+  // scrolls is that box's business; text folded away below `el` or a box around it is not cut
+  // on a side, nor is what was moved aside.
   function cutsText(ctx, el, item) {
-    const list = clippers(item.el, ctx);
-    const at = item.el === el ? 0 : list.findIndex((c) => c.node === el);
-    const reach = at < 0 ? null : visibleBox(item.el, item.raw, ctx, list.slice(0, at));
-    if (!reach) return false;
-    const r = ctx.rect(el);
-    const top = r.top + el.clientTop;
-    const folds = /hidden|clip/.test(ctx.style(el).overflowY);
-    if (folds && (reach.top >= top + el.clientHeight || reach.bottom <= top)) return false;
-    const left = r.left + el.clientLeft;
-    return reach.right > left + el.clientWidth + G.TOLERANCE || reach.left < left - G.TOLERANCE;
+    const own = overflows(ctx.style(item.el));
+    const list = (own.x || own.y ? [{ node: item.el, ...own }] : []).concat(clippers(item.el, ctx));
+    const at = list.findIndex((c) => c.node === el);
+    const reach = at < 0 ? null : reachableBox(item.raw, list.slice(0, at), ctx);
+    if (!reach || !reachableBox(reach, list.slice(at).map((c) => ({ ...c, x: false })), ctx)) return false;
+    const v = view(list[at], ctx);
+    if (past(reach, v) && movedAside(ctx, el, item.el, v)) return false;
+    return reach.right > v.right + G.TOLERANCE || reach.left < v.left - G.TOLERANCE;
   }
 
   // A box with overflow-x hidden or clip whose text runs past its sides: the reader cannot
@@ -424,7 +272,7 @@
       const s = ctx.style(el);
       if ((s.overflowX !== "hidden" && s.overflowX !== "clip") || !overflows(s).x || s.textOverflow === "ellipsis") continue;
       if (el.scrollWidth <= el.clientWidth + G.TOLERANCE || !visible(el, ctx)) continue;
-      if (!visibleBox(el, ctx.rect(el), ctx)) continue;
+      if (!reachableBox(ctx.rect(el), clippers(el, ctx), ctx)) continue;
       const cut = items.find((i) => el.contains(i.el) && cutsText(ctx, el, i));
       if (!cut || allowed(ctx, "coupe", el)) continue;
       const detail = `contenu de ${G.px(el.scrollWidth)} coupé à ${G.px(el.clientWidth)}, sans défilement (overflow-x: ${s.overflowX})`;
@@ -433,7 +281,8 @@
     return out;
   }
 
-  // Figure text is left out: an SVG scales as a whole, and check_figures.py checks its layout.
+  // Figure text is left out: an SVG scales as a whole, so its layout does not depend on the
+  // phone. No check compares the texts of a figure (docs/mobile.md).
   function overlapFindings(ctx, items) {
     const related = (a, b) => a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el);
     const pairs = G.overlappingPairs(items.filter((i) => !inSvg(i.el)), related);
@@ -473,6 +322,13 @@
     return out;
   }
 
+  // Whether a reader can bring `el` into view; an empty one may still hold a pseudo-element.
+  function canShow(ctx, el) {
+    const r = ctx.rect(el);
+    const b = G.box(r.left, r.top, Math.max(r.width, 1), Math.max(r.height, 1));
+    return reachableBox(b, clippers(el, ctx), ctx) != null;
+  }
+
   function smallPseudoFindings(ctx) {
     const out = [];
     for (const el of ctx.doc.body.querySelectorAll("*")) {
@@ -481,8 +337,9 @@
         const s = ctx.win.getComputedStyle(el, `::${pseudo}`);
         const size = parseFloat(s.fontSize);
         if (!(size > 0) || size >= G.TEXT_MIN - 0.01 || s.visibility !== "visible" || s.opacity === "0") continue;
+        if (clipsAway(s, parseFloat(s.width), parseFloat(s.height))) continue;
         const text = pseudoText(s);
-        if (!text || allowed(ctx, "texte-petit", el)) continue;
+        if (!text || !canShow(ctx, el) || allowed(ctx, "texte-petit", el)) continue;
         out.push(finding(ctx, "texte-petit", el, `texte de ${size.toFixed(1)} px (12 px au moins)`, { text, pseudo }));
       }
     }
@@ -567,22 +424,35 @@
     return null;
   }
 
-  // What passes `block` is reached by scrolling it or a box around it. A table cell is the
-  // exception: what passes it covers the next cell, even in a box that scrolls.
-  function reachable(ctx, block) {
+  // Whether what reaches `right` past `el` covers the next table cell, or a box in the flow at
+  // its right.
+  function coversNext(ctx, el, right) {
+    if (/^T[DH]$/.test(el.tagName)) return true;
+    const r = ctx.rect(el);
+    return Array.from(el.parentElement ? el.parentElement.children : []).some((other) => {
+      if (other === el || /absolute|fixed/.test(ctx.style(other).position) || !visible(other, ctx)) return false;
+      const o = ctx.rect(other);
+      return o.left >= r.right - G.TOLERANCE && o.left < right - G.TOLERANCE
+        && o.top < r.bottom - G.TOLERANCE && o.bottom > r.top + G.TOLERANCE;
+    });
+  }
+
+  // Whether what reaches `right` past `block` is reached by scrolling it or a box around it
+  // sideways: not if a box in between cuts it, nor if it covers the next column.
+  function reachable(ctx, block, right) {
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (scrollsSideways(ctx, node)) return true;
-      if (/^T[DH]$/.test(node.tagName)) return false;
+      if (meantSideways(ctx, node)) return true;
+      const s = ctx.style(node);
+      const cuts = /hidden|clip/.test(s.overflowX) && overflows(s).x
+        && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
+      if (cuts || coversNext(ctx, node, right)) return false;
     }
     return false;
   }
 
-  // Right edge of the content box of `block`; null when what passes it can be reached or
-  // is cut on purpose (ellipsis).
+  // Right edge of the content box of `block`.
   function contentRight(ctx, block) {
-    const s = ctx.style(block);
-    if (s.textOverflow === "ellipsis" || reachable(ctx, block)) return null;
-    return ctx.rect(block).left + block.clientLeft + block.clientWidth - parseFloat(s.paddingRight);
+    return ctx.rect(block).left + block.clientLeft + block.clientWidth - parseFloat(ctx.style(block).paddingRight);
   }
 
   // A line box hanging past the right edge of its column, even when the page does not
@@ -593,10 +463,11 @@
     const flagged = new Set();
     const range = ctx.doc.createRange();
     const report = (el, block, rects, text) => {
-      const right = contentRight(ctx, block);
-      if (right == null) return false;
-      const over = Math.max(...rects.map((r) => r.right)) - right;
-      if (over <= OVERHANG || allowed(ctx, "debord", el)) return false;
+      const right = Math.max(...rects.map((r) => r.right));
+      const over = right - contentRight(ctx, block);
+      // An ellipsis is a choice.
+      if (over <= OVERHANG || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, block, right)) return false;
+      if (allowed(ctx, "debord", el)) return false;
       out.push(finding(ctx, "debord", el, `dépasse de ${G.px(over)} à droite de ${describe(block)}`, { text: text || textOf(el) }));
       return true;
     };
@@ -717,9 +588,15 @@
     win.__checkMobileMenu = times;
   }
 
+  // An exception for the button names it: one for an element around it is for its links.
+  function buttonFindings(ctx, button, detail) {
+    return allowed(ctx, "menu", button, { self: true }) ? [] : [finding(ctx, "menu", button, detail)];
+  }
+
   // The menu button must be free within `menuMax` ms: the header's own transition may cover
-  // it for a moment, a cover that waits for a timer may not. Timed in the page, so a busy
-  // runner does not count.
+  // it for a moment, a cover that waits for a timer may not. Timed in the page: what
+  // Playwright takes on a busy runner does not count, a stall of the page itself does.
+  // `blocked`: there is no point in tapping.
   async function menuButton(win, options) {
     const ctx = context(win, options);
     const button = ctx.doc.querySelector(options.button);
@@ -730,7 +607,14 @@
       problem = reachProblem(ctx, button, G.fromRect(button.getBoundingClientRect()));
     }
     timeOpening(win, button, ctx.doc.querySelector(options.panel));
-    const findings = problem && !allowed(ctx, "menu", button) ? [finding(ctx, "menu", button, `bouton du menu ${problem}`)] : [];
+    const findings = problem ? buttonFindings(ctx, button, `bouton du menu ${problem}`) : [];
+    return { findings, used: Array.from(ctx.used), blocked: Boolean(problem) };
+  }
+
+  // The finding for a menu that the tap did not open, or late (options.detail), unless allowed.
+  function menuError(win, options) {
+    const ctx = context(win, options);
+    const findings = buttonFindings(ctx, ctx.doc.querySelector(options.button), options.detail);
     return { findings, used: Array.from(ctx.used) };
   }
 
@@ -750,5 +634,5 @@
     return { findings, used: Array.from(ctx.used) };
   }
 
-  return { RULES, TARGETS, MARK, excerpt, label, describe, inClosedDetails, measure, menu, menuButton };
+  return { RULES, TARGETS, MARK, excerpt, label, describe, inClosedDetails, measure, menu, menuButton, menuError };
 });

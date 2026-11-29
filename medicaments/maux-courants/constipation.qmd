@@ -27,6 +27,12 @@ sources:
   - titre: "CRAT (Centre de référence sur les agents tératogènes). Constipation et grossesse, 15/10/2025"
     url: "https://www.lecrat.fr/8711/"
     consulte_le: 2026-11-28
+  - titre: "SNFGE (Société nationale française de gastro-entérologie). Constipation chronique, page grand public : signes d'alarme"
+    url: "https://www.snfge.org/grand-public/maladies-digestives/constipation-chronique"
+    consulte_le: 2026-11-29
+  - titre: "HAS. Dépistage et prévention du cancer colorectal, actualisation du référentiel de pratiques de l'examen périodique de santé, juin 2013 (symptômes devant faire suspecter un cancer colorectal)"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/2013-08/referentieleps_format2clic_kc_colon-vfinale_2013-08-30_vf_mel_2013-08-30_12-18-6_653.pdf"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Médicaments de la constipation"
     url: "https://pharmacomedicale.org/medicaments/par-specialites/item/medicaments-de-la-constipation"
@@ -100,7 +106,7 @@ Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre ph
 
 ### Signes d'alerte
 
-Coloscopie seulement en cas de signe d'alarme ou de suspicion de cause organique recto-colique à l'examen ; elle n'est pas recommandée en première intention (SNFCP 2017). La SNFCP ne détaille pas ces signes d'alarme ; ceux de la partie patient (sang dans les selles, amaigrissement, fatigue et pâleur, constipation récente qui s'aggrave) [à compléter : source]. Signes de gravité (SNFCP, chapitre grossesse) : rectorragies, glaires, vomissements, arrêt complet des matières et des gaz, douleurs abdominales aiguës violentes, fièvre, tachycardie. Le bilan biologique (NFS, créatininémie, calcémie, glycémie, TSH, CRP) est réservé aux non-répondeurs, aux suspicions de pathologie organique et aux signes d'alarme.
+Coloscopie seulement en cas de signe d'alarme ou de suspicion de cause organique recto-colique à l'examen ; elle n'est pas recommandée en première intention (SNFCP 2017). La SNFCP ne détaille pas ces signes d'alarme. La page grand public de la SNFGE cite : glaires ou sang dans les selles, anémie, fatigue excessive, fièvre, forte douleur abdominale, perte d'appétit ou amaigrissement inexpliqué ; elle indique une coloscopie en cas de constipation après 50 ans ou d'antécédents personnels ou familiaux de polypes ou de cancer colorectal. La HAS (2013) retient, parmi les symptômes qui doivent faire suspecter un cancer colorectal : rectorragies (même en cas d'hémorroïdes connues), modification du transit qui persiste malgré un traitement adapté, d'autant plus si elle est récente, amaigrissement récent inexpliqué, anémie ferriprive sans cause évidente. Constipation récente « qui s'aggrave » (partie patient) : [à compléter : source, par le pharmacologue ou le gastro-entérologue relecteur]. Signes de gravité (SNFCP, chapitre grossesse) : rectorragies, glaires, vomissements, arrêt complet des matières et des gaz, douleurs abdominales aiguës violentes, fièvre, tachycardie. Le bilan biologique (NFS, créatininémie, calcémie, glycémie, TSH, CRP) est réservé aux non-répondeurs, aux suspicions de pathologie organique et aux signes d'alarme.
 
 ### Stratégie thérapeutique (SNFCP 2017)
 
