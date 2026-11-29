@@ -1,5 +1,5 @@
 // Opens the menu of a page as a reader does, then measures it (tools/checks/check_mobile.mjs,
-// docs/mobile.md). The page holds geometry.js and measure.js.
+// docs/mobile.md). The page holds geometry.js, page.js and measure.js.
 import { actionError } from "./report.mjs";
 
 const BUTTON = ".navbar-toggler";
@@ -42,9 +42,8 @@ export async function checkMenu(page, options, { timeout, menuMax = MENU_MAX }) 
   if (!(await toggler.count()) || !(await toggler.isVisible())) return { findings: [], used: [] };
   const panel = (await toggler.getAttribute("data-bs-target")) || `#${await toggler.getAttribute("aria-controls")}`;
   const button = await page.evaluate((o) => window.CheckMobile.menuButton(window, o), { ...options, button: BUTTON, panel, menuMax });
-  if (button.findings.length) return button;
+  if (button.blocked) return { findings: button.findings, used: button.used };
   const error = await openMenu(page, toggler, panel, { timeout, menuMax });
-  if (error) return { findings: [{ rule: "menu", element: "button.navbar-toggler", text: "", detail: error }], used: button.used };
-  const menu = await page.evaluate((o) => window.CheckMobile.menu(window, o), { ...options, panel });
-  return { findings: menu.findings, used: button.used.concat(menu.used) };
+  if (error) return page.evaluate((o) => window.CheckMobile.menuError(window, o), { ...options, button: BUTTON, detail: error });
+  return page.evaluate((o) => window.CheckMobile.menu(window, o), { ...options, panel });
 }

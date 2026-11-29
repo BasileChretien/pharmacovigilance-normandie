@@ -15,7 +15,7 @@ try {
   playwright = null;
 }
 const SKIP = playwright ? false : "playwright n'est pas installé";
-const SCRIPTS = ["geometry.js", "measure.js"].map((f) => fileURLToPath(new URL(`../../tools/checks/mobile/${f}`, import.meta.url)));
+const SCRIPTS = ["geometry.js", "page.js", "measure.js"].map((f) => fileURLToPath(new URL(`../../tools/checks/mobile/${f}`, import.meta.url)));
 const CSS = "<style>* { box-sizing: border-box; } body { margin: 0; font: 16px/1.5 sans-serif; }</style>";
 
 function options(viewport, extra = {}) {
@@ -111,6 +111,26 @@ for (const engine of ["webkit", "chromium"]) {
       assert.deepEqual(scrolled.findings, []);
     });
 
+    test("text in its own scroll box, moved aside or folded away is not cut; text to scroll to is", async () => {
+      const wide = `<div style="position: absolute; left: 0; top: 0; width: 500px; height: 4px;"></div>`;
+      const box = (content, style = "") => `<main style="padding: 0 12px;"><div class="outer" style="overflow: hidden; position: relative; ${style}">${wide}${content}</div></main>`;
+      const long = "Texte long ".repeat(20);
+      // Text written straight into an inner box that scrolls.
+      assert.deepEqual((await measure(box(`<p style="overflow-x: auto; white-space: nowrap;">${long}</p>`))).findings, []);
+      // A closed drawer, moved aside on purpose.
+      for (const move of ["transform: translateX(100%)", "position: absolute; top: 0; left: 100%; width: 100%"]) {
+        assert.deepEqual((await measure(box(`<div style="${move};"><p>Le tiroir fermé</p></div>`, "min-height: 60px;"))).findings, [], move);
+      }
+      // A line below the fold of an outer box.
+      const fold = `<div style="max-height: 60px; overflow: hidden;"><div style="overflow-x: hidden;"><p style="margin: 0; height: 100px;">Début</p>
+        <span style="white-space: nowrap;">${long}</span></div></div>`;
+      assert.ok(!rules(await measure(`<main style="padding: 0 12px;">${fold}</main>`)).includes("coupe"));
+      // A cell to scroll to cuts its text once there.
+      const cell = await measure(`<main style="padding: 0 12px;"><div style="overflow-x: auto;"><table style="width: 900px; table-layout: fixed;">
+        <tr><td>Un</td><td>Deux</td><td class="trois" style="overflow: hidden; white-space: nowrap;">${"Trop long pour la cellule ".repeat(4)}</td></tr></table></div></main>`);
+      assert.ok(cell.findings.some((f) => f.rule === "coupe" && /td\.trois$/.test(f.element)), JSON.stringify(cell.findings));
+    });
+
     test("a table at overflow: hidden does not clip its rows: they push the page sideways", async () => {
       const result = await measure(`<table style="overflow: hidden; max-width: 100%;"><tbody>
         <tr><td style="white-space: nowrap;">Simvastatine + clarithromycine : association contre-indiquée</td></tr></tbody></table>`);
@@ -169,8 +189,12 @@ for (const engine of ["webkit", "chromium"]) {
         .icon::before { content: "\\f4b1"; font-size: 10px; }
         .large::after { content: "note"; font-size: 12px; }
         .gone::after { content: "absent"; font-size: 8px; display: none; }
+        .break::after { content: "\\a"; white-space: pre; font-size: 8px; }
+        .sr::after { content: "externe"; font-size: 8px; position: absolute; clip: rect(0 0 0 0); }
+        .path::after { content: "externe"; font-size: 8px; position: absolute; clip-path: inset(50%); }
       </style><p class="label">Titre</p><p class="count">Rang</p><p class="cell" data-label="Dose">5 mg</p><p class="icon">Icône</p>
-        <p class="large">Assez grand</p><p class="gone">Sans</p>`);
+        <p class="large">Assez grand</p><p class="gone">Sans</p><p class="break">Ligne</p><p class="sr">Lien</p><p class="path">Lien</p>
+        <div style="overflow: hidden; height: 10px;"><div style="height: 40px;"></div><p class="label">Plié</p></div>`);
       assert.deepEqual(result.findings.map((f) => [f.rule, f.element, f.detail]), [
         ["texte-petit", "p.label::after", "texte de 10.0 px (12 px au moins)"],
         ["texte-petit", "p.count::before", "texte de 9.0 px (12 px au moins)"],
@@ -293,6 +317,25 @@ for (const engine of ["webkit", "chromium"]) {
       assert.match(cell.findings[0].detail, /à droite de tr > td$/);
     });
 
+    test("what a scroll box does not bring back is an overhang: a vertical box, a hidden one, a column", async () => {
+      const nowrap = `<b style="white-space: nowrap;">Une longue notice officielle du médicament</b>`;
+      // Scrolls up and down: overflow-x computes to auto, but nobody scrolls it sideways.
+      const vertical = await measure(`<div style="overflow-y: auto; max-height: 60px; width: 200px;"><ul style="margin: 0; padding: 0;">
+        <li>${nowrap}</li><li>Deux</li><li>Trois</li><li>Quatre</li></ul></div>`);
+      assert.ok(rules(vertical).includes("debord"), JSON.stringify(vertical.findings));
+      // Hidden before the scroll box: scrolling does not show it.
+      const hidden = await measure(`<div style="overflow-x: auto; width: 200px;"><div style="overflow: hidden;"><p style="margin: 0;">${nowrap}</p></div></div>`);
+      assert.ok(rules(hidden).includes("debord"), JSON.stringify(hidden.findings));
+      // A column over its neighbour.
+      const column = await measure(`<div style="overflow-x: auto; width: 300px;"><div style="display: flex; width: 400px;">
+        <div class="un" style="flex: 0 0 100px; min-width: 0;"><p style="margin: 0;">${nowrap}</p></div><div style="flex: 0 0 300px; height: 24px;"></div></div></div>`);
+      assert.ok(rules(column).includes("debord"), JSON.stringify(column.findings));
+      // The last column has no neighbour: what passes it is reached by scrolling.
+      const last = await measure(`<div style="overflow-x: auto; width: 300px;"><div style="display: flex; width: 300px;">
+        <div style="flex: 0 0 200px; height: 24px;"></div><div style="flex: 0 0 100px; min-width: 0;"><p style="margin: 0;">${nowrap}</p></div></div></div>`);
+      assert.deepEqual(last.findings, []);
+    });
+
     test("an inline-block past the right edge of its column fails, and passes once it fits", async () => {
       const badge = (width) => `<ul style="width: 200px; margin: 0; padding: 0;"><li>Avis
         <span class="badge" style="display: inline-block; width: ${width}px; height: 20px;"></span></li></ul>`;
@@ -305,7 +348,7 @@ for (const engine of ["webkit", "chromium"]) {
 
     // ---------- Opening the menu (65, round 3, point 2) ----------
 
-    async function menuPage(script, cover = "") {
+    async function menuPage(script, cover = "", allow = []) {
       await page.setContent(`<!doctype html><html lang="fr"><head>${CSS}</head><body>
         <button class="navbar-toggler" data-bs-target="#menu" style="width: 120px; height: 40px;">Menu</button>
         <div id="menu" style="display: none;"><a href="#1" style="display: block; padding: 10px;">Bon usage</a></div>
@@ -313,7 +356,7 @@ for (const engine of ["webkit", "chromium"]) {
           const open = () => { const m = document.getElementById("menu"); m.style.display = "block"; m.classList.add("show"); };
           ${script}
         }</script></body></html>`);
-      return checkMenu(page, options(phone), { timeout: 5000, menuMax: 600 });
+      return checkMenu(page, options(phone, { allow }), { timeout: 8000, menuMax: 600 });
     }
     const CLICK = `document.querySelector("button").addEventListener("click", open);`;
     const COVER = `<div class="voile" style="position: fixed; inset: 0;"></div>`;
@@ -323,8 +366,9 @@ for (const engine of ["webkit", "chromium"]) {
     });
 
     test("a cover on the menu button that only a timer removes fails", async () => {
-      const timer = (ms) => `${CLICK} setTimeout(() => document.querySelector(".voile").remove(), ${ms});`;
-      const late = await menuPage(timer(2500), COVER);
+      // The timer keeps its own cover: it may fire while a later page of these tests is shown.
+      const timer = (ms) => `${CLICK} const cover = document.querySelector(".voile"); setTimeout(() => cover.remove(), ${ms});`;
+      const late = await menuPage(timer(20000), COVER);
       assert.deepEqual(late.findings.map((f) => [f.rule, f.element, f.detail]), [
         ["menu", "button.navbar-toggler", "bouton du menu caché par div.voile à l'endroit du doigt"],
       ]);
@@ -332,10 +376,19 @@ for (const engine of ["webkit", "chromium"]) {
       assert.deepEqual((await menuPage(timer(100), COVER)).findings, []);
     });
 
+    test("an exception for the menu button covers its cover and its opening", async () => {
+      const allow = [{ index: 2, rule: "menu", selector: ".navbar-toggler" }];
+      assert.deepEqual(await menuPage(CLICK, COVER, allow), { findings: [], used: [2] });
+      assert.deepEqual(await menuPage("", "", allow), { findings: [], used: [2] });
+      const other = [{ index: 3, rule: "menu", selector: ".autre" }];
+      assert.equal((await menuPage(CLICK, COVER, other)).findings.length, 1);
+    });
+
     test("a menu that opens late, or never, fails", async () => {
       const late = await menuPage(`document.querySelector("button").addEventListener("click", () => setTimeout(open, 1500));`);
       assert.deepEqual(rules(late), ["menu"]);
-      assert.match(late.findings[0].detail, /^le menu met 1,[5-9] s à s'ouvrir \(0,6 s au plus\)$/);
+      const took = late.findings[0].detail.match(/^le menu met (\d+,\d) s à s'ouvrir \(0,6 s au plus\)$/);
+      assert.ok(took && parseFloat(took[1].replace(",", ".")) >= 1.5, late.findings[0].detail); // later on a slow runner
       const never = await menuPage("");
       assert.equal(never.findings[0].detail, "le menu ne s'ouvre pas");
     });

@@ -21,7 +21,7 @@ const PREFIX = "/pharmacovigilance-normandie/";
 const CAPTURES = "_captures-mobile";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ALLOWLIST = join(HERE, "mobile_allowlist.json");
-const SCRIPTS = ["geometry.js", "measure.js"].map((f) => join(HERE, "mobile", f));
+const SCRIPTS = ["geometry.js", "page.js", "measure.js"].map((f) => join(HERE, "mobile", f));
 const TIMEOUT = 15000;
 const TABS = 2;
 const CAPTURES_PER_ELEMENT = 2;
