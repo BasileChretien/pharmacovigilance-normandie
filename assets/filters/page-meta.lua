@@ -181,9 +181,11 @@ end
 -- Paths come from the page's own path and quarto.project.offset ("../..", or "." at the
 -- root), never from quarto.project.directory: under a folder with accents
 -- (C:/Users/Chrétien/), Quarto 1.10 hands that to Lua in Latin-1, and on Windows its
--- io.open wrapper then failed the render. io.open takes a correct path literally;
--- pandoc.mediabag.fetch would decode a %41 in it (tests/test_page_meta_filter.py). A lone
--- file outside a project has offset ".": its own folder, as before.
+-- io.open wrapper then failed the render. io.open takes a correct path literally (on
+-- Windows, within the ANSI code page; beyond it, Quarto's own index writer already stops
+-- the render); pandoc.mediabag.fetch would decode a %41 in it
+-- (tests/test_page_meta_filter.py). A lone file outside a project has offset ".": its own
+-- folder, as before.
 local function page_and_offset()
   local input = quarto and quarto.doc and quarto.doc.input_file
   local offset = quarto and quarto.project and quarto.project.offset
@@ -219,9 +221,10 @@ local function bdpm_data()
     if input ~= nil then
       file = pandoc.path.join({ pandoc.path.directory(input), offset, file })
     end
-    local opened, f = pcall(io.open, file, "r")
+    -- A nil file comes with io.open's reason; a failed call leaves its error in f.
+    local opened, f, reason = pcall(io.open, file, "r")
     if not opened or not f then
-      bdpm_reason = "introuvable (" .. file .. ")"
+      bdpm_reason = tostring(opened and reason or f)
     else
       local ok, data = pcall(pandoc.json.decode, f:read("a"), false)
       f:close()

@@ -171,6 +171,7 @@ def test_a_page_with_substances_and_no_data_file_says_so(tmp_path):
     html, printed = _render_project(tmp_path, None)
     assert "Notices et RCP officiels" not in html
     assert "data/bdpm-liens.json illisible" in printed
+    assert "No such file or directory" in printed  # io.open's own reason
 
 
 BOLK = (

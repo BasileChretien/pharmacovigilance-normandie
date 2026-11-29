@@ -70,6 +70,6 @@ def test_a_missing_figure_stops_the_render_and_names_the_file(tmp_path):
         timeout=300,
     )
     assert result.returncode != 0
-    assert "fichier introuvable assets/img/figures/absente-1.svg" in (
-        result.stdout + result.stderr
-    )
+    printed = result.stdout + result.stderr
+    assert "figure-svg : assets/img/figures/absente-1.svg illisible" in printed
+    assert "No such file or directory" in printed  # io.open's own reason
