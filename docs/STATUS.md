@@ -117,7 +117,7 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       section par section ; chacune s'ouvre sur ce qu'on y cherche et ce qu'en dit ce RCP
       (`assets/filters/rcp-annote.lua`). Choix du médicament à confirmer avec les relecteurs.
 - [x] Marques `[à compléter]` de bon-usage, comprendre, medicaments et Déclarer reprises avec
-      leur source (29/11/2026) ; phrases à relire : fin de `docs/relecture.md`. Restent : dose de
+      leur source (29/11/2026) ; phrases à relire : `docs/relecture.md`, sections du 29/11/2026 sur ces marques et « Deux phrases patients ». Restent : dose de
       clozapine à l'arrêt du tabac (cytochromes), lieu et matériel pour écraser un médicament CMR
       (ecraser-couper), durée du pivmécillinam (cystite), « qui s'aggrave » (constipation), recommandation pour
       l'adulte (diarrhee-aigue), « Pièges fréquents » des 15 fiches de
