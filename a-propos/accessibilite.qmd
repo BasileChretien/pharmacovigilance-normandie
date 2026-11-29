@@ -26,19 +26,19 @@ sources:
 
 Les CHU de Caen et de Rouen sont des établissements publics : leurs sites doivent être accessibles aux personnes handicapées (article 47 de la loi n° 2005-102 du 11 février 2005). Cette page tiendra lieu de déclaration d'accessibilité du site.
 
-[À compléter par les CHU : établissement responsable du site et coordonnées du responsable de la publication.]
+[À compléter par les directions des CHU : établissement responsable du site et coordonnées du responsable de la publication.]
 
 ## État de conformité
 
 **Accessibilité : non conforme.** Le site vise la conformité au RGAA 4.1.2, version en vigueur du référentiel. **Aucun audit n'a encore été réalisé** : un site sans résultat d'audit en cours de validité est déclaré non conforme. Un audit sera fait avant la mise en ligne. La déclaration sera mise à jour à chaque refonte du site, et au moins tous les trois ans.
 
-Contenus non accessibles : [à compléter après l'audit].
+Contenus non accessibles : [à compléter par l'établissement responsable, après l'audit].
 
-Cette déclaration a été établie le [à compléter].
+Cette déclaration a été établie le [à compléter par l'établissement responsable : date].
 
 ## Schéma pluriannuel et plan d'action
 
-[À compléter par les CHU : schéma pluriannuel de mise en accessibilité, de trois ans au plus, et plan d'action de l'année en cours, ou liens vers ces documents.]
+[À compléter par l'établissement responsable : schéma pluriannuel de mise en accessibilité, de trois ans au plus, et plan d'action de l'année en cours, ou liens vers ces documents.]
 
 ## Ce qui est déjà en place
 
@@ -51,7 +51,7 @@ Les outils automatiques ne détectent qu'une partie des problèmes. L'audit et d
 
 ## Signaler un problème
 
-Si vous ne pouvez pas accéder à un contenu ou à une fonction du site, signalez-le. Vous pouvez aussi demander l'information sous une forme accessible. [Adresse de contact ou formulaire à compléter.]
+Si vous ne pouvez pas accéder à un contenu ou à une fonction du site, signalez-le. Vous pouvez aussi demander l'information sous une forme accessible. [à compléter par l'établissement responsable : adresse de contact ou formulaire]
 
 ## Voies de recours
 

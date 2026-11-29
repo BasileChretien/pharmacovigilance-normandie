@@ -6,6 +6,22 @@ statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "CHU de Caen Normandie, service de pharmacologie : recherche et enseignement"
+    url: "https://www.chu-caen.fr/page-services/pharmacologie/"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Rouen Normandie, pharmacovigilance"
+    url: "https://www.chu-rouen.fr/services/pharmacologie/pharmacovigilance/"
+    consulte_le: 2026-11-29
+  - titre: "UFR Santé de l'université de Caen Normandie, services agréés pour les internes de pharmacie hospitalière, Caen et Rouen, novembre 2026"
+    url: "https://ufr-sante.unicaen.fr/wp-content/uploads/sites/29/2026/07/agrements_pharmacie_hospitaliere_nov_2026.pdf"
+    consulte_le: 2026-11-29
+  - titre: "Université de Caen Normandie, master Sciences du médicament et des produits de santé, parcours Développement clinique du médicament"
+    url: "https://uniform.unicaen.fr/catalogue/formation/master/5468-master-sciences-du-medicament-et-des-produits-de-sante-parcours-developpement-clinique-du-medicament"
+    consulte_le: 2026-11-29
+  - titre: "Université de Rouen Normandie, diplôme d'État de docteur en pharmacie"
+    url: "https://formation.univ-rouen.fr/fr/catalogue-de-l-offre-de-formation/diplome-d-etat-de-docteur-en-pharmacie-FH/diplome-d-etat-de-docteur-en-pharmacie-L4S5UIZT.html"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Site du Collège national de pharmacologie médicale"
     url: "https://pharmacomedicale.org/"
@@ -14,24 +30,35 @@ pour_aller_plus_loin:
 
 ## Enseignements
 
-Les équipes enseignent la pharmacologie et la pharmacovigilance aux étudiants en médecine, en pharmacie et en maïeutique des facultés de santé de Caen et de Rouen. [Liste des enseignements et des diplômes à compléter par les centres.]
+**À Caen.** Le service de pharmacologie du CHU, dont fait partie le CRPV, annonce environ 210 heures de cours, sans préciser la période : à l'UFR Santé (mineure santé, médecine, pharmacie), à l'école de maïeutique et dans d'autres formations, dont celles des infirmiers et infirmières.
+
+**À Rouen.** Le CRPV, rattaché au service de pharmacologie du CHU, cite la formation parmi ses services, sans détail. [à compléter par le CRPV de Rouen : enseignements et publics]
+
+**Dans les universités.** Ces diplômes comprennent des cours de pharmacologie ou de pharmacovigilance. Leurs pages ne disent pas si les CRPV y enseignent :
+
+- à Caen, le [master Sciences du médicament et des produits de santé, parcours Développement clinique du médicament](https://uniform.unicaen.fr/catalogue/formation/master/5468-master-sciences-du-medicament-et-des-produits-de-sante-parcours-developpement-clinique-du-medicament), qui a un enseignement de pharmacovigilance ;
+- à Rouen, le [diplôme d'État de docteur en pharmacie](https://formation.univ-rouen.fr/fr/catalogue-de-l-offre-de-formation/diplome-d-etat-de-docteur-en-pharmacie-FH/diplome-d-etat-de-docteur-en-pharmacie-L4S5UIZT.html), qui a plusieurs enseignements de pharmacologie.
+
+[à compléter par les deux centres : liste des enseignements et des diplômes auxquels ils participent]
 
 Pour réviser : [Lire un RCP](../comprendre/lire-un-rcp.qmd), [Que veulent dire « fréquent » et « rare » ?](../comprendre/frequences.qmd) et le [vérificateur des cytochromes](../bon-usage/cytochromes.qmd), avec sa grille des substrats, inhibiteurs et inducteurs.
 
 ## Stages
 
+Aucune page publique trouvée ne décrit ces stages (recherche du 29/11/2026 : sites des CHU, des universités et du réseau des CRPV).
+
 | | CRPV de Caen | CRPV de Rouen |
 |---|---|---|
-| Pour qui | [à compléter : externes en pharmacie, en médecine ; internes de pharmacie, de médecine] | [à compléter] |
-| Durée et périodes | [à compléter] | [à compléter] |
-| Ce que vous ferez | [à compléter : analyse de cas, réponses aux questions, enquêtes, recherche] | [à compléter] |
-| Comment candidater | Lettre et CV par courriel, en précisant la période souhaitée | Lettre et CV par courriel, en précisant la période souhaitée |
+| Pour qui | Le service de pharmacologie forme des externes en pharmacie et en médecine, et des internes de médecine spécialisée, de médecine générale, de biologie et de pharmacie hospitalière (site du CHU). Il est agréé, CRPV compris, pour les internes de pharmacie hospitalière (liste de novembre 2026). [à confirmer par le CRPV de Caen : stages ouverts au centre] | Le service de pharmacologie est agréé pour les internes de pharmacie hospitalière (liste de novembre 2026). [à compléter par le CRPV de Rouen : externes et autres internes] |
+| Durée et périodes | [à compléter par le CRPV de Caen] | [à compléter par le CRPV de Rouen] |
+| Ce que vous ferez | [à compléter par le CRPV de Caen] | [à compléter par le CRPV de Rouen] |
+| Comment candidater | Proposition : lettre et CV par courriel, avec la période souhaitée. [à valider par le CRPV de Caen] | Proposition : lettre et CV par courriel, avec la période souhaitée. [à valider par le CRPV de Rouen] |
 | Contact | [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr) | [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr) |
-
-Les modalités de candidature ci-dessus sont une proposition, à valider par chaque centre.
 
 ## Nous rejoindre
 
-[Postes et stages ouverts, à publier ici par les centres.]
+[à compléter par les deux centres : postes et stages ouverts]
+
+Les offres d'emploi des hôpitaux sont sur le [site carrière du CHU de Rouen](https://carriere.chu-rouen.fr/) et sur la [page de contact du CHU de Caen](https://www.chu-caen.fr/contact/#emploi).
 
 Voir aussi les équipes de [Caen](equipe-caen.qmd) et de [Rouen](equipe-rouen.qmd).
