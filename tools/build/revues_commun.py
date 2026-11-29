@@ -190,49 +190,71 @@ def etat(types: Iterable[object], titre: str) -> str | None:
     return "corrige" if vus else None
 
 
-# Function words that only one of the two languages has (single letters, "L-dopa" or
-# "vitamin D", are in both: see _ELISION).
-_MOTS = {
-    "fr": set(
-        "de du des la le les et une un à au aux chez par pour dans sur en où que quel "
-        "quelle est sont avec leur leurs dits".split()
-    ),
-    "en": set(
-        "the of and in with for an to from among by is are using at as after during "
-        "between what its their".split()
-    ),
-}
-_MOT = re.compile(r"[^\W\d_]+")
-_ELISION = re.compile(r"\b(?:[ldnsjcmLDNSJCM]|[Qq]u)['’](?!s\b)(?=\w)")
-_LATIN = re.compile(r"\bin\s+(?:vitro|vivo|silico|utero|situ)\b", re.IGNORECASE)
-# Signs of French: an accent in a word without a capital (with one, the word may be a
-# name: Guillain-Barré, Behçet), a no-break space before a colon.
-_ACCENT = re.compile(r"[éèêàâçùûîôœ]", re.IGNORECASE)
-_ESPACE_FR = re.compile(r"\xa0[:?!;»]")
+# Function words of one language, hardly ever of the other. Not "an", nor single letters
+# ("L-dopa", "vitamin D"): elisions are told by their apostrophe.
+_MOTS_FR = set(
+    "de du des la le les et ou une un à au aux chez par pour dans sur sous sans entre vers "
+    "selon lors en où que qui dont quel quelle ces ses cette est sont avec leur leurs "
+    "dits".split()
+)
+_MOTS_EN = set(
+    "the of and in with for to from among by is are using at as after during "
+    "between what its their".split()
+)
 # Words that tell English when there is no function word.
 _ANGLAIS = re.compile(
-    r"\b(?:analysis|associated|cases?[\s-]+(?:reports?|series)|diseases?|disorders?|drugs?|effects"
-    r"|events?|failure|following|health|induced|injury|outcomes?|related|reviews?|risks?"
-    r"|safety|study|studies|surveys?|therapy|treatments?|trials?)\b",
+    r"\b(?:analysis|associated|cases?[\s-]+(?:reports?|series)|diseases?|disorders?|drugs?"
+    r"|effects|events?|failure|following|health|induced|injury|outcomes?|related|reviews?"
+    r"|risks?|safety|study|studies|surveys?|therapy|treatments?|trials?)\b",
     re.IGNORECASE,
 )
+# Of both languages: they say nothing. Not "de Novo Nordisk".
+_NEUTRE = re.compile(
+    r"\b(?:(?i:in[\s-]+(?:vitro|vivo|silico|utero|situ|cellulo|ovo|toto|fine|extremis"
+    r"|extenso|memoriam|abstracto))|[Dd]e[\s-]+novo|[Nn]aïve)\b"
+)
+_LETTRES = re.compile(r"[^\W\d_]+")
+# A whole word: "AT1" is not the word "at".
+_MOT = re.compile(r"(?<!\w)[^\W\d_]+(?!\w)")
+_ACCENT = re.compile(r"[éèêëàâçùûîïôœ]", re.IGNORECASE)
+# An elision, "n°", "1er" or "2e", a space before a colon, French quotation marks.
+_TYPOGRAPHIE_FR = re.compile(
+    r"(?:\b[ldnsjcmLDNSJCM]|[Qq][Uu])['’](?!s\b)|(?i:\baujourd['’]hui\b|\bn\s?[°º]"
+    r"|\b\d+(?:er|re|e)\b)|\s[:;?!»]|[«»]"
+)
+
+
+def _signe_fr(titre: str, mots: list[str]) -> bool:
+    """Any sign of French, read generously: a title with one is never "en"."""
+    return bool(
+        any(m.lower() in _MOTS_FR for m in mots)
+        or _TYPOGRAPHIE_FR.search(titre)
+        or any(m[0].islower() and _ACCENT.search(m) for m in mots)
+    )
 
 
 def langue_titre(titre: str) -> str | None:
     """ "fr" or "en" when the words of the title tell, else None: the page then gives it no
-    language of its own. The language Crossref gives is wrong for about half the titles of
-    Therapies, and its API does not let one select it."""
-    texte = _LATIN.sub("", titre)
-    mots = _MOT.findall(texte)
-    fr = len(_ELISION.findall(texte)) + sum(m.lower() in _MOTS["fr"] for m in mots)
-    en = sum(m.lower() in _MOTS["en"] for m in mots)
-    signe = bool(
-        _ESPACE_FR.search(titre) or any(_ACCENT.search(m) for m in mots if m.islower())
+    language of its own. A sign of French is enough for a title never to be "en" ("naïve"
+    and "de novo", of both languages, are not signs). The language Crossref gives is wrong for about half the titles of Therapies, and its API
+    does not let one select it."""
+    texte = _NEUTRE.sub(" ", titre)
+    # For English, a word in capitals is an acronym ("IS"), unless the whole title is.
+    mot_en = any(
+        m.lower() in _MOTS_EN
+        for m in _MOT.findall(texte)
+        if titre.isupper() or not m.isupper()
     )
-    if fr > en or (fr == en and signe):
-        return "fr"
-    if signe:
-        return None
-    if en > fr:
-        return "en"
-    return "en" if _ANGLAIS.search(titre) and not _ACCENT.search(titre) else None
+    en = mot_en or bool(_ANGLAIS.search(texte))
+    mots = _LETTRES.findall(texte)
+    if _signe_fr(titre, mots):
+        return None if en else "fr"
+    # With a capital, the accent may be that of a name (Guillain-Barré) if the word is
+    # neither the first one (acronyms aside) nor in capitals, in a title with an English
+    # function word.
+    premier = next((m for m in mots if not m.isupper()), None)
+    doute = any(
+        _ACCENT.search(m) and not (mot_en and m.istitle() and m != premier)
+        for m in mots
+    )
+    return "en" if en and not doute else None
