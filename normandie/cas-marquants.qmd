@@ -1,6 +1,6 @@
 ---
 title: "Cas marquants normands"
-description: "Des cas d'effets indésirables déjà publiés par les équipes de Caen et de Rouen, et la place des cas que les CRPV choisiront de présenter."
+description: "Des cas d'effets indésirables et d'erreurs médicamenteuses déjà publiés par les équipes de Caen et de Rouen, et la place des cas que les CRPV choisiront de présenter."
 mascotte: sobre
 type: institutionnel
 statut: brouillon
@@ -13,6 +13,9 @@ sources:
     consulte_le: 2026-11-29
   - titre: "Réseau français des centres régionaux de pharmacovigilance, Vigiking (CRPV de Rouen et de Caen)"
     url: "https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Caen Normandie, pharmacologie : bulletins de pharmacovigilance (Vigiking de juin – octobre 2019 et de juin 2026)"
+    url: "https://www.chu-caen.fr/page-services/pharmacologie/"
     consulte_le: 2026-11-29
 ---
 
@@ -33,11 +36,18 @@ En attendant, les listes ci-dessous renvoient vers des cas déjà publiés aille
 
 ## Dans Vigiking
 
-Articles de la rubrique « Cas d'ici et d'ailleurs » qui partent de cas signalés aux CRPV de Caen ou de Rouen, avec leur titre tel que publié. Les autres articles de la rubrique et les cas parus ailleurs dans le bulletin n'y sont pas. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
+Articles de la rubrique « Cas d'ici et d'ailleurs » qui partent d'un cas, effet indésirable ou erreur médicamenteuse, signalé aux CRPV de Caen ou de Rouen, avec leur titre tel que publié (numéros trouvés, jusqu'à juin 2026). Plusieurs disent « nous » ou « le CRPV » sans nommer Caen ou Rouen : le bulletin est commun aux deux centres.
 
+N'y sont pas : les articles sans cas, les cas d'un autre centre ou que le texte ne rattache pas à l'un des deux, et la rubrique « Vos cas » des numéros de juillet 2017 à avril 2018. Tous les numéros : [les archives de Vigiking](../vigiking/archives.qmd).
+
+- [Juillet 2025](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2025/) : « Ketoconazole et Gaviscon®, une erreur encore trop fréquente ».
+- [Octobre 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/octobre-2024-2/) : « Baclofène : comprendre et gérer les risques de syndrome de sevrage et surdosage en pratique clinique » ; « Erreur médicamenteuse EVEROLIMUS – ENVARSUS ».
 - [Juillet 2024](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-2024/) : « Balsolène ; ça passe par les poumons ».
+- [Septembre 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/septembre-2023/) : « Metformine et acidose lactique ».
 - [Juin 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juin-2023/) : « Optimisation thérapeutique : rappel sur le STP des aminosides et de la vancomycine ».
 - [Janvier 2023](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/janvier-2023-2/) : « Ulcérations sous nicorandil : rappel sur un effet indésirable connu ».
+- [Mars – octobre 2020](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/octobre-2020/) : « Clozapine et hémopathies malignes » ; « Fluoroquinolones : effets indésirables invalidants, durables voire irréversibles ».
+- [Juin – octobre 2019](https://www.chu-caen.fr/wp-content/uploads/2023/06/VIGIKING-2019-06-10.pdf) : « Syndrome de Cushing, corticoïdes et “booster” ».
 - [Juillet – août 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/juillet-aout-2018/) : « Inhibiteurs de la pompe à protons et fractures » ; « Terbinafine et rétention urinaire ».
 - [Mai – juin 2018](https://www.rfcrpv.fr/bulletins-des-crpv/vigiking-rouen-caen/mai-juin-2018/) : « Doxycycline et Colite à Clostridium difficile ».
 
