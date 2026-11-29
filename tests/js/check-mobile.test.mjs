@@ -275,3 +275,35 @@ test("a Playwright error drops the count of a collapsed call-log line", () => {
     "       - element is not visible")),
   "locator.tap: Timeout 15000ms exceeded. ; element is not visible");
 });
+
+test("a Playwright error reads its call log through the colour codes", () => {
+  // Playwright dims every call-log line (ESC[2m … ESC[22m), even when the output is not a terminal.
+  const dim = (line) => `\x1b[2m${line}\x1b[22m`;
+  const message = ["locator.tap: Timeout 2500ms exceeded.", "Call log:", dim("  - attempting tap action"),
+    dim("    2 × waiting for element to be visible, enabled and stable"), dim("      - element is visible, enabled and stable"),
+    dim("      - <div class=\"voile\"></div> intercepts pointer events"), dim("    - retrying tap action"),
+    dim("      - waiting 500ms")].join("\n");
+  assert.equal(actionError(message), "locator.tap: Timeout 2500ms exceeded. ; <div class=\"voile\"></div> intercepts pointer events");
+});
+
+test("a Playwright error drops a reason that a later attempt cleared", () => {
+  // Each attempt logs its failure last, then "retrying"; a timeout cuts the attempt under way.
+  const log = (...lines) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:", ...lines].join("\n");
+  const timeout = "locator.tap: Timeout 15000ms exceeded.";
+  // The tap was sent: every check before it passed.
+  assert.equal(actionError(log("  - attempting tap action", "    - element is not visible",
+    "  - retrying tap action", "    - element is visible, enabled and stable", "    - scrolling into view if needed",
+    "    - done scrolling", "    - performing tap action")), timeout);
+  // Stable and enabled now; the attempt under way has not reached the tap.
+  assert.equal(actionError(log("    - element is not stable", "  - retrying tap action",
+    "    - element is visible, enabled and stable", "    - scrolling into view if needed")), timeout);
+  assert.equal(actionError(log("  - element was detached from the DOM, retrying", "  - attempting tap action",
+    "    - element is visible, enabled and stable")), timeout);
+  // "Not visible" can also come from the tap point, checked after the states: it holds until the tap.
+  assert.equal(actionError(log("    - element is not visible", "  - retrying tap action",
+    "    - element is visible, enabled and stable")), `${timeout} ; element is not visible`);
+  // A cover found after the tap is the cause, even though the tap was performed.
+  assert.equal(actionError(log("    - element is not stable", "  - retrying tap action", "    - performing tap action",
+    "    - <div> intercepts pointer events", "  - retrying tap action", "    - waiting 20ms")),
+  `${timeout} ; <div> intercepts pointer events`);
+});
