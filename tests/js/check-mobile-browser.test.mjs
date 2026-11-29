@@ -238,7 +238,8 @@ for (const engine of ["webkit", "chromium"]) {
     });
 
     test("a real tap on a covered button gives the cover as its reason", async () => {
-      // Playwright's own error, colour codes and collapsed lines included, not a written copy.
+      // Playwright's own error, not a written copy: collapsed lines, and colour codes where colour
+      // is on (Windows, not the Linux CI runner; check-mobile.test.mjs covers the codes everywhere).
       await page.setContent(`<!doctype html><html lang="fr"><head>${CSS}</head><body>
         <button id="menu" style="width: 120px; height: 40px;">Menu</button>
         <div class="voile" style="position: fixed; inset: 0;"></div></body></html>`);
