@@ -370,6 +370,13 @@ Phrases de #81 (bon usage, comprendre, Déclarer) oubliées dans son tableau, à
 | comprendre/pourquoi-declarer (pro) | « demande une déclaration immédiate au CRPV » | Légifrance, CSP R. 5121-161 | — |
 | bon-usage/quand-prendre (pro) | Explication avancée pour la classe : pompes à protons en train de sécréter | Hatlebakk 2000 (contexte du résumé PubMed) | À attribuer à l'article dans la page (revue de #81) |
 
+## Deux phrases patients corrigées après revue (29/11/2026)
+
+| Page | Phrase changée | Source (passage) | Reste à vérifier |
+|---|---|---|---|
+| comprendre/generiques-biosimilaires (patients) | Refus du générique : le remboursement « peut » être limité au prix du générique le plus cher ; pas de limite si le médecin a exclu le remplacement pour une raison médicale | Légifrance, CSS L. 162-16, III et IV, et note sous l'article (lus le 29/11/2026) | Le délai d'un an n'est pas repris : la note le limite aux groupes récents |
+| bon-usage/quand-prendre (patients) | Pantoprazole : étude chez 21 personnes en bonne santé, sans pantoprazole, prise 15 minutes avant le petit-déjeuner, différence non significative hors petit-déjeuner | Hatlebakk 2000 (résumé PubMed) | « Pouvait être due au hasard » traduit « no longer statistically significant » |
+
 ## Contenu des pages des centres, mentions légales et Vigiking (29/11/2026)
 
 Informations cherchées dans des sources publiques, sites ouverts le 29/11/2026 ; ce qui n'a pas été trouvé reste en `[à compléter par…]`, qui nomme celui qui peut le fournir. Aucun nom de personne n'a été repris. Sites des CHU, de l'ANSM, du réseau des CRPV et des universités lus page par page ; aucun refus, sauf une page du CHU de Rouen (entrepôt EDSaN, 403), remplacée par une autre page du même CHU.
@@ -387,10 +394,3 @@ Informations cherchées dans des sources publiques, sites ouverts le 29/11/2026 
 | vigiking/inscription | Adresse courriel des deux centres et informations à donner : ce que demande le bulletin (octobre 2025) et, pour Rouen, la page du CHU | Formulaire et outil d'envoi : propositions, marquées comme telles |
 | vigiking/index | Ce que contient Vigiking (CHU de Rouen), dernier numéro trouvé (juin 2026) | Rythme : « mensuel » selon le CHU de Rouen, trois numéros datés de 2025 trouvés |
 | actualites/alertes-officielles | Responsable du fil : reste à compléter | À désigner par les deux CRPV |
-
-## Deux phrases patients corrigées après revue (29/11/2026)
-
-| Page | Phrase changée | Source (passage) | Reste à vérifier |
-|---|---|---|---|
-| comprendre/generiques-biosimilaires (patients) | Refus du générique : le remboursement « peut » être limité au prix du générique le plus cher ; pas de limite si le médecin a exclu le remplacement pour une raison médicale | Légifrance, CSS L. 162-16, III et IV, et note sous l'article (lus le 29/11/2026) | Le délai d'un an n'est pas repris : la note le limite aux groupes récents |
-| bon-usage/quand-prendre (patients) | Pantoprazole : étude chez 21 personnes en bonne santé, sans pantoprazole, prise 15 minutes avant le petit-déjeuner, différence non significative hors petit-déjeuner | Hatlebakk 2000 (résumé PubMed) | « Pouvait être due au hasard » traduit « no longer statistically significant » |
