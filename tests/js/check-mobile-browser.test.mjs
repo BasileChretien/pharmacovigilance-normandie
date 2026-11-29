@@ -479,7 +479,11 @@ for (const engine of ["webkit", "chromium"]) {
       const grid = `<div role="grid" style="width: 300px;"><p style="margin-left: 150px;">${NOTICE}</p><p>2</p><p>3</p></div>`;
       assert.deepEqual((await measure(both(grid))).findings, []);
       assert.deepEqual((await measure(both("Un code très long et sans coupure\n".repeat(5), "pre"))).findings, []);
-      assert.deepEqual((await measure(both(`<p><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="width: 400px; height: 100px;"></p>`))).findings, []);
+      const picture = (width) => `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="width: ${width}px; height: 100px;">`;
+      const wrapped = [picture(400), `<a href="#i">${picture(400)}</a>`, `<picture>${picture(400)}</picture>`, `<span><a href="#i">${picture(400)}</a></span>`];
+      for (const content of wrapped) assert.ok(!rules(await measure(both(`<p>${content}</p>`))).includes("debord"), content);
+      // Beside a picture that fits, the text is still what passes the block.
+      assert.ok(rules(await measure(both(`<p><a href="#i">${picture(30)}${NOTICE}</a></p>`))).includes("debord"));
       // A grid around the box is not in it.
       const around = `<div role="grid">${both(`<p>${NOTICE}</p><p>2</p><p>3</p>`)}</div>`;
       assert.deepEqual(rules(await measure(around)), ["debord"]);

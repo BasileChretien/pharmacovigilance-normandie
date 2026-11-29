@@ -453,19 +453,20 @@
     });
   }
 
-  // Whether `box` is there to be scrolled sideways to see `el`: its style asks for it and, if it
-  // scrolls down too, `el` is a picture or in code or a grid.
-  function scrolledFor(ctx, box, el) {
+  // Whether `box` is there to be scrolled sideways to see what `el` shows up to `right`: its style
+  // asks for it and, if it scrolls down too, that is a picture (in a link, say) or in code or a grid.
+  function scrolledFor(ctx, box, el, right) {
     if (!meantSideways(ctx, box)) return false;
     const content = el.closest(TWO_WAYS);
-    return !scrollsDown(ctx, box) || Boolean(content && box.contains(content));
+    if (!scrollsDown(ctx, box) || (content && box.contains(content))) return true;
+    return Array.from(el.querySelectorAll(TWO_WAYS)).some((o) => ctx.rect(o).right > right - G.TOLERANCE);
   }
 
   // Whether what `el` shows up to `right`, past its block, is reached by scrolling the block or a
   // box around it sideways: not if a box in between cuts it, nor if it covers the next column.
   function reachable(ctx, el, block, right) {
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (scrolledFor(ctx, node, el)) return true;
+      if (scrolledFor(ctx, node, el, right)) return true;
       const cuts = overflows(ctx.style(node)).x
         && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
       if (cuts || coversNext(ctx, node, right)) return false;
