@@ -27,6 +27,8 @@ from pathlib import Path
 
 import yaml
 
+import crochets
+
 ROOT = Path(__file__).resolve().parents[2]
 JARGON_FILE = ROOT / "data" / "jargon.yml"
 BDPM_FILE = ROOT / "data" / "bdpm-liens.json"  # tools/build/make_bdpm_liens.py
@@ -34,6 +36,7 @@ EXCLUDED_DIRS = {"_site", "_templates", "docs", "node_modules", ".quarto", ".ven
 
 STATUTS = {"brouillon", "relu", "publie"}
 STRICT_STATUTS = {"relu", "publie"}
+DIT_DEMONSTRATION = ("démonstration", "maquette", "demonstration")
 PAGES_QUAND_CONSULTER = ("medicaments/classes/", "medicaments/maux-courants/")
 NE_PAS_ARRETER = "ne modifiez pas votre traitement"
 FORMULES_CREUSES = (
@@ -215,6 +218,7 @@ def front_matter_rules(meta: dict, path: Path) -> list[Finding]:
         url = str(lien.get("url") or "") if isinstance(lien, dict) else ""
         if not (isinstance(lien, dict) and _present(lien.get("titre")) and url.startswith("https://")):
             findings.append(Finding("error", "FM-LIENS", f"lien « pour aller plus loin » sans titre ou sans URL https : {lien}"))
+    findings.extend(maquette_rules(meta))
     if navigation and "statut" not in meta:
         return findings
     statut = str(meta.get("statut", "")).strip()
@@ -232,6 +236,38 @@ def front_matter_rules(meta: dict, path: Path) -> list[Finding]:
     for key in ("relu_le", "prochaine_relecture", "mise_a_jour"):
         if _present(meta.get(key)) and not _is_date(meta.get(key)):
             findings.append(Finding("error", "FM-DATE", f"{key} doit être une date AAAA-MM-JJ"))
+    return findings
+
+
+def maquette_rules(meta: dict) -> list[Finding]:
+    """maquette: true, for a page that is mostly an example (docs/regles-redaction.md §6)."""
+    if meta.get("maquette") is None:
+        return []
+    if not isinstance(meta["maquette"], bool):
+        return [Finding("error", "FM-MAQUETTE", f"maquette : true ou false attendu, pas « {meta['maquette']} »")]
+    if not meta["maquette"]:
+        return []
+    if str(meta.get("statut", "")).strip() in STRICT_STATUTS:
+        return [Finding("error", "FM-MAQUETTE", "une page de démonstration ne peut pas être relue ou publiée")]
+    vitrine = f"{meta.get('title')} {meta.get('description')}".lower()
+    if not any(mot in vitrine for mot in DIT_DEMONSTRATION):
+        return [Finding("warning", "FM-MAQUETTE", "le titre ou la description doit dire « démonstration » : les listes ne montrent qu'eux")]
+    return []
+
+
+def placeholder_rules(meta: dict, body: str, level: str) -> list[Finding]:
+    """Bracketed placeholders that readers would see without their badge."""
+    findings: list[Finding] = []
+    for key in ("title", "subtitle", "description"):
+        for crochet in crochets.trouver(str(meta.get(key) or "")):
+            if crochets.est_a_completer(crochet):
+                findings.append(Finding(level, "CROCHETS", f"{key} : « {crochet.texte} » s'affiche tel quel dans les listes et la recherche"))
+    sources = meta.get("sources") or []
+    for source in sources if isinstance(sources, list) else []:
+        if isinstance(source, dict) and str(source.get("url") or "").startswith("["):
+            findings.append(Finding(level, "CROCHETS", f"source du gabarit à remplacer : « {source.get('titre')} »"))
+    for texte in crochets.sans_badge(body, maquette=meta.get("maquette") is True):
+        findings.append(Finding(level, "CROCHETS", f"« {texte} » n'aura pas d'étiquette « à compléter » (HTML brut, tableau ou raccourci)"))
     return findings
 
 
@@ -335,6 +371,7 @@ def check_text(
         findings.extend(bdpm_rules(meta, text, bdpm))
     statut = str(meta.get("statut", "")).strip()
     level = "error" if (strict or statut in STRICT_STATUTS) else "warning"
+    findings.extend(placeholder_rules(meta, body, level))
     blocks = extract_divs(body, "texte-patient")
     if blocks:
         findings.extend(patient_rules("\n\n".join(blocks), path.as_posix(), level, jargon))

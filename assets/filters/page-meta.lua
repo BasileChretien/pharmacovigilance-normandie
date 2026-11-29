@@ -1,11 +1,13 @@
 -- page-meta.lua
 -- 1. Turns ::: {.a-retenir} and ::: {.quand-consulter} into titled, labelled boxes.
--- 2. Adds a "draft" banner when the page front matter says statut: brouillon.
+-- 2. Adds a "draft" banner when the page front matter says statut: brouillon and, above
+--    it, a "demonstration page" notice when it says maquette: true.
 -- 3. Appends a "Sources et relecture" section built from the front matter
 --    (sources, relu_par, relu_le, prochaine_relecture), so every page shows
 --    its sources and review dates in the same place.
 -- 4. Adds "Notices et RCP officiels" on pages that list substances (front matter
 --    substances: [...]), from data/bdpm-liens.json (tools/build/make_bdpm_liens.py).
+-- 5. Turns bracketed placeholders ("[à compléter : source]", "[Prénom Nom]") into badges.
 
 local stringify = pandoc.utils.stringify
 
@@ -18,6 +20,11 @@ local TITRES = {
 local LIBELLES = {
   fr = {
     brouillon = "Brouillon à relire : ce contenu n’a pas encore été validé par un pharmacologue.",
+    maquette = "Page de démonstration",
+    maquette_texte = "Cette page montre un format, avec un contenu d’exemple. Elle ne contient aucune information réelle.",
+    badge = "À compléter : ",
+    badge_titre = "Élément à compléter avant publication",
+    lien_exemple = " (lien d’exemple)",
     sources = "Sources et relecture",
     plus_loin = "Pour aller plus loin",
     maj = "Dernière mise à jour : %s.",
@@ -28,6 +35,11 @@ local LIBELLES = {
   },
   en = {
     brouillon = "Draft to be reviewed: a pharmacologist has not yet checked this content.",
+    maquette = "Demonstration page",
+    maquette_texte = "This page shows a format, with sample content. It contains no real information.",
+    badge = "To be completed: ",
+    badge_titre = "To be completed before publication",
+    lien_exemple = " (sample link)",
     sources = "Sources and review",
     plus_loin = "Further reading (in French)",
     maj = "Last updated: %s.",
@@ -390,73 +402,273 @@ local function sources_list(meta, libelles)
   return items
 end
 
--- Editorial placeholders such as "[à compléter : source]" or "[to confirm]" become a
--- small labelled badge, so readers see a deliberate "to be completed" mark rather than
--- stray brackets (user panel, round 2: 8 of 10 testers lost trust over raw brackets).
-local PLACEHOLDER_WORDS = { "compléter", "vérifier", "to confirm", "à construire", "à publier",
-  "à préciser", "à demander", "à valider", "draft", "à confirmer" }
+-- Bracketed placeholders ("[à compléter : source]", "[Prénom Nom]") become a labelled badge,
+-- so that readers see a deliberate mark rather than stray brackets (user panel, round 2: 8
+-- of 10 testers lost trust over raw brackets), and never take an example for real content.
+-- A bracket is a placeholder unless it is recognised as real text: the rule, and how to keep
+-- a bracket as it is ([[texte]]{.crochets}), are in docs/regles-redaction.md §6.
+-- tools/checks/crochets.py reads the sources with the same rule; tests/test_crochets.py runs
+-- the same cases through both.
 
-local function is_placeholder(text)
-  -- pandoc.text.lower, not string.lower: on Windows string.lower reads UTF-8 bytes
-  -- as Latin-1 and breaks accented letters, so "compléter" never matched.
-  local lower = pandoc.text.lower(text)
-  for _, word in ipairs(PLACEHOLDER_WORDS) do
-    if lower:find(word, 1, true) then
+-- A bracket with one of these words is a placeholder anywhere, table cells included.
+local MOTS_A_COMPLETER = { "compléter", "vérifier", "to confirm", "à construire", "à publier",
+  "à préciser", "à demander", "à valider", "draft", "à confirmer", "mettre en place", "à fournir",
+  "à remplacer", "à rédiger", "to be completed" }
+
+-- What a real bracket may hold, or begin with: a file type, a language, a date of access.
+local ETIQUETTES_REELLES = { "pdf", "sic", "ndlr", "en ligne", "en anglais", "consulté le", "cité le" }
+
+local function caracteres(texte)
+  local liste = {}
+  for _, code in utf8.codes(texte) do
+    table.insert(liste, utf8.char(code))
+  end
+  return liste
+end
+
+-- pandoc.text, not string: on Windows string.lower reads UTF-8 bytes as Latin-1 and breaks
+-- accented letters, so "compléter" never matched.
+local function est_lettre(c)
+  return pandoc.text.lower(c) ~= pandoc.text.upper(c)
+end
+
+local function est_alphanumerique(c)
+  return c ~= nil and (c:match("^%d$") ~= nil or est_lettre(c))
+end
+
+local function a_un_alphanumerique(texte)
+  for _, c in ipairs(caracteres(texte)) do
+    if est_alphanumerique(c) then
       return true
     end
   end
   return false
 end
 
-local function closes_bracket(el)
-  return el.t == "Str" and el.text:find("]", 1, true) ~= nil
-end
-
--- If a placeholder starts at inlines[i], return its badge, the text after the closing
--- bracket, and the index of the last token used; otherwise nil.
-local function placeholder_at(inlines, i)
-  local first = inlines[i]
-  if first.t ~= "Str" or first.text:sub(1, 1) ~= "[" then
-    return nil
-  end
-  local j = i
-  while j <= #inlines and not closes_bracket(inlines[j]) do
-    j = j + 1
-  end
-  if j > #inlines then
-    return nil
-  end
-  local run = pandoc.Inlines({})
-  for k = i, j do
-    run:insert(inlines[k])
-  end
-  local last = run[#run].text
-  local close = last:find("]", 1, true)
-  run[#run] = pandoc.Str(last:sub(1, close))
-  if not is_placeholder(stringify(run)) then
-    return nil
-  end
-  local badge = pandoc.Span(run, pandoc.Attr("", { "a-completer" }, { { "title", "Élément à compléter avant publication" } }))
-  return badge, last:sub(close + 1), j
-end
-
-function Inlines(inlines)
-  local out = pandoc.Inlines({})
-  local i = 1
-  while i <= #inlines do
-    local badge, trailing, j = placeholder_at(inlines, i)
-    if badge then
-      out:insert(badge)
-      if trailing ~= "" then
-        out:insert(pandoc.Str(trailing))
+-- Three letters or more and no digit: "ligne", not "IC", "mg" or "CYP2D6".
+local function a_un_mot(texte)
+  local lettres, chiffre = 0, false
+  for _, c in ipairs(caracteres(texte .. " ")) do
+    if not est_alphanumerique(c) then
+      if lettres >= 3 and not chiffre then
+        return true
       end
-      i = j + 1
+      lettres, chiffre = 0, false
+    elseif est_lettre(c) then
+      lettres = lettres + 1
     else
-      out:insert(inlines[i])
-      i = i + 1
+      chiffre = true
     end
   end
+  return false
+end
+
+local function a_un_mot_a_completer(texte)
+  local bas = pandoc.text.lower(texte)
+  for _, mot in ipairs(MOTS_A_COMPLETER) do
+    if bas:find(mot, 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+local function est_etiquette_reelle(texte)
+  local bas = pandoc.text.lower(texte)
+  for _, debut in ipairs(ETIQUETTES_REELLES) do
+    if bas:sub(1, #debut) == debut and not est_alphanumerique(caracteres(bas:sub(#debut + 1))[1]) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Part of a word or of a chemical name: REMEDI[e]S, patient[e]s, 2-[4-(…)phényl]propanoïque.
+local function est_dans_un_mot(avant, apres)
+  local a, b = caracteres(avant), caracteres(apres)
+  local n = #a
+  if est_alphanumerique(a[n]) or est_alphanumerique(b[1]) then
+    return true
+  end
+  return (a[n] == "-" and (a[n - 1] == ")" or est_alphanumerique(a[n - 1])))
+    or (b[1] == "-" and est_alphanumerique(b[2]))
+end
+
+-- texte: the bracket, its two ends included; avant and apres: the text on each side.
+-- ctx: what the bracket is in (maquette: the page, tableau, lien, citation).
+local function est_a_completer(texte, ctx, avant, apres)
+  local dedans = texte:sub(2, -2)
+  if a_un_mot_a_completer(dedans) then
+    return true
+  end
+  if est_dans_un_mot(avant, apres) then
+    return false
+  end
+  if ctx.maquette then
+    return a_un_alphanumerique(dedans)
+  end
+  if ctx.tableau or ctx.lien or ctx.citation then
+    return false
+  end
+  if dedans:match("^[Xx][Xx]+$") then
+    return true
+  end
+  return a_un_mot(dedans) and not est_etiquette_reelle(dedans) and not dedans:find("%d[,.]%d")
+end
+
+-- How many « are still open after this text.
+local function guillemets_ouverts(texte)
+  local _, ouverts = texte:gsub("«", "")
+  local _, fermes = texte:gsub("»", "")
+  return ouverts - fermes
+end
+
+-- From the "[" at texte[p] (texte: what is left of inlines[i], a Str) to its matching "]":
+-- the inlines, the text after it, and the index of the last inline used; or nil.
+local function crochets_depuis(inlines, i, texte, p)
+  local run, profondeur = pandoc.Inlines({}), 0
+  local s, j = texte:sub(p), i
+  while j <= #inlines do
+    if j > i then
+      s = inlines[j].t == "Str" and inlines[j].text or nil
+    end
+    local pos = 1
+    while s do
+      local k = s:find("[%[%]]", pos)
+      if not k then
+        break
+      end
+      profondeur = profondeur + (s:sub(k, k) == "[" and 1 or -1)
+      if profondeur == 0 then
+        run:insert(pandoc.Str(s:sub(1, k)))
+        return run, s:sub(k + 1), j
+      end
+      pos = k + 1
+    end
+    run:insert(s and pandoc.Str(s) or inlines[j])
+    j = j + 1
+  end
+  return nil
+end
+
+local function badge(run, libelles)
+  local contenu = pandoc.Inlines({})
+  -- Not the colour alone: said in words, unless the bracket already says it.
+  if not a_un_mot_a_completer(stringify(run)) then
+    contenu:insert(pandoc.Span({ pandoc.Str(libelles.badge) }, pandoc.Attr("", { "visually-hidden" })))
+  end
+  contenu:extend(run)
+  return pandoc.Span(contenu, pandoc.Attr("", { "a-completer" }, { { "title", libelles.badge_titre } }))
+end
+
+local function avec(ctx, cle)
+  local copie = {}
+  for k, v in pairs(ctx) do
+    copie[k] = v
+  end
+  copie[cle] = true
+  return copie
+end
+
+local marquer_inlines, marquer_blocs
+
+-- One inline that is not a Str, with the badges of what it holds.
+local function marquer_element(el, ctx, etat)
+  if el.t == "Note" then
+    el.content = marquer_blocs(el.content, ctx)
+    return el
+  end
+  local garde = el.t == "Cite" or (el.t == "Span" and el.classes:includes("crochets"))
+  if garde or pandoc.utils.type(el.content) ~= "Inlines" then
+    return el
+  end
+  local dans = (el.t == "Quoted" and "citation") or (el.t == "Link" and "lien")
+  el.content = marquer_inlines(el.content, dans and avec(ctx, dans) or ctx, etat)
+  -- An example link goes nowhere: text that says so, not something to click.
+  if el.t == "Link" and ctx.maquette and (el.target == "#" or el.target == "") then
+    local contenu = pandoc.Inlines(el.content)
+    contenu:insert(pandoc.Str(ctx.libelles.lien_exemple))
+    return pandoc.Span(contenu, pandoc.Attr("", { "lien-exemple" }))
+  end
+  return el
+end
+
+-- The badges of a list of inlines. etat follows the block through its nested inlines:
+-- guillemets (the « still open) and avant (the text just before).
+marquer_inlines = function(inlines, ctx, etat)
+  local out = pandoc.Inlines({})
+  local function emettre(texte)
+    if texte ~= "" then
+      out:insert(pandoc.Str(texte))
+      etat.guillemets = etat.guillemets + guillemets_ouverts(texte)
+      etat.avant = texte
+    end
+  end
+  local i = 1
+  while i <= #inlines do
+    local el = inlines[i]
+    if el.t == "Str" then
+      local texte = el.text
+      local p = texte:find("[", 1, true)
+      while p do
+        local avant = texte:sub(1, p - 1)
+        local run, apres, j = crochets_depuis(inlines, i, texte, p)
+        local ouverts = etat.guillemets + guillemets_ouverts(avant)
+        local ici = ouverts > 0 and avec(ctx, "citation") or ctx
+        if run and est_a_completer(stringify(run), ici, avant ~= "" and avant or etat.avant, apres) then
+          emettre(avant)
+          out:insert(badge(run, ctx.libelles))
+          etat.avant = "]"
+          i, texte = j, apres
+          p = texte:find("[", 1, true)
+        else
+          p = texte:find("[", p + 1, true)
+        end
+      end
+      emettre(texte)
+    else
+      local marque = marquer_element(el, ctx, etat)
+      if pandoc.utils.type(el.content) ~= "Inlines" then
+        etat.avant = " "
+      end
+      out:insert(marque)
+    end
+    i = i + 1
+  end
   return out
+end
+
+marquer_blocs = function(blocs, ctx)
+  return blocs:walk({
+    traverse = "topdown",
+    Inlines = function(inlines)
+      return marquer_inlines(inlines, ctx, { guillemets = 0, avant = " " }), false
+    end,
+    -- A table holds values, its caption is prose.
+    Table = function(t)
+      if ctx.tableau then
+        return nil
+      end
+      local legende = marquer_blocs(t.caption.long, ctx)
+      local marque = t:walk({
+        traverse = "topdown",
+        Inlines = function(inlines)
+          return marquer_inlines(inlines, avec(ctx, "tableau"), { guillemets = 0, avant = " " }), false
+        end,
+      })
+      marque.caption.long = legende
+      return marque, false
+    end,
+  })
+end
+
+-- The title and the description reach the banner of the page through its metadata.
+local function marquer_meta(meta, ctx)
+  for _, cle in ipairs({ "title", "subtitle", "description" }) do
+    if pandoc.utils.type(meta[cle]) == "Inlines" then
+      meta[cle] = marquer_inlines(meta[cle], ctx, { guillemets = 0, avant = " " })
+    end
+  end
 end
 
 -- Pages written with "###" directly under the title (no "##") skip a heading level:
@@ -482,25 +694,37 @@ function Pandoc(doc)
   local meta = doc.meta
   local statut = meta_str(meta, "statut")
   local libelles = LIBELLES[meta_str(meta, "lang") or "fr"] or LIBELLES.fr
-  doc.blocks = fix_heading_levels(doc.blocks)
+  -- A quoted "true" too: check_content.py refuses it, but readers must not miss the notice.
+  local maquette = meta_str(meta, "maquette") == "true"
+  local ctx = { maquette = maquette, libelles = libelles }
+  doc.blocks = marquer_blocs(fix_heading_levels(doc.blocks), ctx)
+  marquer_meta(meta, ctx)
 
+  -- What the page says of itself, above its text: demonstration, draft, date.
+  local entete = pandoc.Blocks({})
+  if maquette then
+    entete:insert(pandoc.Div({
+      pandoc.Para({ pandoc.Strong(pandoc.Inlines(libelles.maquette)) }),
+      pandoc.Para(pandoc.Inlines(libelles.maquette_texte)),
+    }, pandoc.Attr("", { "notice-maquette" }, { { "role", "note" }, { "aria-label", libelles.maquette } })))
+  end
   if statut == "brouillon" then
-    local bandeau = pandoc.Div(
+    entete:insert(pandoc.Div(
       { pandoc.Para(pandoc.Inlines(libelles.brouillon)) },
       pandoc.Attr("", { "statut-brouillon" }, { { "role", "note" } })
-    )
-    doc.blocks:insert(1, bandeau)
+    ))
   end
 
   -- A visible last-update date (front matter mise_a_jour), for pages that must stay
   -- current, such as the official alerts feed: a stale feed must look stale.
   local maj = meta_str(meta, "mise_a_jour")
   if maj then
-    local position = statut == "brouillon" and 2 or 1
-    doc.blocks:insert(position, pandoc.Para({
+    entete:insert(pandoc.Para({
       pandoc.Span(pandoc.Inlines(string.format(libelles.maj, date_fr(maj))), pandoc.Attr("", { "mise-a-jour" })),
     }))
   end
+  entete:extend(doc.blocks)
+  doc.blocks = entete
 
   local notices = notices_block(meta)
   if notices then
