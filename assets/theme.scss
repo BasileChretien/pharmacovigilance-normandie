@@ -446,6 +446,44 @@ $rayon-pilule: 1.5rem;
   .statut-brouillon { padding: 0.5rem 1rem; }
 }
 
+// Demonstration page (front matter maquette: true): the whole page is an example. Wider and
+// plainer than the draft pill below it, so that the two do not read as the same notice, and
+// dashed, like the badges of the examples it speaks of (.a-completer).
+$icon-maquette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='2' stroke-dasharray='3.4 3.4'/%3E%3Cpath d='M8 9.5h8M8 14.5h5'/%3E%3C/svg%3E");
+.notice-maquette {
+  position: relative;
+  border: 2px dashed $pv-amber;
+  border-radius: $border-radius-lg;
+  padding: 1rem 1.25rem 1rem 3.4rem;
+  margin-bottom: 1rem;
+  background: $pv-paper;
+  color: $pv-ink;
+}
+.notice-maquette::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: $pv-amber;
+  -webkit-mask: $icon-maquette center / contain no-repeat;
+  mask: $icon-maquette center / contain no-repeat;
+}
+.notice-maquette p { margin: 0; }
+.notice-maquette p:first-child {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: $pv-amber;
+  margin-bottom: 0.25rem;
+}
+// Phones: the text takes the whole width, under the icon and the title.
+@media (max-width: 575.98px) {
+  .notice-maquette { padding: 0.9rem 1rem; }
+  .notice-maquette::before { left: 1rem; top: 0.95rem; }
+  .notice-maquette p:first-child { padding-left: 2.2rem; }
+}
+
 // ---------- Patient / professional tabs ----------------------------------
 
 .panel-tabset > .nav-tabs {
@@ -1135,6 +1173,11 @@ main .cyp-grille td.cyp-moyen { background: $pv-mist; }
   border-radius: 50%;
   object-fit: cover;
   background: $pv-mist;
+}
+// Phones: a smaller photo, so that a long word in a badge stays inside the card.
+@media (max-width: 575.98px) {
+  .membre { grid-template-columns: 56px minmax(0, 1fr); }
+  .membre img { width: 56px; height: 56px; }
 }
 
 // Listings (news, Vigiking).
@@ -2025,10 +2068,12 @@ a[href^="tel:"]::after {
   .rcp-note { padding-left: 0.5rem; }
 }
 
-// Editorial placeholders, marked by the page-meta filter.
+// Bracketed placeholders, marked by the page-meta filter (docs/regles-redaction.md §6). The
+// dashed edge tells them apart without the colour, in forced colours and on paper too.
 .a-completer {
   display: inline;
   padding: 0.05rem 0.4rem;
+  border: 1px dashed $pv-amber;
   border-radius: 0.4rem;
   background: $pv-amber-tint;
   color: $pv-amber;
@@ -2036,6 +2081,10 @@ a[href^="tel:"]::after {
   font-weight: 600;
   white-space: normal;
 }
+// Quarto greys every summary, below 4.5:1 in the dark theme.
+main.content details > summary { color: $pv-ink; }
+// A link of a demonstration page that leads nowhere: text, not something to click.
+.lien-exemple { color: $pv-ink-quiet; font-style: italic; }
 
 // Filter field above long tables (assets/js/table-filter.js). The field border uses
 // pv-ink-quiet so the control stands out from the page (WCAG 1.4.11, 3:1).
