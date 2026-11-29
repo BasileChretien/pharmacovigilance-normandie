@@ -13,6 +13,10 @@ const VIDE = ".quarto-search-no-results:not(.no-query)";
 function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html", offset = "../" } = {}) {
   const boxes = [];
   let observer = null;
+  // Every way a browser gives the page's address counts as a read: location, self.location,
+  // window.location, document.location, document.URL, document.baseURI.
+  let reads = 0;
+  const lire = () => { reads += 1; return { pathname: path, href: `https://example.org${path}` }; };
   const document = {
     body: { tag: "body" },
     querySelector: (sel) => (sel.includes("quarto:offset") ? { getAttribute: () => offset } : null),
@@ -21,17 +25,22 @@ function page({ path = "/pharmacovigilance-normandie/comprendre/frequences.html"
       return boxes;
     },
     createElement: (tag) => ({ tag, className: "", attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }),
+    get location() { return lire(); },
+    get URL() { return lire().href; },
+    get baseURI() { return lire().href; },
   };
-  let reads = 0; // how often the script looks at the page's address
   const window = {
     document,
-    get location() { reads += 1; return { pathname: path }; },
+    get location() { return lire(); },
     MutationObserver: class {
       constructor(fn) { this.fn = fn; observer = this; }
       observe(target, options) { this.target = target; this.options = options; }
     },
   };
-  vm.runInNewContext(SCRIPT, { window, document });
+  window.self = window;
+  const sandbox = { window, document, self: window };
+  Object.defineProperty(sandbox, "location", { get: lire, enumerable: true });
+  vm.runInNewContext(SCRIPT, sandbox);
   return {
     observer: () => observer,
     reads: () => reads,
