@@ -6,13 +6,43 @@ statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "CHU de Caen Normandie, service de pharmacologie : recherche et enseignement"
+    url: "https://www.chu-caen.fr/page-services/pharmacologie/"
+    consulte_le: 2026-11-29
+  - titre: "ClinicalTrials.gov, MEDIFALL (NCT05991037)"
+    url: "https://clinicaltrials.gov/study/NCT05991037"
+    consulte_le: 2026-11-29
+  - titre: "ClinicalTrials.gov, SPONSoR (NCT06204640)"
+    url: "https://clinicaltrials.gov/study/NCT06204640"
+    consulte_le: 2026-11-29
+  - titre: "ClinicalTrials.gov, IRAF-ISCM (NCT06029166)"
+    url: "https://clinicaltrials.gov/study/NCT06029166"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Rouen Normandie, pharmacovigilance : missions du centre"
+    url: "https://www.chu-rouen.fr/services/pharmacologie/pharmacovigilance/"
+    consulte_le: 2026-11-29
 ---
 
 Les publications récentes des deux équipes sont relevées chaque semaine sur ORCID et OpenAlex : celles des membres dont la carte figure, avec leur accord, sur les pages [Équipe de Caen](equipe-caen.qmd) et [Équipe de Rouen](equipe-rouen.qmd). Chaque carte mène aussi à la page SigmaCV du membre.
 
 ## Projets en cours
 
-[À compléter par les équipes.]
+### À Caen
+
+Le service de pharmacologie du CHU, dont fait partie le CRPV, cite ces projets sur sa page. Ce sont ceux du service, pas forcément ceux du centre. L'état donné est celui du registre public ClinicalTrials.gov à sa dernière mise à jour.
+
+- **[MEDIFALL](https://clinicaltrials.gov/study/NCT05991037)** : après 75 ans, un taux trop élevé de psychotropes dans le sang rend-il les chutes plus graves ? Programme hospitalier de recherche clinique (PHRC) interrégional, 400 personnes prévues. Recrutement en cours (juillet 2025).
+- **[SPONSoR](https://clinicaltrials.gov/study/NCT06204640)** : chez les personnes hypertendues, la spironolactone évite-t-elle les récidives de fibrillation atriale ? PHRC national, 580 personnes prévues. Pas encore commencé (janvier 2024).
+- **[IRAF-ISCM](https://clinicaltrials.gov/study/NCT06029166)** : surveiller le rythme cardiaque des personnes traitées par un inhibiteur de BTK (ibrutinib, acalabrutinib, zanubrutinib) pour une maladie du sang. Financement de l'entreprise Biotronik selon la page du service, 100 personnes prévues. État inconnu (septembre 2023).
+
+Le service travaille aussi sur les effets indésirables cardiaques des médicaments du cancer (programme PICARO), et sur les médicaments, la cognition et le vieillissement.
+
+[à compléter par le CRPV de Caen : état actuel de ces projets, et projets propres au centre]
+
+### À Rouen
+
+Le CRPV cite parmi ses missions des études et la participation à des travaux de recherche, sans les nommer. [à compléter par le CRPV de Rouen : projets en cours]
 
 ## Publications récentes
 

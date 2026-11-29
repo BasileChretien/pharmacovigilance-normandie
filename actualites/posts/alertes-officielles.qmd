@@ -17,7 +17,7 @@ sources:
 
 Les titres, dates et liens sont repris tels quels des sites officiels, sans réécriture, et relevés chaque semaine. Pour savoir ce qu'une alerte change pour vous, lisez la communication officielle ou demandez à votre médecin ou à votre pharmacien. N'arrêtez jamais un traitement de vous-même.
 
-Responsable du fil : [à compléter : CRPV et personne chargée de vérifier le fil chaque semaine].
+Responsable du fil : [à compléter par les deux CRPV : centre et personne chargés de vérifier le fil chaque semaine].
 
 ## En France : les risques médicamenteux signalés par l'ANSM
 

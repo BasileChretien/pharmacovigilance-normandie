@@ -1,18 +1,78 @@
 ---
 title: "Activité des centres"
-description: "Les chiffres annuels d'activité des CRPV de Caen et de Rouen."
+description: "Les chiffres publiés sur l'activité des CRPV de Caen et de Rouen, et ceux de la France entière, avec leur source."
 type: institutionnel
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "ANSM, rapport d'activité 2025, annexes (surveillance des médicaments, pages 4, 10 et 11)"
+    url: "https://ansm.sante.fr/uploads/2026/07/08/20260702-ra-2025-annexes.pdf"
+    consulte_le: 2026-11-29
+  - titre: "Evaluation of a simplified pharmacovigilance tool for general practitioners: 5 years of insight, Scientific Reports, 2024"
+    url: "https://doi.org/10.1038/s41598-024-51753-w"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, Rapports d'enquêtes de vigilance (mis à jour le 18/11/2026)"
+    url: "https://ansm.sante.fr/page/rapports-denquetes-de-vigilance"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, enquête de pharmacovigilance sur les vaccins contre le virus respiratoire syncytial"
+    url: "https://ansm.sante.fr/page/vaccins-contre-le-vrs"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, compte rendu du comité scientifique permanent du 16/12/2025 (nutrition parentérale)"
+    url: "https://ansm.sante.fr/uploads/2026/03/16/20251216-cr-csp-pvex.pdf"
+    consulte_le: 2026-11-29
+  - titre: "ANSM, rapport d'enquête de pharmacovigilance sur le pembrolizumab (rapport d'expertise 8)"
+    url: "https://ansm.sante.fr/uploads/2025/04/25/20250424-cada25v17-keytruda-pembrolizumab-rapport-crpv-2023.pdf"
+    consulte_le: 2026-11-29
+  - titre: "OMéDIT Normandie, erreurs médicamenteuses : webinaires « 30 minutes pour comprendre »"
+    url: "https://www.omedit-normandie.fr/boite-a-outils/erreurs-medicamenteuses/erreurs-medicamenteuses,4115,5188.html"
+    consulte_le: 2026-11-29
 ---
 
-Chaque année, cette page présentera pour chaque centre :
+Les rapports d'activité des deux centres n'ont pas été trouvés en ligne (recherche du 29/11/2026 : sites des CHU, du réseau des CRPV, de l'ANSM et de l'ARS Normandie). Les chiffres ci-dessous sont les seuls trouvés. Ceux de la France entière ne disent rien de la Normandie.
 
-- le nombre de déclarations d'effets indésirables analysées ;
-- le nombre de questions reçues des professionnels et des patients ;
-- les enquêtes et expertises menées pour l'ANSM ;
-- les actions de formation et d'information.
+## Par centre
 
-[Chiffres à compléter à partir des rapports d'activité.] Les chiffres régionaux détaillés sont sur la page [Les chiffres de la région](../normandie/chiffres.qmd).
+### CRPV de Caen
+
+Calvados, Manche et Orne. Du 1er juin 2010 au 31 mai 2020, le centre a enregistré 11 645 dossiers, dont 1 004 venus de médecins généralistes (article publié en 2024 par des membres du centre). Ce ne sont pas tous des effets indésirables : 80 des dossiers des généralistes étaient des questions.
+
+### CRPV de Rouen
+
+Eure et Seine-Maritime. Aucun total publié n'a été trouvé. [à compléter par le CRPV de Rouen : rapport d'activité]
+
+### À fournir chaque année par chaque centre
+
+- Déclarations d'effets indésirables analysées : [à compléter par les deux centres, rapports d'activité]
+- Questions reçues des professionnels et des patients : [à compléter par les deux centres, rapports d'activité]
+- Liste complète des enquêtes et expertises menées pour l'ANSM : [à compléter par les deux centres]
+- Actions de formation et d'information : [à compléter par les deux centres]
+
+Les chiffres régionaux détaillés seront sur la page [Les chiffres de la région](../normandie/chiffres.qmd).
+
+## Pour la France entière
+
+Ces chiffres réunissent **tous les CRPV de France** (rapport d'activité 2025 de l'ANSM). Ils comptent les cas initiaux et leurs suivis.
+
+| France entière | 2024 | 2025 |
+|---|---|---|
+| Cas d'effets indésirables recueillis et enregistrés par les CRPV | 60 003 | 58 934 |
+| dont cas graves | 33 779 | 34 197 |
+| dont cas déclarés par des patients | 9 957 | 8 065 |
+
+En 2025, l'ensemble des CRPV de France a aussi transmis à l'ANSM 724 cas marquants. La même année, 61 enquêtes nationales de pharmacovigilance étaient en cours, dont 5 nouvelles.
+
+## Enquêtes nationales confiées aux deux centres
+
+L'ANSM confie ses enquêtes à des experts des centres. Voici des exemples trouvés dans ses documents ; les résultats se lisent chez elle.
+
+- **Rouen** : [vaccins contre le virus respiratoire syncytial](https://ansm.sante.fr/page/vaccins-contre-le-vrs), deux rapports (jusqu'au 28/02/2025, puis jusqu'au 28/02/2026).
+- **Caen** : [nutrition parentérale](https://ansm.sante.fr/uploads/2026/03/16/20251216-cr-csp-pvex.pdf), du nouveau-né à l'enfant de 6 ans, deuxième rapport présenté le 16/12/2025.
+- **Caen** : [pembrolizumab](https://ansm.sante.fr/uploads/2025/04/25/20250424-cada25v17-keytruda-pembrolizumab-rapport-crpv-2023.pdf), un médicament du cancer, huitième rapport (jusqu'au 30/09/2023).
+
+Les trois figurent parmi les [enquêtes en cours](https://ansm.sante.fr/page/rapports-denquetes-de-vigilance) de l'ANSM au 18/11/2026.
+
+## Formation des professionnels de la région
+
+Avec l'OMéDIT et l'ARS de Normandie, les deux centres invitent les professionnels à des [webinaires de 30 minutes](https://www.omedit-normandie.fr/boite-a-outils/erreurs-medicamenteuses/erreurs-medicamenteuses,4115,5188.html) sur les erreurs médicamenteuses. La page de l'OMéDIT en liste neuf ; le premier date du 23 juin 2023.
