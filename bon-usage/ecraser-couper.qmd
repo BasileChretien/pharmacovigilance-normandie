@@ -22,6 +22,21 @@ sources:
   - titre: "RCP et notice ACIDE ALENDRONIQUE CRISTERS 70 mg, comprimé (base de données publique des médicaments)"
     url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67464926/extrait"
     consulte_le: 2026-11-28
+  - titre: "OMéDIT Pays de la Loire, commission « Sécurisation du circuit du médicament en EHPAD » : Administration des médicaments chez la personne âgée, voie orale, mars 2014 (copie en ligne sur le site de l'OMéDIT Grand Est)"
+    url: "https://www.omedit-grand-est.ars.sante.fr/media/16956/download"
+    consulte_le: 2026-11-29
+  - titre: "INRS, Médicaments cytotoxiques et soignants. Manipuler avec précaution !, dépliant ED 6138, révisé en juin 2026"
+    url: "https://inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6138.pdf"
+    consulte_le: 2026-11-29
+  - titre: "INRS, Médicaments dangereux : une liste pour mieux prévenir les risques pour les soignants (actualité ; liste européenne indicative des médicaments dangereux)"
+    url: "https://www.inrs.fr/actualites/medicaments-dangereux.html"
+    consulte_le: 2026-11-29
+  - titre: "RCP SUBUTEX 2 mg, comprimé sublingual (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65150204/extrait"
+    consulte_le: 2026-11-29
+  - titre: "RCP FINASTERIDE BIOGARAN 5 mg, comprimé pelliculé (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62828991/extrait"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Influence des formes et voies d'administration sur le devenir du médicament"
     url: "https://pharmacomedicale.org/pharmacologie/pharmacocinetique/37-influence-des-formes-et-voies-d-administration-sur-le-devenir-du-medicament"
@@ -83,7 +98,7 @@ Pas toujours. La notice dit si le comprimé peut être divisé en doses égales.
 - Écrasez un seul médicament à la fois. Ne mélangez pas plusieurs médicaments écrasés.
 - Mélangez la poudre avec l'aliment ou la boisson indiqués par le pharmacien. Selon le médicament, ce peut être de l'eau, de la compote ou un yaourt.
 - Donnez le mélange tout de suite si le pharmacien vous l'a demandé. Certains médicaments ne se conservent pas une fois préparés.
-- Nettoyez l'écrase-comprimé entre deux médicaments. [à compléter : source]
+- Utilisez un écrase-comprimé propre et sec. Nettoyez-le avec du liquide vaisselle entre deux utilisations.
 - Pour un médicament contre le cancer, demandez au pharmacien comment vous protéger.
 
 ### Quelles solutions si avaler est difficile ?
@@ -139,10 +154,13 @@ Le tableau des HUG rappelle aussi de demander une nouvelle prescription à chaqu
 | Principe actif irritant pour les muqueuses | Alendronate 70 mg : très irritant pour les muqueuses buccale et œsophagienne ; avaler entier, à jeun, en position debout | Tableau HUG ; RCP acide alendronique, rubriques 4.2 et 4.4 |
 | Toxicité pour le manipulateur | Évérolimus : écrasable du point de vue galénique, mais protection identique à celle des cytotoxiques (gants, lunettes, masque, surblouse) | Tableau HUG |
 | Goût désagréable | Signalé par un pictogramme dans la liste OMéDIT | Liste OMéDIT, légende |
-| Instabilité (lumière, humidité, oxydation) | [à compléter : exemple et source] | — |
-| Forme sublinguale ou orodispersible : conçue pour une absorption ou une dissolution dans la bouche | Les formes orodispersibles sont exclues de la liste OMéDIT ; pour les formes sublinguales : [à compléter : source] | Liste OMéDIT, « Lisez-moi » |
+| Instabilité (lumière, humidité, oxydation) | Humidité : fludrocortisone (Flucortac), à donner aussitôt après dissolution. Lumière : bumétanide (Burinex), écrasement possible si l'administration est immédiate | Liste OMéDIT (RCP de Flucortac ; réponse du laboratoire pour Burinex, 2022) |
+| Forme sublinguale ou orodispersible : conçue pour une absorption ou une dissolution dans la bouche | Buprénorphine sublinguale (Subutex) : ne pas écraser, croquer ni avaler (perte d'effet) ; la voie sublinguale est la seule efficace et bien tolérée. Les formes orodispersibles sont exclues de la liste OMéDIT | Tableau HUG ; RCP Subutex, rubrique 4.2 ; liste OMéDIT, « Lisez-moi » |
 
-Pour les médicaments CMR, la colonne dédiée de la liste OMéDIT indique si le principe actif figure dans la liste européenne. Les mesures de protection des soignants et des aidants (lieu de préparation, équipements) sont à préciser : [à compléter : source, par exemple recommandation de l'OMéDIT ou de la SFPC]. Le cas de certaines hormones est à documenter : [à compléter : source].
+Pour les médicaments CMR, la colonne dédiée de la liste OMéDIT indique si le principe actif figure dans la liste européenne. Deux points :
+
+- **Protection.** Pour les médicaments cytotoxiques, formes orales comprises, l'INRS (Institut national de recherche et de sécurité) demande des gants pour tout contact (non poudrés, en nitrile, néoprène ou latex, 30 minutes au plus, hygiène des mains après le retrait), une surblouse antiprojection à manches longues pour l'administration, un masque antiprojection et des lunettes dès qu'il y a un risque de projection. Les femmes enceintes ou allaitantes ne doivent pas être affectées à l'administration. Ces mesures sont transposables aux autres médicaments dangereux administrés dans les mêmes conditions (INRS). Ces documents ne traitent pas de l'écrasement lui-même : [à compléter : lieu et matériel à réserver en EHPAD ou à domicile, recommandation de l'OMéDIT ou de la SFPC, non trouvée au 29/11/2026].
+- **Médicaments agissant sur les hormones.** Finastéride : une femme enceinte ou susceptible de l'être évite tout contact avec un comprimé cassé (RCP). Dutastéride : ne pas faire manipuler les capsules par une femme enceinte (liste OMéDIT). Létrozole : à ne pas écraser (liste OMéDIT) ; le tableau des HUG, qui admet l'écrasement avec gants, lunettes, masque et surblouse, évite de le confier à une femme enceinte.
 
 ### Administration par sonde
 
