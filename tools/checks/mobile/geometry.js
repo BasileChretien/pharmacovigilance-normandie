@@ -31,6 +31,26 @@
     return box(left, top, right - left, bottom - top);
   }
 
+  // The part of [from, to] that can be brought into sight, on one axis, through nested boxes
+  // (from the inside out). Each shows [start, end] and can move what it holds by `back` px
+  // towards its end (what was scrolled past) or `on` px towards its start. All positions are
+  // those of the page as it stands. Null: no part.
+  function reachableSpan(from, to, boxes) {
+    let [first, last] = [from, to];
+    let [back, on] = [0, 0];
+    let [low, high] = [-Infinity, Infinity]; // where what the inner boxes show can stand
+    for (const b of boxes) {
+      back += b.back;
+      on += b.on;
+      low = Math.max(low - b.on, b.start);
+      high = Math.min(high + b.back, b.end);
+      first = Math.max(first, b.start - back);
+      last = Math.min(last, b.end + on);
+      if (low >= high || first >= last) return null;
+    }
+    return [first, last];
+  }
+
   function area(b) {
     return b ? b.width * b.height : 0;
   }
@@ -117,7 +137,7 @@
 
   return {
     TOLERANCE, TARGET_MIN, TEXT_MIN, HEADER_MAX, HYPHEN_MIN,
-    box, fromRect, intersect, area, pastEdges, insideViewport, textOverlap,
+    box, fromRect, intersect, reachableSpan, area, pastEdges, insideViewport, textOverlap,
     overlappingPairs, tooSmall, center, coverage, hyphensDrawn, px, size,
   };
 });

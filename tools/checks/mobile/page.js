@@ -47,7 +47,7 @@
     const rects = new Map();
     const ctx = {
       win, doc, options, vw: options.width, vh: options.height,
-      visible: new Map(), hidden: new Map(), used: new Set(), errors: [], allow: {},
+      visible: new Map(), hidden: new Map(), sideways: new Map(), ranges: new Map(), used: new Set(), errors: [], allow: {},
       style: (el) => styles.get(el) || styles.set(el, win.getComputedStyle(el)).get(el),
       rect: (el) => rects.get(el) || rects.set(el, G.fromRect(el.getBoundingClientRect())).get(el),
     };
@@ -87,6 +87,23 @@
     }
     const text = extra.text != null ? extra.text : textOf(el);
     return { rule, element: describe(el, extra.pseudo), text: excerpt(text), detail };
+  }
+
+  // What `read` returns while `el` has the styles `props`, whatever the page's. The styles come
+  // back before the element's own transition does, so that nothing moves on the way back.
+  function withStyle(el, props, read) {
+    const kept = el.getAttribute("style");
+    const restore = () => (kept == null ? el.removeAttribute("style") : el.setAttribute("style", kept));
+    const set = (styles) => {
+      restore();
+      for (const [name, value] of Object.entries({ ...styles, transition: "none" })) el.style.setProperty(name, value, "important");
+    };
+    set(props);
+    const out = read();
+    set({});
+    el.getBoundingClientRect();
+    restore();
+    return out;
   }
 
   // ---------- What is shown ----------
@@ -138,6 +155,20 @@
       || /paint|layout|strict|content/.test(s.contain || "") || /transform|filter|perspective/.test(s.willChange || "");
   }
 
+  function closest(el, test) {
+    for (let node = el; node; node = node.parentElement) if (test(node)) return node;
+    return null;
+  }
+
+  // Whether `el` stays in place when the page scrolls: it, or a box around it, is fixed, and no
+  // transformed box that scrolls holds it.
+  function inFixed(ctx, el) {
+    const fixed = closest(el, (node) => node !== ctx.doc.body && node !== ctx.doc.documentElement && ctx.style(node).position === "fixed");
+    if (!fixed) return false;
+    const holder = closest(fixed.parentElement, (node) => node !== ctx.doc.documentElement && fixedContainer(ctx.style(node)));
+    return !holder || inFixed(ctx, holder);
+  }
+
   // overflow only applies to block, flex and grid boxes: a table at overflow: hidden,
   // for one, still lets its rows spill (WebKit and Chromium).
   const NO_OVERFLOW = /^(inline|contents|table|inline-table|table-row|table-row-group|table-header-group|table-footer-group|table-column|table-column-group)$/;
@@ -146,39 +177,24 @@
     return { x: s.overflowX !== "visible" && !NO_OVERFLOW.test(s.display), y: s.overflowY !== "visible" && !NO_OVERFLOW.test(s.display) };
   }
 
-  // Selectors of the style rules in force that make overflow-x scroll. A style sheet of
-  // another site cannot be read: its rules are not counted.
-  function sidewaysSelectors(ctx) {
-    const out = [];
-    const inForce = (rule) => (rule.media ? ctx.win.matchMedia(rule.media.mediaText).matches
-      : rule.constructor.name !== "CSSSupportsRule" || ctx.win.CSS.supports(rule.conditionText));
-    const walk = (rules) => {
-      for (const rule of Array.from(rules).filter(inForce)) {
-        if (rule.selectorText && /auto|scroll/.test(rule.style.overflowX)) out.push(rule.selectorText);
-        if (rule.cssRules) walk(rule.cssRules);
-      }
-    };
-    for (const sheet of Array.from(ctx.doc.styleSheets).filter((s) => !s.disabled)) {
-      try {
-        walk(sheet.cssRules);
-      } catch (e) {
-        if (e.name !== "SecurityError") throw e;
-      }
-    }
-    return out;
-  }
-
-  // Whether `el` is made to scroll sideways by its own style: overflow-y: auto alone makes
-  // overflow-x compute to auto too, but nobody means to scroll such a box sideways.
+  // Whether the style of `el` asks to scroll it sideways: overflow-y: auto alone makes
+  // overflow-x compute to auto too, but nobody means to scroll such a box sideways. Without
+  // its overflow-y, only an overflow-x that was asked for still scrolls.
   function meantSideways(ctx, el) {
-    if (!scrollsSideways(ctx, el)) return false;
-    ctx.sideways = ctx.sideways || sidewaysSelectors(ctx);
-    return /auto|scroll/.test(el.style.overflowX) || ctx.sideways.some((selector) => el.matches(selector));
+    const s = ctx.style(el);
+    if (!/auto|scroll/.test(s.overflowX) || !overflows(s).x) return false;
+    if (!ctx.sideways.has(el)) {
+      const asked = withStyle(el, { "overflow-y": "visible" }, () => ctx.win.getComputedStyle(el).overflowX);
+      ctx.sideways.set(el, /auto|scroll/.test(asked));
+    }
+    return ctx.sideways.get(el);
   }
 
-  function scrollsSideways(ctx, el) {
+  // Whether there is more to see below in `el`. Less than a letter is not: tight lines pass
+  // the bottom of their box by a few pixels.
+  function scrollsDown(ctx, el) {
     const s = ctx.style(el);
-    return (s.overflowX === "auto" || s.overflowX === "scroll") && overflows(s).x;
+    return /auto|scroll/.test(s.overflowY) && overflows(s).y && el.scrollHeight > el.clientHeight + parseFloat(s.fontSize);
   }
 
   // Ancestors whose overflow cuts or scrolls `el`, following containing blocks: an
@@ -220,32 +236,41 @@
     return out;
   }
 
-  // Where scrolling can bring [from, to] inside [start, end]: as near to the start as the
-  // scroll left (`rest`) allows. What is longer than the box fills it.
-  function scrolledTo(from, to, start, end, rest) {
-    if (to - from > end - start) return [start, end];
-    const at = Math.max(start, from - rest);
-    return [at, at + to - from];
+  const STILL = { back: 0, on: 0 };
+
+  // How far a reader can scroll `el` from where it stands, on each axis: `back` to its start,
+  // `on` to its end. Tried, not computed: a column-reverse box, for one, starts at its end.
+  function scrollRange(ctx, el) {
+    if (ctx.ranges.has(el)) return ctx.ranges.get(el);
+    const s = ctx.style(el);
+    const x = /auto|scroll/.test(s.overflowX);
+    const y = /auto|scroll/.test(s.overflowY);
+    if (!x && !y) return { x: STILL, y: STILL };
+    const [left, top] = [el.scrollLeft, el.scrollTop];
+    const tryTo = (px) => {
+      el.scrollTo({ left: x ? px : left, top: y ? px : top, behavior: "instant" });
+      return { x: el.scrollLeft, y: el.scrollTop };
+    };
+    const start = tryTo(-1e6);
+    const end = tryTo(1e6);
+    el.scrollTo({ left, top, behavior: "instant" });
+    const range = { x: { back: left - start.x, on: end.x - left }, y: { back: top - start.y, on: end.y - top } };
+    ctx.ranges.set(el, range);
+    return range;
   }
 
-  // The part of box `b` a reader can bring into view through `list` (clippers, from the
-  // inside out): an axis that scrolls brings it in, a hidden one cuts it. Null: nothing.
-  function reachableBox(b, list, ctx) {
-    let out = b;
-    for (const c of list) {
-      const v = view(c, ctx);
-      const s = ctx.style(c.node);
-      const n = c.node;
-      // overflow-x: hidden makes overflow-y auto: only a box larger inside than out scrolls.
-      const x = n.scrollWidth - n.clientWidth - n.scrollLeft;
-      const y = n.scrollHeight - n.clientHeight - n.scrollTop;
-      let { left, right, top, bottom } = out;
-      if (c.x && /auto|scroll/.test(s.overflowX) && n.scrollWidth > n.clientWidth + G.TOLERANCE) [left, right] = scrolledTo(left, right, v.left, v.right, x);
-      if (c.y && /auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight + G.TOLERANCE) [top, bottom] = scrolledTo(top, bottom, v.top, v.bottom, y);
-      out = G.intersect({ left, right, top, bottom }, v);
-      if (!out) return null;
-    }
-    return out;
+  // The part of box `b`, as it stands, that a reader can bring into view through `list`
+  // (clippers, from the inside out): an axis that scrolls brings it in, a hidden one cuts it.
+  // `page`: with a whole `list`, the box of the page where a reader can go.
+  function reachableBox(b, list, ctx, page = null) {
+    const boxes = list.map((c) => {
+      const range = scrollRange(ctx, c.node);
+      return { view: view(c, ctx), x: c.x ? range.x : STILL, y: c.y ? range.y : STILL };
+    });
+    if (page) boxes.push({ view: page, x: STILL, y: STILL });
+    const across = G.reachableSpan(b.left, b.right, boxes.map((o) => ({ start: o.view.left, end: o.view.right, ...o.x })));
+    const down = G.reachableSpan(b.top, b.bottom, boxes.map((o) => ({ start: o.view.top, end: o.view.bottom, ...o.y })));
+    return across && down ? G.box(across[0], down[0], across[1] - across[0], down[1] - down[0]) : null;
   }
 
   function hasAncestorIn(el, set) {
@@ -262,8 +287,8 @@
   }
 
   return {
-    MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, inSvg,
-    inClosedDetails, clipsAway, visible, overflows, scrollsSideways, meantSideways, clippers, view, visibleBox,
+    MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, withStyle, inSvg,
+    inClosedDetails, clipsAway, visible, inFixed, overflows, meantSideways, scrollsDown, clippers, view, visibleBox,
     reachableBox, hasAncestorIn, outermost, deepest,
   };
 });

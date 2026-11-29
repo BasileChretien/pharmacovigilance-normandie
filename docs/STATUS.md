@@ -54,8 +54,10 @@ par page (`docs/relecture.md`).
       « à valider »), approuver la liste des revues (`data/revues.json`, remplir `approuvee_par`
       et `approuvee_le`) et nommer la personne qui le regarde chaque semaine.
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
-- [ ] Rubriques à remplir : chiffres de la région, cas marquants, priorités régionales,
-      formations.
+- [ ] Rubriques à remplir : chiffres de la région (les données publiées sont en ligne depuis le
+      29/11/2026 ; manquent les rapports d'activité des centres), cas marquants (récits), choix
+      des priorités régionales (données présentées), dates et modalités d'intervention des CRPV
+      (formations).
 - [ ] Réponse des centres en anglais (page *Medicines safety in Normandy*).
 - [ ] Usage du DSFR ou de la charte des CHU.
 - [ ] Figures qui attendent des documents des centres : pictogrammes officiels de conduite
@@ -114,6 +116,14 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] Archive des numéros de Vigiking (vigiking/archives.qmd) : 27 numéros depuis 2017, sommaires
       du site du réseau ou lus dans les PDF, filtrables ; liens seulement vers les PDF de
       rfcrpv.fr et du CHU de Caen.
+- [ ] Bulletin Vigiking produit depuis le site (prototype du 28/11/2026, `bulletin/`) : un fichier
+      Word par auteur et un fichier de couverture, réunis dans le dossier du numéro ; ce dossier,
+      déposé sur l'icône « Fabriquer le Vigiking », donne le PDF 16:9, la page web et la liste des
+      points à vérifier. Mise en page éditoriale aux couleurs du site, références depuis PMID/DOI,
+      figures gardées assez grandes pour être lues. Numéro d'octobre 2025 refait en local pour
+      comparaison. À faire : essayer `Installer.bat` sur un poste des CHU, et une fabrication avec
+      le PDF resté ouvert dans Acrobat.
+      À décider avec les CRPV : adoption, hébergement des numéros, accord des auteurs pour leur nom.
 - [ ] Index de Vigiking par thème et hébergement des PDF sur le site : inventaire des numéros et
       accord des CRPV à obtenir (sommaires de juillet 2017 à février 2019 lus dans les PDF le
       29/11/2026 : `data/vigiking-complements.json`).

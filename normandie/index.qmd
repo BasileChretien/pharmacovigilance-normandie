@@ -25,7 +25,7 @@ Quel centre couvre votre département.
 
 ::: {.carte}
 ### [Les chiffres de la région](chiffres.qmd)
-Les déclarations reçues chaque année, et ce qu'elles ont permis.
+Ce que l'on sait des déclarations normandes, et ce qu'elles ont permis.
 :::
 
 ::: {.carte}
@@ -35,7 +35,7 @@ Combien de boîtes, comparé à la moyenne française, à âge et sexe comparabl
 
 ::: {.carte}
 ### [Cas marquants](cas-marquants.qmd)
-Des cas anonymisés et ce qu'ils nous apprennent.
+Des cas déjà publiés par les équipes de Caen et de Rouen.
 :::
 
 ::: {.carte}
@@ -45,12 +45,12 @@ L'actualité normande liée aux médicaments, expliquée.
 
 ::: {.carte}
 ### [Priorités régionales](priorites.qmd)
-Les sujets sur lesquels les centres agissent en priorité.
+Les données de la région qui aideront à choisir les sujets.
 :::
 
 ::: {.carte}
 ### [Formations et événements](formations.qmd)
-Enseignements, interventions, journées régionales.
+Interventions, webinaires, journées régionales.
 :::
 
 ::: {.carte}

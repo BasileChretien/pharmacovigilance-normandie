@@ -569,6 +569,12 @@ def test_a_damaged_previous_file_or_block_is_dropped(tmp_path):
         {**sain, "articles": [{**sain["articles"][0], "date": "2026-02-30"}]},
         {**sain, "articles": [{**sain["articles"][0], "langue": '"><script>'}]},
         {**sain, "articles": [{**sain["articles"][0], "langue": "de"}]},
+        {
+            **sain,
+            "articles": [
+                {k: v for k, v in sain["articles"][0].items() if k != "langue"}
+            ],
+        },
         {**sain, "articles": [{**sain["articles"][0], "nature": "inconnue"}]},
         {**sain, "articles": [{**sain["articles"][0], "etat": 3}]},
         {**sain, "articles": "x"},

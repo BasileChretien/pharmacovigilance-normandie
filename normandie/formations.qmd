@@ -1,23 +1,76 @@
 ---
 title: "Formations et événements"
-description: "Enseignements, interventions auprès des équipes de soins et journées régionales proposés par les CRPV de Caen et de Rouen."
+description: "Enseignements, formations des équipes de soins et journées régionales sur le médicament en Normandie."
 type: institutionnel
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "CHU de Caen Normandie, service de pharmacologie (missions, contact du CRPV)"
+    url: "https://www.chu-caen.fr/page-services/pharmacologie/"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Rouen, pharmacovigilance (missions, contact, horaires)"
+    url: "https://www.chu-rouen.fr/services/pharmacologie/pharmacovigilance/"
+    consulte_le: 2026-11-29
+  - titre: "OMéDIT Normandie, erreurs médicamenteuses : webinaires « 30 minutes pour comprendre »"
+    url: "https://www.omedit-normandie.fr/boite-a-outils/erreurs-medicamenteuses/erreurs-medicamenteuses,4115,5188.html"
+    consulte_le: 2026-11-29
+  - titre: "OMéDIT Normandie, toute l'actualité (3e journée régionale Soins écoresponsables)"
+    url: "https://www.omedit-normandie.fr/actualite/toute-l-actualite/toute-l-actualite,1228,811.html"
+    consulte_le: 2026-11-29
+  - titre: "OMéDIT Normandie, lettre d'information de novembre 2026 (ateliers PCA)"
+    url: "https://www.omedit-normandie.fr/lettres-d-information/2026.11-newsletter-omedit-normandie,1782,20764.html"
+    consulte_le: 2026-11-29
+  - titre: "Normantibio, centre régional en antibiothérapie de Normandie, calendrier 2027"
+    url: "https://www.normantibio.fr/media-files/53847/agenda-cratb-2027.pdf"
+    consulte_le: 2026-11-29
+  - titre: "CPias Normandie, calendrier 2027"
+    url: "https://www.cpias-normandie.org/media-files/53895/calendrier-cpias-2027-1-.pdf"
+    consulte_le: 2026-11-29
 ---
 
 ## Pour les étudiants
 
-Les CRPV participent aux enseignements de pharmacologie des facultés de santé de Caen et de Rouen, et accueillent des stagiaires. Voir [Enseignement et stages](../crpv/enseignement.qmd).
+L'enseignement de la pharmacologie médicale et du bon usage du médicament fait partie des missions du service de pharmacologie du CHU de Caen. Pour les enseignements et les stages des deux centres, voir [Enseignement et stages](../crpv/enseignement.qmd).
 
 ## Pour les équipes de soins
 
-Les centres peuvent intervenir auprès des communautés professionnelles territoriales de santé (CPTS), des EHPAD et des services hospitaliers : effets indésirables à repérer, déclaration, bon usage.
+Les deux centres répondent aux questions des professionnels sur les médicaments. Le CRPV de Caen compte l'information et la formation des professionnels de santé parmi ses missions ; celui de Rouen, leur sensibilisation et leur information.
 
-[Modalités de demande à compléter.]
+| Centre | Pour le joindre |
+|---|---|
+| CRPV de Caen | [02 31 06 46 72](tel:+33231064672), [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr) |
+| CRPV de Rouen | [02 32 88 90 79](tel:+33232889079), du lundi au vendredi de 9 heures à 18 heures, [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr) |
+
+Aucune procédure publiée n'a été trouvée pour demander une intervention dans un service, un établissement d'hébergement pour personnes âgées dépendantes (EHPAD) ou une communauté professionnelle territoriale de santé (CPTS). [à compléter : modalités de demande d'une intervention, publics et délais, par les CRPV de Caen et de Rouen]
+
+## À revoir en ligne
+
+L'observatoire du médicament (OMéDIT) de Normandie, les CRPV de Caen et de Rouen et l'ARS Normandie organisent ensemble des webinaires d'une demi-heure sur les erreurs médicamenteuses. Neuf ont eu lieu de juin 2023 à mai 2026. Les diaporamas, et souvent l'enregistrement, sont [sur le site de l'OMéDIT](https://www.omedit-normandie.fr/boite-a-outils/erreurs-medicamenteuses/erreurs-medicamenteuses,4115,5188.html). Parmi les sujets :
+
+- les circuits de déclaration et le portail de signalement (23 juin 2023) ;
+- les risques de l'automédication (6 octobre 2023) ;
+- les anticancéreux oraux (12 avril 2024) ;
+- les hospitalisations dues à un médicament, d'après les études IATROSTAT (6 juin 2025) ;
+- l'allongement de l'intervalle QT (7 novembre 2025) ;
+- les pompes d'analgésie contrôlée par le patient (29 mai 2026).
 
 ## Agenda
 
-[Les prochaines dates seront publiées ici.]
+[à compléter : prochains webinaires et journées des CRPV, par les CRPV de Caen et de Rouen]
+
+En attendant, voici une partie des rendez-vous régionaux de 2027 déjà annoncés par les autres structures normandes du médicament (relevé du 29 novembre 2026). Les CRPV n'en sont pas annoncés comme organisateurs. Vérifiez chaque date sur le site de la structure.
+
+| Date | Rendez-vous | Lieu | Structure |
+|---|---|---|---|
+| 12 janvier 2027 | Rencontre des référents en antibiothérapie | En ligne | [Normantibio](https://www.normantibio.fr/), centre régional en antibiothérapie |
+| Tous les mois sauf juillet, à partir du 26 janvier 2027 | « Mardi midi c'est infectiologie » | En ligne | [Normantibio](https://www.normantibio.fr/) |
+| 16 février 2027 | Atelier sur les pompes d'analgésie contrôlée par le patient, ouvert aux professionnels exerçant en Normandie | Pont-Audemer | [OMéDIT et ARS Normandie](https://www.omedit-normandie.fr/lettres-d-information/2026.11-newsletter-omedit-normandie,1782,20764.html) |
+| 23 mars 2027 | 3e journée régionale « Soins écoresponsables » | UFR Santé de Rouen | [OMéDIT et ARS Normandie](https://www.omedit-normandie.fr/actualite/toute-l-actualite/toute-l-actualite,1228,811.html) |
+| 6 avril 2027 | Journée régionale pour les professionnels de la prévention des infections et du bon usage des antibiotiques, en établissement de santé | CHU de Caen | [CPias Normandie](https://www.cpias-normandie.org/) et Normantibio |
+| 14 septembre 2027 | La même journée, en établissement et service médico-social | CHU de Rouen | [CPias Normandie](https://www.cpias-normandie.org/) et Normantibio |
+| 16 novembre 2027 | 9e journée normande de prévention des infections associées aux soins | Touques | [CPias Normandie](https://www.cpias-normandie.org/) |
+| 18 novembre 2027 | Webinaire « Datavisualisation » | En ligne | [Normantibio](https://www.normantibio.fr/) |
+
+CPias : centre d'appui pour la prévention des infections associées aux soins.

@@ -17,6 +17,26 @@ const M = require("../../tools/checks/mobile/measure.js");
 
 // ---------- geometry ----------
 
+test("what scrolling brings into sight through nested boxes", () => {
+  const still = (start, end) => ({ start, end, back: 0, on: 0 });
+  assert.deepEqual(G.reachableSpan(10, 50, []), [10, 50]);
+  // A box that does not scroll cuts; one that scrolls brings the rest in, as far as it goes.
+  assert.deepEqual(G.reachableSpan(10, 500, [still(0, 300)]), [10, 300]);
+  assert.deepEqual(G.reachableSpan(10, 500, [{ start: 0, end: 300, back: 0, on: 200 }]), [10, 500]);
+  assert.deepEqual(G.reachableSpan(10, 600, [{ start: 0, end: 300, back: 0, on: 200 }]), [10, 500]);
+  // What was scrolled past comes back; what is before the start does not.
+  assert.deepEqual(G.reachableSpan(-80, 50, [{ start: 0, end: 300, back: 100, on: 0 }]), [-80, 50]);
+  assert.deepEqual(G.reachableSpan(-80, 50, [{ start: 0, end: 300, back: 30, on: 0 }]), [-30, 50]);
+  assert.equal(G.reachableSpan(-9999, -9900, [{ start: 0, end: 300, back: 0, on: 200 }]), null);
+  // The end of a scroll box is hidden by the next: only its last 50 px are lost.
+  assert.deepEqual(G.reachableSpan(10, 500, [{ start: 0, end: 350, back: 0, on: 150 }, still(0, 300)]), [10, 450]);
+  // Its start is hidden: what stands there is lost, what stands further is not.
+  assert.deepEqual(G.reachableSpan(-40, 60, [{ start: -50, end: 250, back: 0, on: 150 }, still(0, 300)]), [0, 60]);
+  // A box out of sight shows nothing, even a text whose own place is in sight.
+  assert.equal(G.reachableSpan(250, 280, [{ start: 400, end: 700, back: 200, on: 200 }, still(0, 300)]), null);
+  assert.deepEqual(G.reachableSpan(410, 430, [still(400, 700), { start: 0, end: 300, back: 0, on: 400 }]), [410, 430]);
+});
+
 test("a box past the edges says by how much on each side", () => {
   assert.deepEqual(G.pastEdges(G.box(290, 0, 40, 30), 320), { left: 0, right: 10, any: true });
   assert.deepEqual(G.pastEdges(G.box(-12, 0, 100, 30), 320), { left: 12, right: 0, any: true });
