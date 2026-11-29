@@ -4,13 +4,12 @@ description: "À quoi ressemblera le décryptage d'une étude dont parlent les m
 date: 2026-11-23
 categories: [décryptage]
 type: institutionnel
+maquette: true
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
 ---
-
-**Page de démonstration** : elle montre la forme d'un décryptage, pas une vraie étude.
 
 ## Ce que dit l'étude
 
