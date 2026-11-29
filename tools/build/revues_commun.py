@@ -112,23 +112,31 @@ _VERSIONS = {"new_version", "new_edition"}
 _RETABLI = {"reinstatement"}
 # What follows the word in a notice: punctuation or "to". A hyphen joined to the next
 # word is not a dash ("Correction-dose insulin").
-_FIN = r"\s*(?:[:.—–]|-(?=\s)|to\b|$)"
-# In French, only after words that name a notice: "Correction à domicile" is a subject.
-_FIN_FR = r"\s*(?:[:.—–]|-(?=\s)|to\b|à\b|de l['’]article\b|$)"
+_PONCTUATION = r"[:.—–]|-(?=\s)|to\b|$"
+# In French, "à" and "de l'article" are enough only after a word that always names a
+# notice. "Correction à domicile", "Rétractation à distance" are subjects: after these
+# words, what follows must be about an article.
+_ARTICLE = r"(?:à|de) l['’]article"
+_FIN = (
+    rf"\s*(?:{_PONCTUATION}|(?:à|{_ARTICLE})\s*[:«“‘\"']"
+    rf"|{_ARTICLE}\s+(?:paru|publié|intitulé))"
+)
+_FIN_AVIS = rf"\s*(?:{_PONCTUATION}|à\b|de l['’]article\b)"
 _TITRE_RETRACTATION = re.compile(
     r"(?:statement of retraction|notice of retraction"
-    r"|retraction(?: note| notice| statement)?)"
-    + _FIN
-    + r"|(?:avis de )?rétractation"
-    + _FIN_FR,
+    rf"|retraction(?: note| notice| statement)?){_FIN}"
+    rf"|rétractation(?:{_FIN}|\s+{_ARTICLE}\b)"
+    rf"|avis de rétractation{_FIN_AVIS}",
     re.IGNORECASE,
 )
+# "Rétractation à la demande des auteurs", "Rétractation à distance des cicatrices": the
+# words do not say which is a notice, so the mark sends to the journal.
+_TITRE_A_VERIFIER = re.compile(r"(?:avis de )?rétractation\b", re.IGNORECASE)
 _TITRE_RESERVE = re.compile(r"(?:editorial )?expression of concern\b", re.IGNORECASE)
 _TITRE_CORRECTION = re.compile(
-    r"(?:(?:publisher|author)(?:'s|’s)? )?correction"
-    + _FIN
-    + r"|(?:publisher |author )?(?:corrigendum|erratum|errata|addendum|rectificatif)"
-    + _FIN_FR,
+    r"(?:(?:publisher|author)(?:'s|’s)? )?"
+    rf"(?:correction{_FIN}"
+    rf"|(?:corrigendum|erratum|errata|addendum|rectificatif){_FIN_AVIS})",
     re.IGNORECASE,
 )
 _TITRE_RETRACTE = re.compile(
@@ -144,7 +152,8 @@ def _types(types: Iterable[object]) -> set[str]:
 
 def nature(types: Iterable[object], titre: str) -> str | None:
     """What a record is when it is not an article: "retractation",
-    "retractation-partielle", "mise-en-garde" (expression of concern) or "correction".
+    "retractation-partielle", "a-verifier" (perhaps a retraction), "mise-en-garde"
+    (expression of concern) or "correction".
     types: its Crossref "update-to" types; the title decides when there are none (feeds)."""
     vus = _types(types) - _VERSIONS - _RETABLI
     if vus & _RETRACTATIONS:
@@ -157,7 +166,7 @@ def nature(types: Iterable[object], titre: str) -> str | None:
         return "mise-en-garde"
     if vus or _TITRE_CORRECTION.match(titre):
         return "correction"
-    return None
+    return "a-verifier" if _TITRE_A_VERIFIER.match(titre) else None
 
 
 def etat(types: Iterable[object], titre: str) -> str | None:
@@ -181,11 +190,12 @@ def etat(types: Iterable[object], titre: str) -> str | None:
     return "corrige" if vus else None
 
 
-# Function words that only one of the two languages has.
+# Function words that only one of the two languages has (single letters, "L-dopa" or
+# "vitamin D", are in both: see _ELISION).
 _MOTS = {
     "fr": set(
         "de du des la le les et une un à au aux chez par pour dans sur en où que quel "
-        "quelle est sont avec leur leurs d l qu n s dits".split()
+        "quelle est sont avec leur leurs dits".split()
     ),
     "en": set(
         "the of and in with for an to from among by is are using at as after during "
@@ -193,20 +203,36 @@ _MOTS = {
     ),
 }
 _MOT = re.compile(r"[^\W\d_]+")
-
-
-# Signs of French when no function word tells: an accent in a common noun (an English
-# title has them in proper nouns: Guillain-Barré, Behçet), a no-break space before a colon.
-_ACCENT = re.compile(r"[éèêàâçùûîôœ]")
+_ELISION = re.compile(r"\b(?:[ldnsjcmLDNSJCM]|[Qq]u)['’](?!s\b)(?=\w)")
+_LATIN = re.compile(r"\bin\s+(?:vitro|vivo|silico|utero|situ)\b", re.IGNORECASE)
+# Signs of French: an accent in a word without a capital (with one, the word may be a
+# name: Guillain-Barré, Behçet), a no-break space before a colon.
+_ACCENT = re.compile(r"[éèêàâçùûîôœ]", re.IGNORECASE)
 _ESPACE_FR = re.compile(r"\xa0[:?!;»]")
+# Words that tell English when there is no function word.
+_ANGLAIS = re.compile(
+    r"\b(?:analysis|associated|cases?[\s-]+(?:reports?|series)|diseases?|disorders?|drugs?|effects"
+    r"|events?|failure|following|health|induced|injury|outcomes?|related|reviews?|risks?"
+    r"|safety|study|studies|surveys?|therapy|treatments?|trials?)\b",
+    re.IGNORECASE,
+)
 
 
-def langue_titre(titre: str) -> str:
-    """ "fr" or "en", from the words of the title: the language Crossref gives is wrong for
-    about half the titles of Therapies, and its API does not let one select it."""
-    mots = _MOT.findall(titre)
-    compte = {lg: sum(m.lower() in vus for m in mots) for lg, vus in _MOTS.items()}
-    if compte["fr"] != compte["en"]:
-        return max(compte, key=lambda lg: compte[lg])
-    accent = any(m.islower() and _ACCENT.search(m) for m in mots)
-    return "fr" if accent or _ESPACE_FR.search(titre) else "en"
+def langue_titre(titre: str) -> str | None:
+    """ "fr" or "en" when the words of the title tell, else None: the page then gives it no
+    language of its own. The language Crossref gives is wrong for about half the titles of
+    Therapies, and its API does not let one select it."""
+    texte = _LATIN.sub("", titre)
+    mots = _MOT.findall(texte)
+    fr = len(_ELISION.findall(texte)) + sum(m.lower() in _MOTS["fr"] for m in mots)
+    en = sum(m.lower() in _MOTS["en"] for m in mots)
+    signe = bool(
+        _ESPACE_FR.search(titre) or any(_ACCENT.search(m) for m in mots if m.islower())
+    )
+    if fr > en or (fr == en and signe):
+        return "fr"
+    if signe:
+        return None
+    if en > fr:
+        return "en"
+    return "en" if _ANGLAIS.search(titre) and not _ACCENT.search(titre) else None

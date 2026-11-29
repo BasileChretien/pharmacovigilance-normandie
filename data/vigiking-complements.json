@@ -1,0 +1,160 @@
+{
+ "note": "Kept by hand, read by tools/build/make_vigiking_page.py. 'sommaires': topics of the issues whose topics the network does not list, read in their PDF (key: the PDF's address in vigiking-archives.json). 'numeros': issues that only the CHU de Caen publishes. No author's name.",
+ "consulte_le": "2026-11-29",
+ "source": "https://www.chu-caen.fr/page-services/pharmacologie/",
+ "sommaires": {
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2019-02.pdf": [
+   "Pic fébrile suite à l’instillation oculaire de tropicamide et phényléphrine",
+   "Un cas de syndrome de vasoconstriction cérébrale après un traitement par décongestionnant nasal",
+   "Lutéran® et Lutényl® risque de survenue de méningiome",
+   "Phosphoneuros : modifications de la pipette et des posologies",
+   "Finastéride et risque de troubles de la fonction sexuelle et de troubles psychiatriques",
+   "Aubagio (tériflunomide), contre-indication pendant la grossesse",
+   "Epilepsie : dangers liés à l’utilisation de cannabidiol vendus notamment sur Internet",
+   "Sartans, impuretés, contrôles et rappels de lot",
+   "Suspension d’AMM et rappel des médicaments Pneumorel",
+   "Carbimazole/thiamazole et risque de pancréatite aiguë et recommandations renforcées sur la contraception",
+   "Smecta, plus chez l’enfant de moins de deux ans ni chez la femme enceinte !",
+   "Rétinoïdes renforcement des informations sur la tératogénicité et les troubles psychiatriques"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2018-12.pdf": [
+   "Interaction entre Méthotrexate et Cotrimoxazole",
+   "Prégabaline et gabapentine associées à des états dépressifs et idées suicidaires",
+   "Hypertension artérielle et prise d’inhibiteurs de la recapture de la sérotonine",
+   "Inhibiteurs de la pompe à protons et démence",
+   "Quinolones, risque de survenue d’anévrisme et de dissection aortique",
+   "Risques liés à l’utilisation des préparations coliques",
+   "Antipsychotiques : surveille ton cœur et ton métabolisme !",
+   "Exjade® comprimés pelliculés : Attention au risque de fausse route en pédiatrie",
+   "Arrêt de commercialisation de la lotion anti-poux Prioderm",
+   "Previscan : arrêt des primo-prescriptions et contre-indication des AVK pendant la grossesse",
+   "Hydrochlorothiazide et sur-risque de cancer non mélanocytaire"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2018-09-10.pdf": [
+   "Vaccination anti-grippale au sein de la population pédiatrique",
+   "Hyponatrémie sous antidépresseurs : pas que les IRS !!",
+   "Ulcérations cutanées et Nicorandil",
+   "Le valaciclovir : une cause possible de DRESS à ne pas négliger ?",
+   "Acetazolamide et cristallurie",
+   "Acetazolamide contre-indiqué pendant la grossesse",
+   "Diclofénac et risque cardiovasculaire",
+   "Valproate et dérivés, contre-indication pour les femmes enceintes et en âge de procréer",
+   "Théralène® (Alimémazine) : restriction des indications",
+   "Nouvelle contre-indication des rétinoïdes cutanés",
+   "Acétate de cyprotérone et risque de méningiome",
+   "Le syndrome de perfusion au Propofol"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2018-07-08-VF.pdf": [
+   "Inhibiteurs de la pompe à protons et fractures",
+   "Réactions croisées aux quinolones",
+   "Portail de signalement des effets indésirables",
+   "Terbinafine et rétention urinaire",
+   "Résistance au Clopidogrel, la suite !",
+   "Bon usage des collyres mydriatiques",
+   "Hypersensibilité immédiate au Paclitaxel, penser à l’huile de Ricin !",
+   "Valsartan, point d’info",
+   "Risque d’erreur médicamenteuse entre XEPLION® et TREVICTA®",
+   "Risque d’erreur médicamenteuse entre VIPERFAV® et VIPERATAB®"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2018-05-06-VF.pdf": [
+   "Omexel (tamsulosine) et syndrome coronarien",
+   "Usage détourné du Baume Saint Bernard",
+   "Doxycycline et Colite à Clostridium difficile",
+   "Sangsues et infections cutanées",
+   "La photosensibilité médicamenteuse",
+   "On reparle de l’Esmya !",
+   "Azithromycine et rechutes d’hémopathies malignes",
+   "Dolutegravir et grossesse",
+   "Lamotrigine et lymphohistiocytose hémophagocytaire",
+   "Lariam et chimioprophylaxie du paludisme : dernière intention !",
+   "Denosumab (risque oncologique, ostéonécrose de la mâchoire, fracture cérébrales multiples à l’arrêt)",
+   "La Mélatonine, vraiment pas pour tout le monde !"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2018-04.pdf": [
+   "Warfarine et calciphylaxie",
+   "Erreur de voie d’administration avec les vaccins antirotavirus",
+   "Interactions avec les implants contraceptifs",
+   "Réactions systémiques avec le 5-FU topique",
+   "Contraceptifs oraux combinés et risque thrombotique",
+   "Alerte de la FDA sur les risques liés au mésusage du Lopéramide",
+   "Antibiotiques et adaptation posologique",
+   "Alerte Optimizette, retrait de lot"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/12/VIGIKING-2018-03.pdf": [
+   "Calcinose et Calciparine",
+   "Hypoglycémie sous Cosopt",
+   "AINS et automédication : attention !",
+   "Ticagrélor : focus sur les effets indésirables cardiaques",
+   "Hydrochlorothiazide et risque de cancer de la peau",
+   "L’allergie à l’iode n’existe pas !",
+   "Boostrix Tetra, Infanrix Quinta /Hexa, Fendrix et Havrix, Engerix, Twinrix : fuites de seringues",
+   "Infanrix Hexa® / Hexyon / Vaxelis : équivalents mais pas inter-changeables"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2022/06/VIGIKING-2018-02.pdf": [
+   "Résistance au clopidogrel : une place en pharmacogénétique ?",
+   "Syndrome malin des neuroleptiques sous amisulpride",
+   "Déficit en dihydropyrimidine déshydrogénase et traitement par fluoropyrimidine",
+   "Syndrome de Raynaud d’origine médicamenteuse",
+   "Acouphènes et moxifloxacine",
+   "Sofosbuvir et syndrome de Stevens-Johnson",
+   "Hic ! Le tramadol… cause possible de hoquet !",
+   "Nouvelle contre-indication pour l’Ultra-Levure",
+   "Dispositifs transdermiques de nicotine utilisés dans le sevrage tabagique",
+   "Réévaluation européenne du rapport bénéfice / risque de l’Esmya (ulipristal)"
+  ],
+  "https://www.rfcrpv.fr/wp-content/uploads/2017/08/VIGIKING-2017-07.pdf": [
+   "Anti-TNF alpha et troubles thrombo-emboliques",
+   "Myocardites médicamenteuses",
+   "Risque d’infarctus du myocarde sous AINS",
+   "Antidépresseurs en prénatal et TDAH",
+   "Xarelto (rivaroxaban) et néphrite tubulo-interstitielle",
+   "Hypocalcémie sévère après injection de denosumab chez un patient atteint de maladie de Paget",
+   "Codéine et autres dérivés de l’opium uniquement sur ordonnance",
+   "Retrait AMM Proctolog",
+   "Valproate et grossesse, on en reparle !",
+   "Voriconazole et risque de carcinome épidermoïde cutané",
+   "Never events : erreurs lors de l’administration de potassium inject.",
+   "Valaciclovir : adaptation posologique à la fonction rénale",
+   "Imbruvica et réactivation virale VHB",
+   "Ginkor Fort gélule : nouvelles recommandations de l’ANSM",
+   "Du 20 au 24 novembre 2017, nouvelle édition de la semaine de la sécurité des patients"
+  ]
+ },
+ "numeros": [
+  {
+   "titre": "Juin 2026",
+   "mois": "2026-06",
+   "page": "https://www.chu-caen.fr/page-services/pharmacologie/",
+   "pdf": "https://www.chu-caen.fr/wp-content/uploads/2026/08/Vigiking-2026-06-VF.pdf",
+   "sujets": [
+    "Colite sous ocrélizumab, un effet indésirable méconnu",
+    "Vos CRPVs vous réinforment : Pas de lien démontré entre le paracétamol et l’autisme",
+    "Amphotéricine B injectable : des spécialités NON interchangeables",
+    "Lévothyroxine : disponibilité d’Euthyrox jusqu’à fin 2028",
+    "Analogues du GLP-1 et obésité : indications, risques et détournement d’usage",
+    "Atropine chez les nourrissons en enfants de moins de 3 ans",
+    "Erreur d’identification de colorants utilisés au bloc opératoire",
+    "Arrêt de commercialisation du cynomel",
+    "Produits de contraste iodés et risque d’hypersensibilité retardée",
+    "Sonovue® et risque de réactions allergiques graves",
+    "Surrisque de Grossesse Extra-Utérine avec le stérilet hormonal JAYDESS®"
+   ]
+  },
+  {
+   "titre": "Juin – Octobre 2019",
+   "mois": "2019-06",
+   "page": "https://www.chu-caen.fr/page-services/pharmacologie/",
+   "pdf": "https://www.chu-caen.fr/wp-content/uploads/2023/06/VIGIKING-2019-06-10.pdf",
+   "sujets": [
+    "Interaction entre Azathioprine et produits laitiers",
+    "Syndrome de Cushing, corticoïdes et \"booster\"",
+    "Hyperlactatémie liée à l’inhalation de Beta-2-mimétiques",
+    "Fibrates et maladie thrombo-embolique veineuse",
+    "Dompéridone : contre-indiquée avant 12 ans",
+    "Modafinil pendant la grossesse : risque de malformation",
+    "Nifuroxazide : uniquement sur ordonnance et chez l’adulte",
+    "Fingolimod : contre-indication pendant la grossesse"
+   ]
+  }
+ ]
+}

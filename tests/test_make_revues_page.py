@@ -143,6 +143,7 @@ def test_an_article_without_a_valid_doi_is_never_linked(doi):
         ({"etat": "retracte-en-partie"}, "Article rétracté en partie"),
         ({"etat": "a-verifier"}, "Rétractation et rétablissement signalés"),
         ({"nature": "retractation-partielle"}, "Avis de rétractation partielle"),
+        ({"nature": "a-verifier"}, "Avis de rétractation possible"),
     ],
 )
 def test_retractions_and_corrections_are_marked_before_the_title(champs, texte_attendu):
@@ -150,6 +151,11 @@ def test_retractions_and_corrections_are_marked_before_the_title(champs, texte_a
     assert f"<strong>{texte_attendu}" in texte
     assert texte.index(texte_attendu) < texte.index("A study of something")
     assert "<strong>" not in page([ARTICLE])
+
+
+def test_a_title_of_undetermined_language_has_no_language_of_its_own():
+    assert ' lang="en"' in page([ARTICLE])
+    assert " lang=" not in page([{**ARTICLE, "langue": None}])
 
 
 def test_a_failure_is_said_with_the_date_of_the_list_kept():

@@ -12,6 +12,7 @@ title: "Les anticoagulants oraux"
 description: "Une phrase qui dit ce que la page apporte (utilisée par les moteurs de recherche)."
 public: [patients, professionnels]   # patients, professionnels, etudiants
 statut: brouillon                    # brouillon | relu | publie
+maquette: false                      # true : page faite surtout d'exemples (section 6)
 relu_par: null                       # nom du relecteur, une fois relu
 relu_le: null                        # AAAA-MM-JJ
 prochaine_relecture: null            # AAAA-MM-JJ
@@ -28,11 +29,12 @@ mascotte: sobre                      # pour changer la variante de la rubrique ;
 ---
 ```
 
+- `maquette` : facultatif, voir section 6. Absent de presque toutes les pages.
 - `sources` : au moins une source officielle par page de contenu (RCP ou notice de la
   base de données publique des médicaments, ANSM, HAS, EMA, recommandation d'une société
   savante, article publié). Pas de source secondaire quand la source primaire existe.
 - Le filtre `assets/filters/page-meta.lua` affiche automatiquement le bandeau
-  « Brouillon », les sources et les dates de relecture : ne pas les réécrire à la main.
+  « Brouillon », l'avis de page de démonstration, les sources et les dates de relecture : ne pas les réécrire à la main.
 - `substances` (fiches de classe et « maux courants ») : les substances dont parle la fiche, six
   au plus ; pour un mal courant, celles du traitement. Pas sur les fiches « situations », qui
   parlent de familles de médicaments. Le filtre
@@ -133,7 +135,7 @@ que le médicament est en cause.
 - Pas de commentaire sur un signal ou une enquête en cours d'évaluation.
 - Pas d'information tirée des dossiers des centres (secret médical).
 - Pas de chiffre inventé : un chiffre sans source est retiré ou remplacé par
-  « [à compléter : source] ».
+  « [à compléter : source] » (section 6).
 - Pas de nom de personne réelle sans son accord (équipes : gabarits seulement).
 
 ## 5. Figures
@@ -207,3 +209,42 @@ que le médicament est en cause.
   les `id` du SVG commencent par son nom (plusieurs figures par page).
 - `tools/checks/check_figures.py` vérifie les règles mesurables (taille, couleurs, police,
   `id`, raccourcis, lisibilité dans le noir sauf les cases de légende).
+
+## 6. Marques à compléter et pages de démonstration
+
+Un exemple ou un manque ne doit jamais passer pour une information.
+
+- **Passage à compléter** : l'écrire entre crochets, en disant ce qui manque :
+  « [à compléter : source] », « [à compléter par le centre] », « [Prénom Nom] ». Le filtre
+  `page-meta.lua` en fait une étiquette au bord pointillé ; pour un lecteur d'écran, une
+  étiquette sans mot comme « à compléter » commence par « À compléter : ».
+- **Tout crochet est une marque**, sauf un texte que le filtre reconnaît comme réel :
+  - un crochet dans un mot ou un nom chimique (« REMEDI[e]S », « 2-[4-…]phényl ») ;
+  - une référence, un intervalle, une unité, un code : pas de mot de trois lettres sans
+    chiffre (« [12] », « [1,2 ; 3,4] », « [mg/L] », « [CYP2D6] »), ou un nombre décimal
+    (« [RR ajusté 1,5] ») ;
+  - une coupure ou un ajout dans une citation (« […] », « « [le patient] va mieux » ») ;
+  - une étiquette courante (« [PDF, 300 Ko] », « [en anglais] », « [consulté le…] », « [sic] »
+    : liste `ETIQUETTES_REELLES`) ;
+  - le texte d'un lien, une note, une citation, du code ;
+  - une cellule de tableau, qui contient des valeurs.
+
+  Un crochet qui contient « à compléter », « à vérifier », « à confirmer »… (liste
+  `MOTS_A_COMPLETER`) est toujours une marque, même dans un tableau, un lien ou une citation.
+- **Garder un crochet réel que le filtre prend pour une marque** :
+  `[[texte entre crochets]]{.crochets}`.
+- **Page de démonstration** : une page faite surtout d'exemples porte `maquette: true` dans
+  son en-tête. Le filtre affiche en haut « Page de démonstration » (ne pas l'écrire à la
+  main), au-dessus du bandeau « Brouillon », et :
+  - chaque crochet y devient une étiquette, chiffres et tableaux compris ;
+  - un lien vers `#` n'est plus un lien : son texte est suivi de « (lien d'exemple) ».
+
+  Le titre ou la description dit « démonstration » (les listes ne montrent qu'eux). Ne pas
+  mettre la clé sur une page dont l'essentiel est vrai : des étiquettes y suffisent. La
+  retirer quand la page est remplie ; une page de démonstration ne peut pas être `relu` ni
+  `publie`.
+- `check_content.py` vérifie la clé (`FM-MAQUETTE`) et signale les marques qui
+  s'afficheraient sans étiquette (`CROCHETS` : titre, description, source du gabarit, HTML
+  brut, texte d'un raccourci, mots dans un tableau) : avertissement sur un brouillon, erreur
+  sur une page relue ou publiée. La règle est écrite deux fois (`assets/filters/page-meta.lua`
+  et `tools/checks/crochets.py`) ; `tests/test_crochets.py` passe les mêmes cas aux deux.
