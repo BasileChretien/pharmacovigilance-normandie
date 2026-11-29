@@ -104,8 +104,7 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       points à vérifier. Mise en page éditoriale aux couleurs du site, références depuis PMID/DOI,
       figures gardées assez grandes pour être lues. Numéro d'octobre 2025 refait en local pour
       comparaison. À faire : essayer `Installer.bat` sur un poste des CHU, et une fabrication avec
-      le PDF resté ouvert dans Acrobat ; à la fusion, faire pointer les liens de téléchargement du
-      guide (`BRANCHE` dans `bulletin/guide/construire.py`, puis relancer ce script) vers `main`.
+      le PDF resté ouvert dans Acrobat.
       À décider avec les CRPV : adoption, hébergement des numéros, accord des auteurs pour leur nom.
 - [ ] Index de Vigiking par thème et hébergement des PDF sur le site : inventaire des numéros et
       accord des CRPV à obtenir (sommaires de juillet 2017 à février 2019 lus dans les PDF le
