@@ -210,9 +210,8 @@ _ANGLAIS = re.compile(
 )
 # Of both languages: they say nothing. Not "de Novo Nordisk".
 _NEUTRE = re.compile(
-    r"\b(?:[Ii][Nn][\s-]+(?:vitro|vivo|silico|utero|situ|cellulo|ovo|toto|fine|extremis"
-    r"|extenso|memoriam|abstracto|VITRO|VIVO|SILICO|UTERO|SITU)"
-    r"|[Dd]e[\s-]+novo|[Nn]aïve)\b"
+    r"\b(?:(?i:in[\s-]+(?:vitro|vivo|silico|utero|situ|cellulo|ovo|toto|fine|extremis"
+    r"|extenso|memoriam|abstracto))|[Dd]e[\s-]+novo|[Nn]aïve)\b"
 )
 _LETTRES = re.compile(r"[^\W\d_]+")
 # A whole word: "AT1" is not the word "at".
@@ -220,25 +219,24 @@ _MOT = re.compile(r"(?<!\w)[^\W\d_]+(?!\w)")
 _ACCENT = re.compile(r"[éèêëàâçùûîïôœ]", re.IGNORECASE)
 # An elision, "n°", "1er" or "2e", a space before a colon, French quotation marks.
 _TYPOGRAPHIE_FR = re.compile(
-    r"(?:\b[ldnsjcmLDNSJCM]|[Qq][Uu])['’](?!s\b)|\b[Aa]ujourd['’]hui\b|\b[nN]\s?[°º]"
-    r"|\b\d+(?:er|re|e)\b|\s[:;?!»]|[«»]"
+    r"(?:\b[ldnsjcmLDNSJCM]|[Qq][Uu])['’](?!s\b)|(?i:\baujourd['’]hui\b|\bn\s?[°º]"
+    r"|\b\d+(?:er|re|e)\b)|\s[:;?!»]|[«»]"
 )
 
 
-def _signe_fr(texte: str) -> bool:
+def _signe_fr(titre: str, mots: list[str]) -> bool:
     """Any sign of French, read generously: a title with one is never "en"."""
-    mots = _LETTRES.findall(texte)
     return bool(
         any(m.lower() in _MOTS_FR for m in mots)
-        or _TYPOGRAPHIE_FR.search(texte)
+        or _TYPOGRAPHIE_FR.search(titre)
         or any(m[0].islower() and _ACCENT.search(m) for m in mots)
     )
 
 
 def langue_titre(titre: str) -> str | None:
     """ "fr" or "en" when the words of the title tell, else None: the page then gives it no
-    language of its own. A sign of French is enough for a title never to be "en". The
-    language Crossref gives is wrong for about half the titles of Therapies, and its API
+    language of its own. A sign of French is enough for a title never to be "en" ("naïve"
+    and "de novo", of both languages, are not signs). The language Crossref gives is wrong for about half the titles of Therapies, and its API
     does not let one select it."""
     texte = _NEUTRE.sub(" ", titre)
     # For English, a word in capitals is an acronym ("IS"), unless the whole title is.
@@ -248,12 +246,15 @@ def langue_titre(titre: str) -> str | None:
         if titre.isupper() or not m.isupper()
     )
     en = mot_en or bool(_ANGLAIS.search(texte))
-    if _signe_fr(texte):
+    mots = _LETTRES.findall(texte)
+    if _signe_fr(titre, mots):
         return None if en else "fr"
     # With a capital, the accent may be that of a name (Guillain-Barré) if the word is
-    # neither the first one nor in capitals, in a title with an English function word.
+    # neither the first one (acronyms aside) nor in capitals, in a title with an English
+    # function word.
+    premier = next((m for m in mots if not m.isupper()), None)
     doute = any(
-        _ACCENT.search(m) and not (mot_en and i and m.istitle())
-        for i, m in enumerate(_LETTRES.findall(texte))
+        _ACCENT.search(m) and not (mot_en and m.istitle() and m != premier)
+        for m in mots
     )
     return "en" if en and not doute else None
