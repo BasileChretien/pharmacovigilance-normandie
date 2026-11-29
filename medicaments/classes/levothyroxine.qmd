@@ -33,6 +33,9 @@ sources:
   - titre: "Bolk N et al. Effects of evening vs morning levothyroxine intake: a randomized double-blind crossover trial. Arch Intern Med 2010;170:1996-2003. doi:10.1001/archinternmed.2010.436"
     url: "https://doi.org/10.1001/archinternmed.2010.436"
     consulte_le: 2026-11-28
+  - titre: "Arrêté du 12 novembre 2019 précisant les situations médicales dans lesquelles peut être exclue la substitution (art. L. 5125-23 du CSP), version consolidée ; annexe complétée par l'arrêté du 20 juillet 2022"
+    url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039393124"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Hormones thyroïdiennes de synthèse"
     url: "https://pharmacomedicale.org/medicaments/par-specialites/item/medicaments-et-thyroide"
@@ -126,7 +129,7 @@ Vous pouvez déclarer vous-même un effet indésirable sur [signalement.social-s
 - Contre-indications : hyperthyroïdie, sauf si elle a été réduite (antithyroïdiens de synthèse, iode 131 ou chirurgie) ; insuffisance surrénalienne non traitée. Ne pas instaurer en cas de syndrome coronarien aigu ou de myocardite aiguë ; généralement déconseillée en cas de cardiopathie décompensée, coronaropathie ou trouble du rythme non contrôlé.
 - Corriger une insuffisance corticosurrénalienne avant d'instaurer la lévothyroxine (risque d'insuffisance surrénale aiguë).
 - Pas d'indication pour perdre du poids : effets graves possibles à forte dose, notamment avec des sympathomimétiques.
-- **Substitution** : la lévothyroxine figure sur la liste des médicaments à marge thérapeutique étroite. Chez un patient effectivement stabilisé, hors phases d'adaptation du traitement, le prescripteur peut exclure la substitution par la mention « non substituable (MTE) » (arrêté du 12 novembre 2019) ; le pharmacien peut aussi ne pas substituer, en inscrivant « non substituable (MTE-PH) » et en informant le prescripteur (arrêté du 30 janvier 2020). [à compléter : vérifier sur Légifrance la liste en vigueur de l'arrêté du 12 novembre 2019 modifié] Tcaps figure comme générique de Levothyrox sur la liste de l'ANSM (octobre 2025).
+- **Substitution** : la lévothyroxine figure sur la liste des médicaments à marge thérapeutique étroite (annexe de l'arrêté du 12 novembre 2019, version en vigueur au 29/11/2026). Chez un patient effectivement stabilisé, hors phases d'adaptation du traitement, le prescripteur peut exclure la substitution par la mention « non substituable (MTE) » (arrêté du 12 novembre 2019) ; le pharmacien peut aussi ne pas substituer, en inscrivant « non substituable (MTE-PH) » et en informant le prescripteur (arrêté du 30 janvier 2020). Tcaps figure comme générique de Levothyrox sur la liste de l'ANSM (octobre 2025).
 - Euthyrox (ancienne formule) : renouvellement seulement, aucune instauration ; fin de distribution prévue fin 2028 (ANSM, octobre 2025).
 
 ### Surveillance

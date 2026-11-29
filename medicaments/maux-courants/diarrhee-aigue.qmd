@@ -42,6 +42,18 @@ sources:
   - titre: "Antibioclic, outil d'aide à la prescription antibiotique (diarrhée aiguë infectieuse)"
     url: "https://antibioclic.com/"
     consulte_le: 2026-11-25
+  - titre: "Société française de pédiatrie, GFHGNP et Société française de néonatologie. Rappel de lots de laits infantiles : recommandations et conseils pour les parents, 25/01/2026 (que faire en cas de vomissements ou de diarrhée)"
+    url: "https://www.sfpediatrie.com/sites/www.sfpediatrie.com/files/medias/documents/Rappel%20de%20lots%20de%20laits%20infantiles_25%20jan%202026_VF4.pdf"
+    consulte_le: 2026-11-29
+  - titre: "SPILF et GPIP. Stahl JP et al. Utilisation des macrolides, état de l'art 2022 (chapitre 4, infections digestives)"
+    url: "https://www.infectiologie.com/UserFiles/File/spilf/recos/macrolides-spilf-2022.pdf"
+    consulte_le: 2026-11-29
+  - titre: "HAS. Diarrhées aiguës sans signe d'invasion muqueuse (gastro-entérites saisonnières et « turista »), 3e vague de réévaluation des médicaments, 2006"
+    url: "https://www.has-sante.fr/upload/docs/application/pdf/diarrhees_aigues_sans_signe_dinvasion_muqueuse.pdf"
+    consulte_le: 2026-11-29
+  - titre: "Ofei SY, Fuchs GJ. Principles and Practice of Oral Rehydration. Curr Gastroenterol Rep. 2019;21(12):67"
+    url: "https://doi.org/10.1007/s11894-019-0734-1"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Antidiarrhéiques : les points essentiels"
     url: "https://pharmacomedicale.org/medicaments/par-specialites/item/antidiarrheiques-les-points-essentiels"
@@ -85,7 +97,7 @@ Le soluté de réhydratation orale est une poudre à mélanger à de l'eau. Il a
 
 {{< figure-svg diarrhee-aigue-1 alt="Préparer un soluté de réhydratation orale : un sachet dans 200 ml d'eau, donné par petites quantités, conservé 24 heures au froid." legende="Un sachet dans 200 ml d'eau, par petites quantités, et 24 heures au plus au réfrigérateur." >}}
 
-Les adultes boivent régulièrement, par petites gorgées. Les sodas et jus de fruits ne remplacent pas le soluté chez l'enfant. [à compléter : source]
+Les adultes boivent régulièrement, par petites gorgées. Chez le jeune enfant, les sodas, les jus de fruits ou l'eau seule ne remplacent pas le soluté.
 
 ### Quels médicaments contre la diarrhée existent ?
 
@@ -146,16 +158,20 @@ Enfant (GFHGNP 2024) :
 - À éviter : smectites avant 2 ans, lopéramide, AINS en cas de déshydratation, antiseptiques intestinaux. Pas d'antiémétique en ambulatoire ; ondansétron hors AMM réservé aux urgences et à l'hôpital (contre-indiqué en cas d'allongement connu du QT).
 - Antibiotiques : rarement indiqués ; indispensables dans la shigellose, la salmonellose majeure et la giardiase.
 
-Adulte : réhydratation orale ; traitement symptomatique éventuel. Antibiotiques réservés aux diarrhées bactériennes ou parasitaires selon la clinique et/ou la coproculture (Antibio'Malin cite l'azithromycine). Indications, molécules et durées : se reporter à [Antibioclic](https://antibioclic.com/), rubrique « Diarrhée aiguë infectieuse ». [à compléter : recommandation française de référence pour l'adulte et critères précis d'antibiothérapie]
+Adulte : réhydratation orale ; traitement symptomatique éventuel. Signes d'invasion muqueuse (glaires ou sang dans les selles) : ils peuvent conduire à demander une coproculture (HAS 2006). Antibiotiques réservés aux diarrhées bactériennes ou parasitaires selon la clinique et/ou la coproculture (Antibio'Malin cite l'azithromycine). Critères de la SPILF et du GPIP (macrolides, 2022) :
+
+- pas d'antibiotique dans les diarrhées aiguës, sauf syndrome dysentérique ou diarrhée du voyageur avec signes de gravité ; l'azithromycine est alors une alternative aux fluoroquinolones, à préférer au retour des pays où la résistance aux fluoroquinolones est élevée (Mexique, Inde, Pakistan, Népal, Asie du Sud-Est) ;
+- *Campylobacter* : azithromycine en première intention quand un antibiotique est indiqué (diarrhée fébrile ou persistante, immunodépression) ;
+- shigellose de l'adulte : antibiotique seulement en cas d'immunodépression ou de syndrome dysentérique ; salmonellose non typhique de l'adulte : seulement en cas de signes de gravité (diarrhée sanglante, fièvre et symptômes de plus de 72 heures, bactériémie, sepsis) ou d'immunodépression.
+
+Molécules, doses et durées : se reporter à [Antibioclic](https://antibioclic.com/), rubrique « Diarrhée aiguë infectieuse ».
 
 ### Mécanismes d'action
 
-- SRO : absorption couplée glucose-sodium, préservée au cours de la plupart des diarrhées infectieuses.
-- Racécadotril : inhibiteur de l'enképhalinase, antisécrétoire intestinal sans effet sur la motricité.
-- Lopéramide : se fixe sur les récepteurs opiacés de la paroi intestinale, ralentit le transit.
-- Diosmectite : argile adsorbante.
-
-[à compléter : source RCP rubrique 5.1 pour chaque mécanisme]
+- SRO : le cotransport du sodium et du glucose facilite l'absorption de l'eau (Ofei et Fuchs, 2019).
+- Racécadotril : prodrogue dont le métabolite actif inhibe l'enképhalinase ; antisécrétoire intestinal, sans modification du temps de transit (RCP de Tiorfan 100 mg, rubrique 5.1).
+- Lopéramide : se lie aux récepteurs opiacés de la paroi intestinale, réduit le péristaltisme propulsif et allonge le transit (RCP d'Imodiumcaps, rubrique 5.1).
+- Diosmectite : classée parmi les adsorbants intestinaux ; pouvoir couvrant important de la muqueuse digestive (RCP de Smecta, rubrique 5.1).
 
 ### Précautions et effets indésirables
 
