@@ -767,8 +767,16 @@
    "nom": "MINI-SINTROM 1 mg, comprimé",
    "etat": "Commercialisée"
   },
+  "62155071": {
+   "nom": "NICOPATCHLIB 21 mg/24 heures, dispositif transdermique",
+   "etat": "Commercialisée"
+  },
   "62390849": {
    "nom": "CORTANCYL 20 mg, comprimé sécable",
+   "etat": "Commercialisée"
+  },
+  "62552920": {
+   "nom": "LEPONEX 100 mg, comprimé sécable",
    "etat": "Commercialisée"
   },
   "62582924": {
@@ -777,6 +785,10 @@
   },
   "62804360": {
    "nom": "TIORFAN 10 mg NOURRISSONS, poudre orale en sachet-dose",
+   "etat": "Commercialisée"
+  },
+  "62828991": {
+   "nom": "FINASTERIDE BIOGARAN 5 mg, comprimé pelliculé",
    "etat": "Commercialisée"
   },
   "62906109": {
@@ -851,6 +863,10 @@
    "nom": "NORSET 15 mg, comprimé pelliculé",
    "etat": "Commercialisée"
   },
+  "65150204": {
+   "nom": "SUBUTEX 2 mg, comprimé sublingual",
+   "etat": "Commercialisée"
+  },
   "65220275": {
    "nom": "INIPOMP 20 mg, comprimé gastro-résistant",
    "etat": "Commercialisée"
@@ -865,6 +881,10 @@
   },
   "65639939": {
    "nom": "PERNAZENE 0,05 POUR CENT, solution pour pulvérisation nasale",
+   "etat": "Commercialisée"
+  },
+  "65716353": {
+   "nom": "EFAVIRENZ ARROW 600 mg, comprimé pelliculé",
    "etat": "Commercialisée"
   },
   "65892928": {
@@ -937,6 +957,10 @@
   },
   "67853564": {
    "nom": "NOVATREX 2,5 mg, comprimé",
+   "etat": "Commercialisée"
+  },
+  "67862848": {
+   "nom": "NICORETTESKIN 25 mg/16 heures, dispositif transdermique",
    "etat": "Commercialisée"
   },
   "67917629": {

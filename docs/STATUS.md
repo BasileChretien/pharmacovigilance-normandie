@@ -35,10 +35,12 @@ par page (`docs/relecture.md`).
 - [ ] Accord des deux CRPV et des CHU (directions de la communication, DSI, DPO).
 - [ ] Relecture médicale de chaque page : passer `statut` à `relu`, remplir `relu_par` et
       `relu_le`, puis `check_content.py --strict` doit passer.
-- [ ] Horaires des deux centres (`crpv/acces.qmd`).
+- [ ] Horaires de Caen et accueil sur place de Rouen (`crpv/acces.qmd`) ; le téléphone de Rouen est
+      sourcé (29/11/2026). Bâtiment de Caen à confirmer.
 - [ ] Stages : publics, durées, périodes, missions, modalités de candidature
-      (`crpv/enseignement.qmd`).
-- [ ] Recevoir Vigiking : confirmer l'adresse provisoire, puis choisir l'outil d'envoi.
+      (`crpv/enseignement.qmd` ; rien de publié, 29/11/2026).
+- [ ] Recevoir Vigiking : choisir l'outil d'envoi (l'inscription par courriel est celle que donne
+      le bulletin, 29/11/2026).
 - [ ] Logos : validation, et fichiers officiels (logo propre au CRPV de Rouen s'il existe).
 - [ ] Mascotte (le Normand au bouclier-comprimé qui sonne du cor, `assets/img/mascotte.svg`) :
       à faire approuver par les équipes des deux CRPV et les services communication des CHU
@@ -47,7 +49,7 @@ par page (`docs/relecture.md`).
       marquants (variantes douces).
 - [ ] Membres des équipes : accord écrit, photo, biographie, lien SigmaCV.
 - [ ] Rubriques à remplir : chiffres de la région, cas marquants, priorités régionales,
-      formations, liens d'intérêts.
+      formations.
 - [ ] Réponse des centres en anglais (page *Medicines safety in Normandy*).
 - [ ] Usage du DSFR ou de la charte des CHU.
 - [ ] Figures qui attendent des documents des centres : pictogrammes officiels de conduite
@@ -93,8 +95,9 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] Médicaments remboursés en Normandie (normandie/medicaments-rembourses.qmd) : Open Medic 2025
       et estimations INSEE, 12 familles liées aux fiches, standardisation directe sur l'âge
       (3 tranches) et le sexe ; à faire valider par les CRPV (méthode et commentaire).
-- [x] Archive des numéros de Vigiking (vigiking/archives.qmd) : 25 numéros depuis 2017, sommaires
-      du site du réseau, filtrables ; liens seulement vers les PDF de rfcrpv.fr.
+- [x] Archive des numéros de Vigiking (vigiking/archives.qmd) : 27 numéros depuis 2017, sommaires
+      du site du réseau ou lus dans les PDF, filtrables ; liens seulement vers les PDF de
+      rfcrpv.fr et du CHU de Caen.
 - [ ] Bulletin Vigiking produit depuis le site (prototype du 28/11/2026, `bulletin/`) : un
       fichier Word fait sur le modèle, déposé sur l'icône « Fabriquer le Vigiking », donne le PDF 16:9,
       la page web et la liste des points à vérifier ; mise en page éditoriale aux couleurs du site,
@@ -102,7 +105,8 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       essayer `Installer.bat` sur un poste des CHU ; à la fusion, faire pointer les liens de téléchargement du guide (`BRANCHE` dans `bulletin/guide/construire.py`, puis relancer ce script) vers `main`. À décider avec les CRPV : adoption, hébergement
       des numéros, accord des auteurs pour leur nom.
 - [ ] Index de Vigiking par thème et hébergement des PDF sur le site : inventaire des numéros et
-      accord des CRPV à obtenir ; sommaires de juillet 2017 à février 2019 à fournir.
+      accord des CRPV à obtenir (sommaires de juillet 2017 à février 2019 lus dans les PDF le
+      29/11/2026 : `data/vigiking-complements.json`).
 - [x] Liste des publications générée depuis ORCID et OpenAlex (28/11/2026) : crpv/recherche.qmd,
       relevée chaque semaine pour les membres dont la carte (pages des équipes) donne
       l'identifiant ORCID ; trois dernières années, articles, revues, lettres, éditoriaux
@@ -116,5 +120,11 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] RCP annoté interactif (comprendre/lire-un-rcp, 28/11/2026) : le RCP d'ADVIL 200 mg,
       section par section ; chacune s'ouvre sur ce qu'on y cherche et ce qu'en dit ce RCP
       (`assets/filters/rcp-annote.lua`). Choix du médicament à confirmer avec les relecteurs.
+- [x] Marques `[à compléter]` de bon-usage, comprendre, medicaments et Déclarer reprises avec
+      leur source (29/11/2026) ; phrases à relire : fin de `docs/relecture.md`. Restent : dose de
+      clozapine à l'arrêt du tabac (cytochromes), lieu et matériel pour écraser un médicament CMR
+      (ecraser-couper), durée du pivmécillinam (cystite), « qui s'aggrave » (constipation), recommandation pour
+      l'adulte (diarrhee-aigue), « Pièges fréquents » des 15 fiches de
+      classe (cas anonymisés des CRPV).
 - [ ] Contrôles automatiques : mode « site » dans manuscript-guard ou script séparé (décision).
 - [ ] Refaire le test avec de vrais utilisateurs normands après la relecture.

@@ -24,6 +24,7 @@ pour_aller_plus_loin:                # facultatif : lectures complémentaires
   - titre: "Je prends un anticoagulant oral, quels sont les risques ?"
     url: "https://www.rfcrpv.fr/prends-anticoagulant-oral-risques/"
     site: rfcrpv                     # rfcrpv | cnpm, ou le nom du site en clair
+mascotte: sobre                      # pour changer la variante de la rubrique ; à la racine du site, voir plus bas
 ---
 ```
 
@@ -53,6 +54,16 @@ pour_aller_plus_loin:                # facultatif : lectures complémentaires
   écrit pour les professionnels et les étudiants). Trois liens au plus, en https, vérifiés
   avant d'être ajoutés ; le filtre les affiche dans « Pour aller plus loin », avant les
   sources. Ce ne sont pas des sources : ce que la page affirme reste sourcé dans `sources`.
+- `mascotte` : la variante de la mascotte dans le bandeau de titre. Chaque rubrique donne la
+  sienne dans son `_metadata.yml` ; une page d'une rubrique ne l'écrit dans son en-tête que
+  pour en changer. Une page à la racine du site (`declarer.qmd`, `poser-une-question.qmd`…)
+  n'a pas de rubrique : elle doit l'écrire, sauf si elle montre déjà la mascotte dans son
+  corps (`index.qmd`, `404.qmd` : liste `PAGES` de `tests/test_mascotte.py`), où la clé ne
+  servirait à rien. Une page sur des risques, des doses ou des effets graves prend une
+  variante douce (`medicaments`, `actualites`, `sobre`, `recherche`). Liste et règles :
+  `docs/mascotte/README.md`. `tests/test_mascotte.py` refuse une variante inconnue, et une
+  variante qui n'est pas douce sur les pages de sa liste `SERIEUX` (à compléter pour une
+  nouvelle page de ce genre hors de ces dossiers).
 
 ## 2. Texte destiné aux patients
 

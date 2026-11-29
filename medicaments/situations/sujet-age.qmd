@@ -22,6 +22,12 @@ sources:
   - titre: "HAS, Fiche BUM – Bon usage des inhibiteurs de la pompe à protons (IPP), septembre 2022 (PDF)"
     url: "https://www.has-sante.fr/upload/docs/application/pdf/2022-09/fiche_bum_-_bon_usage_des_inhibiteurs_de_la_pompe_a_protons_ipp.pdf"
     consulte_le: 2026-11-28
+  - titre: "Arrêté du 5 juillet 2024 portant approbation de l'avenant n° 1 à la convention nationale du 9 mars 2022 entre les pharmaciens titulaires d'officine et l'Assurance maladie, article 5 (patients éligibles au bilan partagé de médication)"
+    url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049892219"
+    consulte_le: 2026-11-29
+  - titre: "Arrêté du 31 mars 2022 portant approbation de la convention nationale des pharmaciens titulaires d'officine et de l'Assurance maladie (article III, I.B : éligibilité, dérogation en EHPAD)"
+    url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000045538155/"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Variabilités pharmacocinétiques"
     url: "https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques"
@@ -110,7 +116,7 @@ Les médicaments anticholinergiques font partie des médicaments potentiellement
 
 ### Bilan partagé de médication
 
-Réalisé par le pharmacien d'officine, il recueille et analyse tous les médicaments pris et formalise des conclusions pour le patient et le prescripteur. Il s'adresse aux patients de plus de 65 ans atteints d'une ou plusieurs pathologies chroniques et ayant au moins cinq molécules prescrites pour 6 mois ou plus, ainsi qu'aux résidents d'EHPAD fortement polymédiqués (HAS 2024). Les conditions conventionnelles exactes (ALD, âge) sont à vérifier sur ameli.fr [à compléter : source — page ameli inaccessible le jour de la consultation].
+Réalisé par le pharmacien d'officine, il recueille et analyse tous les médicaments pris et formalise des conclusions pour le patient et le prescripteur. Il s'adresse aux patients de plus de 65 ans atteints d'une ou plusieurs pathologies chroniques et ayant au moins cinq molécules prescrites pour 6 mois ou plus, ainsi qu'aux résidents d'EHPAD fortement polymédiqués (HAS 2024). La convention entre les pharmaciens et l'Assurance maladie (2022, avenant de 2024) retient les patients de 65 ans et plus, polymédiqués (5 traitements différents pour une durée, passée ou prévue, d'au moins 6 mois), sans condition d'ALD. Elle déroge à ces conditions pour les résidents d'EHPAD : l'accord du patient ou de son représentant légal est alors nécessaire.
 
 ### Outils et liens
 

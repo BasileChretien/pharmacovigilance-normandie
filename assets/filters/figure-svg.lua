@@ -22,11 +22,28 @@ local function argument(kwargs, key)
   return pandoc.utils.stringify(value)
 end
 
+-- A project file's path, from the page's own folder. Not quarto.project.directory: under a
+-- folder with accents (C:/Users/Chrétien/), Quarto 1.10 hands it to Lua in Latin-1, and
+-- on Windows its io.open wrapper then failed the render. io.open takes a correct path
+-- literally (on Windows, within the ANSI code page: Quarto itself can't render a project
+-- whose folder goes beyond it); pandoc.mediabag.fetch would decode a %41 in it
+-- (tests/test_figure_svg_shortcode.py).
+local function project_file(relative)
+  local input = quarto and quarto.doc and quarto.doc.input_file
+  local offset = quarto and quarto.project and quarto.project.offset
+  if type(input) ~= "string" or type(offset) ~= "string" then
+    return relative
+  end
+  return pandoc.path.join({ pandoc.path.directory(input), offset, relative })
+end
+
 local function read_svg(name)
-  local path = pandoc.path.join({ quarto.project.directory, FOLDER .. name .. ".svg" })
-  local file = io.open(path, "rb")
-  if not file then
-    error("figure-svg : fichier introuvable " .. FOLDER .. name .. ".svg")
+  -- A nil file comes with io.open's reason, "<path>: No such file…", kept without the path
+  -- (on Windows it is in the ANSI code page); a failed call leaves its error in `file`.
+  local opened, file, reason = pcall(io.open, project_file(FOLDER .. name .. ".svg"), "rb")
+  if not opened or not file then
+    error("figure-svg : " .. FOLDER .. name .. ".svg illisible : "
+      .. tostring(opened and reason and reason:gsub("^.*: ", "") or file))
   end
   local svg = file:read("a")
   file:close()

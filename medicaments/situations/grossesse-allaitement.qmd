@@ -43,6 +43,9 @@ sources:
   - titre: "RCP VOLTARENACTIGO 1 POUR CENT, gel, rubriques 4.3 et 4.6 (base de données publique des médicaments)"
     url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/60851678/extrait"
     consulte_le: 2026-11-28
+  - titre: "Code de la santé publique, article R. 5121-139 (pictogrammes du conditionnement extérieur), version en vigueur depuis le 17/04/2017 (décret n° 2017-550 du 14 avril 2017)"
+    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034432960"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Médicaments et grossesse"
     url: "https://pharmacomedicale.org/pharmacologie/medicaments-et-grossesse/294-medicaments-et-grossesse"
@@ -136,7 +139,7 @@ Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre ph
 
 ### Pictogramme « femme enceinte »
 
-Le décret du 14 avril 2017 et ses arrêtés d'application, modifiant l'article R. 5121-139 du CSP, imposent un pictogramme sur le conditionnement extérieur des médicaments tératogènes ou fœtotoxiques depuis le 17 octobre 2017 (ANSM). Son apposition relève de la responsabilité des titulaires d'AMM. À la demande de la DGS, l'ANSM a réévalué le dispositif avec un comité scientifique temporaire (2023-2024). Sa proposition (quatre risques au lieu de deux, jauge colorée, dispositif propre aux médicaments à ne jamais prendre pendant la grossesse) a été mise en consultation publique à l'automne 2024. Au point d'étape du 16/10/2025, la DGS a demandé un dispositif plus simple : aucun nouveau pictogramme n'est donc décidé, et celui de 2017 reste celui des boîtes [à compléter : vérifier sur Légifrance l'article R. 5121-139].
+Le décret du 14 avril 2017 et ses arrêtés d'application, modifiant l'article R. 5121-139 du CSP, imposent un pictogramme sur le conditionnement extérieur des médicaments tératogènes ou fœtotoxiques depuis le 17 octobre 2017 (ANSM). Son apposition relève de la responsabilité des titulaires d'AMM. À la demande de la DGS, l'ANSM a réévalué le dispositif avec un comité scientifique temporaire (2023-2024). Sa proposition (quatre risques au lieu de deux, jauge colorée, dispositif propre aux médicaments à ne jamais prendre pendant la grossesse) a été mise en consultation publique à l'automne 2024. Au point d'étape du 16/10/2025, la DGS a demandé un dispositif plus simple : aucun nouveau pictogramme n'est donc décidé, et celui de 2017 reste celui des boîtes. L'article R. 5121-139 en vigueur est toujours celui du 17 avril 2017 (lu le 29/11/2026).
 
 ### Allaitement (ANSM)
 

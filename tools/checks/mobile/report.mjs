@@ -1,6 +1,8 @@
 // Exceptions and report of the phone-layout check (tools/checks/check_mobile.mjs).
 // Pure functions: tests/js/check-mobile.test.mjs.
 
+import { DEVICES, PROFILES, THEMES, matchesProfile } from "./profiles.mjs";
+
 export const RULE_LABELS = {
   defilement: "La page défile de côté",
   "hors-ecran": "Élément qui sort de l'écran, sans défilement pour l'atteindre",
@@ -10,10 +12,14 @@ export const RULE_LABELS = {
   chevauchement: "Textes qui se chevauchent",
   "cible-tactile": "Cible tactile trop petite (WCAG 2.5.8)",
   "texte-petit": "Texte de moins de 12 px",
+  "mot-coupe": "Mot coupé en deux sans trait d'union (titres, menu)",
+  debord: "Contenu qui dépasse à droite de sa colonne",
 };
 
 export const RULES = Object.keys(RULE_LABELS);
 const KEYS = new Set(["regle", "selecteur", "pages", "profils", "raison"]);
+const PROFILE_NAMES = new Set([...DEVICES, ...PROFILES].map((p) => p.id));
+const PROFILE_HELP = `${DEVICES.map((d) => d.id).join(", ")}, seuls ou suivis de ${THEMES.map((t) => `-${t.id}`).join(" ou ")}`;
 
 /** "bon-usage/*.html" → RegExp; "*" stays within a folder, "**" crosses folders. */
 export function globToRegExp(glob) {
@@ -41,6 +47,9 @@ function entryErrors(raw, n) {
     const list = raw[key];
     if (list !== undefined && (!Array.isArray(list) || !list.length || list.some((s) => typeof s !== "string" || !s))) {
       errors.push(`${where} : ${key} doit être une liste de textes`);
+    } else if (key === "profils" && list) {
+      const unknown = list.filter((name) => !PROFILE_NAMES.has(name));
+      errors.push(...unknown.map((name) => `${where} : profil « ${name} » inconnu (${PROFILE_HELP})`));
     }
   }
   return errors;
@@ -70,7 +79,7 @@ export function parseAllowlist(data) {
 export function entriesFor(entries, page, profile) {
   return entries
     .filter((e) => e.pages.some((re) => re.test(page)))
-    .filter((e) => !e.profiles || e.profiles.some((p) => profile === p || profile.startsWith(`${p}-`)))
+    .filter((e) => !e.profiles || e.profiles.some((p) => matchesProfile(profile, p)))
     .map(({ index, rule, selector }) => ({ index, rule, selector }));
 }
 
@@ -103,13 +112,38 @@ function some(set, max, sep = " ; ") {
   return items.length > max ? `${shown}${sep}(+ ${items.length - max})` : shown;
 }
 
-// A Playwright error in one line: its first line, plus the last reason its call log gives
-// for not acting ("<div …> intercepts pointer events", "element is not stable").
+// A Playwright error in one line: its first line, plus the last reason for not acting that no
+// later call-log line clears ("<div …> intercepts pointer events", "element is not stable"). Lines
+// start with "- ", or "N × " when Playwright collapses a repeated block; "element is visible,
+// enabled and stable" is a step that succeeded, not a reason.
+const LOG_MARK = /^(?:- |\d+ × )/;
+const REASON = /^element (?:is not |is outside |was detached )|intercepts pointer events$/;
+// An attempt logs its failure last, then "retrying", so a timeout usually cuts an attempt under
+// way and the last failure is the cause. A later line that shows the check passed clears it:
+// the states (enabled, stable; a detached element was found again), or every check before the
+// tap. "Not visible" waits for the tap: the tap point is checked after the states.
+const CLEARED_BY = [
+  [/^element is visible(?:, enabled)? and stable$/, /^element (?:is not (?:enabled|stable)|was detached )/],
+  [/^performing .+ action$/, REASON],
+];
+
+function lastReason(lines) {
+  let reason = null;
+  for (const line of lines.map((l) => l.replace(LOG_MARK, ""))) {
+    if (REASON.test(line)) reason = line;
+    else if (reason && CLEARED_BY.some(([passed, cleared]) => passed.test(line) && cleared.test(reason))) reason = null;
+  }
+  return reason;
+}
+
+// With colour on, Playwright dims each call-log line. On Windows it is on even when the output
+// is not a terminal; on the Linux CI runner it is off.
+const COLOUR = /\x1b\[[0-9;]*m/g;
+
 export function actionError(message, max = 100) {
-  const lines = String(message).split("\n").map((l) => l.trim());
-  const why = lines.filter((l) => /intercepts pointer events$|^- element is /.test(l)).pop();
-  if (!why) return lines[0];
-  const reason = why.replace(/^- /, "");
+  const lines = String(message).replace(COLOUR, "").split("\n").map((l) => l.trim());
+  const reason = lastReason(lines.slice(1));
+  if (!reason) return lines[0];
   const cover = reason.match(/^(.*) intercepts pointer events$/);
   const short = cover && cover[1].length > max ? `${cover[1].slice(0, max)}… intercepts pointer events` : reason;
   return `${lines[0]} ; ${short}`;

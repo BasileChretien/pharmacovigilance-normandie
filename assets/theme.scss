@@ -331,7 +331,8 @@ summary:focus-visible,
   border-radius: 0;
   font-size: 0.85rem;
   line-height: 1.45;
-  // Lined up with the logo of the bar above.
+  // The text lines up with the first item of the bar above, here and in the two queries
+  // below: the menu button under 1200 px, the logo from 1200 px.
   padding: 0.4rem 1.75rem;
 }
 #quarto-announcement a { color: $pv-amber; }

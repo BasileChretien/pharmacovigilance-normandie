@@ -88,18 +88,22 @@ def _render(tmp_path: Path, donnees: dict) -> tuple[str, str]:
     return (tmp_path / "out.html").read_text(encoding="utf-8"), printed
 
 
-def _render_project(tmp_path: Path, donnees: dict) -> tuple[str, str]:
-    """medicaments/fiche.qmd in a minimal Quarto project: its HTML and what was printed."""
-    _data(tmp_path, donnees)
+def _render_project(
+    tmp_path: Path, donnees: dict | None, page: str = "medicaments/fiche.qmd"
+) -> tuple[str, str]:
+    """A page (medicaments/fiche.qmd) in a minimal Quarto project, with the data file
+    unless donnees is None: its HTML and what was printed."""
+    if donnees is not None:
+        _data(tmp_path, donnees)
     shutil.copy(FILTER, tmp_path / "page-meta.lua")
     (tmp_path / "_quarto.yml").write_text(
         "project:\n  type: default\nformat: html\nfilters:\n  - page-meta.lua\n",
         encoding="utf-8",
     )
-    (tmp_path / "medicaments").mkdir()
-    (tmp_path / "medicaments" / "fiche.qmd").write_text(PAGE, encoding="utf-8")
+    (tmp_path / page).parent.mkdir(parents=True)
+    (tmp_path / page).write_text(PAGE, encoding="utf-8")
     printed = _run(["render"], tmp_path)
-    html = (tmp_path / "medicaments" / "fiche.html").read_text(encoding="utf-8")
+    html = (tmp_path / page).with_suffix(".html").read_text(encoding="utf-8")
     return html, printed
 
 
@@ -143,6 +147,34 @@ def test_a_project_page_missing_from_the_pages_read_is_named_in_the_warning(tmp_
     assert "ADVIL 200 mg" in html
     # Quoted as the warning writes it (Quarto's progress line names the file too).
     assert "« medicaments/fiche.qmd » absente de data/bdpm-liens.json" in printed
+
+
+def test_a_project_under_an_odd_folder_finds_its_data_and_its_page(tmp_path):
+    """Under a folder such as C:/Users/Chrétien/, Quarto 1.10 hands Lua the project
+    directory in Latin-1, and on Windows its io.open wrapper made the render fail: the
+    data file and the page's key come from the page's own path, read literally (no
+    %-decoding, no cut at #). Seen on Windows; on Linux CI this guards the path logic
+    only. The page sits two folders down, as the class sheets do."""
+    root = tmp_path / "Basile Chrétien – site #2 %41"
+    root.mkdir()
+    cle = "medicaments/classes/fiche.qmd"
+    html, printed = _render_project(
+        root,
+        {**DONNEES, "pages": {cle: {"ibuprofène": ARROW}}, "pages_lues": [cle]},
+        page=cle,
+    )
+    assert "IBUPROFENE ARROW 200 mg" in html
+    assert "bdpm-liens.json" not in printed
+
+
+def test_a_page_with_substances_and_no_data_file_says_so(tmp_path):
+    root = tmp_path / "Chrétien"
+    root.mkdir()
+    html, printed = _render_project(root, None)
+    assert "Notices et RCP officiels" not in html
+    # io.open's reason, without its path: on Windows, the path is in the ANSI code page.
+    assert "data/bdpm-liens.json illisible : No such file or directory" in printed
+    assert "�" not in printed
 
 
 BOLK = (

@@ -1,21 +1,30 @@
 ---
 title: "S'abonner à Vigiking"
-description: "Recevoir Vigiking par courriel : un message court avec des liens vers les articles."
+description: "Recevoir Vigiking par courriel : écrire à l'un des deux centres, en attendant un formulaire."
 type: institutionnel
 statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "Vigiking, octobre 2025 (« Pour s'inscrire à la liste de diffusion »)"
+    url: "https://www.rfcrpv.fr/wp-content/uploads/2025/11/Vigiking-2025-10.pdf"
+    consulte_le: 2026-11-29
+  - titre: "CHU de Rouen Normandie, pharmacovigilance : abonnement à la liste de diffusion"
+    url: "https://www.chu-rouen.fr/services/pharmacologie/pharmacovigilance/"
+    consulte_le: 2026-11-29
 ---
 
-**En attendant le formulaire**, demandez à recevoir Vigiking par courriel au centre de votre département [à confirmer avec les CRPV] :
+Pour recevoir Vigiking par courriel, écrivez à l'un des deux centres, avec votre profession et votre adresse professionnelle :
 
-- Calvados, Manche, Orne : [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr)
-- Eure, Seine-Maritime : [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr)
+- CRPV de Caen (Calvados, Manche, Orne) : [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr)
+- CRPV de Rouen (Eure, Seine-Maritime) : [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr)
 
-Le formulaire d'inscription sera ajouté quand l'outil d'envoi aura été choisi et validé par les délégués à la protection des données des CHU.
+C'est ce que demande le bulletin lui-même. Il précise que vos coordonnées restent confidentielles et que vous pouvez les modifier à tout moment.
 
-Ce qui est prévu :
+## Ce que ce site propose
+
+**Proposition, pas encore en place.** Un formulaire d'inscription serait ajouté quand l'outil d'envoi aura été choisi et validé par les délégués à la protection des données des CHU. [à valider par les deux CRPV et les CHU] Il est prévu :
 
 - un courriel court à chaque numéro, avec trois à cinq articles et un lien vers chacun ;
 - une seule information demandée : votre adresse électronique ;

@@ -5,10 +5,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
+import { networkInterfaces, tmpdir } from "node:os";
 import { join } from "node:path";
 import { actionError, entriesFor, formatReport, globToRegExp, groupFindings, parseAllowlist, wrap } from "../../tools/checks/mobile/report.mjs";
-import { route, serve } from "../../tools/checks/mobile/server.mjs";
+import { PROFILES, matchesProfile } from "../../tools/checks/mobile/profiles.mjs";
+import { listenOnLoopback, route, serve } from "../../tools/checks/mobile/server.mjs";
 
 const require = createRequire(import.meta.url);
 const G = require("../../tools/checks/mobile/geometry.js");
@@ -74,6 +75,15 @@ test("coverage is the union of the bands, clipped to the screen", () => {
 test("sizes print in whole pixels", () => {
   assert.equal(G.size(G.box(0, 0, 39.6, 34.2)), "40×34 px");
   assert.equal(G.px(10.4), "10 px");
+});
+
+test("a drawn hyphen widens the word by a fifth of an em at each break, at least", () => {
+  // 40 px font: 8 px for one break, 16 px for two.
+  assert.equal(G.hyphensDrawn(8, 2, 40), true);
+  assert.equal(G.hyphensDrawn(7.9, 2, 40), false);
+  assert.equal(G.hyphensDrawn(16, 3, 40), true);
+  assert.equal(G.hyphensDrawn(13, 3, 40), false); // one hyphen for two breaks
+  assert.equal(G.hyphensDrawn(0, 2, 40), false); // a word cut bare
 });
 
 // ---------- report labels ----------
@@ -160,6 +170,24 @@ test("an exception applies to its pages and profiles only", () => {
   assert.deepEqual(entriesFor(entries, "index.html", "iphone-sexy-clair"), []);
 });
 
+test("an exception names known profiles only", () => {
+  const entry = (profils) => ({ regle: "texte-petit", selecteur: "sup", raison: "Une raison assez longue.", profils });
+  const bad = parseAllowlist({ exceptions: [entry(["iphone-se", "iphone-es", "pixel-7-foncé"])] });
+  assert.equal(bad.entries.length, 0);
+  assert.deepEqual(bad.errors.map((e) => e.replace(/ \(.*$/, "")), [
+    "exception n° 1 : profil « iphone-es » inconnu", "exception n° 1 : profil « pixel-7-foncé » inconnu",
+  ]);
+  assert.match(bad.errors[0], /\(iphone-se, iphone-13, pixel-7, seuls ou suivis de -clair ou -sombre\)$/);
+  for (const id of PROFILES.map((p) => p.id)) assert.deepEqual(parseAllowlist({ exceptions: [entry([id])] }).errors, []);
+  assert.deepEqual(parseAllowlist({ exceptions: [entry(["iphone-13"])] }).errors, []);
+});
+
+test("a profile is named by its id or its device", () => {
+  assert.ok(matchesProfile("iphone-se-clair", "iphone-se-clair"));
+  assert.ok(matchesProfile("iphone-se-clair", "iphone-se"));
+  assert.ok(!matchesProfile("iphone-sexy-clair", "iphone-se"));
+});
+
 // ---------- report ----------
 
 test("findings group by rule and element across pages and profiles", () => {
@@ -238,6 +266,50 @@ test("the server answers with the file and its type", async () => {
   }
 });
 
+const IPV6 = Object.values(networkInterfaces()).flat().some((i) => i.address === "::1");
+
+test("the server answers on both loopback addresses", { skip: IPV6 ? false : "pas d'IPv6 local" }, async () => {
+  const root = site();
+  const server = await serve(root, "/pharmacovigilance-normandie/");
+  const at = (host) => fetch(server.url.replace("localhost", host));
+  try {
+    for (const host of ["127.0.0.1", "[::1]"]) assert.equal((await at(host)).status, 200, host);
+  } finally {
+    await server.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+  for (const host of ["127.0.0.1", "[::1]"]) await assert.rejects(at(host), host);
+});
+
+// A fake listen(port, host): ports from 5000 up, errors for ::1 in the order given.
+function fakeListen(errors) {
+  const closed = [];
+  let port = 5000;
+  const listen = async (wanted, host) => {
+    if (host === "::1") {
+      const code = errors.shift();
+      if (code) throw Object.assign(new Error(code), { code });
+    }
+    const mine = wanted || (port += 1);
+    return { host, port: mine, close: async () => closed.push(`${host}:${mine}`) };
+  };
+  return { listen, closed };
+}
+
+test("the server does without IPv6, changes port when ::1 has it taken, and closes on other errors", async () => {
+  const none = fakeListen(["EADDRNOTAVAIL"]);
+  assert.deepEqual((await listenOnLoopback(none.listen)).map((s) => s.host), ["127.0.0.1"]);
+  assert.deepEqual(none.closed, []);
+  const taken = fakeListen(["EADDRINUSE", null]);
+  assert.deepEqual((await listenOnLoopback(taken.listen)).map((s) => `${s.host}:${s.port}`), ["127.0.0.1:5002", "::1:5002"]);
+  assert.deepEqual(taken.closed, ["127.0.0.1:5001"]);
+  const broken = fakeListen(["EMFILE"]);
+  await assert.rejects(listenOnLoopback(broken.listen), /EMFILE/);
+  assert.deepEqual(broken.closed, ["127.0.0.1:5001"]);
+  const always = fakeListen(Array(20).fill("EADDRINUSE"));
+  await assert.rejects(listenOnLoopback(always.listen), /EADDRINUSE/);
+});
+
 test("a Playwright error gives its first line and the last reason of its call log", () => {
   const log = (...why) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:",
     "  - waiting for locator('.navbar-toggler').first()", "  - attempting tap action", ...why].join("\n");
@@ -249,4 +321,61 @@ test("a Playwright error gives its first line and the last reason of its call lo
   assert.ok(message.length < 200);
   assert.equal(actionError(log()), "locator.tap: Timeout 15000ms exceeded.");
   assert.equal(actionError(new Error("page crashed").message), "page crashed");
+});
+
+test("a Playwright error never gives the success line as its reason", () => {
+  const log = (...lines) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:", ...lines].join("\n");
+  assert.equal(actionError(log("    - <div> intercepts pointer events", "  - retrying tap action",
+    "    - element is visible, enabled and stable")),
+  "locator.tap: Timeout 15000ms exceeded. ; <div> intercepts pointer events");
+  assert.equal(actionError(log("  - attempting tap action", "    - element is visible and stable")),
+    "locator.tap: Timeout 15000ms exceeded.");
+  assert.equal(actionError(log("    - element is outside of the viewport")),
+    "locator.tap: Timeout 15000ms exceeded. ; element is outside of the viewport");
+  assert.equal(actionError(log("    - element was detached from the DOM, retrying")),
+    "locator.tap: Timeout 15000ms exceeded. ; element was detached from the DOM, retrying");
+});
+
+test("a Playwright error drops the count of a collapsed call-log line", () => {
+  // compressCallLog writes a repeated block's first line as "N × line", its others as "- line".
+  const log = (...lines) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:", ...lines].join("\n");
+  assert.equal(actionError(log("    57 × <div class=\"bandeau\"> intercepts pointer events")),
+    "locator.tap: Timeout 15000ms exceeded. ; <div class=\"bandeau\"> intercepts pointer events");
+  assert.equal(actionError(log("    12 × element is not stable")),
+    "locator.tap: Timeout 15000ms exceeded. ; element is not stable");
+  assert.equal(actionError(log("  3 × waiting for element to be visible, enabled and stable",
+    "       - element is not visible")),
+  "locator.tap: Timeout 15000ms exceeded. ; element is not visible");
+});
+
+test("a Playwright error reads its call log through the colour codes", () => {
+  // With colour on (always on Windows), Playwright dims every call-log line (ESC[2m … ESC[22m).
+  const dim = (line) => `\x1b[2m${line}\x1b[22m`;
+  const message = ["locator.tap: Timeout 2500ms exceeded.", "Call log:", dim("  - attempting tap action"),
+    dim("    2 × waiting for element to be visible, enabled and stable"), dim("      - element is visible, enabled and stable"),
+    dim("      - <div class=\"voile\"></div> intercepts pointer events"), dim("    - retrying tap action"),
+    dim("      - waiting 500ms")].join("\n");
+  assert.equal(actionError(message), "locator.tap: Timeout 2500ms exceeded. ; <div class=\"voile\"></div> intercepts pointer events");
+});
+
+test("a Playwright error drops a reason that a later attempt cleared", () => {
+  // Each attempt logs its failure last, then "retrying"; a timeout cuts the attempt under way.
+  const log = (...lines) => ["locator.tap: Timeout 15000ms exceeded.", "Call log:", ...lines].join("\n");
+  const timeout = "locator.tap: Timeout 15000ms exceeded.";
+  // The tap was sent: every check before it passed.
+  assert.equal(actionError(log("  - attempting tap action", "    - element is not visible",
+    "  - retrying tap action", "    - element is visible, enabled and stable", "    - scrolling into view if needed",
+    "    - done scrolling", "    - performing tap action")), timeout);
+  // Stable and enabled now; the attempt under way has not reached the tap.
+  assert.equal(actionError(log("    - element is not stable", "  - retrying tap action",
+    "    - element is visible, enabled and stable", "    - scrolling into view if needed")), timeout);
+  assert.equal(actionError(log("  - element was detached from the DOM, retrying", "  - attempting tap action",
+    "    - element is visible, enabled and stable")), timeout);
+  // "Not visible" can also come from the tap point, checked after the states: it holds until the tap.
+  assert.equal(actionError(log("    - element is not visible", "  - retrying tap action",
+    "    - element is visible, enabled and stable")), `${timeout} ; element is not visible`);
+  // A cover found after the tap is the cause, even though the tap was performed.
+  assert.equal(actionError(log("    - element is not stable", "  - retrying tap action", "    - performing tap action",
+    "    - <div> intercepts pointer events", "  - retrying tap action", "    - waiting 20ms")),
+  `${timeout} ; <div> intercepts pointer events`);
 });

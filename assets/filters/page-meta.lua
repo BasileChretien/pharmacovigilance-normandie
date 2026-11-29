@@ -178,37 +178,76 @@ local function warn(message)
   end
 end
 
--- The page's path from the project root, as make_bdpm_liens.py writes it ("a/b.qmd").
-local function page_relative()
+-- Paths come from the page's own path and quarto.project.offset ("../..", or "." at the
+-- root), never from quarto.project.directory: under a folder with accents
+-- (C:/Users/Chrétien/), Quarto 1.10 hands that to Lua in Latin-1, and on Windows its
+-- io.open wrapper then failed the render. io.open takes a correct path literally (on
+-- Windows, within the ANSI code page: Quarto itself can't render a project whose folder
+-- goes beyond it); pandoc.mediabag.fetch would decode a %41 in it
+-- (tests/test_page_meta_filter.py). A lone file outside a project has offset ".": its own
+-- folder, as before.
+local function page_and_offset()
   local input = quarto and quarto.doc and quarto.doc.input_file
-  local root = quarto and quarto.project and quarto.project.directory
-  if type(input) ~= "string" or type(root) ~= "string" then
+  local offset = quarto and quarto.project and quarto.project.offset
+  if type(input) ~= "string" or type(offset) ~= "string" then
+    return nil, nil
+  end
+  return input, offset
+end
+
+-- The page's path from the project root, as make_bdpm_liens.py writes it ("a/b.qmd"):
+-- its last folders, one per ".." of the offset, and its file name.
+local function page_relative()
+  local input, offset = page_and_offset()
+  if input == nil then
     return nil
   end
-  return (pandoc.path.make_relative(input, root):gsub("\\", "/"))
+  local _, depth = offset:gsub("%.%.", "")
+  local parts = pandoc.path.split(input)
+  if #parts <= depth then
+    return nil
+  end
+  return table.concat(parts, "/", #parts - depth, #parts)
 end
-local bdpm_cache = nil
+
+-- data/bdpm-liens.json (outside Quarto, from the working folder), or nil and why not.
+local bdpm_cache, bdpm_reason = nil, nil
 
 local function bdpm_data()
   if bdpm_cache == nil then
     bdpm_cache = false
-    local root = (quarto and quarto.project and quarto.project.directory) or "."
-    local f = io.open(pandoc.path.join({ root, "data", "bdpm-liens.json" }), "r")
-    if f then
+    local input, offset = page_and_offset()
+    local file = pandoc.path.join({ "data", "bdpm-liens.json" })
+    if input ~= nil then
+      file = pandoc.path.join({ pandoc.path.directory(input), offset, file })
+    end
+    -- A nil file comes with io.open's reason, "<path>: No such file…", kept without the
+    -- path (on Windows it is in the ANSI code page); a failed call leaves its error in f.
+    local opened, f, reason = pcall(io.open, file, "r")
+    if not opened or not f then
+      bdpm_reason = tostring(opened and reason and reason:gsub("^.*: ", "") or f)
+    else
       local ok, data = pcall(pandoc.json.decode, f:read("a"), false)
       f:close()
       if ok and type(data) == "table" and type(data.substances) == "table" then
         bdpm_cache = data
+      else
+        bdpm_reason = "sans liste de substances lisible"
       end
     end
   end
-  return bdpm_cache or nil
+  return bdpm_cache or nil, bdpm_reason
 end
 
 local function notices_block(meta)
   local liste = meta.substances
-  local data = bdpm_data()
-  if type(liste) ~= "table" or #liste == 0 or not data then
+  if type(liste) ~= "table" or #liste == 0 then
+    return nil
+  end
+  local data, reason = bdpm_data()
+  if not data then
+    warn("page-meta : « Notices et RCP officiels » omis, data/bdpm-liens.json illisible : "
+      .. reason .. " (tools/build/make_bdpm_liens.py)")
     return nil
   end
   -- Examples of this page's own (a product it cites), before the site-wide ones.

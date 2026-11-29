@@ -75,12 +75,13 @@ publications vide) n'en a pas dans son bandeau.
 | `question` | Poser une question | sourire, point d'interrogation | tête penchée, le « ? » surgit |
 | `actualites` (douce) | rubrique Actualités, alertes officielles comprises | cor aux lèvres, trois ondes | il lève le cor, qui sonne une seule fois |
 | `medicaments` (douce) | rubrique Médicaments : fiches, maux courants, situations | sourire | il lève un peu son bouclier-comprimé, hoche la tête, cligne des yeux |
-| `sobre` (douce) | Cas marquants, Vous pensez avoir un effet indésirable ?, À propos | bouche calme, sans sourire | une respiration, un clignement |
+| `sobre` (douce) | Cas marquants, Décryptages régionaux, Vous pensez avoir un effet indésirable ?, À propos | bouche calme, sans sourire | une respiration, un clignement |
 
 - Pages sur des risques, des doses ou des effets graves (`medicaments/`, `actualites/`, cas
-  marquants, que faire en cas d'effet indésirable) : seulement une variante douce
-  (`DOUX` du script) : clignement, respiration, hochement, regard, bouclier levé, cor qui
-  sonne une fois. Ni saut, ni tangage, rien qui surgit.
+  marquants, décryptages régionaux, que faire en cas d'effet indésirable) : seulement une
+  variante douce (`DOUX` du script) : clignement, respiration, hochement, regard, bouclier
+  levé, cor qui sonne une fois (ses trois ondes apparaissent alors une seule fois). Ni saut,
+  ni tangage, ni objet qui surgit (ampoule, point d'interrogation).
 - Les ondes du cor ne sortent que là où il annonce quelque chose (accueil, Vigiking, Actualités).
 - Chaque animation se joue une fois et s'arrête d'elle-même en 5 secondes au plus : une image
   ne peut pas être mise en pause depuis la page, et au-delà de 5 secondes il faudrait un bouton

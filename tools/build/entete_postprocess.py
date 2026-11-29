@@ -5,7 +5,7 @@ they say:
 
 - the prototype notice (website.announcement in _quarto.yml) leaves the header. Quarto
   writes it as the last child of <header id="quarto-header">, which is fixed to the top of
-  the screen: on a 390 x 844 phone the header and the notice covered 197 px, 30 % of the
+  the screen: on a 390 x 844 phone the header and the notice covered 197 px, 23 % of the
   screen, each time the reader scrolled back up. Moved just after the header, the notice
   opens every page, then scrolls away with the text; only the navigation bar comes back.
   Quarto's script finds it by its id wherever it is, and sizes the page's top margin from
@@ -30,6 +30,7 @@ from __future__ import annotations
 import os
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 HEADER = '<header id="quarto-header"'
@@ -38,6 +39,29 @@ LABEL = ' role="region" aria-label="Avertissement"'
 # Quarto's class "hidden", lifted by its script once the page has loaded.
 _HIDDEN = re.compile(r'(class="[^"]*?)\s*(?<![\w-])hidden(?![\w-])')
 _SKIP_LINK = re.compile(r'[ \t]*<a class="lien-evitement"[^>]*>[^<]*</a>[ \t]*\r?\n?')
+SKIP_CLASS = "lien-evitement"
+
+
+class _SkipLinkCounter(HTMLParser):
+    """Counts the elements with the skip link's class, however their attributes are written.
+
+    Parsed rather than matched: quotes, case and spaces vary, and the same words in a text, in
+    escaped code or in another attribute are not a class.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.count = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.count += any(name == "class" and SKIP_CLASS in (value or "").split() for name, value in attrs)
+
+
+def _skip_link_count(html: str) -> int:
+    counter = _SkipLinkCounter()
+    counter.feed(html)
+    counter.close()
+    return counter.count
 
 
 def _header_bounds(html: str) -> tuple[int, int]:
@@ -75,6 +99,12 @@ def move_notice(html: str) -> str:
 def move_skip_link(html: str) -> str:
     """The skip link just before the fixed header; unchanged if there is none or it is done."""
     links = list(_SKIP_LINK.finditer(html))
+    found = _skip_link_count(html)
+    if found != len(links):
+        raise ValueError(
+            f"lien d'évitement au balisage inattendu ({found} trouvé(s), {len(links)} reconnu(s)) :"
+            " comparer avec include-before-body dans _quarto.yml"
+        )
     if not links:
         return html
     if len(links) != 1:

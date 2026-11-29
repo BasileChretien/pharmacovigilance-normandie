@@ -19,21 +19,29 @@ local function warn(message)
   end
 end
 
-local function project_root()
-  local root = quarto and quarto.project and quarto.project.directory
-  return type(root) == "string" and root or nil
+-- Paths come from quarto.doc.input_file and quarto.project.offset, never from
+-- quarto.project.directory: under a folder with accents (C:/Users/Chrétien/), Quarto 1.10
+-- passes the directory in Latin-1 rather than UTF-8, and neither the page's depth nor the
+-- variants' folder would be found (tests/test_mascotte_bandeau.py).
+
+-- The page's offset to the project root ("../..", or "." at the root), or nil outside a
+-- project.
+local function project_offset()
+  local offset = quarto and quarto.project and quarto.project.offset
+  return type(offset) == "string" and offset or nil
 end
 
--- How many folders deep the page sits under the project root ("a/b.qmd": 1).
-local function depth()
-  local input = quarto and quarto.doc and quarto.doc.input_file
-  local root = project_root()
-  if type(input) ~= "string" or root == nil then
-    return 0
+-- The path from the page to the project root: "", "../", "../../"…
+local function prefix()
+  local offset = project_offset()
+  if offset == nil or offset == "." or offset == "" then
+    return ""
   end
-  local page = pandoc.path.make_relative(input, root):gsub("\\", "/")
-  local _, slashes = page:gsub("/", "")
-  return slashes
+  offset = offset:gsub("\\", "/")
+  if offset:sub(-1) ~= "/" then
+    offset = offset .. "/"
+  end
+  return offset
 end
 
 local function body_has_mascot(blocks)
@@ -47,24 +55,49 @@ local function body_has_mascot(blocks)
   return found
 end
 
-local function exists(path)
-  local f = io.open(path, "r")
-  if f then
-    f:close()
-    return true
+-- The file names in the variants' folder, found from the page's own path, or nil and the
+-- reason when it cannot be read. Not io.open either: on Windows, Quarto converts its path
+-- to the ANSI code page, and the render fails under a folder whose name that code page
+-- cannot write. pandoc.system.list_directory takes the UTF-8 path as it is.
+local function variant_files(input, offset)
+  local folder = pandoc.path.join({ pandoc.path.directory(input), offset, DOSSIER })
+  local ok, files = pcall(pandoc.system.list_directory, folder)
+  if not ok then
+    return nil, folder .. " : " .. tostring(files)
   end
-  return false
+  local names = {}
+  for _, name in ipairs(files) do
+    names[name] = true
+  end
+  return names
 end
 
--- The variant's file, or nil (with a warning) for a name that is not one.
-local function variant(name)
-  local file = DOSSIER .. "mascotte-" .. name .. ".svg"
-  local root = project_root()
-  if name:match("^[%w-]+$") and (root == nil or exists(pandoc.path.join({ root, file }))) then
-    return file
-  end
+local function unknown(name)
   warn("mascotte « " .. name .. " » : variante inconnue (" .. DOSSIER .. ", tools/design/make_mascotte.py)")
   return nil
+end
+
+-- The variant's file, or nil (with a warning) for a name that is not one. Outside a
+-- project (no offset), only the name is checked.
+local function variant(name)
+  if not name:match("^[%w-]+$") then
+    return unknown(name)
+  end
+  local file = DOSSIER .. "mascotte-" .. name .. ".svg"
+  local input = quarto and quarto.doc and quarto.doc.input_file
+  local offset = project_offset()
+  if offset == nil or type(input) ~= "string" then
+    return file
+  end
+  local names, reason = variant_files(input, offset)
+  if names == nil then
+    warn("mascotte : dossier des variantes illisible (" .. reason .. ")")
+    return nil
+  end
+  if not names["mascotte-" .. name .. ".svg"] then
+    return unknown(name)
+  end
+  return file
 end
 
 function Pandoc(doc)
@@ -75,6 +108,6 @@ function Pandoc(doc)
   if file == nil then
     return nil
   end
-  doc.meta["mascotte-titre"] = pandoc.MetaString(string.rep("../", depth()) .. file)
+  doc.meta["mascotte-titre"] = pandoc.MetaString(prefix() .. file)
   return doc
 end

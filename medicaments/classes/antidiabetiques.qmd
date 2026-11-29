@@ -186,7 +186,7 @@ Ozempic est indiqué uniquement dans le diabète de type 2 insuffisamment contr�
 
 ### Pièges fréquents
 
-À compléter par le CRPV à partir de cas anonymisés. Situations à risque décrites dans les RCP : déshydratation sous metformine + IEC + diurétique ; hypoglycémie prolongée sous sulfamide chez le sujet âgé dénutri ; acidocétose périopératoire sous gliflozine. Vomissements sous analogue du GLP-1 chez un patient sous metformine : l'ANSM appelle à la vigilance sur le risque d'acidose lactique favorisé par la déshydratation (3e rapport de pharmacovigilance sur les aGLP-1, octobre 2026).
+[À compléter par le CRPV à partir de cas anonymisés.] Situations à risque décrites dans les RCP : déshydratation sous metformine + IEC + diurétique ; hypoglycémie prolongée sous sulfamide chez le sujet âgé dénutri ; acidocétose périopératoire sous gliflozine. Vomissements sous analogue du GLP-1 chez un patient sous metformine : l'ANSM appelle à la vigilance sur le risque d'acidose lactique favorisé par la déshydratation (3e rapport de pharmacovigilance sur les aGLP-1, octobre 2026).
 
 ### Mesures de réduction du risque
 
