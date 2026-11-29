@@ -125,9 +125,21 @@ def test_a_skip_link_written_differently_stops_the_build(link: str) -> None:
         ep.patch(page)
 
 
-def test_a_class_that_only_contains_the_name_is_not_a_skip_link() -> None:
-    page = PAGE.replace("<main", '<p class="lien-evitement-bis data-class">x</p>\n<main')
-    assert ep.patch(page) == ep.patch(PAGE).replace("<main", '<p class="lien-evitement-bis data-class">x</p>\n<main')
+@pytest.mark.parametrize(
+    "markup",
+    [
+        '<p class="lien-evitement-bis mon-lien-evitement">x</p>',
+        '<p data-class="lien-evitement">x</p>',
+        '<p class="LIEN-EVITEMENT">x</p>',
+        "<p>Le code <code>&lt;a class=&quot;lien-evitement&quot;&gt;</code> ou class=lien-evitement</p>",
+        '<p title="class=lien-evitement">x</p>',
+    ],
+)
+def test_markup_that_is_not_the_skip_link_is_left_alone(markup: str) -> None:
+    def with_markup(html: str) -> str:
+        return html.replace("<main", f"{markup}\n<main")
+
+    assert ep.patch(with_markup(PAGE)) == with_markup(ep.patch(PAGE))
 
 
 def test_main_patches_the_files_and_reports(tmp_path, capsys):
