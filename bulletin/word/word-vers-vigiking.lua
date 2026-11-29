@@ -182,11 +182,16 @@ local function par_nom(texte)
   end
 end
 
+-- French Word puts a no-break space (U+00A0 or U+202F) before ":"; Lua's %s knows neither.
+local function espaces(texte)
+  return (texte:gsub("\194\160", " "):gsub("\226\128\175", " "))
+end
+
 local function ligne_titre(bloc)
   if not (bloc and bloc.t == "Para") then
     return
   end
-  local texte = pandoc.utils.stringify(bloc)
+  local texte = espaces(pandoc.utils.stringify(bloc))
   local cle, valeur = texte:match("^%s*([^:]-)%s*:%s*(.-)%s*$")
   local nom = cle and LIGNES[pandoc.text.lower(cle)]
   if nom and valeur ~= "" then
@@ -277,7 +282,12 @@ local function articles(blocks)
       local h = pandoc.Header(2, b.content, pandoc.Attr("", {}, {}))
       local cle, valeur = ligne_titre(blocks[i + 1])
       while cle do
-        h.attributes[cle] = valeur
+        local deja = h.attributes[cle]
+        if deja and cle == "rubrique" then
+          break -- a second rubric stays in the text, where the checks flag it
+        end
+        -- Two "Auteur :" (or "Relecture :") lines: both names.
+        h.attributes[cle] = deja and (deja .. ", " .. valeur) or valeur
         i = i + 1
         cle, valeur = ligne_titre(blocks[i + 1])
       end

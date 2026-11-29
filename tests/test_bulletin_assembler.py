@@ -131,8 +131,9 @@ def test_several_files_make_one_issue_in_their_order(dossier_du_numero):
     assert "::: editorial" in texte
     titres = [l for l in texte.splitlines() if l.startswith("## ")]
     assert titres[0].startswith("## Article de Dupont") and titres[1].startswith("## Article de Martin")
-    # Dupont's picture before his title is kept, at the start of his text.
-    assert texte.index('fig-alt="Schéma de Dupont"') < texte.index("## Article de Dupont")
+    # Dupont's picture before the title is kept, in Dupont's article.
+    debut, fin = texte.index("## Article de Dupont"), texte.index("## Article de Martin")
+    assert debut < texte.index('fig-alt="Schéma de Dupont"') < fin
     # Each file's pictures in its own folder: two "image1" don't collide.
     images = set(re.findall(r"\]\((images/\d\d)/", texte))
     assert {"images/02", "images/03"} <= images
@@ -149,8 +150,8 @@ def test_without_a_cover_file_the_issue_has_no_title_and_the_month_in_words(doss
     assert couverture is None
     entete = texte.split("---")[1]
     assert not re.search(r"(?m)^title:", entete) and "numero: Octobre 2099" in entete
-    assert "couverture:" not in entete  # Dupont's picture stays his, in his text
-    assert texte.index('fig-alt="Schéma de Dupont"') < texte.index("## Article de Dupont")
+    assert "couverture:" not in entete  # Dupont's picture stays in Dupont's article
+    assert texte.index('fig-alt="Schéma de Dupont"') > texte.index("## Article de Dupont")
 
 
 @avec_pandoc

@@ -245,6 +245,11 @@ EDITORIAL_ECARTE = (
     "l'éditorial est celui de « {couverture} ». S'il doit paraître, copiez-le dans ce "
     "fichier de couverture."
 )
+SANS_TITRE = (
+    "« {nom} » : du texte est placé avant son premier titre d'article, ou ce titre n'est pas "
+    "au style « Titre 1 ». Il paraît pour l'instant sous un titre « [à compléter…] » : "
+    "donnez au titre le style « Titre 1 », et placez-le au début."
+)
 DOUBLE = (
     "{noms} contiennent le même article (« {titre} ») : est-ce deux versions du même "
     "fichier ? Gardez seulement la dernière dans le dossier, puis déposez-le à nouveau."
@@ -265,15 +270,15 @@ def fichiers_concernes(message: str, numero: assembler.Numero) -> list[str]:
     the article it names, the cover file, or those that hold the address or reference it
     quotes."""
     if lieu := LIEU_ARTICLE.match(message):
-        cherche = _plat(lieu.group(1))
-        return [
-            nom
+        cherche, coupe = _plat(lieu.group(1)), lieu.group(1).rstrip().endswith("…")
+        titres = [
+            (nom, _plat(t.group(1)))
             for nom, texte in numero.origines.items()
-            if any(
-                _plat(t.group(1)).startswith(cherche)
-                for t in verifier.ARTICLE.finditer(texte)
-            )
-        ][:1]
+            for t in verifier.ARTICLE.finditer(texte)
+        ]
+        exacts = [nom for nom, titre in titres if titre == cherche]
+        debuts = [nom for nom, titre in titres if coupe and titre.startswith(cherche)]
+        return (exacts or debuts)[:1]
     if message.startswith(("Couverture", "Éditorial")) and numero.couverture:
         return [numero.couverture.name]
     if message == references.MELANGE:
@@ -346,7 +351,8 @@ def preparer_plusieurs(
 ) -> tuple[assembler.Numero, list[Alerte]]:
     """Steps 1-2 for an issue in several Word files (one per author, and the cover file):
     each checked under its own name, then assembled in the order of their names."""
-    print(f"1/4  Lecture des {len(docxs)} documents Word…")
+    combien = f"des {len(docxs)} documents" if len(docxs) > 1 else "du document"
+    print(f"1/4  Lecture {combien} Word…")
     alertes = []
     for docx in docxs:
         verifier_entree(docx)
@@ -358,7 +364,7 @@ def preparer_plusieurs(
         if ouvert_dans_word(docx):
             alertes.append(Alerte("verifier", f"« {docx.name} » : {OUVERT}"))
     numero = assembler.assembler(docxs, mois_des_fichiers(docxs, dossier, mois))
-    if not a_des_articles(numero.qmd):
+    if not any(verifier.ARTICLE.search(t) for t in numero.origines.values()):
         raise Echec(f"Ces fichiers ne contiennent {SANS_ARTICLE}")
     noms = " ; ".join(f"« {d.name} »" for d in docxs)
     alertes.append(Alerte("info", (
@@ -366,6 +372,9 @@ def preparer_plusieurs(
         "renommez les fichiers (00, 01, 02…)."
     )))  # fmt: skip
     alertes += articles_en_double(numero)
+    alertes += [
+        Alerte("corriger", SANS_TITRE.format(nom=nom)) for nom in numero.sans_titre
+    ]
     alertes += [
         Alerte(
             "verifier",
@@ -469,9 +478,10 @@ def verifier_numero(qmd: Path, avec_liens: bool, depuis_word: bool) -> list[Aler
         alertes += verifier.verifier_mesures(mesurees)
         alertes += verifier.verifier_figures(figures(qmd), mesurees, qmd)
     else:
-        alertes.append(
-            Alerte("info", "La taille du texte des articles n'a pas pu être relue.")
-        )
+        alertes.append(Alerte("verifier", (
+            "La taille du texte des articles n'a pas pu être relue : regardez dans le PDF "
+            "que chaque article tient sur sa page."
+        )))  # fmt: skip
     if avec_liens:
         alertes += verifier.verifier_liens(
             verifier.liens(qmd.read_text(encoding="utf-8"))
@@ -547,6 +557,48 @@ def verdict(
     return f"✔ Prêt à envoyer : joignez « {pdf} » au courriel."
 
 
+def ecarter_apres_echec(
+    erreur: BaseException, dossier: Path, stem: str | None
+) -> BaseException:
+    """The error to raise after a failed build, once the previous build's files are set
+    aside; its message says so."""
+    note = ecarter_anciens(dossier, stem) if stem else ""
+    if isinstance(erreur, (Echec, SystemExit)):
+        return type(erreur)(str(erreur) + note)
+    if note:
+        erreur.add_note(note)
+    return erreur
+
+
+def stem_prevu(
+    fichiers: list[Path], dossier: Path, mois: str | None, en_dossier: bool
+) -> str | None:
+    """The name of the files a build would have made, when its month can be read."""
+    try:
+        if en_dossier:
+            mois = mois_des_fichiers(fichiers, dossier, mois)
+        else:
+            mois = mois_du_numero(fichiers[0], mois)
+    except (Exception, SystemExit):  # noqa: BLE001 — the first error is the one to report
+        return None
+    return f"vigiking-{mois}"
+
+
+def preparer(
+    fichiers: list[Path], dossier: Path, mois: str | None, en_dossier: bool
+) -> tuple[Path, assembler.Numero | None, list[Alerte]]:
+    """Steps 1-2 for Word files; a failure sets the previous build's files aside."""
+    try:
+        if en_dossier:
+            numero, alertes = preparer_plusieurs(fichiers, dossier, mois)
+            return numero.qmd, numero, alertes
+        qmd, alertes = preparer_word(fichiers[0], mois)
+        return qmd, None, alertes
+    except (Exception, SystemExit) as erreur:  # noqa: BLE001 — raised again
+        stem = stem_prevu(fichiers, dossier, mois, en_dossier)
+        raise ecarter_apres_echec(erreur, dossier, stem) from erreur.__cause__
+
+
 def fabriquer(
     sources: Path | list[Path], mois: str | None, avec_liens: bool
 ) -> Resultat:
@@ -554,18 +606,20 @@ def fabriquer(
     sources = [sources] if isinstance(sources, Path) else list(sources)
     fichiers, dossier = entrees(sources)
     depuis_word = fichiers[0].suffix.lower() == ".docx"
-    numero = None
-    if len(fichiers) > 1:
-        numero, alertes = preparer_plusieurs(fichiers, dossier, mois)
-        qmd = numero.qmd
-        origine = f"dossier « {dossier.name} », {len(fichiers)} fichiers"
-    elif depuis_word:
-        qmd, alertes = preparer_word(fichiers[0], mois)
-        origine = f"fichier « {fichiers[0].name} »"
+    depose = len(sources) == 1 and sources[0].is_dir()
+    en_dossier = depose or len(fichiers) > 1
+    if depuis_word:
+        qmd, numero, alertes = preparer(fichiers, dossier, mois, en_dossier)
+        s = "s" * (len(fichiers) > 1)
+        origine = (
+            f"dossier « {dossier.name} », {len(fichiers)} fichier{s}"
+            if en_dossier
+            else f"fichier « {fichiers[0].name} »"
+        )
     else:
-        qmd, alertes = fichiers[0].resolve(), []
+        qmd, numero, alertes = fichiers[0].resolve(), None, []
         dossier, origine = qmd.parent, f"fichier « {qmd.name} »"
-    if len(sources) == 1 and sources[0].is_dir():
+    if depose:
         alertes += autres_formats(sources[0])
     try:
         print("3/4  Mise en page du PDF et de la page web (une à deux minutes)…")
@@ -575,11 +629,9 @@ def fabriquer(
         if numero:
             nouvelles = nommer_les_fichiers(nouvelles, numero)
         alertes = sans_doublons(alertes + nouvelles)
-    except Exception as erreur:
-        note = ecarter_anciens(dossier, qmd.stem) if depuis_word else ""
-        if isinstance(erreur, Echec):
-            raise Echec(str(erreur) + note) from erreur
-        raise
+    except Exception as erreur:  # noqa: BLE001 — raised again
+        stem = qmd.stem if depuis_word else None
+        raise ecarter_apres_echec(erreur, dossier, stem) from erreur.__cause__
     quand = dt.datetime.now().strftime("le %d/%m/%Y à %H:%M")
     titre = (
         f"Vigiking {qmd.stem.removeprefix('vigiking-')} : points à vérifier "
@@ -587,7 +639,7 @@ def fabriquer(
     )
     rapport = verifier.rapport(alertes, titre)
     pdf, _, liste = produits(dossier, qmd.stem)
-    fin = verdict(alertes, pdf.name, liste.name, plusieurs=len(fichiers) > 1)
+    fin = verdict(alertes, pdf.name, liste.name, plusieurs=en_dossier)
     return Resultat(rapport, fin, dossier, copier_a_cote(qmd, dossier, rapport))
 
 

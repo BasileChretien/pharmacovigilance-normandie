@@ -64,8 +64,10 @@ erreur. Les formes courantes sont acceptées : « oct. 2025 » ou « 10/2025 » 
 - Les références : `[PMID 14999113]` ou `[DOI 10.1136/…]` dans le texte devient un appel
   numéroté dans l'ordre de citation, et la référence complète (format Vancouver, trouvée
   sur PubMed ou Crossref) va sur une page « Références » avant le dos. Une source sans
-  identifiant s'écrit `[Réf : texte libre]`. Les références trouvées sont gardées dans
-  `.cache/`, pour refaire un numéro sans connexion.
+  identifiant s'écrit `[Réf : texte libre]`. Les liens que Word met tout seul sur les
+  adresses sont acceptés ; plusieurs PMID se suivent (`[PMID 14999113, 33122410]`), mais un
+  nombre seul de moins de cinq chiffres (une année) n'est jamais lu comme un PMID. Les
+  références trouvées sont gardées dans `.cache/`, pour refaire un numéro sans connexion.
 - Les vérifications, dans la liste à vérifier :
   - couleur mise à la main (perdue) ;
   - image sans texte de remplacement, trop petite, ou dans un format illisible ;
@@ -74,7 +76,8 @@ erreur. Les formes courantes sont acceptées : « oct. 2025 » ou « 10/2025 » 
   - « [à compléter] » oublié, éditorial laissé tel que dans le modèle ;
   - dans un dossier : pas de fichier de couverture, le même article dans deux fichiers (deux
     versions), un fichier .doc ou .odt qui n'entre pas dans le numéro, l'éditorial d'un
-    auteur (seul celui de la couverture paraît) ;
+    auteur (seul celui de la couverture paraît), du texte avant le premier titre d'un auteur
+    (il paraît sous « [à compléter…] », jamais dans l'article de l'auteur précédent) ;
   - article trop long ; figure imprimée trop petite pour que son texte se lise ;
   - lien mort ;
   - référence introuvable, ou tapée sans crochets.

@@ -148,13 +148,64 @@ local function bloc(el)
 end
 
 -- Key figures (::: chiffres, one paragraph each): the leading number, then what it counts.
-local function chiffre(bloc_texte)
-  local texte = pandoc.utils.stringify(bloc_texte):gsub("\194\160", " ")
-  local nombre, libelle = texte:match("^%s*([%+%-<>~]?%s*%d[%d%s.,]*%s*%%?)%s+(.+)$")
-  if not nombre then
-    return "", texte
+local NOMBRE = "^%s*([%+%-<>~]?%s*%d[%d%s.,]*%s*%%?)"
+
+-- Plain text, spaces and superscripts kept as they are; bold and italics dropped.
+local function sans_emphase(inlines)
+  local function contenu(el)
+    return el.content
   end
-  return (nombre:gsub("%s+$", "")), libelle
+  return inlines:walk({ Strong = contenu, Emph = contenu, Underline = contenu, Span = contenu })
+end
+
+local function reste(inlines, debut, texte)
+  local out = pandoc.Inlines({})
+  if texte and texte ~= "" then
+    out:insert(pandoc.Str(texte))
+  end
+  for k = debut, #inlines do
+    if not (#out == 0 and inlines[k].t == "Space") then
+      out:insert(inlines[k])
+    end
+  end
+  return out
+end
+
+-- The number and the label, as inlines: a superscript (a citation, 10^9^) stays one.
+local function chiffre(bloc_texte)
+  local inlines, texte, i = sans_emphase(bloc_texte.content), "", 1
+  while inlines[i] and (inlines[i].t == "Str" or inlines[i].t == "Space" or inlines[i].t == "SoftBreak") do
+    texte = texte .. (inlines[i].t == "Str" and inlines[i].text or " ")
+    i = i + 1
+  end
+  texte = texte:gsub("\194\160", " "):gsub("\226\128\175", " ")
+  -- The number alone, then a superscript or a link; else the number and its label as text.
+  local nombre, libelle = inlines[i] and texte:match(NOMBRE .. "%s*$"), nil
+  if not nombre then
+    nombre, libelle = texte:match(NOMBRE .. "%s+(.+)$")
+  end
+  if not nombre then
+    return pandoc.Inlines({}), reste(inlines, i, texte)
+  end
+  local grand = pandoc.Inlines({ pandoc.Str((nombre:gsub("%s+$", ""))) })
+  if libelle then
+    return grand, reste(inlines, i, libelle)
+  end
+  if inlines[i].t == "Superscript" then -- right after the number: part of it
+    grand:insert(inlines[i])
+    i = i + 1
+  end
+  return grand, reste(inlines, i)
+end
+
+-- A Typst argument: a string for plain text, content when there is more to it.
+local function argument(inlines)
+  for _, el in ipairs(inlines) do
+    if el.t ~= "Str" and el.t ~= "Space" and el.t ~= "SoftBreak" then
+      return "[" .. en_typst(inlines) .. "]"
+    end
+  end
+  return chaine(pandoc.utils.stringify(inlines))
 end
 
 local function chiffres(el)
@@ -168,7 +219,7 @@ local function chiffres(el)
   if TYPST then
     local args = {}
     for _, it in ipairs(items) do
-      table.insert(args, "(" .. chaine(it[1]) .. ", " .. chaine(it[2]) .. ")")
+      table.insert(args, "(" .. argument(it[1]) .. ", " .. argument(it[2]) .. ")")
     end
     return raw_block("#chiffres(" .. table.concat(args, ", ") .. ")")
   end
@@ -373,7 +424,24 @@ local function mise_en_page(doc)
   return doc
 end
 
+-- File names and the cover's alternative text are Typst strings (typst-show.typ): quoted
+-- here, since pandoc would write them as markup ("\\_", "~") and leave the quotes open.
+local CHAINES = { "couverture", "couverture-alt", "logo-gauche", "logo-droite", "bandeau" }
+
+local function chaines_typst(meta)
+  if TYPST then
+    for _, cle in ipairs(CHAINES) do
+      if meta[cle] then
+        local valeur = chaine(pandoc.utils.stringify(meta[cle]))
+        meta[cle] = pandoc.MetaInlines({ pandoc.RawInline("typst", valeur) })
+      end
+    end
+  end
+  return meta
+end
+
 return {
   { Span = Span, Div = Div },
   { Pandoc = mise_en_page },
+  { Meta = chaines_typst },
 }

@@ -1,0 +1,339 @@
+"""What the review of the bulletin found before its merge: citations that were changed,
+left raw or misread without a word, and text printed under another author's name."""
+
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+BULLETIN = ROOT / "bulletin"
+sys.path.insert(0, str(BULLETIN))
+sys.path.insert(0, str(BULLETIN / "word"))
+
+import assembler
+import fabriquer
+import importer as imp
+import references as ref
+import verifier as ver
+
+avec_pandoc = pytest.mark.skipif(
+    shutil.which("quarto") is None and shutil.which("pandoc") is None,
+    reason="needs pandoc (Quarto's)",
+)
+FILTRE_IMPORT = BULLETIN / "word" / "word-vers-vigiking.lua"
+FILTRE_RENDU = BULLETIN / "_extensions" / "vigiking" / "vigiking.lua"
+
+
+def _chercher(url: str) -> dict:
+    """PubMed knows every PMID, Crossref every DOI."""
+    if url.startswith(ref.PUBMED):
+        ids = url[len(ref.PUBMED) :].split(",")
+        return {"result": {"uids": ids, **{i: {
+            "uid": i, "authors": [{"name": "Nom A"}], "title": f"Titre {i}", "source": "J",
+            "pubdate": "2020", "volume": "1", "issue": "1", "pages": "1-2", "articleids": [],
+        } for i in ids}}}  # fmt: skip
+    return {"message": {
+        "title": [f"Titre {url[len(ref.CROSSREF):]}"], "author": [{"family": "Nom", "given": "A"}],
+        "container-title": ["J"], "issued": {"date-parts": [[2020]]},
+    }}  # fmt: skip
+
+
+def _resoudre(texte: str, tmp_path: Path) -> tuple[str, list[str]]:
+    return ref.resoudre(texte, tmp_path / "references.json", _chercher)
+
+
+def _pandoc(markdown: str, filtre: Path, sortie: str) -> str:
+    return subprocess.run(
+        [*imp.commande_pandoc(), "-f", "markdown", "-t", sortie, f"--lua-filter={filtre}", "--wrap=none"],
+        input=markdown, capture_output=True, text=True, encoding="utf-8", check=True,
+    ).stdout  # fmt: skip
+
+
+# --- References -----------------------------------------------------------------------
+
+
+def test_a_hand_made_list_before_a_citation_does_not_shift_it(tmp_path):
+    texte, _ = _resoudre(
+        '## A {auteur="X"}\n\n::: references\n1. PMID 14999113\n:::\n\n'
+        '## B {auteur="Y"}\n\nUn texte [PMID 33122410]. Fin.\n',
+        tmp_path,
+    )
+    assert '## B {auteur="Y"}\n\nUn texte^1^. Fin.\n' in texte
+    assert "1. Nom A. Titre 14999113." in texte
+
+
+def test_citations_inside_a_hand_made_list_stay_in_place(tmp_path):
+    texte, alertes = _resoudre(
+        "Texte [PMID 33122410].\n\n::: references\n"
+        "1. Dupont A. Titre. (PMID 12345)\n2. [PMID 14999113]\n:::\n",
+        tmp_path,
+    )
+    assert "Texte^1^." in texte
+    assert "1. Dupont A. Titre. (PMID 12345)" in texte
+    assert "2. Nom A. Titre 14999113." in texte  # an item that is only a citation
+    assert ref.MELANGE in alertes
+
+
+@pytest.mark.parametrize(
+    ("tape", "attendu"),
+    [
+        (r"\[PMID [14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)\]", "Titre 14999113"),
+        (r"\[[PMID 14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)\]", "Titre 14999113"),
+        (r"\[DOI [10.1136/x](https://doi.org/10.1136/x)\]", "Titre 10.1136"),
+        (r"\[PMID [14999113](https://a.fr/1); DOI [10.1136/x](https://doi.org/10.1136/x)\]", "Titre 14999113"),
+        (r"\[10.1136/x\]", "Titre 10.1136"),
+        ("[https://pubmed.ncbi.nlm.nih.gov/14999113/]", "Titre 14999113"),
+        (r"\[Réf : [www.ansm.fr](http://www.ansm.fr)\]", "[www.ansm.fr](http://www.ansm.fr)"),
+        (r"\[Réf : ANSM, [page](https://a.fr/p_(2).html), 2025\]", "ANSM, [page](https://a.fr/p_(2).html), 2025"),
+    ],
+)  # fmt: skip
+def test_a_citation_that_word_made_a_link_is_numbered(tape, attendu, tmp_path):
+    texte, alertes = _resoudre(f"Un texte {tape}. Fin.\n", tmp_path)
+    assert re.search(r"Un texte\^1(,2)?\^\. Fin\.", texte), texte
+    assert attendu in texte.split("::: {.references}")[1]
+    assert alertes == []
+
+
+@pytest.mark.parametrize(
+    "tape",
+    ["DOI 10.1136/xyz", "PMID [14999113](https://pubmed.ncbi.nlm.nih.gov/14999113/)"],
+)
+def test_an_identifier_outside_brackets_is_reported_even_linked_or_without_colon(tape, tmp_path):
+    texte, (alerte,) = _resoudre(f"Un texte {tape} fin.\n", tmp_path)
+    assert tape in texte and "n'est pas entre crochets" in alerte
+
+
+@pytest.mark.parametrize("tape", ["(PMID 31234567, 2019)", "[PMID 31234567, 2019]", "[PMID 31234567, 12]"])
+def test_a_year_or_a_page_after_a_pmid_is_not_cited(tape, tmp_path):
+    texte, alertes = _resoudre(f"Un texte {tape}.\n", tmp_path)
+    assert "Titre 2019" not in texte and "Titre 12" not in texte
+    assert len(alertes) == 1 and "31234567" in alertes[0]
+
+
+def test_several_pmids_after_one_word_are_still_read():
+    cles = [c for c, _ in ref.lire_crochet("PMID 31234567, 14999113; 33122410")]
+    assert cles == ["pmid:31234567", "pmid:14999113", "pmid:33122410"]
+
+
+@pytest.mark.parametrize("tape", ["1,73 m²", "1,73 m^2^", "30 kg/m²", "5 cm³", "10⁹ par litre", "10⁻⁹ mol"])
+def test_units_and_powers_are_not_hand_typed_citations(tape, tmp_path):
+    _, alertes = _resoudre(f"Une valeur de {tape} et un texte [PMID 33122410].\n", tmp_path)
+    assert alertes == []
+
+
+@pytest.mark.parametrize("tape", ["un effet¹", "un effet^3^", "un effet^1,2^"])
+def test_hand_typed_citations_are_still_reported(tape, tmp_path):
+    _, alertes = _resoudre(f"Il y a {tape} et un texte [PMID 33122410].\n", tmp_path)
+    assert alertes == [ref.MELANGE]
+
+
+def test_a_word_that_starts_like_an_identifier_is_not_a_citation(tmp_path):
+    texte = "Ils [doivent être surveillés].\n"
+    assert _resoudre(texte, tmp_path) == (texte, [])
+
+
+# --- The Word import ------------------------------------------------------------------
+
+
+@avec_pandoc
+@pytest.mark.parametrize("espace", [" ", " ", " ", ""])
+def test_the_no_break_space_word_puts_before_a_colon_is_read(espace):
+    texte = _pandoc(
+        f"# Article\n\nAuteur{espace}: A. Nom\n\nRubrique{espace}: Litterature\n\nTexte.\n",
+        FILTRE_IMPORT, "markdown",
+    )  # fmt: skip
+    assert '## Article {auteur="A. Nom" rubrique="Littérature"}' in texte
+
+
+@avec_pandoc
+def test_two_author_lines_name_both_authors():
+    texte = _pandoc(
+        "# Article\n\nAuteur : A. Dupont\n\nAuteur : B. Martin\n\nRelecture : C. Roy\n\n"
+        "Relecture : D. Bel\n\nTexte.\n", FILTRE_IMPORT, "markdown",
+    )  # fmt: skip
+    assert 'auteur="A. Dupont, B. Martin"' in texte
+    assert 'relecture="C. Roy, D. Bel"' in texte
+
+
+@pytest.mark.parametrize("tape", ["[A compléter]", "[à completer : dose]", r"\[À compléter\]", "[a compléter]"])
+def test_a_placeholder_is_found_with_or_without_accents(tape):
+    assert ver.A_COMPLETER.search(f"Texte {tape}.")
+
+
+# --- The PDF --------------------------------------------------------------------------
+
+
+@avec_pandoc
+def test_a_superscript_in_a_key_figure_stays_one():
+    typst = _pandoc("::: chiffres\n66 % des cas, n = 150^1^\n\n10^9^ bactéries\n\n**3** patients\n\n66 % [des cas](https://a.fr)\n:::\n", FILTRE_RENDU, "typst")
+    assert "1501" not in typst and "109" not in typst
+    assert '("66 %", [des cas, n = 150#super[1]])' in typst
+    assert '([10#super[9]], "bactéries")' in typst
+    assert '("3", "patients")' in typst
+    assert '("66 %", [#link(' in typst
+    web = _pandoc("::: chiffres\n66 % des cas, n = 150^1^\n:::\n", FILTRE_RENDU, "html")
+    assert '<span class="nombre">66 %</span> <span class="libelle">des cas, n = 150<sup>1</sup></span>' in web
+
+
+def test_any_cover_text_and_file_name_make_a_pdf(tmp_path):
+    if shutil.which("quarto") is None:
+        pytest.skip("needs Quarto")
+    shutil.copy(BULLETIN / "_quarto.yml", tmp_path / "_quarto.yml")
+    shutil.copytree(BULLETIN / "_extensions", tmp_path / "_extensions")
+    dossier = tmp_path / "numeros" / "2099-01"
+    (dossier / "images").mkdir(parents=True)
+    shutil.copy(BULLETIN / "guide" / "img" / "exemple-1.png", dossier / "images" / "ma_photo 1.png")
+    qmd = dossier / "vigiking-2099-01.qmd"
+    qmd.write_text(
+        '---\ntitle: "Essai"\nnumero: "Janvier 2099"\ncouverture: "images/ma_photo 1.png"\n'
+        "couverture-alt: 'Site \"CredibleMeds\", 50 % n_1 #2 \\ $x$'\n"
+        "format:\n  vigiking-typst:\n    output-file: vigiking-2099-01.pdf\n---\n\n"
+        '## A {auteur="X"}\n\nTexte.\n',
+        encoding="utf-8",
+    )
+    sortie = subprocess.run(
+        ["quarto", "render", "numeros/2099-01/vigiking-2099-01.qmd", "--to", "vigiking-typst"],
+        cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
+    )  # fmt: skip
+    assert sortie.returncode == 0, sortie.stderr[-1500:]
+    assert 'couverture: "images/ma_photo 1.png"' in qmd.with_suffix(".typ").read_text(encoding="utf-8")
+
+
+# --- One file per author --------------------------------------------------------------
+
+COUVERTURE = '---\ntitle: "Le QTc"\nsubtitle: "Octobre 2099"\n---\n\n::: {custom-style="Éditorial"}\nBonne lecture.\n:::\n'
+DUPONT = "# Article de Dupont\n\nAuteur : A. Dupont\n\nTexte de Dupont.\n"
+
+
+def _dossier(tmp_path: Path, fichiers: dict[str, str]) -> Path:
+    dossier = tmp_path / "Vigiking octobre 2099"
+    dossier.mkdir()
+    shutil.copy(BULLETIN / "guide" / "img" / "exemple-1.png", dossier / "point.png")
+    for nom, markdown in fichiers.items():
+        (dossier / "source.md").write_text(markdown, encoding="utf-8")
+        subprocess.run([*imp.commande_pandoc(), "source.md", "-o", nom], cwd=dossier, check=True)
+    (dossier / "source.md").unlink()
+    return dossier
+
+
+def _assembler(tmp_path: Path, fichiers: dict[str, str]) -> tuple[assembler.Numero, str]:
+    dossier = _dossier(tmp_path, fichiers)
+    numero = assembler.assembler(assembler.fichiers_du_dossier(dossier), "2099-10", tmp_path / "bulletin")
+    return numero, numero.qmd.read_text(encoding="utf-8")
+
+
+def _article(texte: str, titre: str) -> str:
+    """The text of one article, up to the next one."""
+    return re.split(r"(?m)^## ", texte.split(f"## {titre}")[1])[0]
+
+
+@avec_pandoc
+def test_text_before_an_authors_title_is_not_printed_under_the_previous_author(tmp_path):
+    numero, texte = _assembler(tmp_path, {
+        "00 Couverture.docx": COUVERTURE, "01 Dupont.docx": DUPONT,
+        "02 Martin_B.docx": "**Le titre de Martin, en gras**\n\nTexte de Martin.\n",
+    })  # fmt: skip
+    assert "Martin" not in _article(texte, "Article de Dupont")
+    assert numero.sans_titre == ("02 Martin_B.docx",)
+    assert "Texte de Martin." in _article(texte, r"[à compléter")
+    assert ver.A_COMPLETER.search(texte)
+
+
+@avec_pandoc
+def test_a_picture_before_an_authors_title_goes_in_their_article(tmp_path):
+    numero, texte = _assembler(tmp_path, {
+        "00 Couverture.docx": COUVERTURE, "01 Dupont.docx": DUPONT,
+        "02 Martin.docx": "![Schéma](point.png)\n\n# Article de Martin\n\nAuteur : B. Martin\n\nTexte.\n",
+    })  # fmt: skip
+    assert "Schéma" not in _article(texte, "Article de Dupont")
+    assert "Schéma" in _article(texte, "Article de Martin")
+    assert numero.sans_titre == ()
+
+
+@avec_pandoc
+def test_a_file_with_only_a_picture_is_reported_too(tmp_path):
+    numero, texte = _assembler(tmp_path, {
+        "00 Couverture.docx": COUVERTURE, "01 Dupont.docx": DUPONT, "02 Martin.docx": "![Schéma](point.png)\n",
+    })  # fmt: skip
+    assert "Schéma" not in _article(texte, "Article de Dupont")
+    assert numero.sans_titre == ("02 Martin.docx",)
+
+
+@avec_pandoc
+def test_the_editorial_is_before_the_first_article_whatever_the_cover_files_name(tmp_path):
+    _, texte = _assembler(tmp_path, {"01 Dupont.docx": DUPONT, "Couverture.docx": COUVERTURE})
+    assert texte.index("Bonne lecture.") < texte.index("## Article de Dupont")
+
+
+@avec_pandoc
+def test_a_file_without_a_title_is_to_fix_under_its_name(tmp_path, monkeypatch):
+    dossier = _dossier(tmp_path, {
+        "00 Couverture.docx": COUVERTURE, "01 Dupont.docx": DUPONT, "02 Martin.docx": "Texte de Martin.\n",
+    })  # fmt: skip
+    original = assembler.assembler
+    monkeypatch.setattr(fabriquer.assembler, "assembler", lambda d, m: original(d, m, tmp_path / "bulletin"))
+    monkeypatch.setattr(fabriquer, "trouver_references", lambda qmd: [])
+    _, alertes = fabriquer.preparer_plusieurs(assembler.fichiers_du_dossier(dossier), dossier, None)
+    (alerte,) = [a for a in alertes if "premier titre" in a.message]
+    assert alerte.niveau == "corriger" and alerte.message.startswith("« 02 Martin.docx » : ")
+
+
+# --- The build ------------------------------------------------------------------------
+
+
+def test_an_alert_names_the_article_with_exactly_that_title(tmp_path):
+    numero = assembler.Numero(tmp_path / "n.qmd", None, {
+        "01.docx": '## Statines et grossesse {auteur="A"}\n', "02.docx": '## Statines {auteur="B"}\n',
+    })  # fmt: skip
+    assert fabriquer.fichiers_concernes("Article « Statines » (page 4) : trop long.", numero) == ["02.docx"]
+    assert fabriquer.fichiers_concernes("Article « Statines et… » : trop long.", numero) == ["01.docx"]
+
+
+def test_a_layout_that_could_not_be_measured_is_to_check(tmp_path, monkeypatch):
+    qmd = tmp_path / "n.qmd"
+    qmd.write_text('---\ntitle: T\n---\n\n## A {auteur="A. Bé"}\n\nTexte.\n', encoding="utf-8")
+    monkeypatch.setattr(fabriquer, "mesures", lambda _: [])
+    (alerte,) = [a for a in fabriquer.verifier_numero(qmd, False, True) if "relue" in a.message]
+    assert alerte.niveau == "verifier"
+    assert not fabriquer.verdict([alerte], "n.pdf", "n.txt").startswith("✔")
+
+
+@pytest.mark.parametrize("erreur", [fabriquer.Echec("pas de titre"), SystemExit("verifier : illisible"), ValueError("?")])
+def test_a_failure_in_the_first_steps_sets_the_previous_pdf_aside(tmp_path, monkeypatch, erreur):
+    docx = tmp_path / "Vigiking octobre 2099.docx"
+    docx.write_bytes(b"x")
+    ancien = tmp_path / "vigiking-2099-10.pdf"
+    ancien.write_bytes(b"ancien")
+
+    def echoue(*_):
+        raise erreur
+
+    monkeypatch.setattr(fabriquer, "preparer_word", echoue)
+    monkeypatch.setattr(fabriquer, "verifier_entree", lambda _: None)
+    monkeypatch.setattr(fabriquer, "mois_du_numero", lambda *_: "2099-10")
+    with pytest.raises(type(erreur)) as leve:
+        fabriquer.fabriquer(docx, None, False)
+    assert not ancien.exists()
+    assert (tmp_path / "vigiking-2099-10 (ancienne version).pdf").exists()
+    assert "ancienne version" in fabriquer.message_d_erreur(leve.value, tmp_path)
+
+
+def test_a_folder_with_one_file_is_built_as_a_folder(tmp_path, monkeypatch):
+    dossier = tmp_path / "Vigiking octobre 2099"
+    dossier.mkdir()
+    (dossier / "01 Dupont.docx").write_bytes(b"x")
+    vu = {}
+
+    def plusieurs(docxs, ou, mois):
+        vu["appel"] = ([d.name for d in docxs], ou, mois)
+        raise fabriquer.Echec("assez vu")
+
+    monkeypatch.setattr(fabriquer, "preparer_plusieurs", plusieurs)
+    monkeypatch.setattr(fabriquer, "mois_des_fichiers", lambda *_: "2099-10")
+    with pytest.raises(fabriquer.Echec):
+        fabriquer.fabriquer([dossier], None, False)
+    assert vu["appel"] == (["01 Dupont.docx"], dossier, None)

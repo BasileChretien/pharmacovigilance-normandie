@@ -39,15 +39,27 @@ MELANGE = (
     "vont se mélanger. Gardez une seule façon de faire."
 )
 
-_DEBUT = r"(?:pmid|doi|<?https?://(?:dx\.)?doi\.org/|r[ée]f\s*[.:])"
+_DEBUT = (
+    r"(?:pmid(?![a-z])|doi(?![a-zà-ÿ])|10\.\d{4,9}/|<?https?://(?:dx\.)?doi\.org/"
+    r"|<?https?://pubmed\.ncbi\.nlm\.nih\.gov/|r[ée]f\s*[.:])"
+)
+# A Markdown link: what pandoc makes of Word's hyperlinks, automatic ones included.
+_URL = r"[^()\s<>]*(?:\([^()\s<>]*\)[^()\s<>]*)*"
+_SUITE = r'(?:\s+"[^"\n]*")?\)(?:\{[^{}\n]*\})?'
+_LIEN = rf"\[[^\[\]\n]*\]\(<?{_URL}>?{_SUITE}"
+LIEN = re.compile(rf"\[(?P<texte>[^\[\]\n]*)\]\(<?(?P<url>{_URL})>?{_SUITE}")
 # A citation bracket, escaped by pandoc (\[...\]) or not; not a link or a span.
 CITATION = re.compile(
-    rf"\\?\[\s*(?P<corps>{_DEBUT}[^\[\]\n]*?)\s*\\?\](?![({{])", re.IGNORECASE
+    rf"\\?\[\s*(?P<corps>{_DEBUT}(?:{_LIEN}|[^\[\]\n])*?)\s*\\?\](?![({{])",
+    re.IGNORECASE,
 )
-# Word's hyperlink around a typed doi.org address, inside a citation bracket.
-LIEN_DOI = re.compile(
-    r"(?i)(\\?\[)\s*\[(https?://(?:dx\.)?doi\.org/[^\]\s]+)\]\(\2\)\s*(\\?\])"
+# Any bracket that holds a link ("\[PMID [123](https://…)\]").
+CROCHET_LIEN = re.compile(
+    rf"(?P<o>\\?\[)(?P<corps>(?:{_LIEN}|\\[^\[\]\n]|[^\\\[\]\n])+)(?P<f>\\?\])(?![({{])"
 )
+DEBUT = re.compile(rf"\s*{_DEBUT}", re.IGNORECASE)
+LIBRE = re.compile(r"\s*r[ée]f\s*[.:]", re.IGNORECASE)
+PORTE_IDENTIFIANT = re.compile(r"\d{5,9}|10\.\d{4,9}/")
 REF_LIBRE = re.compile(r"r[ée]f\s*[.:]\s*(?P<texte>.+)", re.IGNORECASE | re.DOTALL)
 SEPARATEUR = re.compile(r"(?i)\s*[;,]\s*(?=(?:pmid|doi|<?https?://|10\.|\d))")
 _DOI = r"(10\.\d{4,9}/[^\s>]+)"
@@ -55,18 +67,25 @@ IDENTIFIANTS = [
     ("pmid", re.compile(r"pmid\s*:?\s*(\d{1,9})", re.IGNORECASE)),
     ("doi", re.compile(rf"doi\s*:?\s*{_DOI}", re.IGNORECASE)),
     ("doi", re.compile(rf"<?https?://(?:dx\.)?doi\.org/{_DOI}>?", re.IGNORECASE)),
+    (
+        "pmid",
+        re.compile(
+            r"<?https?://pubmed\.ncbi\.nlm\.nih\.gov/(\d{1,9})/?>?", re.IGNORECASE
+        ),
+    ),
     ("doi", re.compile(_DOI)),
 ]
-PMID_NU = re.compile(r"(\d{1,9})")
+# A bare number after "PMID 123,": a PMID only if it can't be a year or a page.
+PMID_NU = re.compile(r"(\d{5,9})")
 # "(PMID 123)" or "(PMID 1; PMID 2)", as authors type them: read as a citation bracket.
 # (Not DOIs: a DOI may itself hold parentheses.)
 PARENTHESES_PMID = re.compile(
-    r"\((\s*pmid\s*:?\s*\d{1,9}(?:\s*[;,]\s*(?:pmid\s*:?\s*)?\d{1,9})*\s*)\)",
+    r"\((\s*pmid\s*:?\s*\d{1,9}(?:\s*[;,]\s*(?:pmid\s*:?\s*\d{1,9}|\d{5,9}))*\s*)\)",
     re.IGNORECASE,
 )
 # An identifier typed outside any bracket ("PMID:123", "doi: 10.x/y"): left unnumbered.
 NU_PMID = re.compile(r"(?i)\bpmid\s*:?\s*(\d{4,9})")
-NU_DOI = re.compile(r"(?i)\bdoi\s*:\s*(10\.\d{4,9}/[^\s>)\]]+)")
+NU_DOI = re.compile(r"(?i)\bdoi\s*:?\s*(10\.\d{4,9}/[^\s>)\]]+)")
 ECHAPPE = re.compile(r"\\([^A-Za-z0-9\s])")
 SPECIAUX = re.compile(r"([\\`*_{}\[\]<>^~$@|#])")
 BALISE = re.compile(r"<[^>]+>")
@@ -78,7 +97,12 @@ DOS = re.compile(
     r"^(?:\{\{<\s*include\s[^>]*dos\.md\s*>\}\}|#{1,2}\s.*\{[^}]*\.dos\b[^}]*\})\s*$",
     re.MULTILINE,
 )
-APPEL_MAIN = re.compile(r"(?<![\d^])\^\d[\d,\s–-]*\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]")
+# A reference number typed by hand: not a unit (m², cm^3^) nor a power (10⁹, 10⁻⁹).
+_PAS_UNITE = r"(?<!\bm)(?<!\b[cdkmµ]m)"
+APPEL_MAIN = re.compile(
+    rf"(?<![\d^]){_PAS_UNITE}\^\d[\d,\s–-]*\^"
+    rf"|(?<![\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]){_PAS_UNITE}[⁰¹²³⁴⁵⁶⁷⁸⁹]"
+)
 
 Chercher = Callable[[str], dict]
 
@@ -124,6 +148,50 @@ def identifiant(texte: str, pmid_nu: bool = False) -> tuple[str, str] | None:
     return None
 
 
+def _texte_du_lien(lien: re.Match[str]) -> str:
+    """What a link inside a citation bracket cites: its text, or its address when the
+    text holds no identifier ("DOI [lien](https://doi.org/…)")."""
+    texte = lien.group("texte")
+    return texte if PORTE_IDENTIFIANT.search(texte) else lien.group("url")
+
+
+def _sans_liens(crochet: re.Match[str]) -> str:
+    """A citation bracket with its links undone; a free reference keeps its links, and
+    any other bracket is left as it is."""
+    corps = crochet.group("corps")
+    nu = LIEN.sub(_texte_du_lien, corps)
+    if nu == corps or LIBRE.match(nu) or not DEBUT.match(nu):
+        return crochet.group(0)
+    return crochet.group("o") + nu + crochet.group("f")
+
+
+def _zones_refs(corps: str) -> list[tuple[int, int]]:
+    """(start, end) of each hand-made reference list: what it holds is not a citation."""
+    zones, position, debut = [], 0, None
+    for ligne in corps.splitlines(keepends=True):
+        if debut is None and BLOC_REFS.match(ligne):
+            debut = position
+        elif debut is not None and FIN_BLOC.match(ligne):
+            zones.append((debut, position + len(ligne)))
+            debut = None
+        position += len(ligne)
+    return zones + ([(debut, position)] if debut is not None else [])
+
+
+def _dans(position: int, zones: list[tuple[int, int]]) -> bool:
+    return any(debut <= position < fin for debut, fin in zones)
+
+
+def _source_de_l_item(texte: str) -> tuple[str, str] | None:
+    """The identifier that makes up a list item, as typed, linked or in brackets."""
+    texte = LIEN.sub(_texte_du_lien, texte)
+    if crochet := CITATION.fullmatch(texte):
+        sources = lire_crochet(crochet.group("corps")) or []
+        seule = len(sources) == 1 and not sources[0][0].startswith("ref:")
+        return sources[0] if seule else None
+    return identifiant(texte)
+
+
 def lire_crochet(corps: str) -> list[tuple[str, str]] | None:
     """The (key, as typed) of each source in a bracket; None if it is not understood."""
     libre = REF_LIBRE.fullmatch(corps.strip())
@@ -151,7 +219,7 @@ def items_manuels(corps: str) -> list[tuple[int, str, str, str]]:
         elif dedans and FIN_BLOC.match(ligne):
             dedans = False
         elif dedans and (item := ITEM.match(ligne)):
-            source = identifiant(item.group(2))
+            source = _source_de_l_item(item.group(2))
             if source:
                 trouves.append((i, item.group(1), *source))
     return trouves
@@ -371,7 +439,10 @@ def exposant(numeros: list[int]) -> str:
 def _groupes(corps: str) -> tuple[list[tuple[int, int, list]], list[str]]:
     """Citation brackets side by side, merged: (start, end, sources)."""
     groupes, avertissements = [], []
+    zones = _zones_refs(corps)
     for trouve in CITATION.finditer(corps):
+        if _dans(trouve.start(), zones):
+            continue
         sources = lire_crochet(trouve.group("corps"))
         if sources is None:
             avertissements.append(
@@ -448,12 +519,18 @@ def _avertir_echecs(cles: dict, trouvees: dict, hors_ligne: list[str]) -> list[s
 def _remplacer(
     corps: str, groupes: list, appels: list, manuels: list, trouvees: dict
 ) -> str:
+    modifs = [
+        (debut, fin, exposant(numeros))
+        for (debut, fin, _), numeros in zip(groupes, appels, strict=True)
+    ]
     lignes = corps.split("\n")
     for i, prefixe, cle, tape in manuels:
-        lignes[i] = prefixe + _texte_entree(cle, tape, trouvees)
-    corps = "\n".join(lignes)
-    for (debut, fin, _), numeros in reversed(list(zip(groupes, appels))):
-        corps = corps[:debut] + exposant(numeros) + corps[fin:]
+        debut = sum(len(ligne) + 1 for ligne in lignes[:i])
+        nouveau = prefixe + _texte_entree(cle, tape, trouvees)
+        modifs.append((debut, debut + len(lignes[i]), nouveau))
+    # From the end, so that each position still refers to the text as it was read.
+    for debut, fin, nouveau in sorted(modifs, reverse=True):
+        corps = corps[:debut] + nouveau + corps[fin:]
     return corps
 
 
@@ -473,7 +550,8 @@ def _hors_blocs_refs(corps: str) -> str:
 
 def non_crochetes(corps: str) -> list[str]:
     """One warning per identifier typed outside a bracket: it stays raw text, unnumbered."""
-    hors = _desechapper(_hors_blocs_refs(CITATION.sub(" ", corps)))
+    sans_liens = LIEN.sub(_texte_du_lien, CITATION.sub(" ", corps))
+    hors = _desechapper(_hors_blocs_refs(sans_liens))
     trouves = [(m.group(0), f"PMID {m.group(1)}") for m in NU_PMID.finditer(hors)]
     trouves += [
         (m.group(0).rstrip(".,;:"), f"DOI {m.group(1).rstrip('.,;:')}")
@@ -494,8 +572,11 @@ def resoudre(
     chercher = chercher or chercher_web
     entete = FRONT_MATTER.match(texte)
     tete, corps = (entete.group(0), texte[entete.end() :]) if entete else ("", texte)
-    corps = LIEN_DOI.sub(r"\1\2\3", corps)
-    corps = PARENTHESES_PMID.sub(r"[\1]", corps)
+    corps = CROCHET_LIEN.sub(_sans_liens, corps)
+    zones = _zones_refs(corps)
+    corps = PARENTHESES_PMID.sub(
+        lambda m: m.group(0) if _dans(m.start(), zones) else f"[{m.group(1)}]", corps
+    )
     groupes, avertissements = _groupes(corps)
     avertissements += non_crochetes(corps)
     manuels = items_manuels(corps)

@@ -331,7 +331,7 @@ ARTICLE = re.compile(r"^## +(.+?)[ \t]*(?:\{([^}\n]*)\})?[ \t]*$", re.MULTILINE)
 IMAGE = re.compile(
     r"!\[((?:[^\[\]]|\[[^\]]*\])*)\]\((?:<([^>]+)>|([^)\s]+))(?:\s+\"[^\"]*\")?\)(\{[^}]*\})?"
 )
-A_COMPLETER = re.compile(r"\\?\[[àÀ] compléter[^\]\n]*?\\?\]", re.IGNORECASE)
+A_COMPLETER = re.compile(r"\\?\[\s*[aà]\scompl[ée]ter[^\]\n]*?\\?\]", re.IGNORECASE)
 SANS_AUTEUR = {"", "[auteur]", r"\[auteur\]"}
 # The template's own placeholders, left in by mistake.
 AUTEURS_MODELE = {"initiale. nom", "a. nom", "b. nom", "initiale nom", "prénom nom"}
