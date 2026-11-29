@@ -11,7 +11,9 @@ Mis à jour le 28/11/2026. Prototype non officiel, publié depuis la branche `ma
   (`docs/panel/synthese.md`, `docs/panel/synthese-tour2.md`) : 11 puis 22 tâches réussies
   sur 30.
 - Recherche tolérante aux accents, avec synonymes (`tools/build/search_postprocess.py`).
-- Les marques « [à compléter] » s'affichent comme des étiquettes (101 à ce jour).
+- Les passages entre crochets s'affichent comme des étiquettes « à compléter », et les pages
+  faites d'exemples portent un avis de démonstration (`maquette: true`,
+  `docs/regles-redaction.md` section 6).
 - Champ de filtre au-dessus des longs tableaux (interactions en ville, grille des cytochromes) :
   `assets/js/table-filter.js`.
 - Cytochromes : vérificateur de deux médicaments et grille à la manière des HUG, produits

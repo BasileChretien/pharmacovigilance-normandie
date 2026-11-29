@@ -1,4 +1,6 @@
 ---
+# Tout texte entre crochets s'affiche comme une étiquette « à compléter » tant qu'il n'est
+# pas remplacé (docs/regles-redaction.md, section 6).
 title: "Les [classe de médicaments]"
 description: "[Une phrase : ce que la fiche apporte au patient et au professionnel.]"
 public: [patients, professionnels]
