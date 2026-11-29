@@ -164,7 +164,7 @@ Adulte : réhydratation orale ; traitement symptomatique éventuel. Signes d'inv
 - *Campylobacter* : azithromycine en première intention quand un antibiotique est indiqué (diarrhée fébrile ou persistante, immunodépression) ;
 - shigellose de l'adulte : antibiotique seulement en cas d'immunodépression ou de syndrome dysentérique ; salmonellose non typhique de l'adulte : seulement en cas de signes de gravité (diarrhée sanglante, fièvre et symptômes de plus de 72 heures, bactériémie, sepsis) ou d'immunodépression.
 
-Molécules, doses et durées : se reporter à [Antibioclic](https://antibioclic.com/), rubrique « Diarrhée aiguë infectieuse ».
+Molécules, doses et durées : se reporter à [Antibioclic](https://antibioclic.com/), rubrique « Diarrhée aiguë infectieuse ». [à compléter : recommandation française propre à la diarrhée aiguë de l'adulte, non trouvée au 29/11/2026 (HAS, SPILF), par le relecteur]
 
 ### Mécanismes d'action
 
