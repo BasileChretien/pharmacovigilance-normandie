@@ -12,7 +12,7 @@
 
   const {
     MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, withStyle, inSvg,
-    inClosedDetails, clipsAway, visible, overflows, meantSideways, scrollsDown, clippers, view, visibleBox,
+    inClosedDetails, clipsAway, visible, inFixed, overflows, meantSideways, scrollsDown, clippers, view, visibleBox,
     reachableBox, hasAncestorIn, outermost, deepest,
   } = P;
   // What a finger can tap (WCAG 2.5.8 targets).
@@ -96,10 +96,12 @@
     return /counters?\(/.test(rest) ? rest : "";
   }
 
-  // Whether a ::before or ::after shows a text, an icon or a picture.
+  // Whether a ::before or ::after shows a text, an icon or a picture. Zero-width characters
+  // (\p{Cf}) show nothing.
   function pseudoShows(style) {
     const { text, rest } = pseudoContent(style);
-    return (/\S/.test(text) || rest !== "") && style.visibility === "visible" && style.opacity !== "0"
+    const drawn = /[^\s\p{Cf}]/u.test(text) || rest.replace(/no-(open|close)-quote/g, "").trim() !== "";
+    return drawn && style.visibility === "visible" && style.opacity !== "0"
       && !clipsAway(style, parseFloat(style.width), parseFloat(style.height));
   }
 
@@ -167,13 +169,6 @@
   }
 
   // A fixed box (and what it holds) is outside the page: it cannot make the page scroll.
-  function inFixed(ctx, el) {
-    for (let node = el; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (ctx.style(node).position === "fixed") return true;
-    }
-    return false;
-  }
-
   function overflowCauses(ctx, offenders) {
     const boxes = offenders.filter((o) => o.edges.right > 0 && !inFixed(ctx, o.el))
       .map((o) => ({ el: o.el, detail: `boîte de ${G.size(o.box)} qui dépasse de ${G.px(o.edges.right)} à droite` }));
@@ -448,9 +443,15 @@
     return null;
   }
 
+  // Whether what `el` holds is shown. display: contents has no box: its parent's counts.
+  function holdsShown(ctx, el) {
+    const s = ctx.style(el);
+    return s.display === "contents" ? s.visibility === "visible" && holdsShown(ctx, el.parentElement) : visible(el, ctx);
+  }
+
   // Whether `el` itself shows a text, a picture, a control, or a ::before or ::after that does.
   function shows(ctx, el) {
-    return visible(el, ctx) && (el.matches(CONTENT)
+    return holdsShown(ctx, el) && (el.matches(CONTENT)
       || Array.from(el.childNodes).some((node) => node.nodeType === 3 && /\S/.test(node.data))
       || ["before", "after"].some((pseudo) => pseudoShows(ctx.win.getComputedStyle(el, `::${pseudo}`))));
   }
@@ -503,13 +504,25 @@
   // around it sideways: not if a box in between cuts them, nor if they cover the next column.
   function reachable(ctx, el, block, lines, picture) {
     const right = Math.max(...lines.map((line) => line.right));
+    const boxes = lines.map((line) => lineBox(ctx, el, line));
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
       if (scrolledFor(ctx, node, el, picture)) return true;
       const cuts = overflows(ctx.style(node)).x
         && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
-      if (cuts || coversNext(ctx, node, lines)) return false;
+      if (cuts || coversNext(ctx, node, boxes)) return false;
     }
     return false;
+  }
+
+  // `r`, a line of `el`, as tall as a ::before or ::after in it may make it, up or down: the
+  // boxes of an inline have the height of its font.
+  function lineBox(ctx, el, r) {
+    const heights = ["before", "after"].map((pseudo) => {
+      const s = ctx.win.getComputedStyle(el, `::${pseudo}`);
+      return /absolute|fixed/.test(s.position) ? 0 : parseFloat(s.height) || 0;
+    });
+    const more = ctx.style(el).display === "inline" ? Math.max(0, ...heights.map((h) => h - r.height)) : 0;
+    return { left: r.left, right: r.right, top: r.top - more, bottom: r.bottom + more };
   }
 
   // Right edge of the content box of `block`.

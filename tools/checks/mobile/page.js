@@ -155,6 +155,20 @@
       || /paint|layout|strict|content/.test(s.contain || "") || /transform|filter|perspective/.test(s.willChange || "");
   }
 
+  function closest(el, test) {
+    for (let node = el; node; node = node.parentElement) if (test(node)) return node;
+    return null;
+  }
+
+  // Whether `el` stays in place when the page scrolls: it, or a box around it, is fixed, and no
+  // transformed box that scrolls holds it.
+  function inFixed(ctx, el) {
+    const fixed = closest(el, (node) => node !== ctx.doc.body && node !== ctx.doc.documentElement && ctx.style(node).position === "fixed");
+    if (!fixed) return false;
+    const holder = closest(fixed.parentElement, (node) => node !== ctx.doc.documentElement && fixedContainer(ctx.style(node)));
+    return !holder || inFixed(ctx, holder);
+  }
+
   // overflow only applies to block, flex and grid boxes: a table at overflow: hidden,
   // for one, still lets its rows spill (WebKit and Chromium).
   const NO_OVERFLOW = /^(inline|contents|table|inline-table|table-row|table-row-group|table-header-group|table-footer-group|table-column|table-column-group)$/;
@@ -274,7 +288,7 @@
 
   return {
     MARK, PSEUDO, SKIP_TAGS, excerpt, label, describe, textOf, context, allowed, finding, withStyle, inSvg,
-    inClosedDetails, clipsAway, visible, overflows, meantSideways, scrollsDown, clippers, view, visibleBox,
+    inClosedDetails, clipsAway, visible, inFixed, overflows, meantSideways, scrollsDown, clippers, view, visibleBox,
     reachableBox, hasAncestorIn, outermost, deepest,
   };
 });

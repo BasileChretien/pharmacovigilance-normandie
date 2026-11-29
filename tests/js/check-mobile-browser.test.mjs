@@ -73,6 +73,19 @@ for (const engine of ["webkit", "chromium"]) {
       assert.equal(result.findings[0].detail, "40×34 px (fixe, hors du défilement), dépasse de 20 px à droite");
     });
 
+    test("a fixed box held by a transformed one is part of the page, as an absolute one is", async () => {
+      const wide = `<div class="large" style="position: fixed; left: 0; width: 500px; height: 20px;"></div>`;
+      const held = await measure(`<div style="transform: translateY(0);">${wide}</div><p>Texte.</p>`);
+      // WebKit does not count such a box in the width of the page.
+      const scrolls = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+      assert.deepEqual(rules(held), scrolls ? ["defilement", "hors-ecran"] : ["hors-ecran"]);
+      for (const f of held.findings) assert.equal(f.element, "div > div.large");
+      assert.doesNotMatch(held.findings.find((f) => f.rule === "hors-ecran").detail, /fixe/);
+      // Held by a box that is itself fixed to the screen, it does not.
+      const screen = `<div style="position: fixed; top: 0; left: 0; transform: translateY(0);">${wide}</div><p>Texte.</p>`;
+      assert.match((await measure(screen)).findings.find((f) => f.rule === "hors-ecran").detail, /fixe, hors du défilement/);
+    });
+
     test("a wide table in its own scroll box and a page that fits pass", async () => {
       const result = await measure(`<main style="padding: 0 12px;">
         <div style="overflow-x: auto;"><table style="width: 800px;"><tr><td>Molécule</td><td>Effet</td></tr></table></div>
@@ -276,6 +289,7 @@ for (const engine of ["webkit", "chromium"]) {
         "a line in sight of a box whose top is hidden": `<div style="overflow: hidden; height: 100px;"><div style="overflow-y: auto; height: 150px; margin-top: -60px;">
           <div style="height: 80px;"></div><p class="l" style="margin: 0;">A</p><div style="height: 400px;"></div></div></div>`,
         "further down the page": `<div style="height: 2000px;"></div><p class="l">A</p>`,
+        "a fixed box held by a transformed one": `<div style="height: 2000px;"></div><div style="transform: translateY(0);"><div style="position: fixed;"><p class="l">A</p></div></div>`,
         "a box that starts at its end": `<div style="display: flex; flex-direction: column-reverse; overflow-y: auto; height: 40px;">
           <p style="flex: none; height: 100px;">A</p><p class="l" style="flex: none;">B</p></div>`,
       };
@@ -536,22 +550,38 @@ for (const engine of ["webkit", "chromium"]) {
 
     test("text past its block fails over an absolute box that shows something, not over a decoration", async () => {
       const css = `<style>.mot::before { content: "Nouveau"; } .icone::before { content: "\\f4b1"; } .image::after { content: url("data:image/gif;base64,R0lGODlhAQABAAAAACw="); }
-        .trait::before { content: ""; } .saut::before { content: "\\a"; } .sans::before { content: "Nouveau"; visibility: hidden; }</style>`;
+        .trait::before { content: ""; } .saut::before { content: "\\a"; } .sans::before { content: "Nouveau"; visibility: hidden; }
+        .vide::before { content: "\\200b"; } .ferme::before { content: no-open-quote; } .guillemet::before { content: open-quote; }
+        .haut { white-space: nowrap; } .haut::after { content: ""; display: inline-block; width: 200px; height: 100px; }
+        .bas::after { vertical-align: top; } .bloc::after { content: ""; display: block; height: 100px; }
+        .loin::after { content: ""; position: absolute; left: 0; top: 0; width: 200px; height: 100px; }</style>`;
       const beside = (other, lines = "") => `${css}<div style="overflow-x: auto; width: 300px; position: relative;">
         <p style="margin: 0; width: 100px;">${lines}${NOTICE}</p>${other}</div>`;
       const place = "position: absolute; left: 120px; top: 0; width: 60px; height: 24px;";
       const shown = { text: `<div style="${place}">Note</div>`, icon: `<div style="${place}"><svg width="20" height="20"></svg></div>`, label: `<div class="mot" style="${place}"></div>`,
-        "label in it": `<div style="${place}"><i class="mot"></i></div>`, glyph: `<div style="${place}"><i class="icone"></i></div>`, image: `<div class="image" style="${place}"></div>` };
+        "label in it": `<div style="${place}"><i class="mot"></i></div>`, glyph: `<div style="${place}"><i class="icone"></i></div>`, image: `<div class="image" style="${place}"></div>`,
+        contents: `<div style="${place}"><span style="display: contents;">Note</span></div>`, "contents in contents": `<div style="${place}"><span style="display: contents;"><i style="display: contents;">Note</i></span></div>`,
+        quote: `<div class="guillemet" style="${place}"></div>` };
       for (const [name, other] of Object.entries(shown)) assert.ok(rules(await measure(beside(other))).includes("debord"), name);
       const bare = { empty: `<div style="${place}"></div>`, hidden: `<div style="${place}"><span style="display: none;">Note</span></div>`, fixed: `<svg style="${place} position: fixed;"></svg>`,
         "screen reader": `<div style="${place}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);">Note</span></div>`,
         transparent: `<div style="${place}"><span style="opacity: 0;">Note</span></div>`, rule: `<div class="trait" style="${place}"></div>`,
-        break: `<div class="saut" style="${place}"></div>`, "hidden label": `<div class="sans" style="${place}"></div>` };
+        break: `<div class="saut" style="${place}"></div>`, "hidden label": `<div class="sans" style="${place}"></div>`,
+        "zero width": `<div class="vide" style="${place}"></div>`, "no quote": `<div class="ferme" style="${place}"></div>`,
+        "hidden contents": `<div style="${place}"><span style="display: contents; visibility: hidden;">Note</span></div>`,
+        "contents of a transparent box": `<div style="${place}"><div style="opacity: 0;"><span style="display: contents;">Note</span></div></div>` };
       for (const [name, other] of Object.entries(bare)) assert.deepEqual((await measure(beside(other))).findings, [], name);
       // Beside another line of the block than the one that passes it, nothing is covered.
       const lines = "Un<br>Deux<br>Trois<br>Quatre<br>";
       const icon = (top) => `<svg width="20" height="20" style="position: absolute; left: 120px; top: ${top}px;"></svg>`;
       assert.deepEqual((await measure(beside(icon(0), lines))).findings, []);
+      const tall = (name, top = 0) => `${css}<div style="overflow-x: auto; width: 300px; position: relative;"><p style="margin: 0; width: 100px;"><a class="${name}" href="#a">Un</a></p>${icon(top)}</div>`;
+      assert.ok(rules(await measure(tall("haut"))).includes("debord"));
+      assert.ok(rules(await measure(tall("haut bas", 60))).includes("debord"));
+      const under = `<p class="bloc" style="margin: 0; width: 100px; white-space: nowrap;">Une longue notice officielle</p>`;
+      assert.deepEqual((await measure(`${css}<div style="overflow-x: auto; width: 300px; position: relative;">${under}${icon(60)}</div>`)).findings, []);
+      const wide = tall("loin").replace(">Un<", ` style="white-space: nowrap;">${lines}Une longue notice officielle<`);
+      assert.ok(!rules(await measure(wide)).includes("debord"));
       const inOne = beside(icon(0)).replace(NOTICE, NOTICE.replace("Une", `${lines}Une`));
       assert.deepEqual((await measure(inOne)).findings, []);
       assert.deepEqual(rules(await measure(beside(icon(98), lines))), ["debord"]);
