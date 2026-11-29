@@ -277,7 +277,7 @@ test("a Playwright error drops the count of a collapsed call-log line", () => {
 });
 
 test("a Playwright error reads its call log through the colour codes", () => {
-  // Playwright dims every call-log line (ESC[2m … ESC[22m), even when the output is not a terminal.
+  // With colour on (always on Windows), Playwright dims every call-log line (ESC[2m … ESC[22m).
   const dim = (line) => `\x1b[2m${line}\x1b[22m`;
   const message = ["locator.tap: Timeout 2500ms exceeded.", "Call log:", dim("  - attempting tap action"),
     dim("    2 × waiting for element to be visible, enabled and stable"), dim("      - element is visible, enabled and stable"),

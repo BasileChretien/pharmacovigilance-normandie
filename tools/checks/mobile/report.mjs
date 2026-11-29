@@ -105,8 +105,8 @@ function some(set, max, sep = " ; ") {
   return items.length > max ? `${shown}${sep}(+ ${items.length - max})` : shown;
 }
 
-// A Playwright error in one line: its first line, plus the last reason its call log gives
-// for not acting ("<div …> intercepts pointer events", "element is not stable"). Call-log lines
+// A Playwright error in one line: its first line, plus the last reason for not acting that no
+// later call-log line clears ("<div …> intercepts pointer events", "element is not stable"). Lines
 // start with "- ", or "N × " when Playwright collapses a repeated block; "element is visible,
 // enabled and stable" is a step that succeeded, not a reason.
 const LOG_MARK = /^(?:- |\d+ × )/;
@@ -129,7 +129,8 @@ function lastReason(lines) {
   return reason;
 }
 
-// Playwright dims each call-log line with colour codes, even when the output is not a terminal.
+// With colour on, Playwright dims each call-log line. On Windows it is on even when the output
+// is not a terminal; on the Linux CI runner it is off.
 const COLOUR = /\x1b\[[0-9;]*m/g;
 
 export function actionError(message, max = 100) {
