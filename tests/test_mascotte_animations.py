@@ -35,8 +35,8 @@ CONTEXTES = {
 # The horn sounds (its waves show) only where the mascot announces something.
 ALERTE = {"mascotte-accueil", "mascotte-vigiking", "mascotte-actualites"}
 # What a variant shown beside risks, dosages or serious harm may do: blink, breathe, nod,
-# look, lift its shield, raise the horn and sound it once. No hop, no rocking, nothing
-# popping up.
+# look, lift its shield, raise the horn and sound it once (its waves then fade in once). No
+# hop, no rocking, no prop popping up (bulb, question mark: m-surgit).
 MOUVEMENTS_DOUX = {
     "m-cligne",
     "m-souffle",

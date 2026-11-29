@@ -104,3 +104,45 @@ def test_an_unknown_or_odd_variant_warns_and_shows_nothing(site):
     assert banniere(root, "chemin.qmd") == []
     assert "mascotte « nulle-part »" in printed
     assert "mascotte « ../../secret »" in printed
+
+
+def _projet(root: Path, variantes: tuple[str, ...]) -> Path:
+    """A project at root with the filter, the partial, the given variants and two pages
+    asking for `sobre`: one at the root, one a folder down."""
+    root.mkdir()
+    shutil.copy(FILTER, root / "mascotte.lua")
+    shutil.copy(PARTIAL, root / "title-block.html")
+    (root / "_quarto.yml").write_text(PROJET, encoding="utf-8")
+    if variantes:
+        dossier = root / "assets" / "img" / "mascotte"
+        dossier.mkdir(parents=True)
+        for nom in variantes:
+            (dossier / f"mascotte-{nom}.svg").write_text("<svg/>", encoding="utf-8")
+    (root / "page.qmd").write_text(PAGES["racine.qmd"], encoding="utf-8")
+    (root / "sous").mkdir()
+    (root / "sous" / "page.qmd").write_text(PAGES["racine.qmd"], encoding="utf-8")
+    return root
+
+
+def test_the_variant_is_found_under_a_folder_with_accents(tmp_path):
+    """Under a folder such as C:/Users/Chrétien/, Quarto 1.10 hands Lua the project
+    directory in Latin-1, and on Windows its io.open converts paths to the ANSI code page
+    (the render failed): the filter finds the variants and the depth from the page's path.
+    Seen on Windows; CI runs on Linux, where this guards the path logic only."""
+    root = _projet(tmp_path / "Basile Chrétien – site", ("sobre",))
+    printed = _run(["render"], root)
+    assert "variante inconnue" not in printed
+    (tag,) = banniere(root, "page.qmd")
+    assert 'src="assets/img/mascotte/mascotte-sobre.svg"' in tag
+    (tag,) = banniere(root, "sous/page.qmd")
+    assert 'src="../assets/img/mascotte/mascotte-sobre.svg"' in tag
+
+
+def test_an_unreadable_variants_folder_is_named_in_the_warning(tmp_path):
+    """Not "variante inconnue", which would blame the page's `mascotte:`."""
+    root = _projet(tmp_path / "sans-variantes", ())
+    printed = _run(["render"], root)
+    assert banniere(root, "page.qmd") == []
+    assert "variante inconnue" not in printed
+    assert "dossier des variantes illisible" in printed
+    assert "assets/img/mascotte/" in printed

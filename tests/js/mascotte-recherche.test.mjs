@@ -72,14 +72,15 @@ test("the 404 page, served at any address, gives an absolute offset", () => {
 });
 
 test("every page shows it, medicine and alert pages included (gentle variant)", () => {
-  for (const path of [
-    "/pharmacovigilance-normandie/medicaments/classes/ains.html",
-    "/pharmacovigilance-normandie/actualites/posts/alertes-officielles.html",
-    "/pharmacovigilance-normandie/que-faire-effet-indesirable",
+  // Each page with the offset Quarto writes for it (as in the rendered _site/).
+  for (const [path, offset] of [
+    ["/pharmacovigilance-normandie/medicaments/classes/ains.html", "../../"],
+    ["/pharmacovigilance-normandie/actualites/posts/alertes-officielles.html", "../../"],
+    ["/pharmacovigilance-normandie/que-faire-effet-indesirable", "./"],
   ]) {
-    const p = page({ path });
+    const p = page({ path, offset });
     const box = p.addBox();
     p.observer().fn();
-    assert.equal(box.children[0].attrs.src, "../assets/img/mascotte/mascotte-recherche.svg", path);
+    assert.equal(box.children[0].attrs.src, `${offset}assets/img/mascotte/mascotte-recherche.svg`, path);
   }
 });
