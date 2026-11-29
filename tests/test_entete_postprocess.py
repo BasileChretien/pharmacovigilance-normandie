@@ -107,6 +107,41 @@ def test_two_skip_links_stop_the_build():
         ep.patch(page)
 
 
+@pytest.mark.parametrize(
+    "link",
+    [
+        '<a href="#quarto-document-content" class="lien-evitement">Aller au contenu</a>',
+        '<a class="lien-evitement visually-hidden-focusable" href="#quarto-document-content">Aller au contenu</a>',
+        '<a class="lien-evitement" href="#quarto-document-content"><span>Aller au contenu</span></a>',
+        "<a class='lien-evitement' href=\"#quarto-document-content\">Aller au contenu</a>",
+        '<a class=lien-evitement href="#quarto-document-content">Aller au contenu</a>',
+        '<a CLASS="lien-evitement" href="#quarto-document-content">Aller au contenu</a>',
+        '<a class = "lien-evitement" href="#quarto-document-content">Aller au contenu</a>',
+    ],
+)
+def test_a_skip_link_written_differently_stops_the_build(link: str) -> None:
+    page = PAGE.replace('<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>', link)
+    with pytest.raises(ValueError, match="balisage inattendu"):
+        ep.patch(page)
+
+
+@pytest.mark.parametrize(
+    "markup",
+    [
+        '<p class="lien-evitement-bis mon-lien-evitement">x</p>',
+        '<p data-class="lien-evitement">x</p>',
+        '<p class="LIEN-EVITEMENT">x</p>',
+        "<p>Le code <code>&lt;a class=&quot;lien-evitement&quot;&gt;</code> ou class=lien-evitement</p>",
+        '<p title="class=lien-evitement">x</p>',
+    ],
+)
+def test_markup_that_is_not_the_skip_link_is_left_alone(markup: str) -> None:
+    def with_markup(html: str) -> str:
+        return html.replace("<main", f"{markup}\n<main")
+
+    assert ep.patch(with_markup(PAGE)) == with_markup(ep.patch(PAGE))
+
+
 def test_main_patches_the_files_and_reports(tmp_path, capsys):
     page = tmp_path / "index.html"
     page.write_text(PAGE, encoding="utf-8")
