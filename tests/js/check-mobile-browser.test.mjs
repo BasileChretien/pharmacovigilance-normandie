@@ -494,10 +494,21 @@ for (const engine of ["webkit", "chromium"]) {
       assert.deepEqual((await measure(both(grid))).findings, []);
       assert.deepEqual((await measure(both("Un code très long et sans coupure\n".repeat(5), "pre"))).findings, []);
       const picture = (width) => `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="width: ${width}px; height: 100px;">`;
-      const wrapped = [picture(400), `<a href="#i">${picture(400)}</a>`, `<picture>${picture(400)}</picture>`, `<span><a href="#i">${picture(400)}</a></span>`];
+      const wrapped = [picture(400), `<a href="#i">${picture(400)}</a>`, `<picture>${picture(400)}</picture>`, `<span><a href="#i">${picture(400)}</a></span>`,
+        `<a href="#i"><svg width="400" height="100"><text x="300" y="50">Libellé</text></svg></a>`, `<a href="#i">Vu ${picture(400)}</a>`];
       for (const content of wrapped) assert.ok(!rules(await measure(both(`<p>${content}</p>`))).includes("debord"), content);
-      // Beside a picture that fits, the text is still what passes the block.
-      assert.ok(rules(await measure(both(`<p><a href="#i" style="white-space: nowrap;">${picture(30)}Une longue notice officielle</a></p>`))).includes("debord"));
+      // With a picture before it, after it, on another line or in another element, a text is still a text.
+      const long = "Une longue notice officielle du médicament";
+      const texts = [`<a href="#i" style="white-space: nowrap;">${picture(30)}${long}</a>`, `<a href="#i" style="white-space: nowrap;">${long} ${picture(30)}</a>`,
+        `<a href="#i" style="white-space: nowrap;"><span>${long}</span> ${picture(30)}</a>`, `<a href="#i" style="white-space: nowrap;">${long}<br>${picture(600)}</a>`,
+        `<a href="#i" style="white-space: nowrap;">${long} <svg width="30" height="30"></svg></a>`, `<span style="white-space: nowrap;">${long}<br>${picture(600)}</span>`];
+      for (const content of texts) assert.ok(rules(await measure(both(`<p>${content}</p><p>2</p><p>3</p>`))).includes("debord"), content);
+      assert.ok(rules(await measure(both(`<p style="white-space: nowrap;">${long}<br>${picture(600)}</p>`))).includes("debord"));
+      // Nor does a picture excuse what passes on another line, or further.
+      const css = `<style>.suite::after { content: "Une longue notice officielle du médicament"; }</style>`;
+      const label = `<a class="suite" href="#i" style="white-space: nowrap;">${picture(600)}<br></a>`;
+      assert.ok(rules(await measure(css + both(`<p>${label}</p>`))).includes("debord"));
+      assert.ok(rules(await measure(css + both(`<p>${label.replace("<br>", "")}</p>`))).includes("debord"));
       assert.deepEqual((await measure(both(grid.replace("grid", "table")))).findings, []);
       // A box of code that scrolls inside its <pre>; a <code> out of one is a text.
       const code = `<code style="display: block; overflow: auto; max-height: 60px; width: 200px; white-space: pre;">${"Un code très long et sans coupure\n".repeat(5)}</code>`;

@@ -475,21 +475,36 @@
     });
   }
 
-  // Whether `box` is there to be scrolled sideways to see what `el` shows up to `right`: its style
-  // asks for it and, if it scrolls down too, that is a picture (in a link, say) or in code or a grid.
-  function scrolledFor(ctx, box, el, right) {
+  // Whether each of the `lines` of `el` past `edge` ends in a picture (in a link, say), code or
+  // a grid, and no text of `el` passes it.
+  function endInPictures(ctx, el, lines, edge) {
+    const pictures = Array.from(el.querySelectorAll(TWO_WAYS), (o) => ctx.rect(o));
+    if (!lines.every((line) => pictures.some((r) => r.right > line.right - G.TOLERANCE && r.top < line.bottom && r.bottom > line.top))) return false;
+    const walker = ctx.doc.createTreeWalker(el, ctx.win.NodeFilter.SHOW_TEXT);
+    const range = ctx.doc.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const content = node.parentElement.closest(TWO_WAYS);
+      if (!/\S/.test(node.data) || (content && el.contains(content))) continue;
+      range.selectNodeContents(node);
+      if (Array.from(range.getClientRects()).some((r) => r.right - edge > OVERHANG)) return false;
+    }
+    return true;
+  }
+
+  // Whether `box` is there to be scrolled sideways to see `el`: its style asks for it and, if it
+  // scrolls down too, `el` is `picture` (endInPictures), or a picture, or in code or a grid.
+  function scrolledFor(ctx, box, el, picture) {
     if (!meantSideways(ctx, box)) return false;
     const content = el.closest(TWO_WAYS);
-    if (!scrollsDown(ctx, box) || (content && (content.tagName === "PRE" || box.contains(content)))) return true;
-    return Array.from(el.querySelectorAll(TWO_WAYS)).some((o) => ctx.rect(o).right > right - G.TOLERANCE);
+    return !scrollsDown(ctx, box) || picture || Boolean(content && (content.tagName === "PRE" || box.contains(content)));
   }
 
   // Whether the `lines` of `el` that pass its block are reached by scrolling the block or a box
   // around it sideways: not if a box in between cuts them, nor if they cover the next column.
-  function reachable(ctx, el, block, lines) {
+  function reachable(ctx, el, block, lines, picture) {
     const right = Math.max(...lines.map((line) => line.right));
     for (let node = block; node && node !== ctx.doc.body; node = node.parentElement) {
-      if (scrolledFor(ctx, node, el, right)) return true;
+      if (scrolledFor(ctx, node, el, picture)) return true;
       const cuts = overflows(ctx.style(node)).x
         && right > ctx.rect(node).left + node.clientLeft + node.clientWidth + G.TOLERANCE;
       if (cuts || coversNext(ctx, node, lines)) return false;
@@ -513,7 +528,8 @@
       const edge = contentRight(ctx, block);
       const lines = rects.filter((r) => r.right - edge > OVERHANG);
       // An ellipsis is a choice.
-      if (!lines.length || ctx.style(block).textOverflow === "ellipsis" || reachable(ctx, el, block, lines)) return false;
+      if (!lines.length || ctx.style(block).textOverflow === "ellipsis") return false;
+      if (reachable(ctx, el, block, lines, endInPictures(ctx, el, lines, edge))) return false;
       const over = Math.max(...lines.map((r) => r.right)) - edge;
       if (allowed(ctx, "debord", el)) return false;
       out.push(finding(ctx, "debord", el, `dépasse de ${G.px(over)} à droite de ${describe(block)}`, { text: text || textOf(el) }));
