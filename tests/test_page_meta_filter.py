@@ -168,10 +168,13 @@ def test_a_project_under_an_odd_folder_finds_its_data_and_its_page(tmp_path):
 
 
 def test_a_page_with_substances_and_no_data_file_says_so(tmp_path):
-    html, printed = _render_project(tmp_path, None)
+    root = tmp_path / "Chrétien"
+    root.mkdir()
+    html, printed = _render_project(root, None)
     assert "Notices et RCP officiels" not in html
-    assert "data/bdpm-liens.json illisible" in printed
-    assert "No such file or directory" in printed  # io.open's own reason
+    # io.open's reason, without its path: on Windows, the path is in the ANSI code page.
+    assert "data/bdpm-liens.json illisible : No such file or directory" in printed
+    assert "�" not in printed
 
 
 BOLK = (

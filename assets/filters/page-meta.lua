@@ -182,8 +182,8 @@ end
 -- root), never from quarto.project.directory: under a folder with accents
 -- (C:/Users/Chrétien/), Quarto 1.10 hands that to Lua in Latin-1, and on Windows its
 -- io.open wrapper then failed the render. io.open takes a correct path literally (on
--- Windows, within the ANSI code page; beyond it, Quarto's own index writer already stops
--- the render); pandoc.mediabag.fetch would decode a %41 in it
+-- Windows, within the ANSI code page: Quarto itself can't render a project whose folder
+-- goes beyond it); pandoc.mediabag.fetch would decode a %41 in it
 -- (tests/test_page_meta_filter.py). A lone file outside a project has offset ".": its own
 -- folder, as before.
 local function page_and_offset()
@@ -221,10 +221,11 @@ local function bdpm_data()
     if input ~= nil then
       file = pandoc.path.join({ pandoc.path.directory(input), offset, file })
     end
-    -- A nil file comes with io.open's reason; a failed call leaves its error in f.
+    -- A nil file comes with io.open's reason, "<path>: No such file…", kept without the
+    -- path (on Windows it is in the ANSI code page); a failed call leaves its error in f.
     local opened, f, reason = pcall(io.open, file, "r")
     if not opened or not f then
-      bdpm_reason = tostring(opened and reason or f)
+      bdpm_reason = tostring(opened and reason and reason:gsub("^.*: ", "") or f)
     else
       local ok, data = pcall(pandoc.json.decode, f:read("a"), false)
       f:close()

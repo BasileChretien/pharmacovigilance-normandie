@@ -58,7 +58,7 @@ def test_the_figure_is_inlined_under_an_odd_folder(tmp_path):
 
 
 def test_a_missing_figure_stops_the_render_and_names_the_file(tmp_path):
-    root = _projet(tmp_path / "site", PAGE.replace("essai-1", "absente-1"))
+    root = _projet(tmp_path / "Chrétien", PAGE.replace("essai-1", "absente-1"))
     result = subprocess.run(
         [_quarto(), "render"],
         cwd=root,
@@ -71,5 +71,8 @@ def test_a_missing_figure_stops_the_render_and_names_the_file(tmp_path):
     )
     assert result.returncode != 0
     printed = result.stdout + result.stderr
-    assert "figure-svg : assets/img/figures/absente-1.svg illisible" in printed
-    assert "No such file or directory" in printed  # io.open's own reason
+    assert (
+        "figure-svg : assets/img/figures/absente-1.svg illisible : "
+        "No such file or directory"  # io.open's reason, without its path:
+    ) in printed
+    assert "�" not in printed  # on Windows, the path is in the ANSI code page
