@@ -22,9 +22,9 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 DEPOT = ICI.parents[1]
 POLICES = DEPOT / "assets" / "fonts"
-# Download links: the branch of the repository they point to.
+# Download links: the bulletin's branch on GitHub until it is merged (then: main).
 DEPOT_GITHUB = "BasileChretien/pharmacovigilance-normandie"
-BRANCHE = "main"
+BRANCHE = "feat/bulletin-prototype"
 ZIP = f"https://github.com/{DEPOT_GITHUB}/archive/refs/heads/{BRANCHE}.zip"
 BRUT = f"https://raw.githubusercontent.com/{DEPOT_GITHUB}/{BRANCHE}/bulletin/word"
 # Placeholder in source.html -> (link of the repository copy, link of the online copy).
