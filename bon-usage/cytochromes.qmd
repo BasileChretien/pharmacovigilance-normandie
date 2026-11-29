@@ -34,6 +34,27 @@ sources:
   - titre: "Base de données publique des médicaments, fichiers téléchargeables du 20/11/2026 (statut de commercialisation des molécules citées)"
     url: "https://base-donnees-publique.medicaments.gouv.fr/telechargement"
     consulte_le: 2026-11-28
+  - titre: "RCP LEPONEX 100 mg, comprimé sécable, rubrique 4.5 (clozapine et arrêt du tabac) (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62552920/extrait"
+    consulte_le: 2026-11-29
+  - titre: "RCP NICOPATCHLIB 21 mg/24 heures, dispositif transdermique, rubriques 4.4 et 4.5 (arrêt du tabac et CYP1A2) (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62155071/extrait"
+    consulte_le: 2026-11-29
+  - titre: "RCP NICORETTESKIN 25 mg/16 heures, dispositif transdermique, rubrique 4.5 (médicaments à risque lors du sevrage tabagique) (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/67862848/extrait"
+    consulte_le: 2026-11-29
+  - titre: "RCP EFAVIRENZ ARROW 600 mg, comprimé pelliculé, rubriques 4.3 et 4.5 (bupropion, méthadone) (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/65716353/extrait"
+    consulte_le: 2026-11-29
+  - titre: "Benowitz NL et al. Nicotine gum and theophylline metabolism. Biomed Pharmacother 1989;43:1-3. doi:10.1016/0753-3322(89)90183-2 (volontaires sains)"
+    url: "https://doi.org/10.1016/0753-3322(89)90183-2"
+    consulte_le: 2026-11-29
+  - titre: "Wagner E et al. Impact of smoking behavior on clozapine blood levels: a systematic review and meta-analysis. Acta Psychiatr Scand 2020;142:456-66. doi:10.1111/acps.13228"
+    url: "https://doi.org/10.1111/acps.13228"
+    consulte_le: 2026-11-29
+  - titre: "Tsuda Y et al. Meta-analysis: the effects of smoking on the disposition of two commonly used antipsychotic agents, olanzapine and clozapine. BMJ Open 2014;4:e004216. doi:10.1136/bmjopen-2013-004216"
+    url: "https://doi.org/10.1136/bmjopen-2013-004216"
+    consulte_le: 2026-11-29
 pour_aller_plus_loin:
   - titre: "Variabilités pharmacocinétiques"
     url: "https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques"
@@ -117,8 +138,8 @@ Sur téléphone, faites défiler chaque tableau de côté : la colonne des médi
 
 Chaque exemple et son niveau viennent du Thésaurus de l'ANSM, version de septembre 2023, sauf mention contraire. *À revérifier sur le Thésaurus de l'ANSM et le RCP.*
 
-- [**CYP1A2**]{#exemples-cyp1a2}. Théophylline + fluvoxamine, théophylline + ciprofloxacine : précaution d'emploi (hausse de la théophyllinémie, surdosage). Clozapine + fluvoxamine : précaution d'emploi. Arrêt du tabac chez un patient sous clozapine ou théophylline : [à compléter : source et conduite à tenir].
-- [**CYP2B6**]{#exemples-cyp2b6}. Méthadone + inducteurs enzymatiques : précaution d'emploi (baisse des concentrations de méthadone ; prises fractionnées en 2 à 3 par jour). Exemple propre au CYP2B6 : [à compléter : source].
+- [**CYP1A2**]{#exemples-cyp1a2}. Théophylline + fluvoxamine, théophylline + ciprofloxacine : précaution d'emploi (hausse de la théophyllinémie, surdosage). Clozapine + fluvoxamine : précaution d'emploi. Arrêt du tabac chez un patient sous clozapine ou théophylline : la fumée du tabac induit le CYP1A2 ; à l'arrêt, avec ou sans substitut nicotinique, les concentrations peuvent augmenter (RCP de Leponex et de Nicopatchlib). Le RCP de Nicopatchlib demande d'envisager une réduction graduelle de la dose ; celui de Nicoretteskin classe l'association « à prendre en compte » (risque de surdosage). Clairance de la théophylline diminuée de 32 % après l'arrêt (Benowitz 1989, volontaires sains). Dose de clozapine à l'arrêt : [à compléter : conduite chiffrée, par le pharmacologue relecteur ; aucun chiffre dans ces RCP, et les méta-analyses proposent 30 % de réduction guidés par les concentrations résiduelles (Wagner 2020) ou 50 % chez le non-fumeur (Tsuda 2014)].
+- [**CYP2B6**]{#exemples-cyp2b6}. Méthadone + inducteurs enzymatiques : précaution d'emploi (baisse des concentrations de méthadone ; prises fractionnées en 2 à 3 par jour). Bupropion + éfavirenz (inducteur du CYP2B6) : ASC du bupropion diminuée de 55 % ; dose de bupropion guidée par la réponse clinique, sans dépasser la dose maximale recommandée (RCP d'Éfavirenz Arrow, rubrique 4.5). Le même RCP contre-indique l'association éfavirenz + méthadone (allongement de l'intervalle QTc, rubrique 4.3).
 - [**CYP2C8**]{#exemples-cyp2c8}. Répaglinide + gemfibrozil : contre-indication (hypoglycémie sévère, voire coma). Répaglinide + clopidogrel : à prendre en compte.
 - [**CYP2C9**]{#exemples-cyp2c9}. AVK + miconazole : contre-indication. AVK + fluconazole : précaution d'emploi (INR, jusqu'à 8 jours après l'arrêt). AVK + amiodarone : précaution d'emploi (jusqu'à 4 semaines après l'arrêt). Phénytoïne + fluconazole : précaution d'emploi.
 - [**CYP2C19**]{#exemples-cyp2c19}. Voriconazole + rifampicine : contre-indication (perte d'efficacité). Escitalopram + oméprazole ou ésoméprazole : précaution d'emploi (surveillance clinique et électrocardiographique). Clopidogrel (prodrogue) + oméprazole ou ésoméprazole : pas d'entrée dans le Thésaurus 2023 ; association déconseillée par le RCP de Plavix (baisse de l'exposition au métabolite actif), qui précise que le pantoprazole peut être associé.

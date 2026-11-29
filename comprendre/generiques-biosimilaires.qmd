@@ -25,6 +25,27 @@ sources:
   - titre: "ANSM, Répertoire des groupes génériques, via la base de données publique des médicaments (groupe 494, périndopril 3,35 mg ; fichiers du 20/11/2026)"
     url: "https://base-donnees-publique.medicaments.gouv.fr/telechargement"
     consulte_le: 2026-11-28
+  - titre: "Code de la santé publique, article L. 5121-1, 5° a (définition de la spécialité générique), version en vigueur depuis le 20/08/2026"
+    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054711162"
+    consulte_le: 2026-11-29
+  - titre: "Arrêté du 12 novembre 2019 précisant les situations médicales dans lesquelles peut être exclue la substitution (art. L. 5125-23 du CSP), version consolidée ; annexe complétée par l'arrêté du 20 juillet 2022"
+    url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039393124"
+    consulte_le: 2026-11-29
+  - titre: "Code de la sécurité sociale, article L. 162-16, III et IV (base de remboursement dans un groupe générique), version en vigueur depuis le 31/12/2025"
+    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282064"
+    consulte_le: 2026-11-29
+  - titre: "Code de la sécurité sociale, article L. 162-16-7 (tiers payant et acceptation du générique), version en vigueur depuis le 01/09/2026"
+    url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282077"
+    consulte_le: 2026-11-29
+  - titre: "Service Public, Peut-on refuser le remplacement d'un médicament par un générique ? (sur sante.fr, 05/09/2025)"
+    url: "https://www.sante.fr/peut-refuser-le-remplacement-dun-medicament-par-un-generique"
+    consulte_le: 2026-11-29
+  - titre: "Arrêté du 20 février 2025 fixant la liste des groupes biologiques similaires substituables par le pharmacien d'officine, version consolidée (annexe du 28/10/2026, 14 groupes)"
+    url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000051253918"
+    consulte_le: 2026-11-29
+  - titre: "Arrêté du 22 octobre 2026 (JO du 27/10/2026) remplaçant l'annexe de la liste des groupes biologiques similaires substituables"
+    url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055018337"
+    consulte_le: 2026-11-29
   - titre: "ANSM, Médicaments génériques et substitution"
     url: "https://ansm.sante.fr/documents/reference/medicaments-generiques-et-substitution"
     consulte_le: 2026-11-25
@@ -87,7 +108,7 @@ Oui, il peut vous donner un générique à la place du médicament prescrit. Vot
 - un excipient que vous ne devez pas recevoir (contre-indication), présent dans tous les génériques ;
 - certains médicaments à marge thérapeutique étroite, chez une personne bien équilibrée.
 
-Il écrit alors « non substituable » sur l'ordonnance, avec le motif. Vous pouvez aussi refuser le générique. Dans ce cas, vous devez avancer les frais à la pharmacie. [à compléter : base de remboursement en cas de refus, source ameli]
+Il écrit alors « non substituable » sur l'ordonnance, avec le motif. Vous pouvez aussi refuser le générique. Dans ce cas, vous devez en général avancer les frais à la pharmacie. Le remboursement est ensuite calculé, au plus, sur le prix du générique le plus cher. La différence de prix reste à votre charge.
 
 ### Qu'est-ce qu'un biosimilaire ?
 
@@ -120,7 +141,7 @@ Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre ph
 
 ### Génériques
 
-Définition (art. 10, § 2, b, de la directive 2001/83/CE, reprise à l'art. L. 5121-1, 5° a, du CSP) : même composition qualitative et quantitative en substances actives, même forme pharmaceutique, et bioéquivalence démontrée par des études de biodisponibilité appropriées. Les différents sels, esters, éthers, isomères, mélanges d'isomères, complexes ou dérivés d'une substance active sont considérés comme une même substance active, sauf s'ils présentent des propriétés sensiblement différentes au regard de la sécurité ou de l'efficacité. Les formes pharmaceutiques orales à libération immédiate sont considérées comme une même forme. [à compléter : texte en vigueur de l'art. L. 5121-1, 5° a, à vérifier sur Légifrance]
+Définition (art. 10, § 2, b, de la directive 2001/83/CE, reprise à l'art. L. 5121-1, 5° a, du CSP) : même composition qualitative et quantitative en substances actives, même forme pharmaceutique, et bioéquivalence démontrée par des études de biodisponibilité appropriées. Les différents sels, esters, éthers, isomères, mélanges d'isomères, complexes ou dérivés d'une substance active sont considérés comme une même substance active, sauf s'ils présentent des propriétés sensiblement différentes au regard de la sécurité ou de l'efficacité. Les formes pharmaceutiques orales à libération immédiate sont considérées comme une même forme. Ces éléments figurent à l'art. L. 5121-1, 5° a, du CSP dans sa version en vigueur depuis le 20 août 2026.
 
 Le dosage affiché peut donc différer au sein d'un groupe générique quand le sel diffère. Exemple du répertoire de l'ANSM (groupe 494) : périndopril tert-butylamine 4 mg et périndopril arginine 5 mg (COVERSYL 5 mg), tous deux « équivalant à 3,35 mg de périndopril ».
 
@@ -144,9 +165,9 @@ La substitution ne concerne que les spécialités inscrites au répertoire des g
   - **non substituable (EFG)** : enfant de moins de 6 ans, aucun générique n'ayant de forme galénique adaptée, le princeps le permettant ;
   - **non substituable (CIF)** : contre-indication formelle et démontrée à un excipient à effet notoire présent dans tous les génériques disponibles, absent du princeps ;
   - **non substituable (MTE)** : médicament à marge thérapeutique étroite, patient stabilisé, hors phase d'adaptation.
-- Liste MTE (selon l'Ordre des pharmaciens) : lamotrigine, prégabaline, zonisamide, lévétiracétam, topiramate, valproate de sodium, lacosamide, oxcarbazépine, lévothyroxine, buprénorphine, azathioprine, ciclosporine, évérolimus, mycophénolate mofétil, mycophénolate sodique. [à compléter : vérifier la liste en vigueur dans l'arrêté.]
+- Liste MTE (annexe de l'arrêté du 12 novembre 2019, version en vigueur au 29/11/2026) : lamotrigine, prégabaline, zonisamide, lévétiracétam, topiramate, valproate de sodium, lacosamide, oxcarbazépine, lévothyroxine, buprénorphine, azathioprine, ciclosporine, évérolimus, mycophénolate mofétil, mycophénolate sodique. Lacosamide et oxcarbazépine ont été ajoutés par l'arrêté du 20 juillet 2022.
 - Pour ces molécules, le pharmacien peut lui-même écarter la substitution : mention « non substituable (MTE-PH) » et information du prescripteur.
-- Refus du patient sans mention valable : le pharmacien respecte ce refus, le patient perd le bénéfice du tiers payant.
+- Refus du patient sans mention valable : le pharmacien respecte ce refus, le patient perd le bénéfice du tiers payant (art. L. 162-16-7 CSS ; exceptions : groupe sous tarif forfaitaire de responsabilité, générique à un prix supérieur ou égal à celui du princeps, situations médicales de l'art. L. 5125-23 CSP). Le remboursement est limité à la base la plus chère des génériques du groupe, à partir d'un an après la publication du prix du premier générique ; cette limite ne s'applique pas si le prescripteur a exclu la substitution sur justification médicale (art. L. 162-16, III et IV, CSS). Dans sa version en vigueur depuis le 1er septembre 2026, l'art. L. 162-16-7 vise aussi les groupes biologiques similaires substituables.
 
 ### Biosimilaires
 
@@ -163,7 +184,7 @@ Un biosimilaire est similaire à un médicament biologique de référence autori
 
 L'ANSM rend un avis par groupe. Exemple (avis du 26/11/2024) : pour l'adalimumab, pas de substitution par un biosimilaire dont le volume d'injection serait supérieur à celui du médicament prescrit. Le patient peut revenir au produit initial si besoin.
 
-Liste des groupes substituables : arrêté du 20 février 2025 (neuf groupes, d'après l'Ordre des pharmaciens), modifié depuis [à compléter : arrêté en vigueur et liste des groupes, sur Légifrance ; des sources professionnelles secondaires signalent des arrêtés d'avril et de septembre 2026]. L'inscription d'un groupe sur la liste de référence de l'ANSM ne vaut pas inscription sur la liste des groupes substituables.
+Liste des groupes substituables : annexe de l'arrêté du 20 février 2025, remplacée en dernier lieu par l'arrêté du 22 octobre 2026 (JO du 27 octobre 2026). Elle compte 14 groupes : filgrastim, pegfilgrastim, ranibizumab, tériparatide, étanercept, adalimumab, énoxaparine, follitropine alfa, époétine, aflibercept, ustékinumab, dénosumab (référence PROLIA), dénosumab (référence XGEVA) et omalizumab. L'annexe donne, groupe par groupe, les spécialités et d'éventuelles conditions particulières. L'inscription d'un groupe sur la liste de référence de l'ANSM ne vaut pas inscription sur la liste des groupes substituables.
 
 ### Changement de spécialité : points de vigilance
 
