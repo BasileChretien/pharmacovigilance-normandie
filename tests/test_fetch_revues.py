@@ -256,12 +256,14 @@ def test_the_language_is_fixed_by_the_list_or_read_from_the_title():
                 titre="Vers une meilleure utilisation des données",
             ),
             oeuvre("10.1016/b", titre="Onset of vitiligo during treatment"),
+            oeuvre("10.1016/c", titre="Éditorial"),
         ),
     }
     data, _ = relever(pages)
     assert {a["doi"]: a["langue"] for a in bloc(data, "therapies")["articles"]} == {
         "10.1016/a": "fr",
         "10.1016/b": "en",
+        "10.1016/c": None,
     }
 
 
@@ -566,12 +568,21 @@ def test_a_damaged_previous_file_or_block_is_dropped(tmp_path):
         {**sain, "articles": [{**sain["articles"][0], "titre": None}]},
         {**sain, "articles": [{**sain["articles"][0], "date": "2026-02-30"}]},
         {**sain, "articles": [{**sain["articles"][0], "langue": '"><script>'}]},
+        {**sain, "articles": [{**sain["articles"][0], "langue": "de"}]},
         {**sain, "articles": [{**sain["articles"][0], "nature": "inconnue"}]},
         {**sain, "articles": [{**sain["articles"][0], "etat": 3}]},
         {**sain, "articles": "x"},
     ):
         chemin.write_text(json.dumps({"revues": [abime]}), encoding="utf-8")
         assert fr.precedent(chemin) == {}, abime
+
+
+def test_an_article_of_undetermined_language_is_sound(tmp_path):
+    sain = ANCIEN["pds"]
+    bloc_ = {**sain, "articles": [{**sain["articles"][0], "langue": None}]}
+    chemin = tmp_path / "x.json"
+    chemin.write_text(json.dumps({"revues": [bloc_]}), encoding="utf-8")
+    assert set(fr.precedent(chemin)) == {"pds"}
 
 
 def test_the_committed_list_of_journals_is_sound():

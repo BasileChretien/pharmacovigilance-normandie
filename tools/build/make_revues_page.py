@@ -28,6 +28,7 @@ OUT = ROOT / "_includes" / "revues.md"
 NATURES = {
     "retractation": "Avis de rétractation d'un article déjà publié",
     "retractation-partielle": "Avis de rétractation partielle d'un article déjà publié",
+    "a-verifier": "Avis de rétractation possible\xa0: voir la page de la revue",
     "mise-en-garde": "Mise en garde de la revue sur un article déjà publié",
     "correction": "Correction d'un article déjà publié",
 }

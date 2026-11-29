@@ -53,6 +53,7 @@ NATURES = {
     None,
     "retractation",
     "retractation-partielle",
+    "a-verifier",
     "mise-en-garde",
     "correction",
 }
@@ -64,7 +65,7 @@ ETATS = {
     "mise-en-garde",
     "corrige",
 }
-LANGUES = {"fr", "en"}
+LANGUES = {"fr", "en"}  # of a journal; that of a title may be undetermined (None)
 ORIGINES = {"crossref", "rss"}
 
 # ASCII digits only: \d would also take other scripts' digits.
@@ -427,7 +428,7 @@ def _article_sain(a: object) -> bool:
         and doi_valide(a["doi"]) == a["doi"]
         and titre_propre(a.get("titre")) is not None
         and _date_iso(a.get("date"))
-        and a.get("langue") in LANGUES
+        and a.get("langue") in LANGUES | {None}
         and a.get("nature") in NATURES
         and a.get("etat") in ETATS
     )
