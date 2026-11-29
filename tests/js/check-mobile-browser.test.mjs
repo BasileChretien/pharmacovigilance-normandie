@@ -5,6 +5,7 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { actionError } from "../../tools/checks/mobile/report.mjs";
 
 let playwright = null;
 try {
@@ -234,6 +235,17 @@ for (const engine of ["webkit", "chromium"]) {
         <p style="width: 150px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">Pharmacovigilance normande</p>
         <div style="width: 150px; overflow-x: auto;"><span style="white-space: nowrap;">Un tableau qui défile dans sa boîte</span></div>`);
       assert.deepEqual(fine.findings, []);
+    });
+
+    test("a real tap on a covered button gives the cover as its reason", async () => {
+      // Playwright's own error, colour codes and collapsed lines included, not a written copy.
+      await page.setContent(`<!doctype html><html lang="fr"><head>${CSS}</head><body>
+        <button id="menu" style="width: 120px; height: 40px;">Menu</button>
+        <div class="voile" style="position: fixed; inset: 0;"></div></body></html>`);
+      const error = await page.locator("#menu").tap({ timeout: 2000 }).then(() => null, (e) => e);
+      assert.ok(error, "le bouton couvert a été touché");
+      assert.equal(actionError(error.message),
+        'locator.tap: Timeout 2000ms exceeded. ; <div class="voile"></div> intercepts pointer events');
     });
   });
 }

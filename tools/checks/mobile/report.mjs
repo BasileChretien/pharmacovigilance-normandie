@@ -111,10 +111,30 @@ function some(set, max, sep = " ; ") {
 // enabled and stable" is a step that succeeded, not a reason.
 const LOG_MARK = /^(?:- |\d+ × )/;
 const REASON = /^element (?:is not |is outside |was detached )|intercepts pointer events$/;
+// An attempt logs its failure last, then "retrying", so a timeout usually cuts an attempt under
+// way and the last failure is the cause. A later line that shows the check passed clears it:
+// the states (enabled, stable; a detached element was found again), or every check before the
+// tap. "Not visible" waits for the tap: the tap point is checked after the states.
+const CLEARED_BY = [
+  [/^element is visible(?:, enabled)? and stable$/, /^element (?:is not (?:enabled|stable)|was detached )/],
+  [/^performing .+ action$/, REASON],
+];
+
+function lastReason(lines) {
+  let reason = null;
+  for (const line of lines.map((l) => l.replace(LOG_MARK, ""))) {
+    if (REASON.test(line)) reason = line;
+    else if (reason && CLEARED_BY.some(([passed, cleared]) => passed.test(line) && cleared.test(reason))) reason = null;
+  }
+  return reason;
+}
+
+// Playwright dims each call-log line with colour codes, even when the output is not a terminal.
+const COLOUR = /\x1b\[[0-9;]*m/g;
 
 export function actionError(message, max = 100) {
-  const lines = String(message).split("\n").map((l) => l.trim());
-  const reason = lines.slice(1).map((l) => l.replace(LOG_MARK, "")).filter((l) => REASON.test(l)).pop();
+  const lines = String(message).replace(COLOUR, "").split("\n").map((l) => l.trim());
+  const reason = lastReason(lines.slice(1));
   if (!reason) return lines[0];
   const cover = reason.match(/^(.*) intercepts pointer events$/);
   const short = cover && cover[1].length > max ? `${cover[1].slice(0, max)}… intercepts pointer events` : reason;
