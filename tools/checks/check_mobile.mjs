@@ -11,6 +11,8 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs"
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, devices, webkit } from "playwright";
+import { checkMenu } from "./mobile/menu.mjs";
+import { PROFILES, matchesProfile } from "./mobile/profiles.mjs";
 import { serve } from "./mobile/server.mjs";
 import { actionError, entriesFor, formatReport, groupFindings, parseAllowlist } from "./mobile/report.mjs";
 
@@ -23,16 +25,6 @@ const SCRIPTS = ["geometry.js", "measure.js"].map((f) => join(HERE, "mobile", f)
 const TIMEOUT = 15000;
 const TABS = 2;
 const CAPTURES_PER_ELEMENT = 2;
-
-// Figure text is measured from 375 px (docs/regles-redaction.md §5); the header rule
-// applies to the 390×844 first screen.
-const DEVICES = [
-  { id: "iphone-se", device: "iPhone SE", engine: "webkit", viewport: { width: 320, height: 568 }, header: false, svgText: false },
-  { id: "iphone-13", device: "iPhone 13", engine: "webkit", viewport: { width: 390, height: 844 }, header: true, svgText: true },
-  { id: "pixel-7", device: "Pixel 7", engine: "chromium", viewport: { width: 412, height: 839 }, header: false, svgText: true },
-];
-const THEMES = [{ id: "clair", colorScheme: "light" }, { id: "sombre", colorScheme: "dark" }];
-const PROFILES = DEVICES.flatMap((d) => THEMES.map((t) => ({ ...d, id: `${d.id}-${t.id}`, theme: t })));
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -48,7 +40,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--profils") {
       const wanted = (argv[(i += 1)] || "").split(",").filter(Boolean);
-      profiles = PROFILES.filter((p) => wanted.some((w) => p.id === w || p.id.startsWith(`${w}-`)));
+      profiles = PROFILES.filter((p) => wanted.some((w) => matchesProfile(p.id, w)));
     } else {
       pages.push(argv[i].replace(/\\/g, "/").replace(/^_site\//, ""));
     }
@@ -105,35 +97,6 @@ async function captureAll(page, name, findings, taken) {
   return files;
 }
 
-// Taps the menu button and waits for the panel to finish opening. null: no menu button.
-async function openMenu(page) {
-  const toggler = page.locator(".navbar-toggler").first();
-  if (!(await toggler.count()) || !(await toggler.isVisible())) return null;
-  const target = (await toggler.getAttribute("data-bs-target")) || `#${await toggler.getAttribute("aria-controls")}`;
-  try {
-    // Same patience as a page load: twelve pages load at once on a CI runner, and a
-    // covered button still fails, only later.
-    await toggler.tap({ timeout: TIMEOUT });
-  } catch (e) {
-    return { panel: target, error: `bouton du menu impossible à toucher (${actionError(e.message)})` };
-  }
-  const opened = await page.waitForFunction((sel) => {
-    const el = document.querySelector(sel);
-    return el && el.classList.contains("show") && !el.classList.contains("collapsing");
-  }, target, { timeout: TIMEOUT }).then(() => true, () => false);
-  return { panel: target, error: opened ? null : "le menu ne s'ouvre pas" };
-}
-
-async function checkMenu(page, options) {
-  await page.evaluate(() => window.scrollTo(0, 0));
-  const opened = await openMenu(page);
-  if (!opened) return { findings: [], used: [] };
-  if (opened.error) {
-    return { findings: [{ rule: "menu", element: "button.navbar-toggler", text: "", detail: opened.error }], used: [] };
-  }
-  return page.evaluate((o) => window.CheckMobile.menu(window, o), { ...options, panel: opened.panel });
-}
-
 async function checkPage(page, path, { profile, base, allowlist, taken }) {
   const name = `${path.replace(/\.html$/, "").replace(/\//g, "__")}--${profile.id}`;
   const options = {
@@ -150,7 +113,7 @@ async function checkPage(page, path, { profile, base, allowlist, taken }) {
     if (fixed.errors) return { ...result, fatal: fixed.errors };
     if (profile.theme.colorScheme === "dark" && !fixed.dark) return { ...result, error: "le thème sombre ne s'applique pas" };
     result.captures.push(...(await captureAll(page, name, fixed.findings, taken)));
-    const menu = await checkMenu(page, options);
+    const menu = await checkMenu(page, options, { timeout: TIMEOUT });
     result.captures.push(...(await captureAll(page, name, menu.findings, taken)));
     return { ...result, findings: fixed.findings.concat(menu.findings), used: fixed.used.concat(menu.used) };
   } catch (e) {

@@ -12,6 +12,7 @@
   const TARGET_MIN = 24; // px: WCAG 2.5.8 Target Size (Minimum)
   const TEXT_MIN = 12; // px: smallest text size
   const HEADER_MAX = 0.2; // share of the first screen the fixed header may cover
+  const HYPHEN_MIN = 0.2; // em: the width a drawn hyphen adds at each break
 
   function box(left, top, width, height) {
     return { left, top, right: left + width, bottom: top + height, width, height };
@@ -100,6 +101,12 @@
     return covered / height;
   }
 
+  // Whether a word cut on `lines` lines shows a hyphen at each break: a hyphen the browser
+  // adds (hyphens: auto) widens the word's boxes by about a third of an em.
+  function hyphensDrawn(added, lines, fontSize) {
+    return added >= (lines - 1) * HYPHEN_MIN * fontSize;
+  }
+
   function px(n) {
     return `${Math.round(n)} px`;
   }
@@ -109,8 +116,8 @@
   }
 
   return {
-    TOLERANCE, TARGET_MIN, TEXT_MIN, HEADER_MAX,
+    TOLERANCE, TARGET_MIN, TEXT_MIN, HEADER_MAX, HYPHEN_MIN,
     box, fromRect, intersect, area, pastEdges, insideViewport, textOverlap,
-    overlappingPairs, tooSmall, center, coverage, px, size,
+    overlappingPairs, tooSmall, center, coverage, hyphensDrawn, px, size,
   };
 });

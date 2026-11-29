@@ -26,6 +26,11 @@ const TYPES = {
   ".pdf": "application/pdf",
 };
 
+const NO_IPV6 = new Set(["EADDRNOTAVAIL", "EAFNOSUPPORT", "EPROTONOSUPPORT"]);
+// EACCES: Windows reserves ranges of ports, for each family.
+const PORT_TAKEN = new Set(["EADDRINUSE", "EACCES"]);
+const PORT_ATTEMPTS = 5;
+
 function isFile(path) {
   try {
     return statSync(path).isFile();
@@ -73,12 +78,43 @@ export function route(root, prefix, url) {
 }
 
 /**
+ * Listens on 127.0.0.1 and, where the machine has IPv6, on ::1 with the same port:
+ * "localhost" may be either.
+ * @param {(port: number, host: string) => Promise<{port: number, close: () => Promise<void>}>} listen
+ * @returns {Promise<{port: number, close: () => Promise<void>}[]>} one or two listeners
+ */
+export async function listenOnLoopback(listen) {
+  for (let attempt = 1; ; attempt += 1) {
+    const v4 = await listen(0, "127.0.0.1");
+    try {
+      return [v4, await listen(v4.port, "::1")];
+    } catch (e) {
+      if (NO_IPV6.has(e.code)) return [v4];
+      await v4.close();
+      if (!PORT_TAKEN.has(e.code) || attempt >= PORT_ATTEMPTS) throw e;
+    }
+  }
+}
+
+function listenWith(handler) {
+  return (port, host) => new Promise((done, reject) => {
+    const server = createServer(handler);
+    const close = () => new Promise((closed) => {
+      server.close(() => closed());
+      server.closeAllConnections();
+    });
+    server.once("error", reject);
+    server.listen(port, host, () => done({ port: server.address().port, close }));
+  });
+}
+
+/**
  * Serves `root` under `prefix` on a free local port.
  * @returns {Promise<{url: string, close: () => Promise<void>}>} url ends with the prefix
  */
-export function serve(root, prefix) {
+export async function serve(root, prefix) {
   const base = resolve(root);
-  const server = createServer((req, res) => {
+  const listeners = await listenOnLoopback(listenWith((req, res) => {
     const answer = route(base, prefix, req.url || "/");
     if (answer.location) {
       res.writeHead(answer.status, { Location: answer.location }).end();
@@ -91,21 +127,14 @@ export function serve(root, prefix) {
     const type = TYPES[extname(answer.file).toLowerCase()] || "application/octet-stream";
     res.writeHead(answer.status, { "Content-Type": type, "Cache-Control": "max-age=3600" });
     createReadStream(answer.file).on("error", () => res.destroy()).pipe(res);
-  });
-  return new Promise((resolvePromise, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const { port } = server.address();
-      resolvePromise({
-        // "localhost", not 127.0.0.1: Quarto's page script counts a link as internal only
-        // on the site-url or on http://localhost:port/; on 127.0.0.1 it marks every link
-        // external and adds its icon, which widens the links (and the anchor links).
-        url: `http://localhost:${port}${prefix}`,
-        close: () => new Promise((done) => {
-          server.close(() => done());
-          server.closeAllConnections();
-        }),
-      });
-    });
-  });
+  }));
+  return {
+    // "localhost", not 127.0.0.1: Quarto's page script counts a link as internal only
+    // on the site-url or on http://localhost:port/; on 127.0.0.1 it marks every link
+    // external and adds its icon, which widens the links (and the anchor links).
+    url: `http://localhost:${listeners[0].port}${prefix}`,
+    close: async () => {
+      await Promise.all(listeners.map((l) => l.close()));
+    },
+  };
 }
