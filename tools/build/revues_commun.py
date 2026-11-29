@@ -190,7 +190,7 @@ def etat(types: Iterable[object], titre: str) -> str | None:
     return "corrige" if vus else None
 
 
-# Function words that only one of the two languages has. Not "an", nor single letters
+# Function words of one language, hardly ever of the other. Not "an", nor single letters
 # ("L-dopa", "vitamin D"): elisions are told by their apostrophe.
 _MOTS_FR = set(
     "de du des la le les et ou une un à au aux chez par pour dans sur sous sans entre vers "
@@ -201,18 +201,6 @@ _MOTS_EN = set(
     "the of and in with for to from among by is are using at as after during "
     "between what its their".split()
 )
-# A whole word: "AT1" is not the word "at".
-_MOT = re.compile(r"(?<!\w)[^\W\d_]+(?!\w)")
-_ELISION = re.compile(r"\b(?:[ldnsjcmLDNSJCM]|[Qq]u)['’](?!s\b)")
-_NUMERO = re.compile(r"\bn\s?[°º]", re.IGNORECASE)
-# Of both languages: they say nothing.
-_NEUTRE = re.compile(
-    r"\b(?:in[\s-]+(?:vitro|vivo|silico|utero|situ|cellulo|ovo|toto|extremis|fine)"
-    r"|de[\s-]+novo|naïve)\b",
-    re.IGNORECASE,
-)
-_ACCENT = re.compile(r"[éèêëàâçùûîïôœ]", re.IGNORECASE)
-_ESPACE_FR = re.compile(r"\xa0[:?!;»]")
 # Words that tell English when there is no function word.
 _ANGLAIS = re.compile(
     r"\b(?:analysis|associated|cases?[\s-]+(?:reports?|series)|diseases?|disorders?|drugs?"
@@ -220,17 +208,30 @@ _ANGLAIS = re.compile(
     r"|risks?|safety|study|studies|surveys?|therapy|treatments?|trials?)\b",
     re.IGNORECASE,
 )
+# Of both languages: they say nothing. Not "de Novo Nordisk".
+_NEUTRE = re.compile(
+    r"\b(?:[Ii][Nn][\s-]+(?:vitro|vivo|silico|utero|situ|cellulo|ovo|toto|fine|extremis"
+    r"|extenso|memoriam|abstracto|VITRO|VIVO|SILICO|UTERO|SITU)"
+    r"|[Dd]e[\s-]+novo|[Nn]aïve)\b"
+)
+_LETTRES = re.compile(r"[^\W\d_]+")
+# A whole word: "AT1" is not the word "at".
+_MOT = re.compile(r"(?<!\w)[^\W\d_]+(?!\w)")
+_ACCENT = re.compile(r"[éèêëàâçùûîïôœ]", re.IGNORECASE)
+# An elision, "n°", "1er" or "2e", a space before a colon, French quotation marks.
+_TYPOGRAPHIE_FR = re.compile(
+    r"(?:\b[ldnsjcmLDNSJCM]|[Qq][Uu])['’](?!s\b)|\b[Aa]ujourd['’]hui\b|\b[nN]\s?[°º]"
+    r"|\b\d+(?:er|re|e)\b|\s[:;?!»]|[«»]"
+)
 
 
-def _signes_fr(texte: str, mots: list[str]) -> bool:
-    """A function word, an elision, "n°", a no-break space before a colon, or an accent in
-    a word without a capital (with one, the word may be a name: Guillain-Barré)."""
+def _signe_fr(texte: str) -> bool:
+    """Any sign of French, read generously: a title with one is never "en"."""
+    mots = _LETTRES.findall(texte)
     return bool(
         any(m.lower() in _MOTS_FR for m in mots)
-        or _ELISION.search(texte)
-        or _NUMERO.search(texte)
-        or _ESPACE_FR.search(texte)
-        or any(m.islower() and _ACCENT.search(m) for m in mots)
+        or _TYPOGRAPHIE_FR.search(texte)
+        or any(m[0].islower() and _ACCENT.search(m) for m in mots)
     )
 
 
@@ -239,18 +240,20 @@ def langue_titre(titre: str) -> str | None:
     language of its own. A sign of French is enough for a title never to be "en". The
     language Crossref gives is wrong for about half the titles of Therapies, and its API
     does not let one select it."""
-    texte = _NEUTRE.sub("", titre)
-    # A word in capitals is an acronym ("DES", "IS"), unless the whole title is.
-    mots = [
-        m
+    texte = _NEUTRE.sub(" ", titre)
+    # For English, a word in capitals is an acronym ("IS"), unless the whole title is.
+    mot_en = any(
+        m.lower() in _MOTS_EN
         for m in _MOT.findall(texte)
-        if titre.isupper() or len(m) == 1 or not m.isupper()
-    ]
-    mot_en = any(m.lower() in _MOTS_EN for m in mots)
-    en = mot_en or bool(_ANGLAIS.search(titre))
-    if _signes_fr(texte, mots):
+        if titre.isupper() or not m.isupper()
+    )
+    en = mot_en or bool(_ANGLAIS.search(texte))
+    if _signe_fr(texte):
         return None if en else "fr"
-    # The accent of the first word may be French ("Éditorial") or a name's ("Ménière"), as
-    # any accent when there is no function word.
-    doute = any(_ACCENT.search(m) for m in (mots[:1] if mot_en else mots))
+    # With a capital, the accent may be that of a name (Guillain-Barré) if the word is
+    # neither the first one nor in capitals, in a title with an English function word.
+    doute = any(
+        _ACCENT.search(m) and not (mot_en and i and m.istitle())
+        for i, m in enumerate(_LETTRES.findall(texte))
+    )
     return "en" if en and not doute else None
