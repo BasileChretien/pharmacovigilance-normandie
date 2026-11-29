@@ -366,9 +366,16 @@ Phrases de #81 (bon usage, comprendre, Déclarer) oubliées dans son tableau, à
 
 | Page | Phrase ajoutée ou changée | Source (passage) | Reste à vérifier |
 |---|---|---|---|
-| comprendre/generiques-biosimilaires (pro) | Remboursement limité à la base la plus chère des génériques du groupe un an après la publication du prix du premier générique, sauf exclusion médicale par le prescripteur ; l'art. L. 162-16-7 vise aussi les groupes biologiques similaires depuis le 01/09/2026 ; lacosamide et oxcarbazépine ajoutés le 20/07/2022 | Légifrance, CSS L. 162-16 (III, IV) et L. 162-16-7 ; arrêté du 20/07/2022 | Le texte patient ne dit ni la condition d'un an ni l'exception médicale : le nuancer (revue de #81) |
+| comprendre/generiques-biosimilaires (pro) | Remboursement limité à la base la plus chère des génériques du groupe un an après la publication du prix du premier générique, sauf exclusion médicale par le prescripteur ; l'art. L. 162-16-7 vise aussi les groupes biologiques similaires depuis le 01/09/2026 ; lacosamide et oxcarbazépine ajoutés le 20/07/2022 | Légifrance, CSS L. 162-16 (III, IV) et L. 162-16-7 ; arrêté du 20/07/2022 | Le délai d'un an (dernier alinéa du III) ne vise, d'après la note sous l'article, que les groupes dont le prix du premier générique est publié à partir du 01/09/2026 : le préciser dans le texte professionnel, et chercher la règle des groupes plus anciens |
 | comprendre/pourquoi-declarer (pro) | « demande une déclaration immédiate au CRPV » | Légifrance, CSP R. 5121-161 | — |
-| bon-usage/quand-prendre (pro) | Explication avancée pour la classe : pompes à protons en train de sécréter | Hatlebakk 2000 (contexte du résumé PubMed) | À attribuer à l'article dans la page ; texte patient à compléter de ses limites (revue de #81) |
+| bon-usage/quand-prendre (pro) | Explication avancée pour la classe : pompes à protons en train de sécréter | Hatlebakk 2000 (contexte du résumé PubMed) | À attribuer à l'article dans la page (revue de #81) |
+
+## Deux phrases patients corrigées après revue (29/11/2026)
+
+| Page | Phrase changée | Source (passage) | Reste à vérifier |
+|---|---|---|---|
+| comprendre/generiques-biosimilaires (patients) | Refus du générique : le remboursement « peut » être limité au prix du générique le plus cher ; pas de limite si le médecin a exclu le remplacement pour une raison médicale | Légifrance, CSS L. 162-16, III et IV, et note sous l'article (lus le 29/11/2026) | Le délai d'un an n'est pas repris : la note le limite aux groupes récents |
+| bon-usage/quand-prendre (patients) | Pantoprazole : étude chez 21 personnes en bonne santé, sans pantoprazole, prise 15 minutes avant le petit-déjeuner, différence non significative hors petit-déjeuner | Hatlebakk 2000 (résumé PubMed) | « Pouvait être due au hasard » traduit « no longer statistically significant » |
 
 ## Contenu des pages des centres, mentions légales et Vigiking (29/11/2026)
 
