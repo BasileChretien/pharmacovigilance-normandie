@@ -98,12 +98,15 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] Archive des numéros de Vigiking (vigiking/archives.qmd) : 27 numéros depuis 2017, sommaires
       du site du réseau ou lus dans les PDF, filtrables ; liens seulement vers les PDF de
       rfcrpv.fr et du CHU de Caen.
-- [ ] Bulletin Vigiking produit depuis le site (prototype du 28/11/2026, `bulletin/`) : un
-      fichier Word fait sur le modèle, déposé sur l'icône « Fabriquer le Vigiking », donne le PDF 16:9,
-      la page web et la liste des points à vérifier ; mise en page éditoriale aux couleurs du site,
-      références depuis PMID/DOI. Numéro d'octobre 2025 refait en local pour comparaison. À faire :
-      essayer `Installer.bat` sur un poste des CHU ; à la fusion, faire pointer les liens de téléchargement du guide (`BRANCHE` dans `bulletin/guide/construire.py`, puis relancer ce script) vers `main`. À décider avec les CRPV : adoption, hébergement
-      des numéros, accord des auteurs pour leur nom.
+- [ ] Bulletin Vigiking produit depuis le site (prototype du 28/11/2026, `bulletin/`) : un fichier
+      Word par auteur et un fichier de couverture, réunis dans le dossier du numéro ; ce dossier,
+      déposé sur l'icône « Fabriquer le Vigiking », donne le PDF 16:9, la page web et la liste des
+      points à vérifier. Mise en page éditoriale aux couleurs du site, références depuis PMID/DOI,
+      figures gardées assez grandes pour être lues. Numéro d'octobre 2025 refait en local pour
+      comparaison. À faire : essayer `Installer.bat` sur un poste des CHU, et une fabrication avec
+      le PDF resté ouvert dans Acrobat ; à la fusion, faire pointer les liens de téléchargement du
+      guide (`BRANCHE` dans `bulletin/guide/construire.py`, puis relancer ce script) vers `main`.
+      À décider avec les CRPV : adoption, hébergement des numéros, accord des auteurs pour leur nom.
 - [ ] Index de Vigiking par thème et hébergement des PDF sur le site : inventaire des numéros et
       accord des CRPV à obtenir (sommaires de juillet 2017 à février 2019 lus dans les PDF le
       29/11/2026 : `data/vigiking-complements.json`).
