@@ -30,6 +30,7 @@ quarto render             # site complet dans _site/
 uv run pytest                                   # tests des contrôles
 uv run python tools/checks/check_content.py     # règles de rédaction et en-têtes
 uv run python tools/checks/check_contrast.py    # contrastes des couleurs (WCAG AA)
+uv run python tools/checks/check_sources.py     # sources : liens morts, dates (docs/controle-sources.md)
 npm install && npm run check:html               # validité du HTML rendu
 ```
 

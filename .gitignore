@@ -32,3 +32,6 @@ _captures-mobile/
 
 # Private reading lists of tools/veille/veille.py: never committed (docs/veille.md)
 _veille/
+
+# Reports of tools/checks/check_sources.py (docs/controle-sources.md)
+_controle-sources/

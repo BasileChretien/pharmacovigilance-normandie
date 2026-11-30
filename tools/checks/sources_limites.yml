@@ -1,0 +1,60 @@
+# Limites d'âge de tools/checks/check_sources.py (docs/controle-sources.md).
+# Le contrôle signale ; il ne change rien. Les pharmacologues peuvent modifier ce fichier.
+
+# Une source dont `consulte_le` date de plus de ce nombre de mois est à consulter de nouveau.
+sources_mois: 12
+
+# Pages dont les sources n'ont pas de date de consultation, et pourquoi.
+pages_sans_date:
+  actualites/posts/alertes-officielles.qmd: "liste relevée à chaque construction du site, avec sa date sur la page"
+  actualites/revues.qmd: "liste relevée à chaque construction du site, avec sa date sur la page"
+  medicaments/chercher.qmd: "fichiers de la base de données publique, suivis plus bas (donnees)"
+
+# Fichiers de données rafraîchis à la main. `champ` : où lire leur date (AAAA-MM-JJ), ou
+# l'année des données, qui compte alors jusqu'à son 31 décembre. `mois` : leur rythme.
+# Les listes relevées à chaque construction (alertes, revues, publications) n'y sont pas :
+# leur copie dans le dépôt ne sert que de secours, et n'est pas celle du site en ligne.
+donnees:
+  - nom: "Base de données publique des médicaments : notices, RCP et médicaments encore commercialisés"
+    fichier: data/bdpm-liens.json
+    champ: mis_a_jour
+    mois: 1 # la base est mise à jour chaque mois (tools/build/fetch_bdpm.py)
+    commande: "uv run python tools/build/fetch_bdpm.py, puis tools/build/make_bdpm_liens.py"
+    pages: "fiches des médicaments (liens « Notices et RCP officiels »)"
+
+  - nom: "Base de données publique des médicaments : recherche par nom"
+    fichier: assets/data/medicaments.json
+    champ: mis_a_jour
+    mois: 1
+    commande: "uv run python tools/build/fetch_bdpm.py, puis tools/build/make_bdpm_recherche.py"
+    pages: "medicaments/chercher"
+
+  - nom: "Médicaments remboursés en Normandie (Open Medic, INSEE)"
+    fichier: data/openmedic-normandie.json
+    champ: annee
+    # Une édition par an. Celle de 2025 était en ligne avant le 10/07/2026 (docs/relecture.md) :
+    # 18 mois après la fin d'une année, l'édition suivante est attendue.
+    mois: 18
+    commande: "mettre ANNEE à jour dans tools/build/make_openmedic.py, puis uv run python tools/build/fetch_openmedic.py et tools/build/make_openmedic.py"
+    pages: "normandie/medicaments-rembourses"
+
+  - nom: "Liste des centres régionaux de pharmacovigilance (ANSM)"
+    fichier: data/crpv-france.json
+    champ: consulte_le
+    mois: 6 # sans rythme publié : proposition, à confirmer par les CRPV
+    commande: "uv run python tools/build/fetch_crpv.py, puis tools/build/make_crpv_page.py"
+    pages: "crpv/trouver-mon-crpv"
+
+  - nom: "Archive des numéros de Vigiking (rfcrpv.fr)"
+    fichier: data/vigiking-archives.json
+    champ: consulte_le
+    mois: 3 # environ un numéro par trimestre en 2025 : proposition, à confirmer par les CRPV
+    commande: "uv run python tools/build/fetch_vigiking.py, puis tools/build/make_vigiking_page.py"
+    pages: "vigiking/archives"
+
+  - nom: "Compléments de l'archive de Vigiking (tenus à la main)"
+    fichier: data/vigiking-complements.json
+    champ: consulte_le
+    mois: 3
+    commande: "compléter data/vigiking-complements.json depuis la page du CHU de Caen, puis uv run python tools/build/make_vigiking_page.py"
+    pages: "vigiking/archives"
