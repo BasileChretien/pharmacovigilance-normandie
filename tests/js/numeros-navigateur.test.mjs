@@ -50,6 +50,35 @@ for (const engine of ["webkit", "chromium"]) {
     });
     after(async () => browser && browser.close());
 
+    // WCAG 1.4.4: with the text at 200 %, nothing of the box is squeezed out or cut.
+    test("encadré d'urgence, texte à 200 %", async () => {
+      await page.goto(new URL("../../_site/index.html", import.meta.url).href);
+      await page.addStyleTag({ content: "html { font-size: 36px !important; }" });
+      for (const width of [320, 390, 1000, 1200, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        const sizes = await page.evaluate(() => {
+          const box = document.querySelector(".urgence");
+          const range = document.createRange();
+          range.selectNodeContents(box.querySelector('a[href="tel:+33241482121"]'));
+          return { links: box.lastElementChild.getBoundingClientRect().width, past: range.getBoundingClientRect().right - box.getBoundingClientRect().right };
+        });
+        assert.ok(sizes.links > 100, `liens : ${sizes.links} px à ${width} px`);
+        assert.ok(sizes.past < 0, `numéro : ${sizes.past} px hors de l'encadré à ${width} px`);
+      }
+    });
+
+    test("tableau des centres, texte à 200 % sur un téléphone", { skip: existsSync(`${SITE}crpv/trouver-mon-crpv.html`) || process.env.CI ? false : "page non construite" }, async () => {
+      await page.goto(new URL("../../_site/crpv/trouver-mon-crpv.html", import.meta.url).href);
+      await page.addStyleTag({ content: "html { font-size: 36px !important; }" });
+      await page.setViewportSize({ width: 320, height: 568 });
+      const past = await page.evaluate(() => Math.max(...[...document.querySelectorAll('main td a[href^="tel:"]')].map((a) => {
+        const range = document.createRange();
+        range.selectNodeContents(a);
+        return range.getBoundingClientRect().right - a.closest("td").getBoundingClientRect().right;
+      })));
+      assert.ok(past <= 0, `numéro : ${past} px hors de sa case`);
+    });
+
     for (const path of PAGES) {
       test(path, { skip: existsSync(SITE + path) || process.env.CI ? false : "page non construite" }, async () => {
         await page.goto(new URL(`../../_site/${path}`, import.meta.url).href);
