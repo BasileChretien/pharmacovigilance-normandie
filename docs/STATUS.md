@@ -77,6 +77,10 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       générique ? » (comprendre/generiques-biosimilaires) ; vaccination-info-service
       (professionnels), « Patient traité par immunosuppresseurs » (corticoïdes oraux,
       méthotrexate).
+- [ ] Contrôle des sources (30/11/2026) : `tools/checks/check_sources.py` signale les liens
+      morts ou déplacés, les sources consultées il y a plus de 12 mois et les données à
+      rafraîchir (docs/controle-sources.md). À décider : lancement à la main ou chaque mois par
+      GitHub ; à confirmer par les CRPV : les deux limites proposées (liste des CRPV, Vigiking).
 - [x] GPR (adaptation des doses au rein) : sitegpr.com héberge un casino en ligne ; le GPR est
       désormais sur vidal.fr/gpr.html (outils sur connexion), lié depuis les fiches sujet âgé
       et méthotrexate (27/11/2026).
