@@ -59,3 +59,25 @@ test("an unknown department or an invalid code finds nothing", () => {
   assert.deepEqual(tc.trouver("98000", CENTRES), []); // Monaco
   assert.deepEqual(tc.trouver("abc", CENTRES), []);
 });
+
+function fauxDocument() {
+  const noeud = (tag) => ({
+    tag,
+    attributes: {},
+    children: [],
+    setAttribute(k, v) { this.attributes[k] = v; },
+    appendChild(c) { this.children.push(c); return c; },
+  });
+  return { createElement: noeud, createTextNode: (t) => ({ tag: "#text", textContent: t, children: [] }) };
+}
+const liens = (n) => (n.tag === "a" ? [n] : []).concat(...(n.children || []).map(liens));
+
+test("a centre's card calls, writes, and opens its site in a new tab", () => {
+  const centre = { nom: "Centre de Caen", telephone: "02 31 06 46 72", courriel: "x@chu-caen.fr", site: "https://www.example.org/a" };
+  const trouves = liens(tc.carte(fauxDocument(), { centre, departement: { nom: "Calvados" } }));
+  assert.deepEqual(trouves.map((a) => a.attributes), [
+    { href: "tel:+33231064672" },
+    { href: "mailto:x@chu-caen.fr" },
+    { href: "https://www.example.org/a", target: "_blank", rel: "noopener", "aria-describedby": "lien-nouvel-onglet" },
+  ]);
+});

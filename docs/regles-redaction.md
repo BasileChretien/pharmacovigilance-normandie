@@ -248,3 +248,22 @@ Un exemple ou un manque ne doit jamais passer pour une information.
   brut, texte d'un raccourci, mots dans un tableau) : avertissement sur un brouillon, erreur
   sur une page relue ou publiée. La règle est écrite deux fois (`assets/filters/page-meta.lua`
   et `tools/checks/crochets.py`) ; `tests/test_crochets.py` passe les mêmes cas aux deux.
+
+## 7. Liens, téléphones et courriels
+
+`tools/build/liens_postprocess.py` (après chaque rendu) s'en charge ; `tools/checks/check_liens.py`
+vérifie les pages construites.
+
+- **Téléphone** : écrire le numéro en clair, par groupes (« 02 41 48 21 21 »,
+  « 0 800 23 13 13 »). Il devient un lien `tel:`. Un numéro court (15, 18, 112, 114, 115, 119,
+  3114, 39 89…) le devient quand la phrase dit de l'appeler (« appelez le 15 », « au 3237 »).
+  Ailleurs, par exemple dans une cellule de tableau, écrire `[15](tel:15)`.
+- **Courriel** : écrire l'adresse en clair ; elle devient un lien `mailto:`.
+- **Pas de numéro ni d'adresse dans le texte d'un autre lien** (titre d'une source, par
+  exemple) : on ne pourrait pas l'appeler. Nommer le service ou le site (« site 3114.fr »).
+- **Autre site** : le lien s'ouvre dans un nouvel onglet, signalé par l'icône et annoncé aux
+  lecteurs d'écran ; ne pas l'écrire dans le texte. Les pages du site, les téléphones et les
+  courriels s'ouvrent sur place.
+- **Lien créé par un script** (`assets/js/`) : ajouter `target="_blank"`, `rel="noopener"` et
+  `aria-describedby="lien-nouvel-onglet"`.
+- Un numéro dessiné dans une figure n'est pas cliquable : le donner aussi dans le texte.

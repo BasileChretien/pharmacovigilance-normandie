@@ -36,7 +36,7 @@ sources:
   - titre: "ANSM, dossier « Acné sévère et traitement par isotrétinoïne durant la grossesse » (13/11/2020, mis à jour le 06/07/2023)"
     url: "https://ansm.sante.fr/dossiers-thematiques/acne-severe-et-traitement-par-isotretinoine-durant-la-grossesse"
     consulte_le: 2026-11-28
-  - titre: "3114, numéro national de prévention du suicide"
+  - titre: "Numéro national de prévention du suicide, site 3114.fr"
     url: "https://3114.fr/"
     consulte_le: 2026-11-25
   - titre: "Centre de référence sur les agents tératogènes (CRAT)"

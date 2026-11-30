@@ -27,7 +27,7 @@ sources:
   - titre: "ANSM, Thésaurus des interactions médicamenteuses (version du 15 septembre 2023)"
     url: "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1"
     consulte_le: 2026-11-28
-  - titre: "3114, numéro national de prévention du suicide"
+  - titre: "Numéro national de prévention du suicide, site 3114.fr"
     url: "https://3114.fr/"
     consulte_le: 2026-11-25
   - titre: "HAS, Épisode dépressif caractérisé de l'adulte : prise en charge en soins de premier recours, synthèse (octobre 2017)"

@@ -19,7 +19,7 @@ sources:
   - titre: "ANSM, liste des centres d'évaluation et d'information sur la pharmacodépendance-addictovigilance (CEIP-A), mise à jour du 16/09/2026"
     url: "https://ansm.sante.fr/page/liste-des-centres-devaluation-et-dinformation-sur-la-pharmacodependance-addictovigilance-ceip-a"
     consulte_le: 2026-11-28
-  - titre: "Tabac Info Service, le 39 89"
+  - titre: "Tabac Info Service, être accompagné par téléphone"
     url: "https://www.tabac-info-service.fr/je-me-fais-accompagner/le-39-89"
     consulte_le: 2026-11-28
   - titre: "Alcool Info Service"
@@ -31,7 +31,7 @@ sources:
   - titre: "Joueurs Info Service"
     url: "https://www.joueurs-info-service.fr/"
     consulte_le: 2026-11-28
-  - titre: "3114, numéro national de prévention du suicide"
+  - titre: "Numéro national de prévention du suicide, site 3114.fr"
     url: "https://3114.fr/"
     consulte_le: 2026-11-28
   - titre: "Code de la santé publique, article R. 1413-62 (réseau régional de vigilances et d'appui)"
@@ -76,7 +76,7 @@ Du plus urgent au moins urgent :
 
 | Situation | Qui contacter | Comment |
 |---|---|---|
-| Urgence vitale : malaise grave, gêne pour respirer, perte de connaissance | SAMU | 15, ou 112 |
+| Urgence vitale : malaise grave, gêne pour respirer, perte de connaissance | SAMU | [15](tel:15), ou [112](tel:112) |
 | Intoxication, ou question sur un produit toxique | Centre antipoison d'Angers, compétent pour la Normandie | 02 41 48 21 21, 24 heures sur 24 |
 | Effet indésirable d'un médicament | Votre médecin ou votre pharmacien ; le CRPV de Caen (Calvados, Manche, Orne) ou de Rouen (Eure, Seine-Maritime) | Caen : [02 31 06 46 72](tel:+33231064672) ; Rouen : [02 32 88 90 79](tel:+33232889079) ; [déclarer en ligne](../declarer.qmd) ; [accès et horaires des CRPV](../crpv/acces.qmd) ; hors Normandie : [trouver votre centre](../crpv/trouver-mon-crpv.qmd) |
 | Abus, dépendance ou usage détourné d'un médicament ou d'une substance | CEIP-A de Caen (centre d'addictovigilance), compétent pour la Normandie et la Bretagne | [02 31 06 44 60](tel:+33231064460) ; [addictovigilance@chu-caen.fr](mailto:addictovigilance@chu-caen.fr) ; déclaration sur signalement.social-sante.gouv.fr |

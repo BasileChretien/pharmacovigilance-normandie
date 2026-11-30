@@ -30,7 +30,7 @@ sources:
   - titre: "Ministry of Health, Santé.fr: reporting the side effects of a medicine (published 16/03/2022, in French)"
     url: "https://www.sante.fr/signaler-les-effets-indesirables-dun-medicament"
     consulte_le: 2026-11-28
-  - titre: "RésoGardes, pharmacies on duty (3237, in French)"
+  - titre: "RésoGardes, pharmacies on duty (3237.fr, in French)"
     url: "https://www.3237.fr/"
     consulte_le: 2026-11-28
 ---

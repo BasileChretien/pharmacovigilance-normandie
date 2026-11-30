@@ -12,6 +12,8 @@ project:
     - tools/build/theme_postprocess.py
     # The prototype notice leaves the fixed header (it scrolls away); the skip link comes first.
     - tools/build/entete_postprocess.py
+    # Phone numbers and emails made clickable; links to other sites open a new tab.
+    - tools/build/liens_postprocess.py
   render:
     - "*.qmd"
     - "!_templates/"

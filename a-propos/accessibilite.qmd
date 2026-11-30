@@ -46,6 +46,7 @@ Cette déclaration a été établie le [à compléter par l'établissement respo
 - Des polices libres hébergées sur le site, sans service extérieur : Atkinson Hyperlegible Next, conçue pour les personnes malvoyantes, pour le texte ; une taille de texte de 18 pixels ; des lignes courtes.
 - Un focus visible au clavier sur tous les liens et boutons.
 - Des figures accompagnées d'un texte qui dit la même chose.
+- Des liens vers d'autres sites qui s'ouvrent dans un nouvel onglet, signalés par une icône et annoncés aux lecteurs d'écran.
 
 Les outils automatiques ne détectent qu'une partie des problèmes. L'audit et des tests avec des utilisateurs restent nécessaires.
 
