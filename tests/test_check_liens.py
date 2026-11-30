@@ -21,9 +21,19 @@ def problems(body: str) -> list[str]:
         ('<a href="https://a.fr/">Centre : 02 41 48 21 21</a>', "02 41 48 21 21"),
         ("<summary>Au 02 41 48 21 21</summary>", "02 41 48 21 21"),
         ("<p>Appelez le 15.</p>", "15"),
-        ("<td>15, ou 112</td>", "112"),
+        ("<tr><td>SAMU</td><td>15, ou 112</td></tr>", "112"),
         ('<a href="https://3114.fr/">3114, numéro national</a>', "3114"),
         ("<p>Tabac Info Service, le 39 89</p>", "39 89"),
+        ("<p>Appelez votre médecin ou le 15.</p>", "15"),
+        ("<p>Faites le 15 tranquillement.</p>", "15"),
+        ("<p>En cas d'urgence : 15</p>", "15"),
+        ("<tr><td>SAMU</td><td>15</td></tr>", "15"),
+        ("<p>Pompiers : 18, police : 17</p>", "18"),
+        ("<p>Au 0241482121.</p>", "0241482121"),
+        ("<p>02 41 48 21 21 24 h/24</p>", "02 41 48 21 21"),
+        ("<p>Réunion : 02 62 90 50 50</p>", "02 62 90 50 50"),
+        ('<a href="tel:15">15&nbsp;ou&nbsp;112</a>', "112"),
+        ('<a href="tel:+33231064673">02 31 06 46 72</a>', "02 31 06 46 72"),
     ],
 )
 def test_a_number_that_cannot_be_called_is_reported(body, found):
@@ -34,6 +44,11 @@ def test_a_number_that_cannot_be_called_is_reported(body, found):
     "body",
     [
         '<p>Au <a href="tel:+33241482121">02 41 48 21 21</a></p>',
+        '<a href="tel:+33215171822">02 15 17 18 22</a><a href="tel:+33800231313">0 800 23 13 13</a>',
+        '<a href="tel:15">Appeler le 15</a><a href="tel:15">Appeler le SAMU</a>',
+        "<p>Appelez votre médecin avant le 15 mars, ou le 18 du mois, au 17 rue de Caen.</p>",
+        "<p>ISBN 0123456789</p>",
+        "<tr><td>Comprimés</td><td>15</td></tr>",
         '<p>Appelez le <a href="tel:15">15</a> ou le <a href="tel:112"><strong>112</strong></a>.</p>',
         "<p>Depuis le 15 janvier 2020, voir les pages 112 et 113, 112 mg, 3 114 cas, 3114,5.</p>",
         '<p><a href="#x">3114.fr</a></p>',
@@ -51,6 +66,9 @@ def test_an_email_outside_a_mail_link_is_reported():
     ]
     assert problems('<a href="mailto:x@chu-caen.fr">x@chu-caen.fr</a>') == []
     assert problems('<a href="https://a.fr/">x@chu-caen.fr</a>') != []
+    assert problems('<a href="mailto:y@chu-caen.fr">x@chu-caen.fr</a>') != []
+    assert problems('<a href="mailto:x@chu-caen.fr?subject=a">x@chu-caen.fr</a>') == []
+    assert problems("<p>Courriel:x@chu-caen.fr</p>") != []
 
 
 def test_an_outside_link_without_its_new_tab_is_reported():

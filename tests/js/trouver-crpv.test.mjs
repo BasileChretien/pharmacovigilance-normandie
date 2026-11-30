@@ -78,6 +78,6 @@ test("a centre's card calls, writes, and opens its site in a new tab", () => {
   assert.deepEqual(trouves.map((a) => a.attributes), [
     { href: "tel:+33231064672" },
     { href: "mailto:x@chu-caen.fr" },
-    { href: "https://www.example.org/a", target: "_blank", rel: "noopener", "aria-describedby": "lien-nouvel-onglet" },
+    { href: "https://www.example.org/a", class: "external", target: "_blank", rel: "noopener", "aria-describedby": "lien-nouvel-onglet" },
   ]);
 });

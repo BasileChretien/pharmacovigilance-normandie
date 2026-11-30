@@ -3,8 +3,11 @@
 tools/build/liens_postprocess.py makes these links after each render. This reads the rendered
 pages in _site/ and reports what it could not make (docs/regles-redaction.md, section 7):
 
-- a phone number outside a tel: link, for example inside a link to a website, in a <summary>,
-  or a short number (15, 112, 3114, 3237, 39 89) in a text that does not say to call it;
+- a phone number outside a tel: link, for example inside a link to a website, or a short
+  number (15, 112, 3114…) in a text about calling that the step does not read as a call:
+  write "appelez le 15", or make the link by hand, or change the words if it is not a number
+  to call (rules: tools/build/contacts_texte.py);
+- a phone or mail link that shows another number or address than its own;
 - an email address outside a mailto: link;
 - a link to another site that does not open a new tab, or does not say so to screen readers;
 - a link to a page of this site that opens a new tab.
@@ -14,44 +17,55 @@ Usage: python tools/checks/check_liens.py [path/to/_site]   (after quarto render
 
 from __future__ import annotations
 
-import re
 import sys
+from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "build"))
 
+import contacts_texte as ct
 import liens_postprocess as lp
 
 # Text that is not read as a sentence of the page.
 _UNREAD = {
     "code", "head", "math", "noscript", "option", "pre", "script", "style", "svg", "template", "textarea",
 }  # fmt: skip
-# These are only ever numbers to call, unless part of a list of pages, a dose, a site's name…
-_ALWAYS_CALLED = re.compile(
-    r"(?<![\w.,/-])(?<!pages )(?<!page )(?<!\d )(?:112|3114|3237|39[ \u00a0\u202f]89)"
-    r"(?![\w-])(?![.,/]\w)(?!\s*(?:mg|g|ml|cas|patients|personnes|fois|ans|jours|et\s+\d|%|€))"
-)
+Piece = tuple[str, str | None]  # a text, and the address of the link it is in
+
+
+@dataclass
+class Block:
+    """A block of text, and the text of the table row before it."""
+
+    row: str
+    pieces: list[Piece] = field(default_factory=list)
 
 
 class _Page(HTMLParser):
-    """The links of a page, and its blocks of text with the link each piece is in."""
+    """The links of a page, and its blocks of text."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[dict[str, str]] = []
-        self.blocks: list[list[tuple[str, str | None]]] = [[]]
-        self._stack: list[
-            tuple[str, bool, str | None]
-        ] = []  # tag, unread, address of the link
+        self.blocks: list[Block] = [Block("")]
+        self._row = ""
+        # Each open element: its tag, whether its text is unread, the link it is in.
+        self._stack: list[tuple[str, bool, str | None]] = []
+
+    def _new_block(self, tag: str) -> None:
+        if tag in lp.PHRASE:
+            return
+        self._row = "" if tag == "tr" else self._row
+        self.blocks.append(Block(self._row))
 
     def handle_starttag(
         self, tag: str, attrs_list: list[tuple[str, str | None]]
     ) -> None:
         attrs = {name: value or "" for name, value in attrs_list}
-        if tag not in lp.PHRASE:
-            self.blocks.append([])
+        self._new_block(tag)
         unread, href = self._stack[-1][1:] if self._stack else (False, None)
         if tag == "a" and "href" in attrs:
             self.links.append(attrs)
@@ -61,8 +75,7 @@ class _Page(HTMLParser):
             self._stack.append((tag, unread or hidden or tag in _UNREAD, href))
 
     def handle_endtag(self, tag: str) -> None:
-        if tag not in lp.PHRASE:
-            self.blocks.append([])
+        self._new_block(tag)
         for i in range(len(self._stack) - 1, -1, -1):
             if self._stack[i][0] == tag:
                 del self._stack[i:]
@@ -71,7 +84,9 @@ class _Page(HTMLParser):
     def handle_data(self, data: str) -> None:
         unread, href = self._stack[-1][1:] if self._stack else (False, None)
         if not unread:
-            self.blocks[-1].append((data, href))
+            self.blocks[-1].pieces.append((data, href))
+            if any(tag == "tr" for tag, _, _ in self._stack):
+                self._row += f" {data}"
 
 
 def _link_problem(link: dict[str, str], site: str) -> str | None:
@@ -89,23 +104,44 @@ def _link_problem(link: dict[str, str], site: str) -> str | None:
     )
 
 
-def _text_problems(block: list[tuple[str, str | None]]) -> list[str]:
-    found, before = [], ""
-    for text, href in block:
-        address = href or ""
-        if not address.startswith("mailto:"):
+def _plain(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _phone_problems(block: Block) -> list[str]:
+    """Numbers outside a phone link, or inside a link that calls another number."""
+    text = "".join(piece for piece, _ in block.pieces)
+    where = f"({_plain(text)[:80]})"
+    found, offset = [], 0
+    doubtful = ct.doubtful_numbers(text, block.row)
+    for piece, href in block.pieces:
+        end = offset + len(piece)
+        if href and href.startswith("tel:"):
             found += [
-                f"courriel non cliquable : {m.group()}" for m in lp.EMAIL.finditer(text)
+                f"téléphone : le lien {href} n'appelle pas le {_plain(number)} {where}"
+                for number in ct.numbers_shown(piece)
+                if ct.phone_href(number) != href
             ]
-        if not address.startswith("tel:"):
-            spans = {m.span() for m in lp.LONG_NUMBER.finditer(text)}
-            spans |= {m.span() for m in _ALWAYS_CALLED.finditer(text)}
-            spans |= set(lp.short_numbers(text, before))
+        else:
+            # A number cut by a tag counts where it begins.
             found += [
-                f"téléphone non cliquable : {re.sub(chr(0xA0), ' ', text[a:b])} ({' '.join(text.split())[:80]})"
-                for a, b in sorted(spans)
+                f"téléphone non cliquable : {_plain(text[a:b])} {where}"
+                for a, b in doubtful
+                if offset <= a < end
             ]
-        before += text
+        offset = end
+    return found
+
+
+def _email_problems(block: Block) -> list[str]:
+    found = []
+    for piece, href in block.pieces:
+        address = unquote((href or "").removeprefix("mailto:").split("?")[0])
+        found += [
+            f"courriel non cliquable : {piece[a:b]}"
+            for a, b in ct.emails(piece)
+            if not (href or "").startswith("mailto:") or address != piece[a:b]
+        ]
     return found
 
 
@@ -115,7 +151,9 @@ def problems(html: str, site: str) -> list[str]:
     page.feed(html)
     page.close()
     links = [p for p in (_link_problem(link, site) for link in page.links) if p]
-    return links + [p for block in page.blocks for p in _text_problems(block)]
+    for block in page.blocks:
+        links += _email_problems(block) + _phone_problems(block)
+    return links
 
 
 def main(argv: list[str]) -> int:

@@ -51,7 +51,7 @@ listing:
 ```{=html}
 <div class="urgence" role="region" aria-label="En cas d'urgence">
   <div class="urgence-titre">En cas d'urgence</div>
-  <div><a class="urgence-numero" href="tel:15">15&nbsp;ou&nbsp;112</a><span class="urgence-libelle">Urgence vitale : malaise grave, gêne pour respirer</span></div>
+  <div><span class="urgence-numero"><a href="tel:15">15</a> ou <a href="tel:112">112</a></span><span class="urgence-libelle">Urgence vitale : malaise grave, gêne pour respirer</span></div>
   <div><a class="urgence-numero" href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><span class="urgence-libelle">Intoxication : centre antipoison d'Angers, 24 h sur 24</span></div>
   <div><a href="que-faire-effet-indesirable.html">Un effet inattendu après un médicament&nbsp;? Que faire&nbsp;→</a><br><a href="normandie/qui-contacter.html">Qui contacter dans les autres situations&nbsp;→</a></div>
 </div>

@@ -140,7 +140,7 @@ test("a medicine's notice is on another site: it opens a new tab, and says so", 
   const [notice, fiche] = liens(cm.ligne(fauxDocument(), entree, ""));
   assert.deepEqual(notice.attributes, {
     href: "https://example.org/x",
-    target: "_blank",
+    class: "external", target: "_blank",
     rel: "noopener",
     "aria-describedby": "lien-nouvel-onglet",
   });

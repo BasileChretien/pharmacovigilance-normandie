@@ -1539,6 +1539,8 @@ $signal-pulse: 18px; // pulse length, in figure units (px = SVG user units)
   color: $pv-ink;
   text-decoration: none;
   line-height: 1.2;
+
+  a { color: inherit; font-weight: inherit; text-decoration: none; }
 }
 // Phone numbers are not external sites: no external-link icon.
 a[href^="tel:"]::after {

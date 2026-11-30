@@ -83,7 +83,7 @@
   function ligne(doc, entree, racine) {
     var li = element(doc, "li", null, { class: "medicament" });
     var titre = element(doc, "p", null, { class: "medicament-nom" });
-    titre.appendChild(element(doc, "a", entree.nom, { href: entree.url, target: "_blank", rel: "noopener", "aria-describedby": "lien-nouvel-onglet" }));
+    titre.appendChild(element(doc, "a", entree.nom, { href: entree.url, class: "external", target: "_blank", rel: "noopener", "aria-describedby": "lien-nouvel-onglet" }));
     li.appendChild(titre);
     if (entree.substances.length) {
       li.appendChild(element(doc, "p", "Substance" + (entree.substances.length > 1 ? "s" : "") + " : " + entree.substances.join(", "), { class: "medicament-substances" }));

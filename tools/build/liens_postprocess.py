@@ -3,9 +3,9 @@
 After each render, this script changes three things in every page (rules:
 docs/regles-redaction.md, section on links):
 
-- a phone number written in a text becomes a tel: link: full numbers always, short ones
-  (15, 112, 3114, 39 89…) when the sentence says to call them ("appelez le 15"). A date, a
-  dose or a page number is left alone;
+- a phone number written in a text becomes a tel: link: a full one always, a short one (15,
+  112, 3114, 39 89…) when the text says to call it ("appelez le 15"; rule: contacts_texte.py).
+  A date, a dose or a page number is left alone;
 - an email address written in a text becomes a mailto: link;
 - a link to another site opens a new tab (target="_blank"), so that this site stays open.
   The link is described as such to screen readers (aria-describedby: the text of the link
@@ -28,41 +28,11 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
+import contacts_texte as ct
+
 ROOT = Path(__file__).resolve().parents[2]
 DESCRIPTION_ID = "lien-nouvel-onglet"
 DESCRIPTIONS = {"fr": "s’ouvre dans un nouvel onglet", "en": "opens in a new tab"}
-
-# Between the digits: a space (no-break or narrow included, or written as an entity) or a dot.
-_SPACE = r"(?:[ \t\r\n\u00a0\u202f]|&nbsp;|&#160;|&#xa0;)"
-_SEP = rf"(?:{_SPACE}|\.)"
-_LONG = (
-    rf"(?:0[1-9](?:{_SEP}\d\d){{4}}"
-    rf"|0{_SEP}?[89]\d\d{_SEP}(?:\d{{3}}{_SEP}\d{{3}}|\d\d{_SEP}\d\d{_SEP}\d\d)"
-    rf"|(?:\+|00)33{_SEP}?(?:\(0\){_SEP}?)?[1-9](?:{_SEP}\d\d){{4}})"
-)
-LONG_NUMBER = re.compile(rf"(?<![\w/.,+=-]){_LONG}(?!\w)(?!{_SEP}\d)")
-_SHORT = rf"(?:15|17|18|112|114|115|119|116{_SPACE}?117|3\d{{3}}|3\d{_SPACE}\d\d)"
-# What follows a date, a dose, an age: the number is not one to call.
-_MONTHS = (
-    "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|"
-    "january|february|march|april|may|june|july|august|september|october|november|december"
-)
-_UNITS = r"mg|µg|g|kg|ml|cl|l|ans?|mois|jours?|semaines?|heures?|h|min|minutes?|cas|fois|pages?|years?|days?|months?|e|er"
-_NOT_A_CALL = rf"(?!\w)(?![.,/-]\d)(?!{_SPACE}*(?:(?:{_MONTHS}|{_UNITS})\b|%|°|€))"
-SHORT_NUMBER = re.compile(rf"(?<!\w){_SHORT}{_NOT_A_CALL}", re.IGNORECASE)
-# "appelez le 15", "au 3237", "ou le 112", "call 15 or 112": the words just before the number.
-_LEADS = re.compile(rf"(?:^|\W)(?:le|au|call|dial|ring|or){_SPACE}+$", re.IGNORECASE)
-_DATE_LEADS = re.compile(
-    rf"(?:avant|après|depuis|dès|jusqu['’]au|à{_SPACE}jour|partir){_SPACE}+(?:le|du)?{_SPACE}*$",
-    re.IGNORECASE,
-)
-_CALLS = re.compile(
-    r"\b(?:appel\w*|compose[rz]?|téléphone[rz]?|call|dial|ring)\b", re.IGNORECASE
-)
-_SENTENCE_END = re.compile(rf"[.!?…]{_SPACE}")
-EMAIL = re.compile(
-    r"(?<![\w.+/:@-])[A-Za-z0-9._+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,}(?![\w-])"
-)
 
 # Never a link inside these.
 _SKIPPED = {
@@ -78,6 +48,7 @@ PHRASE = {
     "sub", "sup", "time", "u", "wbr",
 }  # fmt: skip
 _OUTSIDE = re.compile(r"(?:https?:)?//", re.IGNORECASE)
+Edit = tuple[int, int, str]  # from, to, new text
 
 
 @dataclass(frozen=True)
@@ -141,45 +112,37 @@ class _Reader(HTMLParser):
         self._add("other")
 
 
-def phone_href(number: str) -> str:
-    """tel: address of a number: international form for a full one, digits for a short one."""
-    digits = re.sub(r"\D", "", re.sub(_SPACE, "", number).replace("(0)", ""))
-    if len(digits) <= 6:
-        return f"tel:{digits}"
-    return "tel:+33" + re.sub(r"^(?:0033|33|0)", "", digits)
+def _links(text: str) -> list[tuple[int, int, str]]:
+    """The numbers and addresses of a block of text, with the address of each link."""
+    links = [(a, b, "mailto:" + text[a:b]) for a, b in ct.emails(text)]
+    for a, b in ct.long_numbers(text) + ct.called_numbers(text):
+        links.append((a, b, ct.phone_href(text[a:b])))
+    return sorted(links)
 
 
-def short_numbers(text: str, before: str = "") -> list[tuple[int, int]]:
-    """Where `text` names a short number to call; `before` is what precedes it in its block."""
-    found = []
-    for match in SHORT_NUMBER.finditer(text):
-        lead = before + text[: match.start()]
-        sentence = _SENTENCE_END.split(lead)[-1]
-        if (
-            _LEADS.search(lead)
-            and not _DATE_LEADS.search(lead)
-            and _CALLS.search(sentence)
-        ):
-            found.append((match.start(), match.end()))
-    return found
+def _block_edits(html: str, runs: list[tuple[int, int, bool]]) -> list[Edit]:
+    """The links of a block: `runs` are its pieces of text, and whether a link may go there.
 
-
-def link_text(text: str, before: str = "") -> str:
-    """The text of a block, its phone numbers and emails made into links."""
-    links = [(m.start(), m.end(), "mailto:" + m.group()) for m in EMAIL.finditer(text)]
-    spans = [m.span() for m in LONG_NUMBER.finditer(text)] + short_numbers(text, before)
-    links += [(start, end, phone_href(text[start:end])) for start, end in spans]
-    out: list[str] = []
-    position = 0
-    for start, end, href in sorted(links):
-        if start < position:
-            continue  # inside the previous link
-        shown = text[start:end]
-        if href.startswith("tel:"):  # a number does not break over two lines
-            shown = re.sub(_SPACE, "&nbsp;", shown)
-        out += [text[position:start], f'<a href="{href}">{shown}</a>']
-        position = end
-    return "".join([*out, text[position:]])
+    The block is read as a whole, so that a tag in the middle ("le <strong>15</strong> mars")
+    does not hide what follows; a link stays inside one piece.
+    """
+    text = "".join(html[start:end] for start, end, _ in runs)
+    edits: list[Edit] = []
+    offset = 0
+    links = _links(text)
+    for start, end, linkable in runs:
+        size, last = end - start, 0
+        for a, b, href in links:
+            if not (linkable and offset + last <= a and b <= offset + size):
+                continue
+            shown = text[a:b]
+            if href.startswith("tel:"):  # a number does not break over two lines
+                shown = re.sub(ct.SPACE, "&nbsp;", shown)
+            at = start + a - offset
+            edits.append((at, at + b - a, f'<a href="{href}">{shown}</a>'))
+            last = b - offset
+        offset += size
+    return edits
 
 
 def is_outside(href: str, site: str) -> bool:
@@ -225,16 +188,15 @@ def _is_skipped(event: Event) -> bool:
     )
 
 
-def _edits(html: str, site: str) -> list[tuple[int, int, str]]:
+def _edits(html: str, site: str) -> list[Edit]:
     events = _Reader(html).events
-    edits: list[tuple[int, int, str]] = []
-    open_tags: list[
-        tuple[str, bool]
-    ] = []  # the open elements, and whether their text is skipped
-    before = ""  # the text of the block so far
+    edits: list[Edit] = []
+    open_tags: list[tuple[str, bool]] = []  # the open elements: is their text skipped?
+    runs: list[tuple[int, int, bool]] = []  # the pieces of text of the current block
     for i, event in enumerate(events):
         if event.kind in ("start", "end") and event.tag not in PHRASE:
-            before = ""
+            edits += _block_edits(html, runs)
+            runs = []
         if event.kind == "start":
             attrs = dict(event.attrs)
             if event.tag == "a" and is_outside(attrs.get("href") or "", site):
@@ -249,11 +211,8 @@ def _edits(html: str, site: str) -> list[tuple[int, int, str]]:
                 del open_tags[len(names) - 1 - names[::-1].index(event.tag) :]
         elif event.kind == "text":
             end = events[i + 1].start if i + 1 < len(events) else len(html)
-            text = html[event.start : end]
-            if not (open_tags and open_tags[-1][1]):
-                edits.append((event.start, end, link_text(text, before)))
-            before += text
-    return edits
+            runs.append((event.start, end, not (open_tags and open_tags[-1][1])))
+    return sorted(edits + _block_edits(html, runs))
 
 
 def patch(html: str, site: str) -> str:

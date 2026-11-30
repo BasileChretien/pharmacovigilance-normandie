@@ -49,7 +49,7 @@ Status and open tasks: `docs/STATUS.md`. Points for medical reviewers: `docs/rel
 - Tables on phones (docs/tableaux.md): `assets/filters/tableaux.lua` boxes every table; 3+ columns become cards, so give every column a header; a grid read by columns takes class `tableau-large`. Never make `main table` itself scroll (`display: block`, `overflow-x`): its box does.
 - The prototype notice and the skip link leave Quarto's fixed header at post-render (`tools/build/entete_postprocess.py`): style `#quarto-announcement` on its own, never under `#quarto-header`.
 - Long tables get a filter field: wrap them in `::: {.tableau-filtrable}` and load `assets/js/table-filter.js` (see `bon-usage/cytochromes.qmd`); JS tests: `npm run test:js`.
-- Write phone numbers and emails as plain text: `tools/build/liens_postprocess.py` (post-render) links them and gives links to other sites a new tab; a link made by a script needs the three attributes of docs/regles-redaction.md §7.
+- Write phone numbers and emails as plain text: `tools/build/liens_postprocess.py` (post-render) links them and gives links to other sites a new tab; a link made by a script needs the attributes of docs/regles-redaction.md §7.
 - A bracket in prose renders as a placeholder badge unless it reads as real text (keep one with `[[…]]{.crochets}`); a page that is mostly an example takes `maquette: true`: `docs/regles-redaction.md` §6. In Lua use `pandoc.text.lower`, not `string.lower` (breaks UTF-8 on Windows).
 - Pushing to `main` deploys GitHub Pages (`.github/workflows/pages.yml`); keep links relative (site lives under a subpath).
 - No invented figures: an unsourced number becomes `[à compléter : source]`.
