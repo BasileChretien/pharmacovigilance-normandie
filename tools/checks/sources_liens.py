@@ -88,7 +88,8 @@ _CONNEXION = re.compile(
 )
 # The last step of the path: "/declarer-une-erreur-medicamenteuse" is a page like another.
 _ADRESSE_ERREUR = re.compile(
-    r"/(?:404(?:[-_](?:page|error|erreur|not)[\w-]*)?|(?:erreur|error)(?:[-_]?404[\w-]*)?"
+    r"/(?:(?:[\w-]*[a-z][-_])?404(?:[-_][\w-]*)?"
+    r"|(?:page[-_]?)?(?:d[-_]?)?(?:erreurs?|errors?)(?:[-_]?(?:404|page)[\w-]*)?"
     r"|(?:page[-_]?)?not[-_]?found[\w-]*"
     r"|page[-_]?(?:404|introuvable|non[-_]trouvee)[\w-]*)(?:\.[a-z]{2,5})?/?$",
     re.IGNORECASE,
@@ -99,8 +100,11 @@ _TITRE_ROBOT = re.compile(
     r"|bot verification|not a (?:ro)?bot|pas un robot|etes-vous un robot"
     r"|are you (?:a )?(?:robot|human)|you are human|access denied|acces refuse|\bcaptcha\b"
 )
+# A doubt is enough: the report quotes the title, and says nothing more of the page. Only
+# what is sure to be a text of this site is left out (the number of a decree, pharmacies
+# allowed to sell).
 _ABSENT = (
-    r"(?:introuvable|inexistante?|indisponible|non (?:trouvee?|disponible)"
+    r"(?:introuvables?|inexistante?s?|indisponibles?|non (?:trouvee?s?|disponibles?)"
     r"|n'existe (?:pas|plus)|n'a pas (?:pu etre|ete) trouvee?"
     r"|n'est (?:pas|plus) (?:disponible|accessible|en ligne)"
     r"|a ete (?:supprimee|retiree|deplacee)"
@@ -111,20 +115,18 @@ _TITRE_ABSENT = re.compile(
     # "La page que vous recherchez n'existe pas": the page itself, in one sentence.
     rf"\bpage\b[^.:;!?|–—]{{0,80}}?\b{_ABSENT}"
     # "Document non trouvé": the words must touch ("un médicament introuvable" is a subject).
-    r"|\b(?:document|contenu|ressource|fichier|content|file|resource)"
-    rf"(?: demandee?| requested)?(?: est| is)? {_ABSENT}"
+    r"|\b(?:document|contenu|ressource|article|fiche|fichier|content|file|resource)s?"
+    rf"(?: demandee?s?| requested)?(?: est| sont| is)? {_ABSENT}"
     r"|\bnot found\b|\bpas trouve (?:la|cette) page\b"
     r"|\b(?:can't|cannot|couldn't|could not) find (?:the|that|this) page\b"
-    # A number alone is a decree as often as an error: "Décret n° 2011-404".
-    r"|\b(?:erreur|error|http|page)\W{0,3}(?:n°\s?)?404\b(?![/-]?\d)"
-    r"|^\W*(?:404|410)(?:\W*$|\W+(?:page|not|error|erreur|fichier|file|gone|oops)\b)"
-    r"|[a-z]\s+[-–—|:]\s*404\W*$"
+    # Not "Décret n° 2011-404", "Règlement n° 404/2011" nor "art. R. 404-1".
+    r"|(?<!\d-)(?<!\d - )(?<!\d)(?<!r\. )(?<!l\. )(?<!d\. )\b404\b(?![/-]\d)"
+    r"|^\W*410(?:\W*$|\W+gone\b)"
 )
-# What a title says when a site was taken over, or is for sale.
 _TITRE_REPRIS = re.compile(
-    r"\bcasinos?\b|\bgacor\b|\btogel\b|\bbetting\b|\bslots? (?:online|machines?|games?)\b"
-    r"|\b(?:online|situs) slots?\b|\bhugedomains\b|\bdomain (?:has )?expired\b"
-    r"|\bdomaine expire\b|(?:\bdomaine?\b|\.[a-z]{2,4}\b).{0,20}\b(?:for sale|a vendre)\b"
+    r"\bcasinos?\b|\bgacor\b|\btogel\b|\bjudi\b|\bbetting\b|\bfor sale\b"
+    r"|(?<!time )\bslots?\b|\bhugedomains\b|\bdomain (?:has )?expired\b"
+    r"|\bdomaine expire\b|^\W*a vendre\b|\b(?:domaine?|site)\b.*\ba vendre\b"
 )
 # In the code of pages that only check that the reader is not a robot.
 _CODE_ROBOT = (
@@ -172,7 +174,10 @@ def _resolveur(depart: str, client: Client) -> Resultat:
     """A DOI exists when the resolver sends it somewhere else than to itself."""
     url = depart
     for _ in range(SAUTS_MAX):
-        reponse = client.demander("HEAD", url)
+        try:
+            reponse = client.demander("HEAD", url)
+        except SansReponse as exc:
+            raise SansReponse(exc.genre, depart) from exc  # still the resolver
         prochaine = suite(reponse, url)
         if prochaine is None:
             return classer(url, _Fin(url, reponse))
@@ -278,24 +283,16 @@ def classer(depart: str, fin: _Fin) -> Resultat:
     if est_accueil(arrivee) and not est_accueil(depart):
         return Resultat(Etat.DEPLACE, "Renvoie vers l'accueil du site.", arrivee)
     if parti and _ADRESSE_ERREUR.search(urlsplit(arrivee).path):
-        return Resultat(Etat.SUSPECT, "Renvoie vers une page d'erreur.", arrivee)
+        return Resultat(Etat.SUSPECT, "Renvoie vers une adresse à regarder.", arrivee)
     return _d_apres_le_titre(reponse, parti)
 
 
 def _d_apres_le_titre(reponse: Reponse, parti: str | None) -> Resultat:
     for titre in _titres(reponse):
-        mots, cite = _plier(titre), titre[:TITRE_MAX]
-        if _TITRE_ABSENT.search(mots):
-            return Resultat(
-                Etat.SUSPECT, f"La page s'ouvre, mais s'intitule « {cite} ».", parti
-            )
-        if _TITRE_REPRIS.search(mots):
-            return Resultat(
-                Etat.SUSPECT,
-                "Le titre parle de jeux d'argent ou d'un nom de domaine à vendre : "
-                f"« {cite} ».",
-                parti,
-            )
+        mots = _plier(titre)
+        if _TITRE_ABSENT.search(mots) or _TITRE_REPRIS.search(mots):
+            cite = titre[:TITRE_MAX]
+            return Resultat(Etat.SUSPECT, f"Titre à regarder : « {cite} ».", parti)
     return Resultat(Etat.BON, "Répond.", parti)
 
 
@@ -387,10 +384,9 @@ def verifier_tout(
 def _passe(
     adresses: list[str], client: Client, suivi: Callable[[str], object] | None
 ) -> dict[str, Resultat]:
-    # By host name: "a.fr" may not exist when "www.a.fr" does.
     par_site: dict[str, list[str]] = {}
     for url in adresses:
-        par_site.setdefault(hote(url), []).append(url)
+        par_site.setdefault(site(url), []).append(url)
     resultats: dict[str, Resultat] = {}
     for rang, (nom, groupe) in enumerate(par_site.items(), start=1):
         if suivi:
@@ -404,7 +400,11 @@ def _site(groupe: list[str], client: Client) -> dict[str, Resultat]:
     resultats: dict[str, Resultat] = {}
     de_suite: int = 0
     dernier: Resultat | None = None
-    for url in groupe:
+    for rang, url in enumerate(groupe):
+        # "a.fr" may not exist, or not answer, when "www.a.fr" does.
+        autre = rang and hote(url) != hote(groupe[rang - 1])
+        if dernier and autre and dernier.genre in ("dns", "silence"):
+            de_suite, dernier = 0, None
         if dernier and (de_suite >= REFUS_MAX or dernier.genre == "trop"):
             resultats[url] = replace(
                 dernier,
@@ -450,7 +450,7 @@ def _noms_confirmes(
 
 def _repond_encore(url: str, client: Client) -> bool:
     try:
-        client.demander("HEAD", url)
+        client.demander("HEAD" if client.tete_possible(url) else "GET", url)
     except SansReponse:
         return False
     return True

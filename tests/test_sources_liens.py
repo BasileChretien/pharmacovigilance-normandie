@@ -340,6 +340,17 @@ def test_a_site_that_says_it_twice_is_for_the_reader():
     assert {r.etat for r in resultats.values()} == {Etat.MAIN}
 
 
+def test_a_site_left_alone_is_so_with_and_without_www():
+    """medicaments/maux-courants/angine-mal-de-gorge.qmd cites www.sante.fr and sante.fr."""
+    adresses = [f"https://{w}a.fr/{i}" for i in range(4) for w in ("www.", "")]
+    c = client({u: sr.Reponse(429, {}) for u in adresses})
+    assert {r.etat for r in sl.verifier_tout(adresses, c).values()} == {Etat.MAIN}
+    assert len(c.web.pages) == 2
+    c = client({u: sr.Reponse(403, {}) for u in adresses})
+    sl.verifier_tout(adresses, c)
+    assert len({u for _, u in c.web.pages}) == sl.REFUS_MAX
+
+
 def test_a_missing_name_says_nothing_of_the_one_with_www():
     table = {f"https://a.fr/{i}": sr.SansReponse("dns") for i in range(4)}
     table |= {"https://www.a.fr/x": pdf(), "https://b.fr/x": pdf()}
@@ -481,6 +492,16 @@ def test_the_witness_is_an_address_that_answered_and_there_are_several():
     assert len(c.web.pages) == 30 + 2 + sl.TEMOINS  # the dead one is tried twice
 
 
+def test_the_witness_is_asked_the_way_it_answers():
+    table = {
+        ("HEAD", "https://a.fr/x"): sr.SansReponse("delai"),
+        ("GET", "https://a.fr/x"): html(),
+        "https://disparu.fr/": sr.SansReponse("dns"),
+    }
+    r = sl.verifier_tout(["https://a.fr/x", "https://disparu.fr/"], client(table))
+    assert r["https://disparu.fr/"].etat is Etat.MORT
+
+
 def test_a_site_that_refuses_is_no_witness():
     table = {
         "https://a.fr/x": sr.Reponse(403, {}),
@@ -588,6 +609,9 @@ def test_a_doi_is_asked_to_the_resolver_only():
 def test_an_old_form_of_a_doi_is_followed_to_the_resolver(forme):
     url, neuf = f"{forme}10.1000/x", "https://doi.org/10.1000/x"
     assert verifier(url, {url: vers(neuf), neuf: html(statut=404)}).etat is Etat.MORT
+    for genre in ("delai", "connexion", "dns_temporaire"):
+        r = verifier(url, {url: vers(neuf), neuf: sr.SansReponse(genre)})
+        assert r.etat is Etat.MUET and r.arrivee is None
     c = client({url: vers(neuf), neuf: vers("https://editeur.com/x", 302)})
     assert sl.verifier(url, c).etat is Etat.BON
     assert {sr.site(u) for _, u in c.web.pages} <= {"dx.doi.org", "doi.org"}
@@ -667,7 +691,6 @@ def test_a_word_of_an_address_is_not_a_login_page():
         "https://www.sante.fr/erreur/medicamenteuse",
         "https://www.sante.fr/cas/valproate",
         "https://www.sante.fr/decret-2011-404",
-        "https://www.sante.fr/404-declarations-en-2025",
         "https://www.sante.fr/rm",
     ):
         table = {"https://www.sante.fr/node/1": vers(cible), cible: html()}
@@ -780,6 +803,16 @@ def test_a_silent_site_is_not_asked_for_all_its_pages():
         "CHU de Caen - 404",
         "Error 404",
         "Oups ! Erreur n° 404",
+        "404 | Haute Autorité de santé",
+        "404 - CHU de Caen",
+        "404 Introuvable",
+        "Page (404)",
+        "CHU de Caen : 404 page",
+        "Article introuvable",
+        "Articles introuvables",
+        "Fiche non trouvée",
+        "Documents introuvables",
+        "Ressource non disponible",
     ],
 )
 def test_a_missing_page_served_as_a_good_one_is_to_be_looked_at(titre):
@@ -795,15 +828,22 @@ def test_a_missing_page_served_as_a_good_one_is_to_be_looked_at(titre):
         "Casino en ligne France 2026",
         "sitegpr.com is for sale",
         "Situs slot gacor",
+        "Situs Judi Slot Terpercaya",
+        "Slot Dana 5000",
+        "Best slots 2026",
         "Ce nom de domaine est à vendre",
+        "For sale: sitegpr.com",
+        "À vendre : nom de domaine",
+        "Site à vendre",
+        "example.health is for sale",
+        "Sports betting",
+        "Judi bola online",
     ],
 )
 def test_a_site_taken_over_is_to_be_looked_at(titre):
     """sitegpr.com answers on its own address, and hosts an online casino (docs/STATUS.md)."""
-    r = verifier(
-        "https://sitegpr.com/fr/",
-        {"https://sitegpr.com/fr/": html(f"<title>{titre}</title>".encode())},
-    )
+    corps = f"<title>{titre}</title>".encode()
+    r = verifier("https://sitegpr.com/fr/", {"https://sitegpr.com/fr/": html(corps)})
     assert r.etat is Etat.SUSPECT
 
 
@@ -844,6 +884,10 @@ def test_the_title_of_another_site_is_plain_text_and_short():
         "/page_introuvable",
         "/notfound",
         "/404-page-not-found",
+        "/page-erreur",
+        "/page-d-erreur-404",
+        "/http-404",
+        "/errors/404",
         "/erreur-404-page-introuvable",
     ],
 )
@@ -861,12 +905,13 @@ def test_an_error_address_is_to_be_looked_at(cible):
         "Décret n° 2011-404",
         "Décret n° 2011 - 404",
         "Règlement (UE) n° 404/2011 de la Commission",
-        "404 déclarations en 2025",
         "Pharmacies autorisées à vendre en ligne",
         "Time slots for the PRAC meeting",
         "Médicament introuvable en pharmacie : que faire ?",
         "Article : médicaments introuvables, les ruptures de stock",
         "Page patient : un médicament qui a été retiré du marché",
+        "Décision 2024-404",
+        "CSP, art. R. 404-1",
         "Document d'information sur un médicament non disponible",
         "Fiche de bon usage : ce médicament n'est plus disponible en France",
         "No evidence found for this indication",
@@ -882,7 +927,7 @@ def test_an_ordinary_title_that_holds_a_number_or_a_word_is_good(titre):
 def test_a_title_about_gambling_is_not_said_to_be_a_site_taken_over():
     corps = b"<title>Casinos et jeux d'argent : se faire interdire</title>"
     r = verifier("https://a.fr/x", {"https://a.fr/x": html(corps)})
-    assert r.etat is Etat.SUSPECT and "changé de main" not in r.constat
+    assert r.etat is Etat.SUSPECT and r.constat.startswith("Titre à regarder")
 
 
 def test_progress_is_told_site_by_site():

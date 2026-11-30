@@ -31,7 +31,7 @@ QUE_FAIRE = {
         "de l'ancienne dans l'en-tête de la page ; sinon, chercher le document."
     ),
     Etat.SUSPECT: (
-        "ouvrir le lien et regarder si c'est bien le document attendu ; sinon, le chercher "
+        "ouvrir le lien : si c'est bien le document attendu, ne rien changer ; sinon, le chercher "
         "ailleurs, et retirer sans attendre le lien d'un site qui a changé de main."
     ),
     Etat.MAIN: "ouvrir le lien dans un navigateur ; s'il donne le bon document, ne rien changer.",
@@ -176,7 +176,7 @@ def parties(bilan: Bilan) -> list[Partie]:
     corriger = _liens(
         bilan,
         "À corriger",
-        "Liens morts, déplacés, ou dont la page ne semble plus être la bonne.",
+        "Liens morts ou déplacés, et pages dont le titre ou l'adresse est à regarder.",
         *A_CORRIGER,
     )
     anciennes = _par_page(
@@ -220,7 +220,9 @@ def parties(bilan: Bilan) -> list[Partie]:
     ]
     dites = [p for p in toutes if p.pages or p.autres]
     if bilan.resultats and not corriger.pages:
-        dites.insert(0, Partie("Rien à corriger", "Aucun lien mort ni déplacé.", ()))
+        dites.insert(
+            0, Partie("Rien à corriger", "Aucun lien mort, déplacé ou suspect.", ())
+        )
     return dites
 
 
