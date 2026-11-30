@@ -816,6 +816,10 @@ main table a { padding-block: 0.125rem; }
     overflow-wrap: anywhere;
   }
 }
+// A phone number keeps its line, unless the text is so large that it would leave its cell.
+@container (min-width: 14rem) {
+  .tableau-defile td a[href^="tel:"] { white-space: nowrap; }
+}
 // On paper every table is whole: no box that scrolls, no cue, nothing sticky.
 @media print {
   .tableau-defile::before, .tableau-defile::after { display: none; }
@@ -1512,8 +1516,10 @@ $signal-pulse: 18px; // pulse length, in figure units (px = SVG user units)
 }
 
 .urgence {
-  display: grid;
-  grid-template-columns: auto repeat(2, minmax(0, 1fr)) auto;
+  // A row that wraps: each number keeps its one line (an item is never narrower than its
+  // longest word), and with a larger text the numbers, then the links, go on their own line.
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   align-items: center;
   width: calc(100% - 3rem); // same edges as the cards of the sections below
@@ -1523,6 +1529,10 @@ $signal-pulse: 18px; // pulse length, in figure units (px = SVG user units)
   background: $pv-alert-tint;
   border: 1px solid rgba($pv-alert, 0.22);
   border-radius: $border-radius-lg;
+
+  > div { flex: 1 1 9rem; }
+  > .urgence-titre { flex: 0 0 auto; }
+  > div:last-child { flex: 3 1 16rem; }
 }
 .urgence-titre {
   font-weight: 800;
@@ -1729,7 +1739,7 @@ a[href^="tel:"]::after {
   // On phones and tablets the figure would push the emergency numbers below the fold.
   .hero-figure { display: none; }
   .urgence { margin-top: 1.25rem; }
-  .urgence { grid-template-columns: 1fr; gap: 0.75rem; }
+  .urgence { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .publics, .rubriques { grid-template-columns: 1fr; }
   .centres-cartes { grid-template-columns: 1fr; }
   // The page column already has side margins on small screens: no second indent.
@@ -1743,7 +1753,7 @@ a[href^="tel:"]::after {
   .rubriques, .publics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   // Four columns overlapped at 1024 px (user panel, round 2): title on its own row,
   // the two numbers side by side, the links below.
-  .urgence { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; }
+  .urgence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; }
   .urgence-titre, .urgence > div:last-child { grid-column: 1 / -1; }
 }
 

@@ -57,7 +57,7 @@ jobs:
         id: mobile
         run: |
           npx playwright install --with-deps webkit
-          node --test tests/js/check-mobile-browser.test.mjs
+          node --test tests/js/check-mobile-browser.test.mjs tests/js/numeros-navigateur.test.mjs
           npm run check:mobile
       - name: Screenshots of the phone-layout failures
         if: failure() && steps.mobile.outcome == 'failure'
