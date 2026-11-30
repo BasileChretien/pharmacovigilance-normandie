@@ -141,12 +141,13 @@ def _sites(bilan: Bilan, etat: Etat) -> list[str]:
     return [f"Par site. {' ; '.join(noms)}."]
 
 
-def _donnee(d: Donnee) -> str:
-    date = (
-        f"données du {jour_fr(d.date)}, rythme de {d.mois} mois"
-        if d.date
-        else "date absente ou illisible dans le fichier"
-    )
+def _donnee(d: Donnee, jour: dt.date) -> str:
+    if d.date is None:
+        date = "date absente ou illisible dans le fichier"
+    elif d.date > jour:
+        date = f"date dans le futur ({jour_fr(d.date)}), à corriger dans le fichier"
+    else:
+        date = f"données du {jour_fr(d.date)}, rythme de {d.mois} mois"
     return (
         f"{d.nom} ({d.fichier}) : {date}. Pages : {d.pages}. Que faire : {d.commande}."
     )
@@ -190,7 +191,10 @@ def parties(bilan: Bilan) -> list[Partie]:
         corriger,
         Partie("Sources à consulter de nouveau", "", anciennes),
         Partie(
-            "Données à rafraîchir", "", (), tuple(_donnee(d) for d in bilan.donnees)
+            "Données à rafraîchir",
+            "",
+            (),
+            tuple(_donnee(d, bilan.jour) for d in bilan.donnees),
         ),
         _liens(
             bilan,

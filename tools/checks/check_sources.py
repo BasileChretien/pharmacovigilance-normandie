@@ -99,12 +99,13 @@ def main(argv: list[str] | None = None) -> int:
     choix = (*args.pages, *sorted(sites))
     try:
         limites = sources_ages.lire_limites()
+        tous = liens_du_site()
     except ValueError as exc:
         print(f"check_sources : {exc}", file=sys.stderr)
         return 2
     liens = [
         lien
-        for lien in liens_du_site()
+        for lien in tous
         if (not args.pages or any(mot in lien.page for mot in args.pages))
         and (not sites or site(lien.url) in sites)
     ]

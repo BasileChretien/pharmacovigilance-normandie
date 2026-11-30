@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 import check_sources as cs
 import pytest
 import sources_ages as sa
+import sources_pages as sp
 import sources_rapport as srap
 from sources_liens import Etat, Resultat
 
@@ -71,6 +72,28 @@ def test_a_date_written_as_text_is_read_and_a_wrong_one_is_kept_as_written():
 def test_a_page_without_a_header_or_with_a_broken_one_has_no_link():
     assert cs.liens_de_page("Bonjour", "a.qmd") == []
     assert cs.liens_de_page("---\ntitle: x\nsources: rien\n---\n", "a.qmd") == []
+
+
+@pytest.mark.parametrize(
+    "casse",
+    [
+        ("2026-11-28", "2026-02-30"),
+        ('title: "Le', "title: [Le"),
+        (PAGE, "---\nmot\n---\n"),
+    ],
+)
+def test_a_header_that_cannot_be_read_names_its_page(casse):
+    with pytest.raises(ValueError, match="medicaments/a.qmd"):
+        cs.liens_de_page(PAGE.replace(*casse), "medicaments/a.qmd")
+
+
+def test_the_copies_of_the_site_in_worktrees_are_not_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(sp.cc, "ROOT", tmp_path)
+    for dossier in (".", ".claude/worktrees/x"):
+        fichier = tmp_path / dossier / "actualites" / "revues.qmd"
+        fichier.parent.mkdir(parents=True)
+        fichier.write_text(PAGE, encoding="utf-8")
+    assert {x.page for x in cs.liens_du_site()} == {"actualites/revues.qmd"}
 
 
 def test_every_page_of_the_site_is_read():
@@ -154,6 +177,20 @@ def test_a_data_file_past_its_rhythm_is_listed(tmp_path):
     for date, vieux in (("2026-10-29", True), ("2026-10-30", False)):
         fichier.write_text(json.dumps({"mis_a_jour": date}), encoding="utf-8")
         assert bool(sa.donnees_anciennes([jeu()], JOUR, tmp_path)) is vieux
+
+
+def test_a_data_file_dated_in_the_future_is_listed(tmp_path):
+    (tmp_path / "x.json").write_text('{"mis_a_jour": "2062-11-29"}', encoding="utf-8")
+    vieilles = sa.donnees_anciennes([jeu(fichier="x.json")], JOUR, tmp_path)
+    assert len(vieilles) == 1
+    texte = srap.markdown(bilan(donnees=vieilles))
+    assert "futur" in texte and "29/11/2062" in texte
+    # The year of the data may not be over yet.
+    (tmp_path / "x.json").write_text('{"annee": 2026}', encoding="utf-8")
+    assert (
+        sa.donnees_anciennes([jeu(fichier="x.json", champ="annee")], JOUR, tmp_path)
+        == []
+    )
 
 
 def test_a_year_of_data_runs_from_its_last_day(tmp_path):
@@ -460,6 +497,24 @@ def test_a_run_may_look_at_some_sites_only(sortie, monkeypatch):
     assert noms == {"sources-2026-11-30-b-fr.html", "sources-2026-11-30-b-fr.md"}
     assert "b.fr" in (sortie / "sources-2026-11-30-b-fr.md").read_text("utf-8")
     assert cs.main(["--sites", "nulle-part.fr"]) == 2
+
+
+def test_a_run_on_one_site_passes_over_an_address_that_is_not_one(sortie, monkeypatch):
+    bon = lien(url="https://a.fr/ok")
+    monkeypatch.setattr(cs, "liens_du_site", lambda: [lien(url="https://[mal/x"), bon])
+    vues = faux_reseau(monkeypatch, RESULTATS)
+    assert cs.main(["--sites", "a.fr"]) == 0 and vues == ["https://a.fr/ok"]
+
+
+def test_a_page_that_cannot_be_read_stops_the_run_and_is_named(
+    sortie, monkeypatch, capsys
+):
+    def casse():
+        raise ValueError("medicaments/a.qmd : en-tête illisible")
+
+    monkeypatch.setattr(cs, "liens_du_site", casse)
+    assert cs.main(["--dates"]) == 2
+    assert "medicaments/a.qmd" in capsys.readouterr().err
 
 
 def test_a_run_without_any_answer_is_a_network_failure_not_a_list_of_dead_links(

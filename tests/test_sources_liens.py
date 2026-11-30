@@ -60,10 +60,10 @@ class Faux:
         return [a for a in self.appels if not a[1].endswith("/robots.txt")]
 
 
-def client(table=None, robots=None, resoudre=lambda hote: True):
+def client(table=None, robots=None):
     web = Faux(table, robots)
     pauses = []
-    c = sr.Client(ouvrir=web, dormir=pauses.append, resoudre=resoudre)
+    c = sr.Client(ouvrir=web, dormir=pauses.append)
     c.web, c.pauses = web, pauses
     return c
 
@@ -278,6 +278,37 @@ def test_the_robots_txt_of_the_site_is_read_where_it_has_moved():
     assert sl.verifier("https://a.fr/x", c).etat is Etat.MAIN
 
 
+@pytest.mark.parametrize("genre", ["dns", "delai", "connexion"])
+def test_a_robots_txt_moved_to_a_site_that_is_silent_says_nothing_of_the_link(genre):
+    ailleurs = {"a.fr": vers("https://b.fr/robots.txt"), "b.fr": sr.SansReponse(genre)}
+    r = verifier("https://a.fr/x", {"https://a.fr/x": pdf()}, robots=ailleurs)
+    assert r.etat is Etat.MUET and r.arrivee is None
+
+    # The same, when only the form without "www." does not exist.
+    class SansWww(Faux):
+        def __call__(self, methode, url):
+            if url.startswith("https://a.fr/"):
+                raise sr.SansReponse(genre)
+            return super().__call__(methode, url)
+
+    web = SansWww(
+        {"https://www.a.fr/x": pdf()}, {"a.fr": vers("https://a.fr/robots.txt")}
+    )
+    c = sr.Client(ouvrir=web, dormir=lambda s: None)
+    assert sl.verifier("https://www.a.fr/x", c).etat is Etat.MUET
+
+
+@pytest.mark.parametrize("genre", ["dns", "delai"])
+def test_the_address_shown_is_the_page_not_the_robots_txt(genre):
+    r = verifier(
+        "https://a.fr/x",
+        {"https://a.fr/x": vers("https://b.fr/y")},
+        robots={"b.fr": sr.SansReponse(genre)},
+    )
+    assert r.arrivee == "https://b.fr/y"
+    assert r.etat is (Etat.MORT if genre == "dns" else Etat.DEPLACE)
+
+
 def test_after_three_refusals_the_site_is_not_asked_again():
     adresses = [f"https://legifrance.gouv.fr/{i}" for i in range(10)]
     c = client({u: sr.Reponse(403, {}) for u in adresses})
@@ -307,6 +338,23 @@ def test_a_site_that_says_it_twice_is_for_the_reader():
     resultats = sl.verifier_tout(adresses, c)
     assert len(c.web.pages) == 2
     assert {r.etat for r in resultats.values()} == {Etat.MAIN}
+
+
+def test_a_missing_name_says_nothing_of_the_one_with_www():
+    table = {f"https://a.fr/{i}": sr.SansReponse("dns") for i in range(4)}
+    table |= {"https://www.a.fr/x": pdf(), "https://b.fr/x": pdf()}
+
+    class SansNu(Faux):
+        def __call__(self, methode, url):
+            if url == "https://a.fr/robots.txt":
+                self.appels.append((methode, url))
+                raise sr.SansReponse("dns")
+            return super().__call__(methode, url)
+
+    c = sr.Client(ouvrir=SansNu(table), dormir=lambda s: None)
+    resultats = sl.verifier_tout(list(table), c)
+    assert resultats["https://www.a.fr/x"].etat is Etat.BON
+    assert resultats["https://a.fr/3"].etat is Etat.MORT
 
 
 def test_refusals_must_follow_one_another_to_stop():
@@ -404,10 +452,43 @@ def test_a_missing_name_is_dead_only_when_the_network_works():
     adresses = list(table)
     vivant = sl.verifier_tout(adresses, client(dict(table)))
     assert vivant["https://disparu.fr/"].etat is Etat.MORT
-    coupe = sl.verifier_tout(adresses, client(dict(table), resoudre=lambda hote: False))
+    # The connection is lost on the way: the site that answered does so no more.
+    table["https://a.fr/x"] = [pdf(), sr.SansReponse("dns")]
+    coupe = sl.verifier_tout(adresses, client(dict(table)))
     assert coupe["https://disparu.fr/"].etat is Etat.MUET
+    assert coupe["https://a.fr/x"].etat is Etat.BON
     seul = sl.verifier_tout(["https://disparu.fr/"], client(dict(table)))
     assert seul["https://disparu.fr/"].etat is Etat.MUET
+
+
+def test_the_witness_is_an_address_that_answered_and_there_are_several():
+    perdu = [pdf(), sr.SansReponse("connexion")]
+    table = {
+        "https://www.a.fr/x": list(perdu),
+        "https://b.fr/x": pdf(),
+        "https://disparu.fr/": sr.SansReponse("dns"),
+    }
+    c = client(dict(table))
+    assert sl.verifier_tout(list(table), c)["https://disparu.fr/"].etat is Etat.MORT
+    assert c.web.pages[-2:] == [
+        ("HEAD", "https://www.a.fr/x"),
+        ("HEAD", "https://b.fr/x"),
+    ]
+    nombreux = {f"https://s{i}.fr/x": list(perdu) for i in range(30)}
+    c = client({**nombreux, "https://disparu.fr/": sr.SansReponse("dns")})
+    resultats = sl.verifier_tout([*nombreux, "https://disparu.fr/"], c)
+    assert resultats["https://disparu.fr/"].etat is Etat.MUET
+    assert len(c.web.pages) == 30 + 2 + sl.TEMOINS  # the dead one is tried twice
+
+
+def test_a_site_that_refuses_is_no_witness():
+    table = {
+        "https://a.fr/x": sr.Reponse(403, {}),
+        "https://disparu.fr/": sr.SansReponse("dns"),
+    }
+    c = client(table, {"c.fr": sr.Reponse(200, {}, b"User-agent: *\nDisallow: /")})
+    sl.verifier_tout([*table, "https://c.fr/x"], c)
+    assert c.web.pages[-1] == ("HEAD", "https://disparu.fr/")
 
 
 def test_a_temporary_name_failure_is_never_dead():
@@ -501,6 +582,24 @@ def test_a_doi_is_asked_to_the_resolver_only():
     assert verifier(url, {url: html(statut=404)}).etat is Etat.MORT
 
 
+@pytest.mark.parametrize(
+    "forme", ["https://dx.doi.org/", "http://doi.org/", "https://www.doi.org/"]
+)
+def test_an_old_form_of_a_doi_is_followed_to_the_resolver(forme):
+    url, neuf = f"{forme}10.1000/x", "https://doi.org/10.1000/x"
+    assert verifier(url, {url: vers(neuf), neuf: html(statut=404)}).etat is Etat.MORT
+    c = client({url: vers(neuf), neuf: vers("https://editeur.com/x", 302)})
+    assert sl.verifier(url, c).etat is Etat.BON
+    assert {sr.site(u) for _, u in c.web.pages} <= {"dx.doi.org", "doi.org"}
+    assert (
+        verifier(
+            url,
+            {url: vers(url.replace("/x", "/y")), url.replace("/x", "/y"): vers(url)},
+        ).etat
+        is Etat.MUET
+    )
+
+
 # --- not verifiable ----------------------------------------------------------
 
 
@@ -560,7 +659,17 @@ def test_a_long_page_about_robots_is_not_an_anti_robot_check():
 def test_a_word_of_an_address_is_not_a_login_page():
     """https://www.sante.fr/node/1488679 (30/11/2026)."""
     arrivee = "https://www.sante.fr/normandie-numeros-utiles-en-cas-durgence"
-    for cible in (arrivee, "https://www.sante.fr/panne-de-connexion"):
+    for cible in (
+        arrivee,
+        "https://www.sante.fr/panne-de-connexion",
+        "https://www.sante.fr/declarer-une-erreur-medicamenteuse",
+        "https://www.sante.fr/erreurs-medicamenteuses/guide",
+        "https://www.sante.fr/erreur/medicamenteuse",
+        "https://www.sante.fr/cas/valproate",
+        "https://www.sante.fr/decret-2011-404",
+        "https://www.sante.fr/404-declarations-en-2025",
+        "https://www.sante.fr/rm",
+    ):
         table = {"https://www.sante.fr/node/1": vers(cible), cible: html()}
         assert verifier("https://www.sante.fr/node/1", table).etat is Etat.BON
 
@@ -653,6 +762,24 @@ def test_a_silent_site_is_not_asked_for_all_its_pages():
         "Page non trouvée",
         "Cette page n'existe plus",
         "Page not found | EMA",
+        "Cette page est introuvable",
+        "La page demandée n'a pas été trouvée",
+        "La page demandée n’a pas pu être trouvée",
+        "La page que vous recherchez n'existe pas",
+        "La page à laquelle vous tentez d'accéder n’existe plus",
+        "Désolé, cette page n'est plus disponible",
+        "Cette page a été supprimée",
+        "Document non trouvé",
+        "Le contenu demandé est introuvable",
+        "Nous n'avons pas trouvé cette page",
+        "The page you are looking for doesn't exist",
+        "The page you requested could not be found",
+        "Sorry, we can't find that page",
+        "404",
+        "410 Gone",
+        "CHU de Caen - 404",
+        "Error 404",
+        "Oups ! Erreur n° 404",
     ],
 )
 def test_a_missing_page_served_as_a_good_one_is_to_be_looked_at(titre):
@@ -680,6 +807,13 @@ def test_a_site_taken_over_is_to_be_looked_at(titre):
     assert r.etat is Etat.SUSPECT
 
 
+@pytest.mark.parametrize("balise", ["<h1>404</h1>", "<h1><span>404</span></h1>"])
+def test_a_heading_that_is_only_a_number_is_read(balise):
+    corps = f"<title>CHU</title>{balise}".encode()
+    r = verifier("https://a.fr/x", {"https://a.fr/x": html(corps)})
+    assert r.etat is Etat.SUSPECT and "404" in r.constat
+
+
 def test_a_heading_tells_when_the_title_does_not():
     corps = b"<title>CHU</title><h1 class='a'>Page <b>introuvable</b></h1>"
     assert (
@@ -698,27 +832,57 @@ def test_the_title_of_another_site_is_plain_text_and_short():
     assert "<" not in r.constat and INVERSE not in r.constat and len(r.constat) < 260
 
 
-def test_an_error_address_is_to_be_looked_at():
-    r = verifier(
-        "https://a.fr/doc/x",
-        {"https://a.fr/doc/x": vers("/erreur-404"), "https://a.fr/erreur-404": html()},
-    )
-    assert r.etat is Etat.SUSPECT
+@pytest.mark.parametrize(
+    "cible",
+    [
+        "/erreur-404",
+        "/404",
+        "/fr/404.html",
+        "/erreur",
+        "/error.aspx",
+        "/page-not-found/",
+        "/page_introuvable",
+        "/notfound",
+        "/404-page-not-found",
+        "/erreur-404-page-introuvable",
+    ],
+)
+def test_an_error_address_is_to_be_looked_at(cible):
+    table = {"https://a.fr/doc/x": vers(cible), f"https://a.fr{cible}": html()}
+    assert verifier("https://a.fr/doc/x", table).etat is Etat.SUSPECT
 
 
-def test_an_ordinary_title_that_holds_a_number_or_a_word_is_good():
-    for titre in (
+@pytest.mark.parametrize(
+    "titre",
+    [
         "Arrêté du 4 avril, article 4040",
         "Joueurs Info Service",
         "Décision n° 1404",
-    ):
-        assert (
-            verifier(
-                "https://a.fr/x",
-                {"https://a.fr/x": html(f"<title>{titre}</title>".encode())},
-            ).etat
-            is Etat.BON
-        )
+        "Décret n° 2011-404",
+        "Décret n° 2011 - 404",
+        "Règlement (UE) n° 404/2011 de la Commission",
+        "404 déclarations en 2025",
+        "Pharmacies autorisées à vendre en ligne",
+        "Time slots for the PRAC meeting",
+        "Médicament introuvable en pharmacie : que faire ?",
+        "Article : médicaments introuvables, les ruptures de stock",
+        "Page patient : un médicament qui a été retiré du marché",
+        "Document d'information sur un médicament non disponible",
+        "Fiche de bon usage : ce médicament n'est plus disponible en France",
+        "No evidence found for this indication",
+    ],
+)
+def test_an_ordinary_title_that_holds_a_number_or_a_word_is_good(titre):
+    r = verifier(
+        "https://a.fr/x", {"https://a.fr/x": html(f"<title>{titre}</title>".encode())}
+    )
+    assert r.etat is Etat.BON
+
+
+def test_a_title_about_gambling_is_not_said_to_be_a_site_taken_over():
+    corps = b"<title>Casinos et jeux d'argent : se faire interdire</title>"
+    r = verifier("https://a.fr/x", {"https://a.fr/x": html(corps)})
+    assert r.etat is Etat.SUSPECT and "changé de main" not in r.constat
 
 
 def test_progress_is_told_site_by_site():

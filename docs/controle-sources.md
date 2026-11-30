@@ -37,14 +37,14 @@ mois pour la liste des CRPV, trois mois pour Vigiking.
 |---|---|---|
 | mort | La page n'existe plus (404, 410), ou le nom du site n'existe plus | Chercher le document, remplacer l'adresse, relire ce que la page en tire |
 | déplacé | Le lien arrive sur un autre site, ou sur l'accueil | Vérifier que c'est le même document, remplacer l'adresse |
-| suspect | La page s'ouvre, mais son titre dit « introuvable », ou annonce un casino ou un nom de domaine à vendre | L'ouvrir ; retirer sans attendre le lien d'un site qui a changé de main |
+| suspect | La page s'ouvre, mais son titre dit « introuvable », ou parle de jeux d'argent ou d'un nom de domaine à vendre | L'ouvrir ; retirer sans attendre le lien d'un site qui a changé de main |
 | à vérifier à la main | Le site refuse l'outil (403…), montre une vérification anti-robot, demande une connexion, ou demande aux robots de ne pas venir (robots.txt) | L'ouvrir dans un navigateur ; s'il est bon, rien à changer |
 | sans réponse | Panne, délai dépassé, certificat refusé, à deux essais | Relancer un autre jour avant de changer quoi que ce soit |
 | bon | Le document répond | Rien. Si le site renvoie vers une nouvelle adresse chez lui, elle est donnée à la fin du rapport |
 
-Un refus n'est jamais appelé « mort ». Un nom de site introuvable n'est « mort » que si un
-autre site, qui a répondu pendant le contrôle, se trouve encore à la fin : sinon c'est la
-connexion du poste qui est en cause.
+Un refus n'est jamais appelé « mort ». Un nom de site introuvable n'est « mort » qu'après deux
+essais, et si un autre site, qui avait répondu, répond encore à la fin : sinon c'est la connexion
+du poste qui est en cause.
 
 ## Comment il demande
 

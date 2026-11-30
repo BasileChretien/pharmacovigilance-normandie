@@ -29,7 +29,7 @@ class Ancienne:
 
 @dataclass(frozen=True)
 class Donnee:
-    """A data file past its rhythm, or whose date cannot be read."""
+    """A data file past its rhythm, or whose date is in the future or cannot be read."""
 
     nom: str
     fichier: str
@@ -131,7 +131,8 @@ def donnees_anciennes(
     vieilles = []
     for e in entrees:
         date = _date_des_donnees(racine / e["fichier"], e["champ"])
-        if date is None or ajouter_mois(date, e["mois"]) < aujourdhui:
+        futur = date and date > aujourdhui and date != dt.date(aujourdhui.year, 12, 31)
+        if date is None or futur or ajouter_mois(date, e["mois"]) < aujourdhui:
             vieilles.append(
                 Donnee(
                     e["nom"], e["fichier"], date, e["mois"], e["commande"], e["pages"]

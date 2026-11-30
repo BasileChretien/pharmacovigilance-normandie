@@ -7,6 +7,7 @@ import datetime as dt
 from dataclasses import dataclass
 
 import check_content as cc
+import yaml
 
 CHAMPS = ("sources", "pour_aller_plus_loin")
 
@@ -33,8 +34,14 @@ def _date(valeur: object) -> dt.date | str | None:
 
 
 def liens_de_page(texte: str, page: str) -> list[Lien]:
-    """The web links of a page's front matter; a template's "[URL de la source]" is none."""
-    meta, _corps = cc.parse_front_matter(texte)
+    """The web links of a page's front matter; a template's "[URL de la source]" is none.
+    ValueError, naming the page, when the front matter cannot be read."""
+    try:
+        meta, _corps = cc.parse_front_matter(texte)
+        if not isinstance(meta, dict):
+            raise ValueError("pas de clés")
+    except (yaml.YAMLError, ValueError) as exc:  # "2026-02-30" is a ValueError
+        raise ValueError(f"{page} : en-tête illisible ({exc})") from exc
     liens = []
     for champ in CHAMPS:
         entrees = meta.get(champ)
@@ -58,11 +65,14 @@ def liens_de_page(texte: str, page: str) -> list[Lien]:
 
 
 def liens_du_site() -> list[Lien]:
-    """Every link, in the order of the pages."""
+    """Every link, in the order of the pages. Not those of the other copies of the site that
+    .claude/worktrees/ holds in the main checkout."""
+    pages = [(f, f.relative_to(cc.ROOT)) for f in cc.site_pages()]
     return [
         lien
-        for fichier in cc.site_pages()
+        for fichier, chemin in pages
+        if ".claude" not in chemin.parts
         for lien in liens_de_page(
-            fichier.read_text(encoding="utf-8"), fichier.relative_to(cc.ROOT).as_posix()
+            fichier.read_text(encoding="utf-8"), chemin.as_posix()
         )
     ]

@@ -39,7 +39,7 @@ _PRIVES = (".local", ".localhost", ".lan", ".internal", ".home", ".arpa")
 class SansReponse(Exception):
     """No answer. genre: "dns" (the name does not exist), "dns_temporaire", "delai",
     "connexion", "certificat", "boucle", "adresse" (an address this tool never opens),
-    "robots" (robots.txt in error). url: the address that did not answer."""
+    "robots" (its robots.txt cannot be read). url: the address that did not answer."""
 
     def __init__(self, genre: str, url: str = "") -> None:
         super().__init__(genre)
@@ -86,8 +86,15 @@ def adresse(url: str) -> str | None:
 
 
 def site(url: str) -> str:
-    """The site of an address: its host without "www."."""
-    return (urlsplit(url).hostname or "").removeprefix("www.")
+    """The site of an address: its host without "www."; nothing for what is no address."""
+    return hote(url).removeprefix("www.")
+
+
+def hote(url: str) -> str:
+    try:
+        return urlsplit(url).hostname or ""
+    except ValueError:
+        return ""
 
 
 def suite(reponse: Reponse, url: str) -> str | None:
@@ -170,14 +177,6 @@ def ouvrir(methode: str, url: str) -> Reponse:
         raise SansReponse(_genre(exc), url) from exc
 
 
-def resout(hote: str) -> bool:
-    """Whether this name is found, to tell a dead site from a network that is down."""
-    try:
-        return bool(socket.getaddrinfo(hote, 443))
-    except OSError:
-        return False
-
-
 class Client:
     """What is known of the sites during a run: their robots.txt, and those that fail HEAD."""
 
@@ -185,11 +184,9 @@ class Client:
         self,
         ouvrir: Callable[[str, str], Reponse] = ouvrir,
         dormir: Callable[[float], object] = time.sleep,
-        resoudre: Callable[[str], bool] = resout,
     ) -> None:
         self._ouvrir = ouvrir
         self._dormir = dormir
-        self.resoudre = resoudre
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
         self._sans_tete: set[str] = set()
         self._lents: set[str] = set()
@@ -210,7 +207,10 @@ class Client:
             raise SansReponse("adresse", url)
         racine = _racine(url)
         if racine not in self._robots:
-            self._robots[racine] = self._lire_robots(racine)
+            try:
+                self._robots[racine] = self._lire_robots(racine)
+            except SansReponse as exc:
+                raise SansReponse(exc.genre, url) from exc  # the page, not robots.txt
         return self._robots[racine].can_fetch(USER_AGENT, url)
 
     def refuse_tete(self, url: str) -> None:
@@ -240,7 +240,11 @@ class Client:
             if prochaine is None:
                 break
             url = prochaine
-            reponse = self.demander("GET", url)
+            try:
+                reponse = self.demander("GET", url)
+            except SansReponse as exc:
+                # The host robots.txt has moved to says nothing of this one.
+                raise SansReponse("robots", racine) from exc
         if reponse.statut >= 500:
             raise SansReponse("robots", racine)
         lisible = 200 <= reponse.statut < 300

@@ -24,6 +24,7 @@ from sources_reseau import (
     Reponse,
     SansReponse,
     adresse,
+    hote,
     normaliser,
     site,
     suite,
@@ -31,6 +32,7 @@ from sources_reseau import (
 
 SAUTS_MAX = 6  # redirects followed
 A_REVOIR = ("silence", "dns", "trop")  # asked again at the end of the run
+TEMOINS = 5  # sites asked again, at most, to tell that the network works
 REFUS_MAX = 3  # refusals or silences in a row before a site is left alone
 TITRE_MAX = 120
 CONTENU_MAX = 2_000  # characters read of a title
@@ -74,18 +76,21 @@ class _Interdit(Exception):
 
 
 _ACCUEIL = re.compile(
-    r"/(?:[a-z]{2}(?:[-_][a-z]{2})?/?)?"
+    r"/(?:(?:fr|en|de|es|it|nl|pt)(?:[-_][a-z]{2})?/?)?"
     r"(?:(?:index|accueil|home|homepage|default)(?:\.[a-z]{2,5})?/?)?",
     re.IGNORECASE,
 )
 # A whole step of the path: "en-cas-durgence" is not a login page.
 _CONNEXION = re.compile(
-    r"/(?:login|logon|signin|sign-in|connexion|sso|cas|auth|authentification)"
+    r"/(?:login|logon|signin|sign-in|connexion|sso|auth|authentification)"
     r"(?:\.[a-z]{2,5})?(?:/|$)",
     re.IGNORECASE,
 )
+# The last step of the path: "/declarer-une-erreur-medicamenteuse" is a page like another.
 _ADRESSE_ERREUR = re.compile(
-    r"(?:^|[/_-])(?:404|erreur|page-?introuvable|(?:page-?)?not-?found)(?:[/._-]|$)",
+    r"/(?:404(?:[-_](?:page|error|erreur|not)[\w-]*)?|(?:erreur|error)(?:[-_]?404[\w-]*)?"
+    r"|(?:page[-_]?)?not[-_]?found[\w-]*"
+    r"|page[-_]?(?:404|introuvable|non[-_]trouvee)[\w-]*)(?:\.[a-z]{2,5})?/?$",
     re.IGNORECASE,
 )
 # Words of a title or a first heading, without accents, in lower case.
@@ -94,14 +99,32 @@ _TITRE_ROBOT = re.compile(
     r"|bot verification|not a (?:ro)?bot|pas un robot|etes-vous un robot"
     r"|are you (?:a )?(?:robot|human)|you are human|access denied|acces refuse|\bcaptcha\b"
 )
-_TITRE_ABSENT = re.compile(
-    r"\b404\b|\bnot found\b|\b(?:page|document|contenu|ressource|article|fiche)s?"
-    r"(?: demandee?)? (?:introuvable|non trouvee?|inexistante?)"
-    r"|\bpage\b.{0,40}n['’]existe (?:pas|plus)"
+_ABSENT = (
+    r"(?:introuvable|inexistante?|indisponible|non (?:trouvee?|disponible)"
+    r"|n'existe (?:pas|plus)|n'a pas (?:pu etre|ete) trouvee?"
+    r"|n'est (?:pas|plus) (?:disponible|accessible|en ligne)"
+    r"|a ete (?:supprimee|retiree|deplacee)"
+    r"|not found|(?:cannot|can't|could not|couldn't) be found"
+    r"|does(?: not|n't) exist|no longer (?:exists|available)|not available)\b"
 )
+_TITRE_ABSENT = re.compile(
+    # "La page que vous recherchez n'existe pas": the page itself, in one sentence.
+    rf"\bpage\b[^.:;!?|–—]{{0,80}}?\b{_ABSENT}"
+    # "Document non trouvé": the words must touch ("un médicament introuvable" is a subject).
+    r"|\b(?:document|contenu|ressource|fichier|content|file|resource)"
+    rf"(?: demandee?| requested)?(?: est| is)? {_ABSENT}"
+    r"|\bnot found\b|\bpas trouve (?:la|cette) page\b"
+    r"|\b(?:can't|cannot|couldn't|could not) find (?:the|that|this) page\b"
+    # A number alone is a decree as often as an error: "Décret n° 2011-404".
+    r"|\b(?:erreur|error|http|page)\W{0,3}(?:n°\s?)?404\b(?![/-]?\d)"
+    r"|^\W*(?:404|410)(?:\W*$|\W+(?:page|not|error|erreur|fichier|file|gone|oops)\b)"
+    r"|[a-z]\s+[-–—|:]\s*404\W*$"
+)
+# What a title says when a site was taken over, or is for sale.
 _TITRE_REPRIS = re.compile(
-    r"\bcasinos?\b|\bslots?\b|\bgacor\b|\btogel\b|\bbetting\b|\bfor sale\b|\ba vendre\b"
-    r"|\bhugedomains\b|\bdomain (?:has )?expired\b|\bdomaine expire\b"
+    r"\bcasinos?\b|\bgacor\b|\btogel\b|\bbetting\b|\bslots? (?:online|machines?|games?)\b"
+    r"|\b(?:online|situs) slots?\b|\bhugedomains\b|\bdomain (?:has )?expired\b"
+    r"|\bdomaine expire\b|(?:\bdomaine?\b|\.[a-z]{2,4}\b).{0,20}\b(?:for sale|a vendre)\b"
 )
 # In the code of pages that only check that the reader is not a robot.
 _CODE_ROBOT = (
@@ -119,7 +142,7 @@ _SILENCES = {
     "certificat": "Le certificat de sécurité du site n'est pas reconnu.",
     "boucle": "Le lien tourne en rond (redirections sans fin).",
     "adresse": "Le lien renvoie vers une adresse que l'outil n'ouvre pas.",
-    "robots": "Le site est en panne (son fichier robots.txt répond par une erreur).",
+    "robots": "Le fichier robots.txt du site ne peut pas être lu : lien pas ouvert.",
 }
 
 
@@ -146,10 +169,17 @@ def verifier(url: str, client: Client) -> Resultat:
 
 
 def _resolveur(depart: str, client: Client) -> Resultat:
-    reponse = client.demander("HEAD", depart)
-    if suite(reponse, depart):
-        return Resultat(Etat.BON, "Le DOI existe.")
-    return classer(depart, _Fin(depart, reponse))
+    """A DOI exists when the resolver sends it somewhere else than to itself."""
+    url = depart
+    for _ in range(SAUTS_MAX):
+        reponse = client.demander("HEAD", url)
+        prochaine = suite(reponse, url)
+        if prochaine is None:
+            return classer(url, _Fin(url, reponse))
+        if site(prochaine) not in RESOLVEURS:
+            return Resultat(Etat.BON, "Le DOI existe.")
+        url = prochaine
+    raise SansReponse("boucle", url)
 
 
 def _lire(depart: str, client: Client) -> _Fin:
@@ -222,7 +252,7 @@ def classer(depart: str, fin: _Fin) -> Resultat:
     if controle_robot(reponse):
         return Resultat(
             Etat.MAIN,
-            f"Le site répond par une vérification anti-robot (réponse {statut}).",
+            f"Le site refuse l'outil, ou vérifie qu'il n'est pas un robot (réponse {statut}).",
             None if site(arrivee) == site(depart) else arrivee,
             "refus",
         )
@@ -262,7 +292,8 @@ def _d_apres_le_titre(reponse: Reponse, parti: str | None) -> Resultat:
         if _TITRE_REPRIS.search(mots):
             return Resultat(
                 Etat.SUSPECT,
-                f"Le site semble avoir changé de main : « {cite} ».",
+                "Le titre parle de jeux d'argent ou d'un nom de domaine à vendre : "
+                f"« {cite} ».",
                 parti,
             )
     return Resultat(Etat.BON, "Répond.", parti)
@@ -319,13 +350,14 @@ def _premier(texte: str, balise: str) -> str | None:
     if not debut:
         return None
     reste = texte[debut.end() : debut.end() + CONTENU_MAX]
-    return titre_propre(
-        re.split(rf"</{balise}", reste, maxsplit=1, flags=re.IGNORECASE)[0]
-    )
+    brut = re.split(rf"</{balise}", reste, maxsplit=1, flags=re.IGNORECASE)[0]
+    # titre_propre gives nothing for a title without a letter: "404".
+    chiffres = re.sub(r"<[^<>]{0,200}>", "", brut).strip()
+    return titre_propre(brut) or (chiffres if chiffres in ("404", "410") else None)
 
 
 def _plier(texte: str) -> str:
-    decompose = unicodedata.normalize("NFKD", texte.lower())
+    decompose = unicodedata.normalize("NFKD", texte.lower().replace("’", "'"))
     return "".join(c for c in decompose if not unicodedata.combining(c))
 
 
@@ -355,9 +387,10 @@ def verifier_tout(
 def _passe(
     adresses: list[str], client: Client, suivi: Callable[[str], object] | None
 ) -> dict[str, Resultat]:
+    # By host name: "a.fr" may not exist when "www.a.fr" does.
     par_site: dict[str, list[str]] = {}
     for url in adresses:
-        par_site.setdefault(site(url), []).append(url)
+        par_site.setdefault(hote(url), []).append(url)
     resultats: dict[str, Resultat] = {}
     for rang, (nom, groupe) in enumerate(par_site.items(), start=1):
         if suivi:
@@ -394,13 +427,18 @@ def _site(groupe: list[str], client: Client) -> dict[str, Resultat]:
 def _noms_confirmes(
     resultats: dict[str, Resultat], client: Client
 ) -> dict[str, Resultat]:
-    """A missing name is a dead site only if the name of a site that answered is found now:
-    otherwise the network of this computer is down."""
-    temoin = next(
-        (site(u) for u, r in resultats.items() if r.genre not in ("silence", "dns")),
-        None,
-    )
-    if temoin and client.resoudre(temoin):
+    """A missing name is a dead site only if a site that answered still does: otherwise the
+    network of this computer is down. A request, not the search of a name: the system may
+    remember the name."""
+    if not any(r.genre == "dns" for r in resultats.values()):
+        return resultats
+    temoins: dict[
+        str, str
+    ] = {}  # one address of each host that answered without refusing
+    for url, r in resultats.items():
+        if r.etat not in (Etat.MAIN, Etat.MUET) and r.genre != "dns":
+            temoins.setdefault(hote(url), url)
+    if any(_repond_encore(url, client) for url in list(temoins.values())[:TEMOINS]):
         return resultats
     coupe = Resultat(
         Etat.MUET,
@@ -408,3 +446,11 @@ def _noms_confirmes(
         genre="silence",
     )
     return {url: coupe if r.genre == "dns" else r for url, r in resultats.items()}
+
+
+def _repond_encore(url: str, client: Client) -> bool:
+    try:
+        client.demander("HEAD", url)
+    except SansReponse:
+        return False
+    return True
