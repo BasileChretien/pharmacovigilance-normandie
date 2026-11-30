@@ -1513,7 +1513,8 @@ $signal-pulse: 18px; // pulse length, in figure units (px = SVG user units)
 
 .urgence {
   display: grid;
-  grid-template-columns: auto repeat(2, minmax(0, 1fr)) auto;
+  // Each number has room for its one line; the links on the right wrap instead.
+  grid-template-columns: auto repeat(2, minmax(min-content, 1fr)) minmax(0, auto);
   gap: 1.5rem;
   align-items: center;
   width: calc(100% - 3rem); // same edges as the cards of the sections below
@@ -1542,6 +1543,10 @@ $signal-pulse: 18px; // pulse length, in figure units (px = SVG user units)
 
   a { color: inherit; font-weight: inherit; text-decoration: none; }
 }
+// A phone number never breaks over two lines (overflow-wrap could cut it between any two
+// characters); tests/js/numeros-navigateur.test.mjs.
+a[href^="tel:"],
+.urgence-numero { white-space: nowrap; }
 // Phone numbers are not external sites: no external-link icon.
 a[href^="tel:"]::after {
   content: none !important;
