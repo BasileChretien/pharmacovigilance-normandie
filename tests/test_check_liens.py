@@ -29,6 +29,24 @@ def problems(body: str) -> list[str]:
         ("<p>En cas d'urgence : 15</p>", "15"),
         ("<tr><td>SAMU</td><td>15</td></tr>", "15"),
         ("<p>Pompiers : 18, police : 17</p>", "18"),
+        ("<p>Contactez le 15.</p>", "15"),
+        ("<p>Téléphonez au 15.</p>", "15"),
+        ("<p>Appelez le SAMU (15).</p>", "15"),
+        ("<p>Appelez le 15 maintenant.</p>", "15"),
+        ("<p>Appelez le 15, 24 h/24.</p>", "15"),
+        ("<p>Appelez le 15, 7 jours sur 7.</p>", "15"),
+        ("<p>Appelez le 15 jour et nuit.</p>", "15"),
+        ("<p>SAMU : 15 / 112</p>", "112"),
+        ("<p>Le 112 est joignable partout en Europe.</p>", "112"),
+        ("<p>Call the emergency number 112.</p>", "112"),
+        ("<p>L'appel au 3237 est payant.</p>", "3237"),
+        ("<p>3114<a href='#fn1'><sup>1</sup></a></p>", "3114"),
+        ("<tr><td>15</td><td>SAMU</td></tr>", "15"),
+        ("<tr><td>Police</td><td>17</td></tr>", "17"),
+        ("<p>02 41 48 21 21<a href='#fn1'><sup>1</sup></a></p>", "02 41 48 21 21"),
+        ("<p>02-41-48-21-21</p>", "02-41-48-21-21"),
+        ("<p>+33 02 41 48 21 21</p>", "02 41 48 21 21"),
+        ("<p>+33241482121</p>", "+33241482121"),
         ("<p>Au 0241482121.</p>", "0241482121"),
         ("<p>02 41 48 21 21 24 h/24</p>", "02 41 48 21 21"),
         ("<p>Réunion : 02 62 90 50 50</p>", "02 62 90 50 50"),
@@ -48,6 +66,9 @@ def test_a_number_that_cannot_be_called_is_reported(body, found):
         '<a href="tel:15">Appeler le 15</a><a href="tel:15">Appeler le SAMU</a>',
         "<p>Appelez votre médecin avant le 15 mars, ou le 18 du mois, au 17 rue de Caen.</p>",
         "<p>ISBN 0123456789</p>",
+        "<p>En urgence : 15 mg, 15,5 ml, 15 %, 10 à 15 jours, 15 ans, le 15/03/2026, pages 15 et 112, p. 112.</p>",
+        "<p>Une étude de 112 enfants, Lancet 2020;112:45. Le 15 mai 2026, le 18 déc. 2026.</p>",
+        "<p>+44 0800 123 456</p>",
         "<tr><td>Comprimés</td><td>15</td></tr>",
         '<p>Appelez le <a href="tel:15">15</a> ou le <a href="tel:112"><strong>112</strong></a>.</p>',
         "<p>Depuis le 15 janvier 2020, voir les pages 112 et 113, 112 mg, 3 114 cas, 3114,5.</p>",
@@ -68,7 +89,13 @@ def test_an_email_outside_a_mail_link_is_reported():
     assert problems('<a href="https://a.fr/">x@chu-caen.fr</a>') != []
     assert problems('<a href="mailto:y@chu-caen.fr">x@chu-caen.fr</a>') != []
     assert problems('<a href="mailto:x@chu-caen.fr?subject=a">x@chu-caen.fr</a>') == []
-    assert problems("<p>Courriel:x@chu-caen.fr</p>") != []
+    for text in (
+        "Courriel:x@chu-caen.fr",
+        "o'brien@chu-caen.fr",
+        "R&amp;D@chu-caen.fr",
+        "a@b.fr,c@d.fr",
+    ):
+        assert problems(f"<p>{text}</p>") != []
 
 
 def test_an_outside_link_without_its_new_tab_is_reported():
@@ -94,7 +121,7 @@ def test_a_page_of_the_site_in_a_new_tab_is_reported():
 
 def test_a_page_made_by_the_step_has_no_problem():
     html = (
-        '<html lang="fr"><head><title>t</title></head><body><p>Appelez le 15, 02 41 48 21 21,'
+        '<html lang="fr"><head><title>t</title></head><body><p>Appelez le 15. Angers : 02 41 48 21 21,'
         ' x@chu-caen.fr, <a href="https://a.fr/">a</a>.</p></body></html>'
     )
     assert cl.problems(html, SITE) != []

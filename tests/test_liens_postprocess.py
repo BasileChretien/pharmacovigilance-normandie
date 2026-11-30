@@ -33,7 +33,6 @@ def patched(body: str, lang: str = "fr") -> str:
         ("02\u202f41\u202f48\u202f21\u202f21", "tel:+33241482121"),
         ("02&nbsp;41&nbsp;48&nbsp;21&nbsp;21", "tel:+33241482121"),
         ("02.41.48.21.21", "tel:+33241482121"),
-        ("02-41-48-21-21", "tel:+33241482121"),
         ("0 800 23 13 13", "tel:+33800231313"),
         ("0 980 980 930", "tel:+33980980930"),
         ("+33 2 41 48 21 21", "tel:+33241482121"),
@@ -53,14 +52,6 @@ def test_a_full_number_becomes_a_phone_link(text, href):
     assert patched(f"<p>Angers : {text}, à toute heure.</p>") == (
         f'<p>Angers : <a href="{href}">{shown}</a>, à toute heure.</p>'
     )
-
-
-@pytest.mark.parametrize(
-    "after", [" 24 h/24", " 24 heures sur 24", " 24/24", " 7 jours sur 7"]
-)
-def test_opening_hours_after_a_number_are_not_its_digits(after):
-    link = '<a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a>'
-    assert patched(f"<p>Au 02 41 48 21 21{after}</p>") == f"<p>Au {link}{after}</p>"
 
 
 def test_a_number_before_a_full_stop_or_in_bold():
@@ -87,6 +78,12 @@ def test_a_number_before_a_full_stop_or_in_bold():
         "0241482121",
         "+44 0800 123 456",
         "+32 (0)2 41 48 21 21",
+        # Left to the writer: the check reports them.
+        "02-41-48-21-21",
+        "02 41 48 21 21 24 h/24",
+        "02 41 48 21 21 123",
+        "+33 02 41 48 21 21",
+        "+33241482121",
     ],
 )
 def test_other_figures_are_left_alone(text):
@@ -100,12 +97,6 @@ def test_other_figures_are_left_alone(text):
         ("Appelez le ", "15", " si vous avez du mal à respirer."),
         ("Appelez le&nbsp;", "15", " (SAMU)."),
         ("Idées de suicide : appelez le ", "3114", " (gratuit, jour et nuit)."),
-        ("Appelez le ", "15", " jour et nuit."),
-        ("Contactez le ", "15", "."),
-        ("Appelez le SAMU (", "15", ")."),
-        ("SAMU : ", "15", ""),
-        ("Ne bougez pas, appelez le numéro ", "15", "."),
-        ("Prix de l'appel au ", "3237", "."),
         ("Fainting: call ", "15", "."),
         ("Pour arrêter de fumer, appelez le ", "39 89", "."),
     ],
@@ -158,6 +149,16 @@ def test_every_short_number_of_a_sentence():
         "Appelez le 15/03.",
         "Nous avons dû appeler 15 patients.",
         "We call 15 patients.",
+        "Les prises de sang faites le 15, puis le 18, étaient normales.",
+        "Prise de sang à faire le 15.",
+        "SAMU (15, rue de Caen)",
+        "Appelez le 15 ou le lundi suivant.",
+        # Left to the writer: the check reports them.
+        "Contactez le 15.",
+        "SAMU : 15",
+        "L'appel au 3237 est payant.",
+        "Appelez le 15 maintenant.",
+        "Appelez le 15, 24 h/24.",
     ],
 )
 def test_a_date_a_dose_or_a_page_is_not_a_number_to_call(text):
@@ -196,15 +197,45 @@ def test_a_number_and_an_email_in_the_same_text():
     )
 
 
-@pytest.mark.parametrize("before", ["Courriel:", "Courriel/", "&nbsp;"])
-def test_an_email_right_after_a_mark(before):
+@pytest.mark.parametrize("before", ["", "Courriel : ", "&nbsp;", "(", "« "])
+def test_an_email_that_stands_alone(before):
     link = '<a href="mailto:x@chu-caen.fr">x@chu-caen.fr</a>'
     assert patched(f"<p>{before}x@chu-caen.fr</p>") == f"<p>{before}{link}</p>"
 
 
-def test_a_part_of_an_address_is_never_linked():
-    for text in ("R&amp;D@chu-caen.fr", "https://user@chu-caen.fr"):
-        assert patched(f"<p>{text}</p>") == f"<p>{text}</p>"
+@pytest.mark.parametrize(
+    "text",
+    [
+        "R&amp;D@chu-caen.fr",
+        "o'brien@chu-caen.fr",
+        "https://user@chu-caen.fr",
+        "https://user:pass@chu-caen.fr",
+        "https://a.fr/x@chu-caen.fr",
+        "x@chu-caen.fr/page",
+        "Courriel:x@chu-caen.fr",
+    ],
+)
+def test_a_part_of_an_address_is_never_linked(text):
+    assert patched(f"<p>{text}</p>") == f"<p>{text}</p>"
+
+
+def test_a_line_break_or_a_note_ends_a_number():
+    number = '<a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a>'
+    mail = '<a href="mailto:x@chu-caen.fr">x@chu-caen.fr</a>'
+    note = '<a href="#fn1"><sup>1</sup></a>'
+    assert (
+        patched("<p>02 31 06 46 72<br>02 31 06 46 72</p>")
+        == f"<p>{number}<br>{number}</p>"
+    )
+    assert (
+        patched("<p>x@chu-caen.fr<br>x@chu-caen.fr<br>Caen</p>")
+        == f"<p>{mail}<br>{mail}<br>Caen</p>"
+    )
+    assert patched(f"<p>02 31 06 46 72{note}</p>") == f"<p>{number}{note}</p>"
+    assert (
+        patched(f"<p>Appelez le 15{note}.</p>")
+        == f'<p>Appelez le <a href="tel:15">15</a>{note}.</p>'
+    )
 
 
 # ---------- Where nothing is linked ----------

@@ -47,6 +47,8 @@ PHRASE = {
     "a", "abbr", "b", "br", "cite", "dfn", "em", "i", "img", "mark", "q", "s", "small", "span", "strong",
     "sub", "sup", "time", "u", "wbr",
 }  # fmt: skip
+# A number or an address ends at these.
+BREAKS = {"br", "img", "sub", "sup"}
 _OUTSIDE = re.compile(r"(?:https?:)?//", re.IGNORECASE)
 Edit = tuple[int, int, str]  # from, to, new text
 
@@ -60,6 +62,15 @@ class Event:
     tag: str = ""
     raw: str = ""
     attrs: tuple[tuple[str, str | None], ...] = ()
+
+
+@dataclass(frozen=True)
+class Run:
+    """A piece of the text of a block, and whether a link may go there."""
+
+    start: int
+    text: str
+    linkable: bool = False
 
 
 class _Reader(HTMLParser):
@@ -120,29 +131,30 @@ def _links(text: str) -> list[tuple[int, int, str]]:
     return sorted(links)
 
 
-def _block_edits(html: str, runs: list[tuple[int, int, bool]]) -> list[Edit]:
-    """The links of a block: `runs` are its pieces of text, and whether a link may go there.
-
-    The block is read as a whole, so that a tag in the middle ("le <strong>15</strong> mars")
-    does not hide what follows; a link stays inside one piece.
-    """
-    text = "".join(html[start:end] for start, end, _ in runs)
+def _block_edits(runs: list[Run]) -> list[Edit]:
+    """The links of a block, read as a whole, so that a tag in the middle ("le <strong>15</strong>
+    mars") does not hide what follows; a link stays inside one piece."""
+    links = _links("".join(run.text for run in runs))
     edits: list[Edit] = []
     offset = 0
-    links = _links(text)
-    for start, end, linkable in runs:
-        size, last = end - start, 0
+    for run in runs:
+        last = offset
         for a, b, href in links:
-            if not (linkable and offset + last <= a and b <= offset + size):
+            if not run.linkable or a < last or b > offset + len(run.text):
                 continue
-            shown = text[a:b]
-            if href.startswith("tel:"):  # a number does not break over two lines
-                shown = re.sub(ct.SPACE, "&nbsp;", shown)
-            at = start + a - offset
-            edits.append((at, at + b - a, f'<a href="{href}">{shown}</a>'))
-            last = b - offset
-        offset += size
+            shown = run.text[a - offset : b - offset]
+            at = run.start + a - offset
+            edits.append(
+                (at, at + b - a, f'<a href="{href}">{_unbroken(shown, href)}</a>')
+            )
+            last = b
+        offset += len(run.text)
     return edits
+
+
+def _unbroken(shown: str, href: str) -> str:
+    """A number does not break over two lines."""
+    return re.sub(ct.SPACE, "&nbsp;", shown) if href.startswith("tel:") else shown
 
 
 def is_outside(href: str, site: str) -> bool:
@@ -192,11 +204,13 @@ def _edits(html: str, site: str) -> list[Edit]:
     events = _Reader(html).events
     edits: list[Edit] = []
     open_tags: list[tuple[str, bool]] = []  # the open elements: is their text skipped?
-    runs: list[tuple[int, int, bool]] = []  # the pieces of text of the current block
+    runs: list[Run] = []  # the pieces of text of the current block
     for i, event in enumerate(events):
         if event.kind in ("start", "end") and event.tag not in PHRASE:
-            edits += _block_edits(html, runs)
+            edits += _block_edits(runs)
             runs = []
+        if event.tag in BREAKS:
+            runs.append(Run(event.start, ct.BREAK))
         if event.kind == "start":
             attrs = dict(event.attrs)
             if event.tag == "a" and is_outside(attrs.get("href") or "", site):
@@ -211,8 +225,9 @@ def _edits(html: str, site: str) -> list[Edit]:
                 del open_tags[len(names) - 1 - names[::-1].index(event.tag) :]
         elif event.kind == "text":
             end = events[i + 1].start if i + 1 < len(events) else len(html)
-            runs.append((event.start, end, not (open_tags and open_tags[-1][1])))
-    return sorted(edits + _block_edits(html, runs))
+            linkable = not (open_tags and open_tags[-1][1])
+            runs.append(Run(event.start, html[event.start : end], linkable))
+    return sorted(edits + _block_edits(runs))
 
 
 def patch(html: str, site: str) -> str:

@@ -3,10 +3,10 @@
 tools/build/liens_postprocess.py makes these links after each render. This reads the rendered
 pages in _site/ and reports what it could not make (docs/regles-redaction.md, section 7):
 
-- a phone number outside a tel: link, for example inside a link to a website, or a short
-  number (15, 112, 3114…) in a text about calling that the step does not read as a call:
-  write "appelez le 15", or make the link by hand, or change the words if it is not a number
-  to call (rules: tools/build/contacts_texte.py);
+- a phone number outside a tel: link: for example inside a link to a website, in another form
+  than "02 41 48 21 21", or a short number (15, 112, 3114…) in a text about calling that does
+  not say "appelez le 15". Change the words, or make the link by hand: `[15](tel:15)` (rules:
+  tools/build/contacts_texte.py);
 - a phone or mail link that shows another number or address than its own;
 - an email address outside a mailto: link;
 - a link to another site that does not open a new tab, or does not say so to screen readers;
@@ -38,9 +38,9 @@ Piece = tuple[str, str | None]  # a text, and the address of the link it is in
 
 @dataclass
 class Block:
-    """A block of text, and the text of the table row before it."""
+    """A block of text, and the texts of its table row."""
 
-    row: str
+    row: list[str]
     pieces: list[Piece] = field(default_factory=list)
 
 
@@ -50,15 +50,18 @@ class _Page(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[dict[str, str]] = []
-        self.blocks: list[Block] = [Block("")]
-        self._row = ""
+        self.blocks: list[Block] = [Block([])]
+        self._row: list[str] = []
         # Each open element: its tag, whether its text is unread, the link it is in.
         self._stack: list[tuple[str, bool, str | None]] = []
 
     def _new_block(self, tag: str) -> None:
+        if tag in lp.BREAKS:
+            self.blocks[-1].pieces.append((ct.BREAK, None))
         if tag in lp.PHRASE:
             return
-        self._row = "" if tag == "tr" else self._row
+        if tag == "tr":
+            self._row = []
         self.blocks.append(Block(self._row))
 
     def handle_starttag(
@@ -86,7 +89,7 @@ class _Page(HTMLParser):
         if not unread:
             self.blocks[-1].pieces.append((data, href))
             if any(tag == "tr" for tag, _, _ in self._stack):
-                self._row += f" {data}"
+                self._row.append(data)
 
 
 def _link_problem(link: dict[str, str], site: str) -> str | None:
@@ -105,7 +108,7 @@ def _link_problem(link: dict[str, str], site: str) -> str | None:
 
 
 def _plain(text: str) -> str:
-    return " ".join(text.split())
+    return " ".join(text.replace(ct.BREAK, " ").split())
 
 
 def _phone_problems(block: Block) -> list[str]:
@@ -113,7 +116,7 @@ def _phone_problems(block: Block) -> list[str]:
     text = "".join(piece for piece, _ in block.pieces)
     where = f"({_plain(text)[:80]})"
     found, offset = [], 0
-    doubtful = ct.doubtful_numbers(text, block.row)
+    doubtful = ct.doubtful_numbers(text, " ".join(block.row))
     for piece, href in block.pieces:
         end = offset + len(piece)
         if href and href.startswith("tel:"):
@@ -139,7 +142,7 @@ def _email_problems(block: Block) -> list[str]:
         address = unquote((href or "").removeprefix("mailto:").split("?")[0])
         found += [
             f"courriel non cliquable : {piece[a:b]}"
-            for a, b in ct.emails(piece)
+            for a, b in ct.doubtful_emails(piece)
             if not (href or "").startswith("mailto:") or address != piece[a:b]
         ]
     return found

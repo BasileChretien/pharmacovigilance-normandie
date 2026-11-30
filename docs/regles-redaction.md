@@ -255,12 +255,14 @@ Un exemple ou un manque ne doit jamais passer pour une information.
 vérifie les pages construites.
 
 - **Téléphone** : écrire le numéro en clair, par groupes (« 02 41 48 21 21 »,
-  « 0 800 23 13 13 »). Il devient un lien `tel:`. Un numéro court (15, 18, 112, 114, 115, 119,
-  3114, 39 89…) le devient quand le texte dit de l'appeler : « appelez le 15 (SAMU) ou le
-  112 », « contactez le 15 », « l'appel au 3237 », « SAMU (15) » (règles :
-  `tools/build/contacts_texte.py`). Une date ou une dose reste du texte. Ailleurs, par exemple
-  dans une cellule de tableau, écrire `[15](tel:15)` : le contrôle le demande.
-- **Courriel** : écrire l'adresse en clair ; elle devient un lien `mailto:`.
+  « 0 800 23 13 13 ») ; il devient un lien `tel:`. Un numéro court (15, 18, 112, 114, 115, 119,
+  3114, 39 89…) le devient après « appelez le », « appeler le » ou « call » seulement :
+  « appelez le 15 (SAMU) ou le 112 ». Partout ailleurs, un lien à la main : `[15](tel:15)`.
+- **Courriel** : écrire l'adresse en clair, entre des espaces ou des parenthèses ; elle devient
+  un lien `mailto:`.
+- **Le contrôle signale** tout ce qui ressemble à un numéro à appeler ou à une adresse sans lien.
+  Il peut se tromper (un 15 qui n'est pas un numéro, dans un texte sur les urgences) : changer
+  alors les mots. Règles : `tools/build/contacts_texte.py`.
 - **Pas de numéro ni d'adresse dans le texte d'un autre lien** (titre d'une source, par
   exemple) : on ne pourrait pas l'appeler. Nommer le service ou le site (« site 3114.fr »).
 - **Autre site** : le lien s'ouvre dans un nouvel onglet, signalé par l'icône et annoncé aux
