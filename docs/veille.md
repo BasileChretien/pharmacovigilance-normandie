@@ -5,7 +5,7 @@ site et écrit une liste de lecture datée, pour qu'un pharmacologue décide s'i
 une page. Il ne modifie jamais une page et ne publie rien.
 
 ```bash
-uv run python tools/veille/veille.py                      # les 7 derniers jours, toutes les pages
+uv run python tools/veille/veille.py                      # les 9 derniers jours, toutes les pages
 uv run python tools/veille/veille.py --jours 30 --pages ipp statines
 uv run python tools/veille/veille.py --jours 30 --fin 2026-10-29
 ```
@@ -13,6 +13,10 @@ uv run python tools/veille/veille.py --jours 30 --fin 2026-10-29
 La liste est écrite dans `_veille/`, en HTML (à ouvrir) et en Markdown (à coller) ; avec
 `--pages`, elle a son propre nom et ne remplace pas la liste complète du jour. Une semaine
 prend environ une minute (une cinquantaine de requêtes).
+
+Lancée une fois par semaine, elle couvre neuf jours : PubMed ajoute encore des articles le
+jour même, et la veille n'y est pas finie (heure américaine). Ces deux jours reviennent donc
+dans la liste suivante, avec quelques articles déjà vus.
 
 ## La liste est privée
 
@@ -110,9 +114,11 @@ l'addictovigilance de Therapies n'étaient pas encore dans PubMed : le fil des r
 
 Volume : 137 articles pour 41 pages en une semaine (23 au 29/11/2026).
 
-## À décider : comment la liste arrive aux relecteurs
+## Comment la liste arrive aux relecteurs
 
-Rien n'est mis en place (ni dépôt, ni compte, ni tâche planifiée). Trois possibilités :
+Décision du 30/11/2026 : lancée à la main sur un poste pendant environ quatre semaines (n° 1
+ci-dessous), un pharmacologue marquant les titres utiles ; puis nouveau choix. Rien d'autre
+n'est mis en place (ni dépôt, ni compte, ni tâche planifiée). Les trois possibilités :
 
 1. **Lancée à la main** ou par une tâche planifiée sur un poste de travail : la liste reste
    sur ce poste. Le plus simple et le plus privé, mais dépend d'une personne et d'un poste.

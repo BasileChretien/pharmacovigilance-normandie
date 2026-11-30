@@ -8,7 +8,7 @@ never edits a page.
 The list is private and the repository is public: the output folder must be ignored by git,
 and the script refuses any other folder of the repository.
 
-Usage: uv run python tools/veille/veille.py [--jours 7] [--pages ipp statines]
+Usage: uv run python tools/veille/veille.py [--jours 9] [--pages ipp statines]
 """
 
 from __future__ import annotations
@@ -36,7 +36,9 @@ import requetes
 
 SORTIE = ROOT / "_veille"
 REVUES = ROOT / "data" / "revues.json"
-JOURS = 7
+# A week, and two days that the previous weekly run saw incomplete: PubMed goes on adding
+# articles on the day of the run, and its days end at midnight in America.
+JOURS = 9
 JOURS_MAX = 92
 
 
@@ -210,7 +212,7 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Liste de lecture par page (docs/veille.md)"
     )
-    parser.add_argument("--jours", type=int, default=JOURS, help="jours couverts (7)")
+    parser.add_argument("--jours", type=int, default=JOURS, help="jours couverts (9)")
     parser.add_argument(
         "--fin", type=dt.date.fromisoformat, help="dernier jour (aujourd'hui)"
     )
