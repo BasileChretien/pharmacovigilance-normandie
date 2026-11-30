@@ -836,6 +836,15 @@ def test_a_folder_on_no_existing_drive_is_refused(monkeypatch):
         veille.dossier_prive(veille.ROOT / "x")
 
 
+def test_weekly_runs_leave_no_day_out():
+    """PubMed goes on adding articles on the day of a run, and the day before counts in
+    American time: the next weekly run must cover both again."""
+    lundi = dt.date(2026, 11, 30)
+    args = veille._arguments([])
+    debut_suivant = lundi + dt.timedelta(days=7 - (args.jours - 1))
+    assert debut_suivant <= lundi - dt.timedelta(days=1)
+
+
 def test_a_partial_run_does_not_replace_the_full_list_of_the_day(tmp_path):
     liste = relever({"qa": ["1"], "qb": []}, [notice("1", "Ibuprofen and bleeding")])
     plein = veille.ecrire(liste, veille.fichiers(FIN, 7, (), tmp_path))
@@ -901,8 +910,8 @@ def test_the_command_writes_the_list_and_names_the_failures(
     sortie = capsys.readouterr()
     assert "1 articles pour 2 pages" in sortie.out and "medicaments/b.qmd" in sortie.err
     assert len(list(tmp_path.iterdir())) == 2
-    # Seven days, both ends included.
-    assert periodes == [(dt.date(2026, 11, 23), dt.date(2026, 11, 29))]
+    # Nine days, both ends included.
+    assert periodes == [(dt.date(2026, 11, 21), dt.date(2026, 11, 29))]
 
 
 @pytest.mark.parametrize(

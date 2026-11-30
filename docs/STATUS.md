@@ -94,8 +94,9 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
 - [x] Veille bibliographique par page (29/11/2026) : `tools/veille/veille.py` écrit une liste de
       lecture privée depuis PubMed (docs/veille.md), hors du dépôt. Précision lue sur titres :
       environ 6 articles utiles sur 10.
-- [ ] Décider comment la liste de veille arrive aux relecteurs (poste, dépôt privé ou courriel :
-      docs/veille.md), et faire relire la mesure et les requêtes par un pharmacologue.
+- [ ] Liste de veille lancée à la main jusque vers le 28/12/2026 (décision du 30/11/2026) : marquer
+      les titres utiles, puis choisir la suite (poste, dépôt privé ou courriel : docs/veille.md) et
+      faire relire la mesure et les requêtes par un pharmacologue.
 - [ ] Nommer le responsable du fil des alertes (CRPV et personne qui le vérifie chaque semaine).
 - [x] Liens « notice officielle » et « RCP » sur les 15 fiches de classe (`substances:`),
       générés depuis les fichiers ouverts de la base de données publique des médicaments
