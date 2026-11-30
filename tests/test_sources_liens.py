@@ -609,9 +609,11 @@ def test_a_doi_is_asked_to_the_resolver_only():
 def test_an_old_form_of_a_doi_is_followed_to_the_resolver(forme):
     url, neuf = f"{forme}10.1000/x", "https://doi.org/10.1000/x"
     assert verifier(url, {url: vers(neuf), neuf: html(statut=404)}).etat is Etat.MORT
-    for genre in ("delai", "connexion", "dns_temporaire"):
+    for genre in ("delai", "connexion", "dns_temporaire", "dns"):
         r = verifier(url, {url: vers(neuf), neuf: sr.SansReponse(genre)})
         assert r.etat is Etat.MUET and r.arrivee is None
+    r = verifier(url, {url: vers(neuf), neuf: vers(neuf)})
+    assert r.etat is Etat.MUET and r.arrivee is None
     c = client({url: vers(neuf), neuf: vers("https://editeur.com/x", 302)})
     assert sl.verifier(url, c).etat is Etat.BON
     assert {sr.site(u) for _, u in c.web.pages} <= {"dx.doi.org", "doi.org"}
@@ -806,6 +808,15 @@ def test_a_silent_site_is_not_asked_for_all_its_pages():
         "404 | Haute Autorité de santé",
         "404 - CHU de Caen",
         "404 Introuvable",
+        "Error404",
+        "Erreur404",
+        "HTTP404 - CHU",
+        "Erreur. 404",
+        "CHU Montréal. 404",
+        "Covid-19 - 404",
+        "Congrès 2026 - 404",
+        "410 - Page supprimée",
+        "410 Error",
         "Page (404)",
         "CHU de Caen : 404 page",
         "Article introuvable",
@@ -835,6 +846,9 @@ def test_a_missing_page_served_as_a_good_one_is_to_be_looked_at(titre):
         "For sale: sitegpr.com",
         "À vendre : nom de domaine",
         "Site à vendre",
+        "sitegpr.com est à vendre",
+        "sitegpr.com à vendre",
+        "Anytime slots online",
         "example.health is for sale",
         "Sports betting",
         "Judi bola online",
@@ -902,16 +916,9 @@ def test_an_error_address_is_to_be_looked_at(cible):
         "Arrêté du 4 avril, article 4040",
         "Joueurs Info Service",
         "Décision n° 1404",
-        "Décret n° 2011-404",
-        "Décret n° 2011 - 404",
-        "Règlement (UE) n° 404/2011 de la Commission",
-        "Pharmacies autorisées à vendre en ligne",
-        "Time slots for the PRAC meeting",
         "Médicament introuvable en pharmacie : que faire ?",
         "Article : médicaments introuvables, les ruptures de stock",
         "Page patient : un médicament qui a été retiré du marché",
-        "Décision 2024-404",
-        "CSP, art. R. 404-1",
         "Document d'information sur un médicament non disponible",
         "Fiche de bon usage : ce médicament n'est plus disponible en France",
         "No evidence found for this indication",
@@ -924,10 +931,19 @@ def test_an_ordinary_title_that_holds_a_number_or_a_word_is_good(titre):
     assert r.etat is Etat.BON
 
 
-def test_a_title_about_gambling_is_not_said_to_be_a_site_taken_over():
-    corps = b"<title>Casinos et jeux d'argent : se faire interdire</title>"
+@pytest.mark.parametrize(
+    "titre",
+    [
+        "Casinos et jeux d'argent : se faire interdire",
+        "Pharmacies autorisées à vendre en ligne",
+        "Décret n° 2011-404",
+        "Time slots for the PRAC meeting",
+    ],
+)
+def test_a_doubt_has_no_exception_and_says_nothing_but_the_title(titre):
+    corps = f"<title>{titre}</title>".encode()
     r = verifier("https://a.fr/x", {"https://a.fr/x": html(corps)})
-    assert r.etat is Etat.SUSPECT and r.constat.startswith("Titre à regarder")
+    assert r.etat is Etat.SUSPECT and r.constat == f"Titre à regarder : « {titre} »."
 
 
 def test_progress_is_told_site_by_site():

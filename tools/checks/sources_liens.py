@@ -100,9 +100,8 @@ _TITRE_ROBOT = re.compile(
     r"|bot verification|not a (?:ro)?bot|pas un robot|etes-vous un robot"
     r"|are you (?:a )?(?:robot|human)|you are human|access denied|acces refuse|\bcaptcha\b"
 )
-# A doubt is enough: the report quotes the title, and says nothing more of the page. Only
-# what is sure to be a text of this site is left out (the number of a decree, pharmacies
-# allowed to sell).
+# A doubt is enough: the report quotes the title, and says nothing more of the page. So these
+# words have no exception (a decree n° 2011-404 is a doubt too): each one let something through.
 _ABSENT = (
     r"(?:introuvables?|inexistante?s?|indisponibles?|non (?:trouvee?s?|disponibles?)"
     r"|n'existe (?:pas|plus)|n'a pas (?:pu etre|ete) trouvee?"
@@ -119,14 +118,11 @@ _TITRE_ABSENT = re.compile(
     rf"(?: demandee?s?| requested)?(?: est| sont| is)? {_ABSENT}"
     r"|\bnot found\b|\bpas trouve (?:la|cette) page\b"
     r"|\b(?:can't|cannot|couldn't|could not) find (?:the|that|this) page\b"
-    # Not "Décret n° 2011-404", "Règlement n° 404/2011" nor "art. R. 404-1".
-    r"|(?<!\d-)(?<!\d - )(?<!\d)(?<!r\. )(?<!l\. )(?<!d\. )\b404\b(?![/-]\d)"
-    r"|^\W*410(?:\W*$|\W+gone\b)"
+    r"|(?<!\d)(?:404|410)(?!\d)"
 )
 _TITRE_REPRIS = re.compile(
-    r"\bcasinos?\b|\bgacor\b|\btogel\b|\bjudi\b|\bbetting\b|\bfor sale\b"
-    r"|(?<!time )\bslots?\b|\bhugedomains\b|\bdomain (?:has )?expired\b"
-    r"|\bdomaine expire\b|^\W*a vendre\b|\b(?:domaine?|site)\b.*\ba vendre\b"
+    r"casino|\bslots?\b|\bgacor\b|\btogel\b|\bjudi\b|\bbetting\b|\bhugedomains\b"
+    r"|\bfor sale\b|\ba vendre\b|\bdomain (?:has )?expired\b|\bdomaine expire\b"
 )
 # In the code of pages that only check that the reader is not a robot.
 _CODE_ROBOT = (
@@ -176,15 +172,17 @@ def _resolveur(depart: str, client: Client) -> Resultat:
     for _ in range(SAUTS_MAX):
         try:
             reponse = client.demander("HEAD", url)
-        except SansReponse as exc:
-            raise SansReponse(exc.genre, depart) from exc  # still the resolver
+        except SansReponse:
+            if url == depart:
+                raise
+            break  # sent from one form of the resolver to another, which is silent
         prochaine = suite(reponse, url)
         if prochaine is None:
             return classer(url, _Fin(url, reponse))
         if site(prochaine) not in RESOLVEURS:
             return Resultat(Etat.BON, "Le DOI existe.")
         url = prochaine
-    raise SansReponse("boucle", url)
+    return Resultat(Etat.MUET, "Le site des DOI ne répond pas.", genre="silence")
 
 
 def _lire(depart: str, client: Client) -> _Fin:
