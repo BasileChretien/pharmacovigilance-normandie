@@ -15,7 +15,7 @@ reviews it.
 - `uv run python tools/checks/check_toc.py` — every section heading is in its page's table of contents (after `quarto render`).
 - `uv run python tools/checks/check_liens.py` — phones and emails clickable, other sites in a new tab (after `quarto render`).
 - `npm run check:mobile` — phone layout of every page, WebKit 320/390 px and Chromium 412 px, light and dark (after `quarto render`; needs playwright; docs/mobile.md).
-- `uv run python tools/checks/check_sources.py` — by hand, about 40 minutes (`--dates`: no network; `--pages`, `--sites`): dead or moved source links, sources and data files past their age (limits: `tools/checks/sources_limites.yml`); report in `_controle-sources/` (gitignored); never edits a page, never gets round a refusal (docs/controle-sources.md).
+- `uv run python tools/checks/check_sources.py` — by hand each month, with the BDPM refresh, about 40 minutes (`--dates`: no network; `--pages`, `--sites`): dead or moved source links, sources and data files past their age (limits: `tools/checks/sources_limites.yml`); report in `_controle-sources/` (gitignored); never edits a page, never gets round a refusal (docs/controle-sources.md).
 
 - `uv run python tools/design/make_carte_departements.py` — regenerate the department map of normandie/carte.qmd (`assets/img/figures/carte-1.svg`, data `data/normandie-carte.json`).
 - `uv run python tools/design/make_mascotte.py` — regenerate the mascot's context variants (`assets/img/mascotte/`) after editing the drawing `assets/img/mascotte.svg`; never edit the variants (docs/mascotte/README.md).

@@ -11,6 +11,10 @@ uv run python tools/checks/check_sources.py --pages statines  # les pages dont l
 uv run python tools/checks/check_sources.py --sites ema.europa.eu  # les liens de ces sites
 ```
 
+Il se lance à la main, une fois par mois, avec le rafraîchissement de la base de données
+publique des médicaments (décision du 30/11/2026). Aucun workflow ne le lance : personne
+n'est prévenu s'il est oublié.
+
 Le rapport est écrit dans `_controle-sources/` (hors de git), en HTML (à ouvrir) et en
 Markdown (à coller). Avec une option, il a son propre nom et ne remplace pas le rapport
 complet du jour. Code de sortie : 0 rien à faire, 1 quelque chose à corriger ou à

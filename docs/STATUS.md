@@ -79,8 +79,9 @@ Prochaines pull requests, dans l'ordre (décidé le 27/11/2026) :
       méthotrexate).
 - [ ] Contrôle des sources (30/11/2026) : `tools/checks/check_sources.py` signale les liens
       morts ou déplacés, les sources consultées il y a plus de 12 mois et les données à
-      rafraîchir (docs/controle-sources.md). À décider : lancement à la main ou chaque mois par
-      GitHub ; à confirmer par les CRPV : les deux limites proposées (liste des CRPV, Vigiking).
+      rafraîchir (docs/controle-sources.md). Lancé à la main chaque mois, avec la base des
+      médicaments (décision du 30/11/2026) ; aucun workflow ne le lance. À confirmer par les
+      CRPV : les deux limites proposées (6 mois pour la liste des CRPV, 3 mois pour Vigiking).
 - [x] GPR (adaptation des doses au rein) : sitegpr.com héberge un casino en ligne ; le GPR est
       désormais sur vidal.fr/gpr.html (outils sur connexion), lié depuis les fiches sujet âgé
       et méthotrexate (27/11/2026).
