@@ -134,3 +134,15 @@ test("a single sheet is named in the singular, and none gives no line", () => {
   const aucune = cm.ligne(fauxDocument(), { ...base, fiches: [] }, "");
   assert.equal(aucune.children.some((c) => c.attributes.class === "medicament-fiche"), false);
 });
+
+test("a medicine's notice is on another site: it opens a new tab, and says so", () => {
+  const entree = { nom: "X", url: "https://example.org/x", substances: [], fiches: [["a.html", "Les opioïdes"]] };
+  const [notice, fiche] = liens(cm.ligne(fauxDocument(), entree, ""));
+  assert.deepEqual(notice.attributes, {
+    href: "https://example.org/x",
+    class: "external", target: "_blank",
+    rel: "noopener",
+    "aria-describedby": "lien-nouvel-onglet",
+  });
+  assert.deepEqual(fiche.attributes, { href: "a.html" });
+});

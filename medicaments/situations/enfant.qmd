@@ -31,7 +31,7 @@ sources:
   - titre: "Ordre national des pharmaciens, Compléments alimentaires contenant de la mélatonine : certaines populations doivent en éviter la consommation selon l'Anses, 19 avril 2018"
     url: "https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/complements-alimentaires-contenant-de-la-melatonine-certaines-populations-doivent-en-eviter-la-consommation-selon-l-anses"
     consulte_le: 2026-11-28
-  - titre: "CHU d'Angers, Centre antipoison et toxicovigilance du Grand Ouest (Bretagne, Normandie, Centre-Val de Loire, Pays de la Loire) : 02 41 48 21 21, consultation 24 h/24"
+  - titre: "CHU d'Angers, Centre antipoison et toxicovigilance du Grand Ouest (Bretagne, Normandie, Centre-Val de Loire, Pays de la Loire) : numéro d'appel, consultation 24 h/24"
     url: "https://www.chu-angers.fr/soins-specialites/services/centre-antipoison"
     consulte_le: 2026-11-28
   - titre: "HAS, Prise en charge de la fièvre chez l'enfant, fiche mémo, octobre 2016 (PDF)"

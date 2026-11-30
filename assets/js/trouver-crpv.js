@@ -84,7 +84,7 @@
     if (c.site) {
       contacts.appendChild(element(doc, "br"));
       // Named by its domain, as in the table: two cards never show two identical link texts.
-      contacts.appendChild(element(doc, "a", c.site.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], { href: c.site }));
+      contacts.appendChild(element(doc, "a", c.site.replace(/^https?:\/\/(www\.)?/, "").split("/")[0], { href: c.site, class: "external", target: "_blank", rel: "noopener", "aria-describedby": "lien-nouvel-onglet" }));
     }
     box.appendChild(contacts);
     return box;
@@ -116,5 +116,5 @@
     });
   }
 
-  return { departement: departement, arrondissement: arrondissement, trouver: trouver, init: init };
+  return { departement: departement, arrondissement: arrondissement, trouver: trouver, carte: carte, init: init };
 });
