@@ -64,6 +64,47 @@ par page (`docs/relecture.md`).
       (fichiers et droits de reproduction de l'ANSM, medicaments/situations/conduite) ;
       déclarations par département et par année (rapports d'activité, normandie/chiffres) ;
       plan d'accès de chaque centre (image libre de droits ou plan du CHU autorisé, crpv/acces).
+- [ ] Outils cliniques (plan du 02/12/2026) : avis écrit sur la question du dispositif médical
+      (règlement (UE) 2017/745) avant toute mise en ligne publique, et mesure d'audience en place
+      (proposition Matomo, a-propos/mentions-legales).
+
+## Plan du 02/12/2026
+
+Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
+
+1. Corrections rapides
+   - [ ] Déclarer : tri en deux questions indépendantes (défaut du produit ou erreur d'utilisation ;
+         effet ou non), avec les circuits que donne l'ANSM.
+   - [ ] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
+   - [ ] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
+         imprimée avec l'adresse de la page et la date de relecture (dans `assets/theme.scss`).
+   - [ ] Coordonnées des deux centres dans un seul fichier de données.
+2. Codes QR et kit de communication
+   - [ ] Codes QR produits à la construction depuis `site-url` (`_quarto.yml`) : changer
+         d'adresse, c'est changer cette ligne. Tests : chaque code mène à une page qui existe ;
+         aucune source du kit ne recopie l'adresse ni un numéro.
+   - [ ] PDF en Typst (comme le bulletin) : affiche A4, mémo EHPAD (depuis la fiche sujet âgé),
+         fiches comptoir, quatre par A4, tirées des encadrés « à retenir » et « quand consulter »
+         de la fiche de classe. Premières fiches : anticoagulants oraux, méthotrexate, AINS,
+         opioïdes. Valproate et isotrétinoïne : renvoi vers les documents officiels. Lithium et
+         anticancéreux oraux : après leur fiche sur le site.
+   - [ ] Mention « épreuve, ne pas diffuser » sur chaque PDF tant que l'adresse est celle de
+         github.io ou que la page source est un brouillon ; elle part d'elle-même ensuite.
+3. Vaccination
+   - [ ] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer.
+4. Outils cliniques, en essai
+   - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? » : QT
+         corrigé, fonction rénale (Cockcroft-Gault, CKD-EPI 2009), rapport R des atteintes
+         hépatiques médicamenteuses, méthode française d'imputabilité.
+   - [ ] Chaque page montre la formule et le calcul, cite les seuils de sa source, ne donne
+         aucune dose et montre toujours le lien pour déclarer. Formules testées sur des exemples
+         publiés.
+   - [ ] Plus tard, après l'avis écrit : Rumack-Matthew, Parkland, équivalents morphine (ils
+         donnent un traitement ou une dose) ; échelles sous licence après lecture de leurs
+         conditions.
+
+Écartés : les « défauts du DOM » de la page d'accueil (texte déjà masqué, vérifié sur la page
+construite le 02/12/2026), la mention « ANSM » en pied de page, le hub national de 30 outils.
 
 ## À faire côté technique
 
