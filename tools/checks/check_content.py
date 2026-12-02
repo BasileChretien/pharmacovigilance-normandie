@@ -256,6 +256,22 @@ def maquette_rules(meta: dict) -> list[Finding]:
     return []
 
 
+_IMPRIMER = re.compile(r"^imprimer:[ \t]*(.*?)[ \t]*(?:#.*)?$", re.MULTILINE)
+
+
+def imprimer_rules(en_tete: str) -> list[Finding]:
+    """imprimer: written `true` or `false`, in a front matter or a _metadata.yml.
+
+    Read as written, not as parsed: `yes` and `True` are booleans for PyYAML, while the
+    filter shows the print button for `true` only (docs/regles-redaction.md §1).
+    """
+    return [
+        Finding("error", "FM-IMPRIMER", f"imprimer : true ou false attendu, pas « {valeur} »")
+        for valeur in _IMPRIMER.findall(en_tete)
+        if valeur not in ("true", "false")
+    ]
+
+
 def placeholder_rules(meta: dict, body: str, level: str) -> list[Finding]:
     """Bracketed placeholders that readers would see without their badge."""
     findings: list[Finding] = []
@@ -368,6 +384,7 @@ def check_text(
 ) -> list[Finding]:
     meta, body = parse_front_matter(text)
     findings = front_matter_rules(meta, path)
+    findings.extend(imprimer_rules(text[: len(text) - len(body)]))
     if bdpm is not None:
         findings.extend(bdpm_rules(meta, text, bdpm))
     statut = str(meta.get("statut", "")).strip()

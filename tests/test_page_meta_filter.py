@@ -106,7 +106,7 @@ def _render_project(
         + config,
         encoding="utf-8",
     )
-    (tmp_path / page).parent.mkdir(parents=True)
+    (tmp_path / page).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / page).write_text(texte, encoding="utf-8")
     printed = _run(["render"], tmp_path)
     html = (tmp_path / page).with_suffix(".html").read_text(encoding="utf-8")
@@ -286,6 +286,13 @@ def test_the_index_of_a_folder_prints_the_address_of_the_folder(tmp_path):
     assert _ligne(html).startswith(
         "Page imprimée depuis https://exemple.test/site/bon-usage/. "
     )
+
+
+def test_the_index_of_the_site_prints_the_address_of_the_site(tmp_path):
+    html, _ = _render_project(
+        tmp_path, DONNEES, page="index.qmd", texte=BROUILLON, config=SITE
+    )
+    assert _ligne(html).startswith("Page imprimée depuis https://exemple.test/site/. ")
 
 
 def test_without_a_site_address_the_printed_line_keeps_the_review_state(tmp_path):

@@ -8,6 +8,8 @@ them, and which pages ask for the button.
 import re
 from pathlib import Path
 
+import check_content as cc
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +65,37 @@ def _asks_for_the_button(page: Path) -> bool:
                 return data["imprimer"] is True
         folder = folder.parent
     return False
+
+
+def _constats(valeur: str) -> list[tuple[str, str]]:
+    texte = f"---\ntitle: T\ndescription: D\ntype: navigation\nimprimer: {valeur}\n---\n\nTexte.\n"
+    trouves = cc.check_text(texte, ROOT / "bon-usage" / "page.qmd", jargon={})
+    return [(f.level, f.rule) for f in trouves if f.rule == "FM-IMPRIMER"]
+
+
+@pytest.mark.parametrize("valeur", ["true", "false", "true  # le bouton"])
+def test_the_print_key_is_written_true_or_false(valeur):
+    assert _constats(valeur) == []
+
+
+# `yes` and `True` are booleans for PyYAML; the filter only shows the button for `true`.
+@pytest.mark.parametrize("valeur", ["oui", "yes", '"true"', "1", "True", "[true]", ""])
+def test_any_other_value_of_the_print_key_is_an_error(valeur):
+    assert _constats(valeur) == [("error", "FM-IMPRIMER")]
+
+
+def test_a_page_without_the_print_key_is_not_concerned():
+    texte = "---\ntitle: T\ndescription: D\ntype: navigation\n---\n\nimprimer: oui dans le texte.\n"
+    trouves = cc.check_text(texte, ROOT / "bon-usage" / "page.qmd", jargon={})
+    assert "FM-IMPRIMER" not in [f.rule for f in trouves]
+
+
+def test_the_print_key_of_a_section_is_written_true_or_false():
+    for fichier in ROOT.rglob("_metadata.yml"):
+        if SKIPPED & set(fichier.relative_to(ROOT).parts):
+            continue
+        texte = fichier.read_text(encoding="utf-8")
+        assert cc.imprimer_rules(texte) == [], fichier.relative_to(ROOT).as_posix()
 
 
 def test_the_printed_line_shows_on_paper_only():
