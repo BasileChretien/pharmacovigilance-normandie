@@ -20,7 +20,7 @@ import segno
 from check_contrast import parse_scss_tokens
 from kit_qr import code_qr
 from liens_postprocess import site_url
-from make_qr_fiches import ROOT, a_un_statut, adresse_imprimee, fabriquer, pages
+from make_qr_fiches import ROOT, a_un_statut, adresse_imprimee, dans_le_site, fabriquer, pages
 from PIL import Image
 from test_kit_qr import lire_codes
 
@@ -68,6 +68,43 @@ def test_only_a_page_with_a_statut_prints_its_address(tmp_path):
     assert not a_un_statut(racine / "index.qmd")
     assert not a_un_statut(racine / "comprendre/sans.qmd")
     assert pages(racine) == ["bon-usage/glossaire-index.qmd", "bon-usage/index.qmd", "medicaments/classes/ains.qmd"]
+
+
+def test_the_front_matter_is_read_as_quarto_reads_it(tmp_path):
+    def page(nom: str, texte: str, encodage: str = "utf-8") -> Path:
+        fichier = tmp_path / nom
+        fichier.write_text(texte, encoding=encodage)
+        return fichier
+
+    # A byte order mark left by an editor, and a block closed by three dots.
+    assert a_un_statut(page("bom.qmd", BROUILLON, "utf-8-sig"))
+    assert a_un_statut(page("points.qmd", "---\ntitle: Fiche\nstatut: brouillon\n...\n\nTexte.\n"))
+    assert a_un_statut(page("crlf.qmd", BROUILLON.replace("\n", "\r\n")))
+    # A front matter that is not a mapping has no statut, and stops nothing.
+    assert not a_un_statut(page("liste.qmd", "---\n- un\n- deux\n---\n\nTexte.\n"))
+    assert not a_un_statut(page("vide.qmd", "Texte sans en-tête.\n"))
+
+
+@pytest.mark.parametrize(
+    ("page", "rendue"),
+    [
+        ("declarer.qmd", True),
+        ("crpv/docs/guide.qmd", True),  # only the root's docs/ is left out of the render
+        ("docs/note.qmd", False),
+        ("bulletin/numero.qmd", False),
+        ("_templates/fiche.qmd", False),
+        ("medicaments/_brouillons/essai.qmd", False),
+        (".quarto/x.qmd", False),
+    ],
+)
+def test_a_page_is_in_the_site_as_the_render_list_says(page, rendue):
+    assert dans_le_site(page) is rendue
+
+
+def test_the_folders_left_out_are_those_of_the_render_list():
+    config = (ROOT / "_quarto.yml").read_text(encoding="utf-8")
+    exclus = set(re.findall(r'^\s*- "!([\w-]+)/"\s*$', config, re.MULTILINE))
+    assert exclus and all(not dans_le_site(f"{dossier}/x.qmd") for dossier in exclus)
 
 
 def test_each_page_gets_the_code_of_its_address_and_the_folder_holds_nothing_else(tmp_path):

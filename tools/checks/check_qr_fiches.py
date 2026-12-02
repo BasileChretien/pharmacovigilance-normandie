@@ -21,7 +21,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
 
 import kit_qr
-from check_contrast import parse_scss_tokens
 
 ROOT = Path(__file__).resolve().parents[2]
 _LIGNE = re.compile(r'<div class="ligne-impression" data-texte="([^"]*)"')
@@ -30,6 +29,8 @@ _LIGNE = re.compile(r'<div class="ligne-impression" data-texte="([^"]*)"')
 _ADRESSE = re.compile(r"^(?:Page imprimée depuis|Printed from) (\S+?)\.(?: |$)")
 _BLOC = re.compile(r'<div class="qr-impression" aria-hidden="true">(.*?)</div>', re.DOTALL)
 _DESSIN = re.compile(r'<path class="qrline"[^>]* d="([^"]+)"')
+# The drawing is what is compared, and it does not depend on the colours.
+ENCRE, PAPIER = "#000000", "#ffffff"
 
 
 def adresse_de_la_page(page_html: str) -> str | None:
@@ -41,7 +42,7 @@ def adresse_de_la_page(page_html: str) -> str | None:
     return adresse.group(1) if adresse else None
 
 
-def probleme(page_html: str, encre: str, papier: str) -> str | None:
+def probleme(page_html: str) -> str | None:
     """What is wrong with the code of a rendered page; None when it is the right one."""
     adresse = adresse_de_la_page(page_html)
     if adresse is None:
@@ -49,16 +50,15 @@ def probleme(page_html: str, encre: str, papier: str) -> str | None:
     bloc = _BLOC.search(page_html)
     if not bloc:
         return "pas de code QR à côté de l'adresse imprimée (lancer tools/build/make_qr_fiches.py avant le rendu)"
-    attendu = _DESSIN.search(kit_qr.code_qr(adresse, encre, papier, sans_taille=True)).group(1)
+    attendu = _DESSIN.search(kit_qr.code_qr(adresse, ENCRE, PAPIER, sans_taille=True)).group(1)
     trouve = _DESSIN.search(bloc.group(1))
     if not trouve or trouve.group(1) != attendu:
         return f"le code QR n'est pas celui de l'adresse imprimée ({adresse})"
     return None
 
 
-def problemes(site: Path, racine: Path = ROOT) -> tuple[list[str], int]:
+def problemes(site: Path) -> tuple[list[str], int]:
     """The pages whose code is missing or wrong, and how many pages print their address."""
-    couleurs = parse_scss_tokens((racine / "assets" / "theme.scss").read_text(encoding="utf-8"))
     trouves: list[str] = []
     imprimees = 0
     for page in sorted(site.rglob("*.html")):
@@ -66,7 +66,7 @@ def problemes(site: Path, racine: Path = ROOT) -> tuple[list[str], int]:
         if adresse_de_la_page(texte) is None:
             continue
         imprimees += 1
-        quoi = probleme(texte, couleurs["pv-ink"], couleurs["pv-paper"])
+        quoi = probleme(texte)
         if quoi:
             trouves.append(f"{page.relative_to(site).as_posix()} : {quoi}")
     return trouves, imprimees

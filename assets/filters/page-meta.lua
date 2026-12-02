@@ -259,6 +259,17 @@ local function adresse_page()
   return (site:gsub("/+$", "")) .. chemin
 end
 
+-- True for a file shaped as the generator writes a code (tools/build/kit_qr.py): one svg
+-- element that holds paths and nothing else, with no attribute that runs a script. The file
+-- goes into the page as it is, so anything else is left out.
+local function est_un_code(svg)
+  local corps = svg:match("^%s*<svg%s[^<>]*>(.-)</svg>%s*$")
+  if corps == nil or corps:gsub("<path%s[^<>]*/>", ""):match("%S") then
+    return false
+  end
+  return not pandoc.text.lower(svg):match("[%s\"']on%a+%s*=")
+end
+
 -- The QR code of that address, made before the render by tools/build/make_qr_fiches.py
 -- (data/qr/<page>.svg), or nil when it was not built: the page then prints its address
 -- without a code. tools/checks/check_qr_fiches.py holds the rendered site to having it.
@@ -275,7 +286,7 @@ local function qr_page()
   end
   local svg = fichier:read("a")
   fichier:close()
-  return svg:match("^%s*<svg") and svg or nil
+  return est_un_code(svg) and svg or nil
 end
 
 -- Whether and when the page was reviewed, as "Sources et relecture" says it.

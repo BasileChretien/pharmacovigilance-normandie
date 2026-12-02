@@ -33,9 +33,12 @@ from liens_postprocess import site_url
 
 ROOT = Path(__file__).resolve().parents[2]
 SORTIE = Path("data") / "qr"
-# Folders that hold no page of the site (as tools/checks/check_content.py lists them).
-HORS_SITE = {"_site", "_templates", "bulletin", "docs", "node_modules", ".quarto", ".venv", "tests", "tools"}
-_EN_TETE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
+# Folders at the root that hold no page of the site: those `render:` of _quarto.yml leaves
+# out, and those of the tooling. A folder of that name deeper in the site is a folder of
+# pages like any other. Quarto never renders a folder whose name begins with _ or a dot.
+HORS_SITE = {"bulletin", "docs", "node_modules", "tests", "tools"}
+# The front matter, closed by --- or by ... as Pandoc allows.
+_EN_TETE = re.compile(r"\A---\r?\n(.*?)\r?\n(?:---|\.\.\.)\r?\n", re.DOTALL)
 SANS_STATUT = (None, "", "null", "~")
 
 
@@ -52,19 +55,25 @@ def adresse_imprimee(site: str, page: str) -> str:
 
 def a_un_statut(page: Path) -> bool:
     """True for a page that prints its line: one whose front matter has a `statut`."""
-    en_tete = _EN_TETE.match(page.read_text(encoding="utf-8"))
+    # utf-8-sig: a byte order mark left by an editor is not part of the front matter.
+    en_tete = _EN_TETE.match(page.read_text(encoding="utf-8-sig"))
     if not en_tete:
         return False
-    return (yaml.safe_load(en_tete.group(1)) or {}).get("statut") not in SANS_STATUT
+    donnees = yaml.safe_load(en_tete.group(1))
+    return isinstance(donnees, dict) and donnees.get("statut") not in SANS_STATUT
+
+
+def dans_le_site(page: str) -> bool:
+    """True for a path Quarto renders: `render:` of _quarto.yml takes every .qmd but those
+    of a few folders of the root, and Quarto skips names that begin with _ or a dot."""
+    parties = page.split("/")
+    return parties[0] not in HORS_SITE and not any(p.startswith(("_", ".")) for p in parties)
 
 
 def pages(racine: Path) -> list[str]:
     """The pages that print their address, as paths from the site's root."""
-    return [
-        page.relative_to(racine).as_posix()
-        for page in sorted(racine.rglob("*.qmd"))
-        if not HORS_SITE & set(page.relative_to(racine).parts) and a_un_statut(page)
-    ]
+    chemins = (page.relative_to(racine).as_posix() for page in sorted(racine.rglob("*.qmd")))
+    return [page for page in chemins if dans_le_site(page) and a_un_statut(racine / page)]
 
 
 def fabriquer(racine: Path = ROOT, config: Path | None = None, sortie: Path | None = None) -> dict[str, Path]:

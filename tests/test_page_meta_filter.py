@@ -374,10 +374,24 @@ def test_a_page_that_prints_no_address_carries_no_code(tmp_path):
     assert "qr-impression" not in sans_adresse
 
 
-def test_a_file_that_is_not_an_svg_is_not_placed_in_the_page(tmp_path):
+@pytest.mark.parametrize(
+    "contenu",
+    [
+        "<script>alert(1)</script>",
+        # An svg at the start is not enough: the file is one svg of paths, and nothing else.
+        "<svg/><script>alert(1)</script>",
+        QR + "<script>alert(1)</script>",
+        QR.replace("</svg>", "<script>alert(1)</script></svg>"),
+        QR.replace('class="segno"', 'class="segno" onload="alert(1)"'),
+        QR.replace('class="qrline"', 'class="qrline" onclick="alert(1)"'),
+    ],
+    ids=["not-svg", "svg-then-script", "code-then-script", "script-inside", "onload", "onclick"],
+)
+def test_a_file_that_is_not_a_code_is_not_placed_in_the_page(tmp_path, contenu):
     fichier = tmp_path / "data" / "qr" / "medicaments" / "fiche.svg"
     fichier.parent.mkdir(parents=True)
-    fichier.write_text("<script>alert(1)</script>", encoding="utf-8")
+    fichier.write_text(contenu, encoding="utf-8")
     html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
     assert "qr-impression" not in html and "alert(1)" not in html
+    assert LIGNE in html, "the page still prints its line"
 
