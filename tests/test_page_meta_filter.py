@@ -288,7 +288,9 @@ def test_the_index_of_a_folder_prints_the_address_of_the_folder(tmp_path):
     )
 
 
-def test_the_index_of_the_site_prints_the_address_of_the_site(tmp_path):
+def test_an_index_at_the_root_of_the_project_prints_the_address_of_the_site(tmp_path):
+    # How the address of a page at the root is built. The site's own home page has no
+    # statut, so it prints no line; a page at the root with a statut would.
     html, _ = _render_project(
         tmp_path, DONNEES, page="index.qmd", texte=BROUILLON, config=SITE
     )

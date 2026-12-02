@@ -78,8 +78,9 @@ def test_the_print_key_is_written_true_or_false(valeur):
     assert _constats(valeur) == []
 
 
-# `yes` and `True` are booleans for PyYAML; the filter only shows the button for `true`.
-@pytest.mark.parametrize("valeur", ["oui", "yes", '"true"', "1", "True", "[true]", ""])
+# One way of writing the key: PyYAML and Pandoc do not read `yes` or a quoted "true" alike,
+# and `true#x`, with no space before the #, is a word and not a commented `true`.
+@pytest.mark.parametrize("valeur", ["oui", "yes", '"true"', "1", "True", "[true]", "", "true#x"])
 def test_any_other_value_of_the_print_key_is_an_error(valeur):
     assert _constats(valeur) == [("error", "FM-IMPRIMER")]
 

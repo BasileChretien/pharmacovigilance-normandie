@@ -256,14 +256,17 @@ def maquette_rules(meta: dict) -> list[Finding]:
     return []
 
 
-_IMPRIMER = re.compile(r"^imprimer:[ \t]*(.*?)[ \t]*(?:#.*)?$", re.MULTILINE)
+# A YAML comment needs a space before its #: `true#x` is the word « true#x ».
+_IMPRIMER = re.compile(r"^imprimer:[ \t]*(.*?)(?:[ \t]+#.*)?[ \t]*$", re.MULTILINE)
 
 
 def imprimer_rules(en_tete: str) -> list[Finding]:
     """imprimer: written `true` or `false`, in a front matter or a _metadata.yml.
 
-    Read as written, not as parsed: `yes` and `True` are booleans for PyYAML, while the
-    filter shows the print button for `true` only (docs/regles-redaction.md §1).
+    One way of writing it, read as written and not as parsed: PyYAML, which the tests
+    use, and Pandoc, which the filter uses, do not read every value alike. `yes` is a
+    boolean for the first and a word for the second, which then shows no button;
+    a quoted "true" is the reverse (docs/regles-redaction.md §1).
     """
     return [
         Finding("error", "FM-IMPRIMER", f"imprimer : true ou false attendu, pas « {valeur} »")
