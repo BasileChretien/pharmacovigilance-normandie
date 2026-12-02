@@ -68,6 +68,9 @@
     "imp-facteur": "Facteur favorisant bien validé",
     "imp-examen": "Examen complémentaire spécifique",
     "imp-autre-cause": "Autre cause non médicamenteuse",
+    "imp-ni-delai": "Délai de survenue renseigné",
+    "imp-ni-arret": "Arrêt, poursuite ou changement de dose renseigné",
+    "imp-biblio": "Score bibliographique",
   };
   var CHRONOLOGIE = ["imp-delai", "imp-evolution", "imp-readministration"];
   var SEMIOLOGIE = ["imp-semiologie", "imp-facteur", "imp-examen", "imp-autre-cause"];
@@ -184,19 +187,25 @@
       choisir("imp-readministration");
     }
     SEMIOLOGIE.forEach(choisir);
+    // An optional list holds nothing, or one of its answers: anything else is refused, as
+    // in a required list.
     var facultatif = function (id) {
       var liste = doc.getElementById(id);
-      var valeur = liste ? String(liste.value) : "";
-      return valeurs(id).indexOf(valeur) === -1 ? "" : valeur;
+      if (!liste || String(liste.value) === "") return "";
+      choisir(id);
+      return v[id] || "";
     };
     var niDelai = facultatif("imp-ni-delai");
     var niArret = facultatif("imp-ni-arret");
-    if (Boolean(niDelai) !== Boolean(niArret)) {
+    var niRefuse = refuses.indexOf("imp-ni-delai") !== -1 || refuses.indexOf("imp-ni-arret") !== -1;
+    if (!niRefuse && Boolean(niDelai) !== Boolean(niArret)) {
       erreurs.push("Informativité : répondez aux deux questions, ou à aucune.");
       refuses.push(niDelai ? "imp-ni-arret" : "imp-ni-delai");
     }
     v.ni = niDelai && niArret ? informativite(niDelai === "oui", niArret === "oui") : null;
     v["imp-biblio"] = facultatif("imp-biblio");
+    delete v["imp-ni-delai"];
+    delete v["imp-ni-arret"];
     return erreurs.length ? { erreurs: erreurs, refuses: refuses } : { valeurs: v, refuses: [] };
   }
 

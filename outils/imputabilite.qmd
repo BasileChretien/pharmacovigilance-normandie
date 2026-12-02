@@ -223,9 +223,9 @@ C0 ou S0 donnent I0. Sinon :
 ## Les limites
 
 - **Deux versions.** Selon le Vidal (2023), la version de 1985, dont le score I va de I0 à I4, est celle que les centres régionaux de pharmacovigilance et les laboratoires sont tenus d'utiliser. Cet outil suit la réactualisation de 2011, dont le score va de I0 à I6. L'ANSM écrit de son côté qu'aucune méthode n'est imposée aux titulaires d'autorisation de mise sur le marché, pourvu que la leur soit décrite et comporte au moins des critères chronologiques et sémiologiques.
-- **Un nombre, pas un qualificatif.** Le score de 2011 reste un nombre : lui attacher un adjectif peut prêter à confusion.
-- **L'origine des tables.** La méthode réactualisée est décrite par Arimone et ses collègues dans *Thérapie* en 2011 (volume 66, pages 517 à 525). Les tables de cette page sont reprises de deux publications qui les reproduisent, citées dans les sources.
-- **Ce que la méthode ne voit pas.** Elle cote chaque médicament à part, sans regarder ses excipients.
+- **Un nombre, pas un qualificatif.** Le score de 2011 reste un nombre : selon la thèse citée dans les sources, lui attacher un adjectif peut prêter à confusion.
+- **L'origine des tables.** La méthode réactualisée est décrite par Arimone et ses collègues dans *Thérapie* en 2011 (volume 66, pages 517 à 525). Cet article, payant, n'a pas été consulté. Les tables des scores chronologique et sémiologique sont reprises de deux publications qui les reproduisent et qui concordent : l'article du Vidal et la thèse de Limoges. La table du score intrinsèque, l'informativité et le score bibliographique ne viennent que de la thèse.
+- **Ce que la méthode ne voit pas.** Selon la même thèse, elle ne tient pas compte des excipients.
 
 ## Un médicament est-il en cause ?
 

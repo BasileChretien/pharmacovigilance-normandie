@@ -110,6 +110,22 @@ function lignes(titre) {
   return tableau.slice(2); // without the header and the separator
 }
 
+function enTete(titre) {
+  // The header cells of that same table: the body is read by position, so the order
+  // of the columns is held too.
+  const suite = PAGE.slice(PAGE.indexOf(titre)).split("\n");
+  return suite.find((l) => l.startsWith("|")).split("|").slice(1, -1).map((c) => c.trim());
+}
+
+test("the columns of the page's tables are in the order the tests read them", () => {
+  assert.deepEqual(enTete("### Le score chronologique").slice(2), ["R(+)", "R(0)", "R(−)"]);
+  assert.deepEqual(enTete("### Le score sémiologique").slice(2), ["L(+)", "L(0)", "L(−)"]);
+  assert.deepEqual(enTete("### Le score d'imputabilité intrinsèque").slice(1), ["S1", "S2", "S3"]);
+  // And the sentences above the tables name the columns in that order.
+  assert.match(PAGE, /positive, R\(\+\) ; non faite ou non concluante, R\(0\) ; négative, R\(−\)/);
+  assert.match(PAGE, /il confirme la relation, L\(\+\) ; il est non concluant ou non disponible, L\(0\) ; il l'élimine, L\(−\)/);
+});
+
 function cle(options, libelle) {
   const trouve = options.find((o) => o.libelle.toLowerCase() === libelle.toLowerCase());
   assert.ok(trouve, `« ${libelle} » n'est pas un libellé du script`);
@@ -249,4 +265,17 @@ test("an answer the script does not know is refused like a missing one", () => {
   remplir({ ...CAS, "imp-delai": "peut-etre" });
   form.fire("submit");
   assert.match(sortie.textContent, /Délai d'apparition : choisissez une réponse\./);
+});
+
+test("an optional list holds one of its answers or nothing: anything else is refused", () => {
+  const { doc, form, remplir, sortie } = page();
+  remplir({ ...CAS, "imp-biblio": "B5" });
+  form.fire("submit");
+  assert.match(sortie.textContent, /Score bibliographique : choisissez une réponse\./);
+  assert.doesNotMatch(sortie.textContent, /Imputabilité intrinsèque/);
+  assert.equal(doc.getElementById("imp-biblio").getAttribute("aria-invalid"), "true");
+  remplir({ ...CAS, "imp-biblio": "", "imp-ni-delai": "peut-etre", "imp-ni-arret": "oui" });
+  form.fire("submit");
+  assert.match(sortie.textContent, /Délai de survenue renseigné : choisissez une réponse\./);
+  assert.doesNotMatch(sortie.textContent, /répondez aux deux questions/);
 });

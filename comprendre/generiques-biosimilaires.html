@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Ce que sont un générique et un biosimilaire, les règles de substitution en pharmacie en France, et quand un changement de marque demande de la vigilance.">
+
+<title>Génériques et biosimilaires – Pharmacovigilance Normandie</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-665dba2ce09483bc6b3c1ab7f93afd17.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-922c333637ba89195b2fa107fb2aad79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Dark theme and Dark Reader (docs/mode-sombre.md; tests: tests/js/theme-sombre.test.mjs).
+
+// Quarto layers the dark stylesheet (assets/theme-sombre.scss) on the light one when the
+
+// reader chose it with the switch of the navigation bar, or else when the system is dark.
+
+// 1. While the dark theme is on, a <meta name="darkreader-lock"> asks Dark Reader to leave
+
+//    the page alone: the site's own dark theme, checked for contrast, shows instead of
+
+//    Dark Reader's rewrite of it. With the light theme, Dark Reader works as usual.
+
+//    This script runs in <head>, before Quarto picks the theme at the top of <body>, so it
+
+//    applies Quarto's rule itself; then it follows the class Quarto sets on <body>.
+
+// 2. A page always prints in the light theme: the dark stylesheet is set aside for printing.
+
+// 3. The switch is a link: it gets the role and the state of a toggle button.
+
+(function () {
+
+  "use strict";
+
+  var KEY = "quarto-color-scheme"; // Quarto's storage: "alternate" = dark, "default" = light
+
+  var LOCK = "darkreader-lock";
+
+
+
+  // Quarto's rule: the reader's last choice on the switch, otherwise the system setting.
+
+  function sombreChoisi(choix, systemeSombre) {
+
+    if (choix === "alternate") { return true; }
+
+    if (choix === "default") { return false; }
+
+    return systemeSombre;
+
+  }
+
+
+
+  function choixEnregistre(win) {
+
+    if (win.location && win.location.protocol === "file:") { return null; } // Quarto keeps no choice there
+
+    try { return win.localStorage.getItem(KEY); } catch (e) { return null; }
+
+  }
+
+
+
+  function systemeSombre(win) {
+
+    return !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  }
+
+
+
+  function verrou(doc, actif) {
+
+    var meta = doc.head.querySelector('meta[name="' + LOCK + '"]');
+
+    if (actif && !meta) {
+
+      meta = doc.createElement("meta");
+
+      meta.setAttribute("name", LOCK);
+
+      doc.head.appendChild(meta);
+
+    } else if (!actif && meta) {
+
+      meta.parentNode.removeChild(meta);
+
+    }
+
+  }
+
+
+
+  function feuillesSombres(doc) {
+
+    return Array.prototype.slice.call(doc.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate"));
+
+  }
+
+
+
+  function bouton(doc, sombre) {
+
+    var liens = doc.querySelectorAll(".quarto-color-scheme-toggle");
+
+    for (var i = 0; i < liens.length; i++) {
+
+      liens[i].setAttribute("role", "button");
+
+      liens[i].setAttribute("aria-label", "Thème sombre");
+
+      liens[i].setAttribute("aria-pressed", sombre ? "true" : "false");
+
+    }
+
+  }
+
+
+
+  function installer(win, doc) {
+
+    verrou(doc, sombreChoisi(choixEnregistre(win), systemeSombre(win)));
+
+
+
+    var misDeCote = [];
+
+    win.addEventListener("beforeprint", function () {
+
+      misDeCote = feuillesSombres(doc).filter(function (l) { return l.rel === "stylesheet"; });
+
+      misDeCote.forEach(function (l) { l.rel = "disabled-stylesheet"; });
+
+    });
+
+    win.addEventListener("afterprint", function () {
+
+      misDeCote.forEach(function (l) { l.rel = "stylesheet"; });
+
+      misDeCote = [];
+
+    });
+
+
+
+    function suivre() {
+
+      var sombre = doc.body.classList.contains("quarto-dark");
+
+      verrou(doc, sombre);
+
+      bouton(doc, sombre);
+
+    }
+
+    function demarrer() {
+
+      suivre();
+
+      new win.MutationObserver(suivre).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+
+    }
+
+    if (doc.readyState === "loading") {
+
+      doc.addEventListener("DOMContentLoaded", demarrer);
+
+    } else {
+
+      demarrer();
+
+    }
+
+  }
+
+
+
+  window.pvThemeSombre = { sombreChoisi: sombreChoisi, installer: installer }; // for the tests
+
+  installer(window, document);
+
+})();
+
+</script>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/img/logo-mark.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo light-content">
+    <img src="../assets/img/logo-mark-sombre.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Pharmacovigilance Normandie</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../medicaments/index.html"> 
+<span class="menu-text">Médicaments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bon-usage/index.html"> 
+<span class="menu-text">Bon usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../comprendre/index.html"> 
+<span class="menu-text">Comprendre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../vigiking/index.html"> 
+<span class="menu-text">Vigiking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../actualites/index.html"> 
+<span class="menu-text">Actualités</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../normandie/index.html"> 
+<span class="menu-text">En Normandie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outils/index.html"> 
+<span class="menu-text">Outils (essai)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../crpv/index.html"> 
+<span class="menu-text">Les CRPV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../declarer.html"> 
+<span class="menu-text">Déclarer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../poser-une-question.html"> 
+<span class="menu-text">Poser une question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../normandie/en/index.html"> 
+<span class="menu-text">In English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="310808e0ee3e49134682b636136114bf" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Prototype non officiel</strong> : brouillons en cours de relecture, à ne pas utiliser pour une décision de soin. <a href="mailto:pharmacovigilance@chu-caen.fr?subject=Prototype%20Pharmacovigilance%20Normandie%20%3A%20correction" class="signaler-correction">Signaler une correction</a></p>
+</div></div>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <img class="mascotte mascotte-titre" src="../assets/img/mascotte/mascotte-comprendre.svg" alt="" aria-hidden="true" width="82" height="96">
+      <h1 class="title">Génériques et biosimilaires</h1>
+                  <div>
+        <div class="description">
+          Ce que sont un générique et un biosimilaire, les règles de substitution en pharmacie en France, et quand un changement de marque demande de la vigilance.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#pour-les-patients" id="toc-pour-les-patients" class="nav-link active" data-scroll-target="#pour-les-patients">Pour les patients</a>
+  <ul class="collapse">
+  <li><a href="#quest-ce-quun-générique" id="toc-quest-ce-quun-générique" class="nav-link" data-scroll-target="#quest-ce-quun-générique">Qu’est-ce qu’un générique ?</a></li>
+  <li><a href="#passe-t-il-dans-le-sang-comme-le-médicament-dorigine" id="toc-passe-t-il-dans-le-sang-comme-le-médicament-dorigine" class="nav-link" data-scroll-target="#passe-t-il-dans-le-sang-comme-le-médicament-dorigine">Passe-t-il dans le sang comme le médicament d’origine ?</a></li>
+  <li><a href="#le-dosage-écrit-sur-la-boîte-peut-il-être-différent" id="toc-le-dosage-écrit-sur-la-boîte-peut-il-être-différent" class="nav-link" data-scroll-target="#le-dosage-écrit-sur-la-boîte-peut-il-être-différent">Le dosage écrit sur la boîte peut-il être différent ?</a></li>
+  <li><a href="#les-autres-composants-peuvent-ils-changer" id="toc-les-autres-composants-peuvent-ils-changer" class="nav-link" data-scroll-target="#les-autres-composants-peuvent-ils-changer">Les autres composants peuvent-ils changer ?</a></li>
+  <li><a href="#le-pharmacien-peut-il-changer-mon-médicament" id="toc-le-pharmacien-peut-il-changer-mon-médicament" class="nav-link" data-scroll-target="#le-pharmacien-peut-il-changer-mon-médicament">Le pharmacien peut-il changer mon médicament ?</a></li>
+  <li><a href="#quest-ce-quun-biosimilaire" id="toc-quest-ce-quun-biosimilaire" class="nav-link" data-scroll-target="#quest-ce-quun-biosimilaire">Qu’est-ce qu’un biosimilaire ?</a></li>
+  <li><a href="#quand-un-changement-demande-t-il-de-lattention" id="toc-quand-un-changement-demande-t-il-de-lattention" class="nav-link" data-scroll-target="#quand-un-changement-demande-t-il-de-lattention">Quand un changement demande-t-il de l’attention ?</a></li>
+  <li><a href="#que-faire-quand-la-boîte-change" id="toc-que-faire-quand-la-boîte-change" class="nav-link" data-scroll-target="#que-faire-quand-la-boîte-change">Que faire quand la boîte change ?</a></li>
+  </ul></li>
+  <li><a href="#pour-les-professionnels" id="toc-pour-les-professionnels" class="nav-link" data-scroll-target="#pour-les-professionnels">Pour les professionnels</a>
+  <ul class="collapse">
+  <li><a href="#génériques" id="toc-génériques" class="nav-link" data-scroll-target="#génériques">Génériques</a></li>
+  <li><a href="#substitution-dun-générique-art.-l.-5125-23-csp" id="toc-substitution-dun-générique-art.-l.-5125-23-csp" class="nav-link" data-scroll-target="#substitution-dun-générique-art.-l.-5125-23-csp">Substitution d’un générique (art. L. 5125-23 CSP)</a></li>
+  <li><a href="#biosimilaires" id="toc-biosimilaires" class="nav-link" data-scroll-target="#biosimilaires">Biosimilaires</a></li>
+  <li><a href="#changement-de-spécialité-points-de-vigilance" id="toc-changement-de-spécialité-points-de-vigilance" class="nav-link" data-scroll-target="#changement-de-spécialité-points-de-vigilance">Changement de spécialité : points de vigilance</a></li>
+  </ul></li>
+  <li><a href="#pour-aller-plus-loin" id="toc-pour-aller-plus-loin" class="nav-link" data-scroll-target="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+  <li><a href="#sources-et-relecture" id="toc-sources-et-relecture" class="nav-link" data-scroll-target="#sources-et-relecture">Sources et relecture</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
+
+
+
+
+
+<div class="statut-brouillon" role="note">
+<p>Brouillon à relire : ce contenu n’a pas encore été validé par un pharmacologue.</p>
+</div>
+<div class="ligne-impression" data-texte="Page imprimée depuis https://basilechretien.github.io/pharmacovigilance-normandie/comprendre/generiques-biosimilaires.html. Pas encore relu. Vérifiez en ligne qu’elle est à jour.">
+
+</div>
+<div class="versions" role="navigation" aria-label="Versions de la page">
+Aller à la version : <a href="#pour-les-patients">Pour les patients</a><span class="versions-sep" aria-hidden="true"> · </span><a href="#pour-les-professionnels">Pour les professionnels</a>
+</div>
+<section id="pour-les-patients" class="level2 partie partie-patients">
+<h2 class="anchored" data-anchor-id="pour-les-patients">Pour les patients</h2>
+<div class="a-retenir encadre" role="note" aria-label="À retenir">
+<div class="encadre-titre">
+À retenir
+</div>
+<ul>
+<li>Un générique contient la même substance active que le médicament d’origine, en même quantité. Elle passe dans le sang de façon très proche.</li>
+<li>Un biosimilaire est très proche d’un médicament biologique, sans en être une copie exacte.</li>
+<li>Pour certains médicaments, un changement de marque demande plus d’attention : parlez-en à votre pharmacien.</li>
+</ul>
+</div>
+<section id="quest-ce-quun-générique" class="level3">
+<h3 class="anchored" data-anchor-id="quest-ce-quun-générique">Qu’est-ce qu’un générique ?</h3>
+<p>Un générique contient la même substance active que le médicament d’origine, en même quantité. La substance active est le composant qui agit. Le générique peut avoir une autre taille, une autre forme, une autre couleur ou un autre goût.</p>
+</section>
+<section id="passe-t-il-dans-le-sang-comme-le-médicament-dorigine" class="level3">
+<h3 class="anchored" data-anchor-id="passe-t-il-dans-le-sang-comme-le-médicament-dorigine">Passe-t-il dans le sang comme le médicament d’origine ?</h3>
+<p>Presque. Pour être autorisé, un générique doit être bioéquivalent. Cela veut dire que la substance active passe dans le sang en quantité et à une vitesse très proches de celles du médicament d’origine. Elles ne sont pas forcément identiques. Les règles européennes fixent l’écart accepté. Pour certains médicaments très sensibles à un petit écart, l’écart accepté peut être plus faible. Ces essais sont contrôlés par l’Agence nationale de sécurité du médicament et des produits de santé (ANSM) et ses homologues européens. L’agence américaine du médicament a examiné plus de 2 000 de ces études : la quantité dans le sang différait en moyenne d’environ 4 pour 100.</p>
+<figure class="figure-pv figure" id="figure-generiques-biosimilaires-1">
+<svg role="img" aria-labelledby="figure-generiques-biosimilaires-1-titre" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 440 588" width="440" height="588" font-family="'Atkinson Hyperlegible Next Variable', system-ui, sans-serif" font-size="17" fill="currentColor"><title id="figure-generiques-biosimilaires-1-titre">Deux boîtes d'aspect différent : le médicament d'origine et le générique. Identique : la substance active, en même quantité. Peuvent changer : la taille, la forme, la couleur, le goût, les excipients. Leurs courbes dans le sang sont très proches, sans se confondre.</title>
+
+  <!-- Two boxes that look different -->
+
+  <path d="M40 40 L58 24 H168 L150 40 Z" fill="#eef6fa" stroke="#073f6e" stroke-width="2" stroke-linejoin="round"></path>
+
+  <path d="M150 40 L168 24 V110 L150 126 Z" fill="#d5e2ea" stroke="#073f6e" stroke-width="2" stroke-linejoin="round"></path>
+
+  <rect x="40" y="40" width="110" height="86" fill="#dcebf3" stroke="#073f6e" stroke-width="2"></rect>
+
+  <circle cx="74" cy="83" r="13" fill="#ffffff" stroke="#46586a" stroke-width="2"></circle>
+
+  <circle cx="116" cy="83" r="13" fill="#ffffff" stroke="#46586a" stroke-width="2"></circle>
+
+  <line x1="66" y1="83" x2="82" y2="83" stroke="#46586a" stroke-width="2"></line>
+
+  <line x1="108" y1="83" x2="124" y2="83" stroke="#46586a" stroke-width="2"></line>
+
+  <text x="104" y="156" text-anchor="middle" font-weight="700">Médicament d'origine</text>
+
+
+
+  <rect x="262" y="58" width="150" height="68" rx="14" fill="#e6f7ef" stroke="#0b6b45" stroke-width="2"></rect>
+
+  <g stroke="#10283a" stroke-width="2">
+
+    <path d="M296 80 H312 V104 H296 a12 12 0 0 1 0 -24 Z" fill="#e7b03b"></path>
+
+    <path d="M312 80 H320 a12 12 0 0 1 0 24 H312 Z" fill="#ffffff"></path>
+
+    <path d="M352 80 H368 V104 H352 a12 12 0 0 1 0 -24 Z" fill="#e7b03b"></path>
+
+    <path d="M368 80 H376 a12 12 0 0 1 0 24 H368 Z" fill="#ffffff"></path>
+
+  </g>
+
+  <text x="337" y="156" text-anchor="middle" font-weight="700">Générique</text>
+
+
+
+  <!-- What is the same, what may change -->
+
+  <rect x="16" y="180" width="408" height="64" rx="10" fill="#eef6fa"></rect>
+
+  <circle cx="44" cy="212" r="15" fill="#073f6e"></circle>
+
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+
+    <line x1="37" y1="207" x2="51" y2="207"></line><line x1="37" y1="217" x2="51" y2="217"></line>
+
+  </g>
+
+  <text x="72" y="206" font-weight="700">Identique</text>
+
+  <text x="72" y="230">la substance active, en même quantité</text>
+
+
+
+  <rect x="16" y="256" width="408" height="64" rx="10" fill="#ffffff" stroke="#46586a" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+
+  <g fill="none" stroke="#46586a" stroke-width="2">
+
+    <circle cx="37" cy="283" r="6"></circle><rect x="45" y="277" width="11" height="11"></rect><path d="M38 302 L44 292 L50 302 Z"></path>
+
+  </g>
+
+  <text x="72" y="282" font-weight="700">Peut changer</text>
+
+  <text x="72" y="306" font-size="16">taille, forme, couleur, goût, excipients</text>
+
+
+
+  <!-- Bioequivalence: two curves very close, not identical -->
+
+  <text x="60" y="358" font-size="16" fill="#46586a">Quantité dans le sang</text>
+
+  <g stroke="#46586a" stroke-width="2" fill="none" stroke-linecap="round">
+
+    <path d="M60 368 V494 H420"></path>
+
+  </g>
+
+  <text x="420" y="518" text-anchor="end" font-size="16" fill="#46586a">Temps</text>
+
+  <path d="M60 492 C92 404 128 384 160 384 C214 384 290 444 420 480" fill="none" stroke="#073f6e" stroke-width="4"></path>
+
+  <path d="M60 492 C96 412 134 392 168 392 C222 392 294 450 420 484" fill="none" stroke="#0b6b45" stroke-width="3" stroke-dasharray="9 7"></path>
+
+
+
+  <line x1="60" y1="544" x2="96" y2="544" stroke="#073f6e" stroke-width="4"></line>
+
+  <text x="106" y="550" font-size="16">Médicament d'origine</text>
+
+  <line x1="60" y1="572" x2="96" y2="572" stroke="#0b6b45" stroke-width="3" stroke-dasharray="9 7"></line>
+
+  <text x="106" y="578" font-size="16">Générique : courbe très proche</text>
+
+</svg>
+
+
+<figcaption>Même substance active, en même quantité ; un passage dans le sang très proche.</figcaption>
+</figure>
+</section>
+<section id="le-dosage-écrit-sur-la-boîte-peut-il-être-différent" class="level3">
+<h3 class="anchored" data-anchor-id="le-dosage-écrit-sur-la-boîte-peut-il-être-différent">Le dosage écrit sur la boîte peut-il être différent ?</h3>
+<p>Oui, parfois. La substance active peut se présenter sous une autre forme chimique (un autre « sel »). Le plus souvent, le dosage écrit sur la boîte reste le même. Mais il peut aussi changer, pour la même quantité de substance active. Par exemple, des comprimés de périndopril (contre la tension artérielle trop élevée) dosés à 4 mg et à 5 mg font partie du même groupe. Ils apportent la même quantité de périndopril, et le pharmacien peut donner l’un à la place de l’autre.</p>
+</section>
+<section id="les-autres-composants-peuvent-ils-changer" class="level3">
+<h3 class="anchored" data-anchor-id="les-autres-composants-peuvent-ils-changer">Les autres composants peuvent-ils changer ?</h3>
+<p>Oui. Un médicament contient aussi des excipients (des composants sans action sur la maladie). Certains sont dits « à effet notoire » : ils peuvent être mal tolérés par des personnes sensibles. Le plus souvent, le générique a les mêmes que le médicament d’origine. Ils sont toujours indiqués sur la boîte et dans la notice. En cas de doute, demandez à votre pharmacien.</p>
+</section>
+<section id="le-pharmacien-peut-il-changer-mon-médicament" class="level3">
+<h3 class="anchored" data-anchor-id="le-pharmacien-peut-il-changer-mon-médicament">Le pharmacien peut-il changer mon médicament ?</h3>
+<p>Oui, il peut vous donner un générique à la place du médicament prescrit. Votre médecin peut s’y opposer, mais seulement dans trois cas précis :</p>
+<ul>
+<li>un enfant de moins de 6 ans, quand aucun générique n’a une forme adaptée ;</li>
+<li>un excipient que vous ne devez pas recevoir (contre-indication), présent dans tous les génériques ;</li>
+<li>certains médicaments à marge thérapeutique étroite, chez une personne bien équilibrée.</li>
+</ul>
+<p>Il écrit alors « non substituable » sur l’ordonnance, avec le motif. Vous pouvez aussi refuser le générique. Dans ce cas, vous devez en général avancer les frais à la pharmacie. Le remboursement peut ensuite être limité. Il est alors calculé, au plus, sur le prix du générique le plus cher. La différence de prix reste alors à votre charge. Cette limite ne s’applique pas si votre médecin a exclu le remplacement pour une raison médicale.</p>
+</section>
+<section id="quest-ce-quun-biosimilaire" class="level3">
+<h3 class="anchored" data-anchor-id="quest-ce-quun-biosimilaire">Qu’est-ce qu’un biosimilaire ?</h3>
+<p>Un médicament biologique est fabriqué à partir de cellules vivantes. Un biosimilaire est très proche d’un médicament biologique déjà autorisé. Il n’en est pas une copie exacte. Il est produit avec d’autres matières premières et un autre procédé de fabrication. Ce n’est donc pas un générique.</p>
+<p>Pour certains biosimilaires, le pharmacien peut désormais changer le médicament prescrit. Il doit alors vous prévenir et prévenir votre médecin. Il vous explique comment conserver et utiliser le nouveau produit. Vous pouvez refuser, comme pour un générique.</p>
+</section>
+<section id="quand-un-changement-demande-t-il-de-lattention" class="level3">
+<h3 class="anchored" data-anchor-id="quand-un-changement-demande-t-il-de-lattention">Quand un changement demande-t-il de l’attention ?</h3>
+<p>Certains médicaments ont une marge thérapeutique étroite. Cela veut dire que la bonne dose est proche d’une dose trop faible ou trop forte. C’est le cas de la lévothyroxine (pour la thyroïde), de certains médicaments contre l’épilepsie et de certains médicaments contre le rejet de greffe.</p>
+<p>Pour ces médicaments, un changement de marque peut justifier une surveillance. Votre médecin peut par exemple vous demander une prise de sang quelques semaines après.</p>
+</section>
+<section id="que-faire-quand-la-boîte-change" class="level3">
+<h3 class="anchored" data-anchor-id="que-faire-quand-la-boîte-change">Que faire quand la boîte change ?</h3>
+<ul>
+<li>Vérifiez le nom de la substance active sur chaque boîte. Vous éviterez de prendre deux fois le même médicament sous deux noms.</li>
+<li>Si le dosage écrit sur la boîte n’est pas celui de l’ordonnance, demandez une explication à votre pharmacien.</li>
+<li>Si l’aspect de vos comprimés change, demandez à votre pharmacien pourquoi.</li>
+<li>Si vous ressentez un changement après un changement de marque, parlez-en à votre médecin ou à votre pharmacien. Vous pouvez aussi le <a href="../declarer.html">déclarer</a>.</li>
+</ul>
+<p>Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien.</p>
+</section>
+</section>
+<section id="pour-les-professionnels" class="level2 partie partie-pros">
+<h2 class="anchored" data-anchor-id="pour-les-professionnels">Pour les professionnels</h2>
+<blockquote class="blockquote">
+<p>Le cadre réglementaire de la substitution évolue vite, en particulier pour les biosimilaires. Vérifier les textes en vigueur sur Légifrance avant toute mise en ligne.</p>
+</blockquote>
+<section id="génériques" class="level3">
+<h3 class="anchored" data-anchor-id="génériques">Génériques</h3>
+<p>Définition (art. 10, § 2, b, de la directive 2001/83/CE, reprise à l’art. L. 5121-1, 5° a, du CSP) : même composition qualitative et quantitative en substances actives, même forme pharmaceutique, et bioéquivalence démontrée par des études de biodisponibilité appropriées. Les différents sels, esters, éthers, isomères, mélanges d’isomères, complexes ou dérivés d’une substance active sont considérés comme une même substance active, sauf s’ils présentent des propriétés sensiblement différentes au regard de la sécurité ou de l’efficacité. Les formes pharmaceutiques orales à libération immédiate sont considérées comme une même forme. Ces éléments figurent à l’art. L. 5121-1, 5° a, du CSP dans sa version en vigueur depuis le 20 août 2026.</p>
+<p>Le dosage affiché peut donc différer au sein d’un groupe générique quand le sel diffère. Exemple du répertoire de l’ANSM (groupe 494) : périndopril tert-butylamine 4 mg et périndopril arginine 5 mg (COVERSYL 5 mg), tous deux « équivalant à 3,35 mg de périndopril ».</p>
+<p>Bioéquivalence (EMA, Guideline on the investigation of bioequivalence, § 4.1.8) : l’intervalle de confiance à 90 % du rapport générique/référence de l’AUC et de la Cmax doit être compris dans l’intervalle d’acceptation de 80,00 à 125,00 %. C’est l’intervalle de confiance entier qui doit y tenir, pas seulement le rapport observé : la règle ne revient pas à tolérer « ± 20 % ».</p>
+<ul>
+<li>Médicaments à marge thérapeutique étroite, dans certains cas : intervalle resserré à 90,00–111,11 % pour l’AUC, et pour la Cmax quand elle compte pour la sécurité, l’efficacité ou le suivi des concentrations. La ligne directrice ne donne pas de critères pour classer un médicament dans cette catégorie : c’est décidé au cas par cas, sur des considérations cliniques (§ 4.1.9). Ce classement européen ne se confond pas avec la liste française des médicaments à marge thérapeutique étroite de la substitution (ci-dessous).</li>
+<li>Médicaments très variables (variabilité intra-individuelle de la Cmax de la référence supérieure à 30 %, plan croisé répliqué, justification clinique) : intervalle de la Cmax élargi au plus à 69,84–143,19 %, le rapport des moyennes géométriques restant entre 80,00 et 125,00 % ; pas d’élargissement pour l’AUC (§ 4.1.10).</li>
+<li>La teneur dosée du lot testé ne doit pas différer de plus de 5 % de celle du lot de référence, sauf justification (§ 4.1.2).</li>
+</ul>
+<p>Écarts observés : sur 2 070 études de bioéquivalence de génériques oraux approuvés par l’agence américaine du médicament (FDA) de 1996 à 2007, l’écart moyen avec le princeps était de 3,56 % pour l’AUC et de 4,35 % pour la Cmax ; l’AUC différait de moins de 10 % dans près de 98 % des études (Davit et al., 2009). Une méta-analyse d’essais cliniques sur des médicaments cardiovasculaires (47 articles, dont 38 essais randomisés) n’a pas montré de supériorité des princeps sur les génériques (Kesselheim et al., 2008).</p>
+<p>L’ANSM et ses homologues européens inspectent les essais de bioéquivalence. Une inspection défavorable peut conduire à invalider les essais, puis à suspendre ou retirer l’AMM.</p>
+<p>La substitution ne concerne que les spécialités inscrites au répertoire des groupes génériques de l’ANSM.</p>
+</section>
+<section id="substitution-dun-générique-art.-l.-5125-23-csp" class="level3">
+<h3 class="anchored" data-anchor-id="substitution-dun-générique-art.-l.-5125-23-csp">Substitution d’un générique (art. L. 5125-23 CSP)</h3>
+<ul>
+<li>Au sein d’un même groupe générique du répertoire, sans dépense supplémentaire pour l’Assurance maladie (art. L. 162-16 CSS).</li>
+<li>Le pharmacien vérifie qu’un excipient à effet notoire ne crée pas de contre-indication pour le patient.</li>
+<li>Exclusion par le prescripteur : mention expresse et justifiée, pour chaque spécialité, sur l’ordonnance manuscrite ou informatisée (arrêtés du 12 novembre 2019 et du 20 juillet 2022) :
+<ul>
+<li><strong>non substituable (EFG)</strong> : enfant de moins de 6 ans, aucun générique n’ayant de forme galénique adaptée, le princeps le permettant ;</li>
+<li><strong>non substituable (CIF)</strong> : contre-indication formelle et démontrée à un excipient à effet notoire présent dans tous les génériques disponibles, absent du princeps ;</li>
+<li><strong>non substituable (MTE)</strong> : médicament à marge thérapeutique étroite, patient stabilisé, hors phase d’adaptation.</li>
+</ul></li>
+<li>Liste MTE (annexe de l’arrêté du 12 novembre 2019, version en vigueur au 29/11/2026) : lamotrigine, prégabaline, zonisamide, lévétiracétam, topiramate, valproate de sodium, lacosamide, oxcarbazépine, lévothyroxine, buprénorphine, azathioprine, ciclosporine, évérolimus, mycophénolate mofétil, mycophénolate sodique. Lacosamide et oxcarbazépine ont été ajoutés par l’arrêté du 20 juillet 2022.</li>
+<li>Pour ces molécules, le pharmacien peut lui-même écarter la substitution : mention « non substituable (MTE-PH) » et information du prescripteur.</li>
+<li>Refus du patient sans mention valable : le pharmacien respecte ce refus, le patient perd le bénéfice du tiers payant (art. L. 162-16-7 CSS ; exceptions : groupe sous tarif forfaitaire de responsabilité, générique à un prix supérieur ou égal à celui du princeps, situations médicales de l’art. L. 5125-23 CSP). Le remboursement est limité à la base la plus chère des génériques du groupe, à partir d’un an après la publication du prix du premier générique ; cette limite ne s’applique pas si le prescripteur a exclu la substitution sur justification médicale (art. L. 162-16, III et IV, CSS). Dans sa version en vigueur depuis le 1er septembre 2026, l’art. L. 162-16-7 vise aussi les groupes biologiques similaires substituables.</li>
+</ul>
+</section>
+<section id="biosimilaires" class="level3">
+<h3 class="anchored" data-anchor-id="biosimilaires">Biosimilaires</h3>
+<p>Un biosimilaire est similaire à un médicament biologique de référence autorisé en Europe depuis plus de 8 ans et dont le brevet est tombé dans le domaine public. Matières premières, procédés de fabrication et procédure d’AMM diffèrent de ceux des génériques : les deux ne sont pas comparables (ANSM).</p>
+<p><strong>Interchangeabilité</strong> (initiative du prescripteur, à tout moment du traitement) : informer le patient et recueillir son accord, assurer une surveillance clinique appropriée, assurer la traçabilité.</p>
+<p><strong>Substitution par le pharmacien</strong> (art. L. 5125-23-2 CSP, modifié par l’article 54 de la loi n° 2023-1250 du 26 décembre 2023, LFSS 2024) :</p>
+<ul>
+<li>spécialité du même groupe biologique similaire ;</li>
+<li>groupe inscrit sur la liste fixée par arrêté, avec ses éventuelles conditions de substitution et d’information ;</li>
+<li>pas d’exclusion par le prescripteur (mention expresse et justifiée) ;</li>
+<li>le pharmacien inscrit le nom du médicament délivré sur l’ordonnance, informe le prescripteur et le patient, enregistre nom et numéro de lot, et assure la continuité de la dispensation.</li>
+</ul>
+<p>L’ANSM rend un avis par groupe. Exemple (avis du 26/11/2024) : pour l’adalimumab, pas de substitution par un biosimilaire dont le volume d’injection serait supérieur à celui du médicament prescrit. Le patient peut revenir au produit initial si besoin.</p>
+<p>Liste des groupes substituables : annexe de l’arrêté du 20 février 2025, remplacée en dernier lieu par l’arrêté du 22 octobre 2026 (JO du 27 octobre 2026). Elle compte 14 groupes : filgrastim, pegfilgrastim, ranibizumab, tériparatide, étanercept, adalimumab, énoxaparine, follitropine alfa, époétine, aflibercept, ustékinumab, dénosumab (référence PROLIA), dénosumab (référence XGEVA) et omalizumab. L’annexe donne, groupe par groupe, les spécialités et d’éventuelles conditions particulières. L’inscription d’un groupe sur la liste de référence de l’ANSM ne vaut pas inscription sur la liste des groupes substituables.</p>
+</section>
+<section id="changement-de-spécialité-points-de-vigilance" class="level3">
+<h3 class="anchored" data-anchor-id="changement-de-spécialité-points-de-vigilance">Changement de spécialité : points de vigilance</h3>
+<ul>
+<li>Médicaments à marge thérapeutique étroite : surveillance clinique et, si besoin, biologique après le changement. Pour la lévothyroxine, l’ANSM recommande d’attendre environ six semaines après tout changement de traitement avant le dosage, et de consulter si les symptômes persistent.</li>
+<li>Risque de confusion entre conditionnements (double prise, arrêt involontaire) : vérifier la DCI (dénomination commune internationale) avec le patient.</li>
+<li>En pharmacovigilance, préciser le nom de spécialité, le laboratoire et le numéro de lot, en particulier pour les médicaments biologiques.</li>
+</ul>
+</section>
+</section>
+
+
+<section id="pour-aller-plus-loin" class="level2 plus-loin">
+<h2 class="anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li><a href="https://pharmacomedicale.org/pharmacologie/enjeux-financiers-du-medicament/95-les-generiques">Les génériques</a> — Collège national de pharmacologie médicale (pour les professionnels et les étudiants)</li>
+</ul>
+</section>
+<section id="sources-et-relecture" class="level2 sources-relecture">
+<h2 class="anchored" data-anchor-id="sources-et-relecture">Sources et relecture</h2>
+<ul>
+<li><a href="https://www.sante.fr/node/1134041">Ministère chargé de la santé (sante.fr), Des médicaments sûrs et efficaces : les médicaments génériques (publié le 04/<wbr>12/<wbr>2024)</a> (consulté le 25/11/2026)</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02001L0083-20220101">Directive 2001/<wbr>83/<wbr>CE, article 10, paragraphe 2, b (définition du médicament générique), version consolidée du 01/<wbr>01/<wbr>2022</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-investigation-bioequivalence-rev1_en.pdf">EMA, Guideline on the investigation of bioequivalence, CPMP/<wbr>EWP/<wbr>QWP/<wbr>1401/<wbr>98 Rev.&nbsp;1 (en vigueur depuis le 01/<wbr>08/<wbr>2010)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://doi.org/10.1345/aph.1M141">Davit BM et al.&nbsp;Comparing generic and innovator drugs: a review of 12 years of bioequivalence data from the United States Food and Drug Administration. Ann Pharmacother. 2009;<wbr>43(10):<wbr>1583-97</a> (consulté le 28/11/2026)</li>
+<li><a href="https://doi.org/10.1001/jama.2008.758">Kesselheim AS et al.&nbsp;Clinical equivalence of generic and brand-name drugs used in cardiovascular disease: a systematic review and meta-analysis. JAMA. 2008;<wbr>300(21):<wbr>2514-26</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/telechargement">ANSM, Répertoire des groupes génériques, via la base de données publique des médicaments (groupe 494, périndopril 3,35 mg ; fichiers du 20/<wbr>11/<wbr>2026)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054711162">Code de la santé publique, article L. 5121-1, 5° a (définition de la spécialité générique), version en vigueur depuis le 20/<wbr>08/<wbr>2026</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039393124">Arrêté du 12 novembre 2019 précisant les situations médicales dans lesquelles peut être exclue la substitution (art. L. 5125-23 du CSP), version consolidée ; annexe complétée par l’arrêté du 20 juillet 2022</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282064">Code de la sécurité sociale, article L. 162-16, III et IV (base de remboursement dans un groupe générique), version en vigueur depuis le 31/<wbr>12/<wbr>2025</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053282077">Code de la sécurité sociale, article L. 162-16-7 (tiers payant et acceptation du générique), version en vigueur depuis le 01/<wbr>09/<wbr>2026</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.sante.fr/peut-refuser-le-remplacement-dun-medicament-par-un-generique">Service Public, Peut-on refuser le remplacement d’un médicament par un générique ? (sur sante.fr, 05/<wbr>09/<wbr>2025)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000051253918">Arrêté du 20 février 2025 fixant la liste des groupes biologiques similaires substituables par le pharmacien d’officine, version consolidée (annexe du 28/<wbr>10/<wbr>2026, 14 groupes)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055018337">Arrêté du 22 octobre 2026 (JO du 27/<wbr>10/<wbr>2026) remplaçant l’annexe de la liste des groupes biologiques similaires substituables</a> (consulté le 29/11/2026)</li>
+<li><a href="https://ansm.sante.fr/documents/reference/medicaments-generiques-et-substitution">ANSM, Médicaments génériques et substitution</a> (consulté le 25/11/2026)</li>
+<li><a href="https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/droit-de-substitution-generique-en-officine">Ordre national des pharmaciens, Droit de substitution générique en officine</a> (consulté le 25/11/2026)</li>
+<li><a href="https://ansm.sante.fr/qui-sommes-nous/notre-perimetre/les-medicaments/p/medicaments-biosimilaires">ANSM, Médicaments biosimilaires</a> (consulté le 25/11/2026)</li>
+<li><a href="https://ansm.sante.fr/actualites/avis-de-lansm-en-date-du-26-11-2024-les-conditions-de-mise-en-oeuvre-de-la-substitution-au-sein-des-groupes-biologiques-similaires-teriparatide-etanercept-et-adalimumab">ANSM, Avis du 26/<wbr>11/<wbr>2024 sur les conditions de mise en œuvre de la substitution au sein des groupes biologiques similaires tériparatide, étanercept et adalimumab</a> (consulté le 25/11/2026)</li>
+<li><a href="https://www.ordre.pharmacien.fr/les-communications/focus-sur/les-actualites/nouvelle-liste-des-groupes-biologiques-similaires-substituables">Ordre national des pharmaciens, Nouvelle liste des groupes biologiques similaires substituables (06/<wbr>03/<wbr>2025)</a> (consulté le 25/11/2026)</li>
+<li><a href="https://ansm.sante.fr/dossiers-thematiques/les-medicaments-a-base-de-levothyroxine-disponibles-en-france-1/les-etudes-menees-et-les-analyses-en-laboratoire">ANSM, Médicaments à base de lévothyroxine : les études menées et les analyses en laboratoire</a> (consulté le 25/11/2026)</li>
+</ul>
+<p>Pas encore relu.</p>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/basilechretien\.github\.io\/pharmacovigilance-normandie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><strong>Pharmacovigilance Normandie</strong>, de la Hague au pays de Bray.<br>
+<strong>Urgence vitale</strong> : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. <strong>Intoxication</strong> : centre antipoison d’Angers, <a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><br>
+<strong>CRPV de Caen</strong> (Calvados, Manche, Orne) : <a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a><br>
+<strong>CRPV de Rouen</strong> (Eure, Seine-Maritime) : <a href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a><br>
+Prototype non officiel.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="../assets/img/logos/crpv-caen.png" class="logo-partenaire img-fluid" alt="Logo du CRPV Normandie Caen"> <img src="../assets/img/logos/chu-caen-normandie.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Caen Normandie"> <img src="../assets/img/logos/chu-rouen.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Rouen Normandie"></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/politique-editoriale.html">
+<p>Politique éditoriale</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/mentions-legales.html">
+<p>Mentions légales</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/accessibilite.html">
+<p>Accessibilité : non conforme</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../normandie/en/index.html">
+<p>In English (visitors)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+
+// The mascot in the empty state of the site search (docs/mascotte/README.md; tests:
+
+// tests/js/mascotte-recherche.test.mjs). When a search finds nothing, the mascot stands above
+
+// Quarto's "no results" text, on every page (its variant is a gentle one, tests/test_mascotte.py).
+
+// Decorative: alt="" and aria-hidden.
+
+(function () {
+
+  "use strict";
+
+  var VIDE = ".quarto-search-no-results:not(.no-query)";
+
+
+
+  // Quarto's offset from the page to the site root ("../", or an absolute path on the 404 page).
+
+  function source(doc) {
+
+    var meta = doc.querySelector('meta[name="quarto:offset"]');
+
+    return (meta ? meta.getAttribute("content") : "./") + "assets/img/mascotte/mascotte-recherche.svg";
+
+  }
+
+
+
+  function orner(doc) {
+
+    doc.querySelectorAll(VIDE).forEach(function (vide) {
+
+      if (vide.querySelector(".mascotte")) { return; }
+
+      var img = doc.createElement("img");
+
+      img.className = "mascotte";
+
+      img.setAttribute("src", source(doc));
+
+      img.setAttribute("alt", "");
+
+      img.setAttribute("aria-hidden", "true");
+
+      img.setAttribute("width", "60");
+
+      img.setAttribute("height", "70");
+
+      vide.insertBefore(img, vide.firstChild);
+
+    });
+
+  }
+
+
+
+  // The search panel is drawn and redrawn as the reader types.
+
+  new window.MutationObserver(function () { orner(document); })
+
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+
+</script>
+
+<script>
+// The navbar toggle opens a disclosure, not an ARIA menu (user panel, round 2).
+document.querySelectorAll(".navbar-toggler[role='menu']").forEach(function (b) { b.removeAttribute("role"); });
+// "In English" is English text in a French page (RGAA 8.7).
+document.querySelectorAll("a[href*='normandie/en/']").forEach(function (a) {
+  if (/^In English/.test(a.textContent.trim())) { a.setAttribute("lang", "en"); }
+});
+// The correction email carries the address of the page being read.
+document.querySelectorAll("a.signaler-correction").forEach(function (a) {
+  a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
+});
+</script>
+<script>
+(function () {
+  if (!document.querySelector(".tableau-defile")) { return; }
+  var offset = document.querySelector('meta[name="quarto:offset"]');
+  var script = document.createElement("script");
+  script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+  document.body.appendChild(script);
+})();
+</script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

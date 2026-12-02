@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Pour les professionnels : les titres des articles récents de revues de pharmacovigilance, avec leur lien DOI. Liste automatique, non relue.">
+
+<title>Les revues de pharmacovigilance – Pharmacovigilance Normandie</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-665dba2ce09483bc6b3c1ab7f93afd17.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-922c333637ba89195b2fa107fb2aad79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Dark theme and Dark Reader (docs/mode-sombre.md; tests: tests/js/theme-sombre.test.mjs).
+
+// Quarto layers the dark stylesheet (assets/theme-sombre.scss) on the light one when the
+
+// reader chose it with the switch of the navigation bar, or else when the system is dark.
+
+// 1. While the dark theme is on, a <meta name="darkreader-lock"> asks Dark Reader to leave
+
+//    the page alone: the site's own dark theme, checked for contrast, shows instead of
+
+//    Dark Reader's rewrite of it. With the light theme, Dark Reader works as usual.
+
+//    This script runs in <head>, before Quarto picks the theme at the top of <body>, so it
+
+//    applies Quarto's rule itself; then it follows the class Quarto sets on <body>.
+
+// 2. A page always prints in the light theme: the dark stylesheet is set aside for printing.
+
+// 3. The switch is a link: it gets the role and the state of a toggle button.
+
+(function () {
+
+  "use strict";
+
+  var KEY = "quarto-color-scheme"; // Quarto's storage: "alternate" = dark, "default" = light
+
+  var LOCK = "darkreader-lock";
+
+
+
+  // Quarto's rule: the reader's last choice on the switch, otherwise the system setting.
+
+  function sombreChoisi(choix, systemeSombre) {
+
+    if (choix === "alternate") { return true; }
+
+    if (choix === "default") { return false; }
+
+    return systemeSombre;
+
+  }
+
+
+
+  function choixEnregistre(win) {
+
+    if (win.location && win.location.protocol === "file:") { return null; } // Quarto keeps no choice there
+
+    try { return win.localStorage.getItem(KEY); } catch (e) { return null; }
+
+  }
+
+
+
+  function systemeSombre(win) {
+
+    return !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  }
+
+
+
+  function verrou(doc, actif) {
+
+    var meta = doc.head.querySelector('meta[name="' + LOCK + '"]');
+
+    if (actif && !meta) {
+
+      meta = doc.createElement("meta");
+
+      meta.setAttribute("name", LOCK);
+
+      doc.head.appendChild(meta);
+
+    } else if (!actif && meta) {
+
+      meta.parentNode.removeChild(meta);
+
+    }
+
+  }
+
+
+
+  function feuillesSombres(doc) {
+
+    return Array.prototype.slice.call(doc.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate"));
+
+  }
+
+
+
+  function bouton(doc, sombre) {
+
+    var liens = doc.querySelectorAll(".quarto-color-scheme-toggle");
+
+    for (var i = 0; i < liens.length; i++) {
+
+      liens[i].setAttribute("role", "button");
+
+      liens[i].setAttribute("aria-label", "Thème sombre");
+
+      liens[i].setAttribute("aria-pressed", sombre ? "true" : "false");
+
+    }
+
+  }
+
+
+
+  function installer(win, doc) {
+
+    verrou(doc, sombreChoisi(choixEnregistre(win), systemeSombre(win)));
+
+
+
+    var misDeCote = [];
+
+    win.addEventListener("beforeprint", function () {
+
+      misDeCote = feuillesSombres(doc).filter(function (l) { return l.rel === "stylesheet"; });
+
+      misDeCote.forEach(function (l) { l.rel = "disabled-stylesheet"; });
+
+    });
+
+    win.addEventListener("afterprint", function () {
+
+      misDeCote.forEach(function (l) { l.rel = "stylesheet"; });
+
+      misDeCote = [];
+
+    });
+
+
+
+    function suivre() {
+
+      var sombre = doc.body.classList.contains("quarto-dark");
+
+      verrou(doc, sombre);
+
+      bouton(doc, sombre);
+
+    }
+
+    function demarrer() {
+
+      suivre();
+
+      new win.MutationObserver(suivre).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+
+    }
+
+    if (doc.readyState === "loading") {
+
+      doc.addEventListener("DOMContentLoaded", demarrer);
+
+    } else {
+
+      demarrer();
+
+    }
+
+  }
+
+
+
+  window.pvThemeSombre = { sombreChoisi: sombreChoisi, installer: installer }; // for the tests
+
+  installer(window, document);
+
+})();
+
+</script>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/img/logo-mark.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo light-content">
+    <img src="../assets/img/logo-mark-sombre.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Pharmacovigilance Normandie</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../medicaments/index.html"> 
+<span class="menu-text">Médicaments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bon-usage/index.html"> 
+<span class="menu-text">Bon usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../comprendre/index.html"> 
+<span class="menu-text">Comprendre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../vigiking/index.html"> 
+<span class="menu-text">Vigiking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../actualites/index.html"> 
+<span class="menu-text">Actualités</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../normandie/index.html"> 
+<span class="menu-text">En Normandie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outils/index.html"> 
+<span class="menu-text">Outils (essai)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../crpv/index.html"> 
+<span class="menu-text">Les CRPV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../declarer.html"> 
+<span class="menu-text">Déclarer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../poser-une-question.html"> 
+<span class="menu-text">Poser une question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../normandie/en/index.html"> 
+<span class="menu-text">In English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="310808e0ee3e49134682b636136114bf" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Prototype non officiel</strong> : brouillons en cours de relecture, à ne pas utiliser pour une décision de soin. <a href="mailto:pharmacovigilance@chu-caen.fr?subject=Prototype%20Pharmacovigilance%20Normandie%20%3A%20correction" class="signaler-correction">Signaler une correction</a></p>
+</div></div>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <img class="mascotte mascotte-titre" src="../assets/img/mascotte/mascotte-actualites.svg" alt="" aria-hidden="true" width="82" height="96">
+      <h1 class="title">Les revues de pharmacovigilance</h1>
+                  <div>
+        <div class="description">
+          Pour les professionnels : les titres des articles récents de revues de pharmacovigilance, avec leur lien DOI. Liste automatique, non relue.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#revue-drug-safety" id="toc-revue-drug-safety" class="nav-link active" data-scroll-target="#revue-drug-safety">Drug Safety</a></li>
+  <li><a href="#revue-pharmacoepidemiology-and-drug-safety" id="toc-revue-pharmacoepidemiology-and-drug-safety" class="nav-link" data-scroll-target="#revue-pharmacoepidemiology-and-drug-safety">Pharmaco­epidemiology and Drug Safety</a></li>
+  <li><a href="#revue-expert-opinion-on-drug-safety" id="toc-revue-expert-opinion-on-drug-safety" class="nav-link" data-scroll-target="#revue-expert-opinion-on-drug-safety">Expert Opinion on Drug Safety</a></li>
+  <li><a href="#revue-therapeutic-advances-in-drug-safety" id="toc-revue-therapeutic-advances-in-drug-safety" class="nav-link" data-scroll-target="#revue-therapeutic-advances-in-drug-safety">Therapeutic Advances in Drug Safety</a></li>
+  <li><a href="#revue-drugs-real-world-outcomes" id="toc-revue-drugs-real-world-outcomes" class="nav-link" data-scroll-target="#revue-drugs-real-world-outcomes">Drugs - Real World Outcomes</a></li>
+  <li><a href="#revue-therapies" id="toc-revue-therapies" class="nav-link" data-scroll-target="#revue-therapies">Therapies</a></li>
+  <li><a href="#sources-et-relecture" id="toc-sources-et-relecture" class="nav-link" data-scroll-target="#sources-et-relecture">Sources et relecture</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
+
+
+
+
+
+<div class="statut-brouillon" role="note">
+<p>Brouillon à relire : ce contenu n’a pas encore été validé par un pharmacologue.</p>
+</div>
+<div class="ligne-impression" data-texte="Page imprimée depuis https://basilechretien.github.io/pharmacovigilance-normandie/actualites/revues.html. Pas encore relu. Vérifiez en ligne qu’elle est à jour.">
+
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Liste automatique, non relue
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Cette page est destinée aux professionnels de santé. Un programme reprend chaque semaine les titres que publient ces revues. Personne ne relit la liste avant sa mise en ligne&nbsp;: y figurer n’est ni un avis ni une recommandation des CRPV.</li>
+<li>Un titre seul ne doit jamais faire modifier un traitement. Un effet cité dans un titre n’est pas un effet établi&nbsp;: lisez l’article, puis le résumé des caractéristiques du produit.</li>
+<li>Vous prenez un médicament et un titre vous inquiète&nbsp;? Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien. Vous pouvez aussi <a href="../poser-une-question.html">poser votre question au CRPV</a>.</li>
+</ul>
+</div>
+</div>
+<p>La page donne le titre, la revue, la date et le lien DOI de chaque article, sans la liste des auteurs ni le résumé. La date est celle de la mise en ligne ou, si la revue ne l’indique pas, celle de l’enregistrement du DOI. Quand Crossref le signale, un article rétracté, un avis de rétractation ou une correction porte une mention avant son titre&nbsp;; sans mention, vérifiez toujours la page de l’article. La plupart des titres sont en anglais.</p>
+<!-- Generated by tools/build/make_revues_page.py from data/revues-articles.json: edit the script, not this file. -->
+<p>Revues suivies&nbsp;: Drug Safety (Springer), Pharmacoepidemiology and Drug Safety (Wiley), Expert Opinion on Drug Safety (Taylor &amp; Francis), Therapeutic Advances in Drug Safety (SAGE), Drugs - Real World Outcomes (Springer), Therapies (Elsevier). Ne sont pas suivies, car elles couvrent toute la pharmacologie&nbsp;: British Journal of Clinical Pharmacology, European Journal of Clinical Pharmacology, Fundamental &amp; Clinical Pharmacology. <span class="a-completer" title="Élément à compléter avant publication">[Liste des revues à valider par les deux CRPV]</span></p>
+<section id="revue-drug-safety" class="level2">
+<h2 class="anchored" data-anchor-id="revue-drug-safety">Drug Safety</h2>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref&nbsp;: 13 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<ul class="fil-alertes">
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-27">27/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01756-5">Adverse Drug Reaction Requiring Transfer of Psychiatric Inpatients to a General Hospital: The IATROPSY Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-27">27/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01748-5">The Drug-RElated Hospitalizations for Nursing HOme Residents (RENHO 2) Study: A Nationwide Study in the French National Health data System (SNDS)</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-25">25/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01754-7">AskDrugTox: A Multi-agent System for Automated Drug Safety Classification Based on FDA-Approved Drug Labeling</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-25">25/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01745-8">Real-World Occurrence of Early-Onset Pulmonary Events in Patients with Advanced Anaplastic Lymphoma Kinase-Positive (ALK+) Non-small Cell Lung Cancer Treated with Brigatinib: A Post-Authorization Safety Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-24">24/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01757-4">A Comparison of Characteristics and Completeness of Pregnancy-Related Adverse Event Reports from Healthcare Professionals and Consumers: A Contribution of the ConcePTION Project</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-23">23/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01750-x">Filgotinib Safety Profile: A Pharmacovigilance Study Using Data from the VigiBase and Food and Drug Administration Adverse Event Reporting System</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-19">19/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01751-w">Assessing Barriers and Facilitators to Implementation of Risk Minimization Programs in the USA and Europe: An Application of the Consolidated Framework for Implementation Research</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-18">18/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01718-x">In Utero Exposure to Acetazolamide and Pregnancy Outcomes: A Cohort Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-18">18/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01746-7">Medication-Related Osteonecrosis of the Jaw: An Unmasking Disproportionality Analysis of VigiBase, the WHO Spontaneous Reporting Database</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-15">15/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01749-4">Discontinuation of Additional Risk Minimisation Measure Tools Implemented at Authorisation for Centrally Authorised Medicinal Products in the EU</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01742-x">A Data-Mining Study of the Safety of the 20-Valent Pneumococcal Conjugate Vaccine in Adults in the Vaccine Safety Datalink</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01725-y">Pharmacovigilance of Maternal Vaccines in Africa: An Analysis of Reporting Patterns from VigiBase®, 2010–2024</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-10-30">30/10/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40264-026-01710-5">Understanding the Relationship between Causality Assessment and Drug Labeling Practices: An Evaluation of US Regulations and FDA Policy Documents</a></p></li>
+</ul>
+</section>
+<section id="revue-pharmacoepidemiology-and-drug-safety" class="level2">
+<h2 class="anchored" data-anchor-id="revue-pharmacoepidemiology-and-drug-safety">Pharmaco­epidemiology and Drug Safety</h2>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref&nbsp;: 15 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<ul class="fil-alertes">
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-24">24/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70536">Accessible Framework for Selecting Propensity Score Methods in Pharmacoepidemiology</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-23">23/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70537">Accounting for Uncertainty in the Standardized Mean Difference</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-18">18/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70520">Antidepressants and Pregnancy: Mixed Conclusions or an Ostrich Policy?</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-18">18/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70527">Follow‐Up Questionnaires in Pharmacovigilance: A Quantitative Evaluation Based on Completeness Score</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-18">18/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70519">Letter to the Editor Regarding “Antidepressant Use During Pregnancy and Birth Outcomes: Analysis From the UK, Norway, and Sweden” by Martin et&nbsp;al. (2026)</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-15">15/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70532">Disentangling the Link Between Testosterone, Oestrogen, Thyroid Replacement and Mood: Interrupted Time‐Series Analyses of the Australian Pharmaceutical Benefits Scheme Database</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-15">15/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70523">Which Marginal Estimator to Apply for External Comparator Studies: The ATT, ATE, ATU, or ATO?</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-13">13/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70526">HEalth Data Research OMOP Network (HERON‐UK), A Real‐World Evidence Federated Network of Hospital and Primary Care Electronic Health Records Including 57 Million Individuals and 7 Data Partners in the United Kingdom</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-13">13/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70531">Validation of ICD‐10‐CM Codes for Bleeding in Patients With an Indication for Antithrombotic Therapy</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-11">11/11/2026</time> · <strong>Correction d'un article déjà publié</strong></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70522">Correction to “Risk of Heart Failure Hospitalization Associated With Hypoxia‐Inducible Factor Prolyl Hydroxylase Inhibitors Versus Erythropoiesis‐Stimulating Agents: A Nationwide Claims‐Based Cohort Study”</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70530">Antiseizure Medication Dispensing Before and After Initiation of Antidementia Medicines: A Population‐Based Matched Cohort Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-08">08/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70524">Response to Gungor et&nbsp;al. Regarding Morishita et&nbsp;al., “Association of Quinolone Exposure in the First Trimester of Pregnancy and the Risk of Major Congenital Malformations: A Health Administrative Database Study in Japan”</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70518">Monoclonal Antibody Dispensing Around Pregnancy: A Descriptive Analysis Using Electronic Health Records in Italy</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70525">Validation of Diagnosis Code for Cardiogenic Shock in an Integrated Healthcare System</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-10-30">30/10/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1002/pds.70503">Janus Kinase Inhibitor Use Among People With Inflammatory Disease in Australia</a></p></li>
+</ul>
+</section>
+<section id="revue-expert-opinion-on-drug-safety" class="level2">
+<h2 class="anchored" data-anchor-id="revue-expert-opinion-on-drug-safety">Expert Opinion on Drug Safety</h2>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref&nbsp;: 7 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<ul class="fil-alertes">
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-17">17/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2758532">Ocular hyperemia with netarsudil/latanoprost fixed combination in glaucoma: an exploratory association analysis of tolerability outcomes by prior topical therapy and baseline ocular hyperemia</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-14">14/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2763268">A learning pharmacovigilance system for frail patients: integrating real-world data, artificial intelligence, clinical pharmacology and medicines optimization to prevent medication-related harm</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-13">13/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2760111">A safety profile on idarucizumab for dabigatran reversal: an update</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-09">09/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2759573">Artificial intelligence–driven pharmacovigilance: transforming signal detection, real-world drug safety monitoring, and regulatory decision-making</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2759574">Long-term safety of etrasimod in ulcerative colitis: a narrative review</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-04">04/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2756129">Momelotinib for the treatment of myelofibrosis in patients with moderate-to-severe anemia: a drug safety evaluation</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-01">01/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1080/14740338.2026.2753935">A look into adverse renal effects of proton pump inhibitors</a></p></li>
+</ul>
+</section>
+<section id="revue-therapeutic-advances-in-drug-safety" class="level2">
+<h2 class="anchored" data-anchor-id="revue-therapeutic-advances-in-drug-safety">Therapeutic Advances in Drug Safety</h2>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref&nbsp;: 4 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<ul class="fil-alertes">
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-25">25/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1177/20420986261510924">Recovery profiles and safety of remimazolam compared with propofol and sevoflurane for general anaesthesia in paediatric patients undergoing laparoscopic day-case surgery: A randomised controlled trial</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-23">23/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1177/20420986261510926">Burden of drug related problems among cancer patients in Ethiopia: A systematic review and meta-analysis study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1177/20420986261505945">Comparative ocular adverse events across immune checkpoint and targeted therapies in melanoma: A FAERS-based pharmacovigilance analysis</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-03">03/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1177/20420986261506131">Goserelin-triggered immune-mediated rhabdomyolysis in a patient receiving long-term rosuvastatin therapy: A case report</a></p></li>
+</ul>
+</section>
+<section id="revue-drugs-real-world-outcomes" class="level2">
+<h2 class="anchored" data-anchor-id="revue-drugs-real-world-outcomes">Drugs - Real World Outcomes</h2>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref&nbsp;: 8 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<ul class="fil-alertes">
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-25">25/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00597-z">Asthma Medication Use Among Pregnant Women in Japan: A Large-Scale Claims Database Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-25">25/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00600-7">Clozapine Intoxication: What Can We Learn from Case Reports? A Systematic Review</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-17">17/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00580-8">Temporal Profile of Hypofibrinogenemia and Related Coagulation Abnormalities in Patients Receiving Eravacycline: A Retrospective Cohort Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-11">11/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00592-4">Adjunctive Brivaracetam in Early Treatment Line Combinations: 12-Month Real-World Experience and Impact on Health Outcomes in Adult Patients with Focal Seizures</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00588-0">Health and Economic Burden of Severe Respiratory Syncytial Virus Infections Among Older Adults in Japan: A Retrospective Administrative Database Study</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-03">03/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00585-3">Real-World Effectiveness and Utilisation of Anti-CGRP Monoclonal Antibodies for Migraine Prevention in a Public Healthcare System</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-02">02/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00595-1">Caregiver Experiences with Daily and Weekly Growth Hormone Injections in Japanese Children: A Cross-sectional Survey</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-02">02/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1007/s40801-026-00590-6">Characterization of Patients Living with Generalized Myasthenia Gravis Initiating Rozanolixizumab in the USA</a></p></li>
+</ul>
+</section>
+<section id="revue-therapies" class="level2">
+<h2 class="anchored" data-anchor-id="revue-therapies">Therapies</h2>
+<p class="fil-releve">Relevé le <time datetime="2026-11-29">29/11/2026</time> sur Crossref&nbsp;: 47 articles depuis le <time datetime="2026-10-30">30/10/2026</time>.</p>
+<ul class="fil-alertes">
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-28">28/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1016/j.therap.2026.11.006">Successful reintroduction of imatinib after severe agranulocytosis in chronic myeloid leukemia: a case report highlighting hematology-pharmacovigilance collaboration*</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-26">26/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1016/j.therap.2026.11.005">What evidence-based medicine for complementary therapies?</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-13">13/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.11.003">De la donnée à sa valorisation&nbsp;: quelle qualité des données de santé en vie réelle pour un usage secondaire robuste dans le cadre de l’évaluation d’un produit de santé&nbsp;?</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-13">13/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.11.002">Intoxication pédiatrique au delta-8-tétrahydrocannabinol&nbsp;: à propos d’un cas de coma chez un enfant de deux ans</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-13">13/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1016/j.therap.2026.11.004">The skin at the heart of translational pharmacology: Understanding mechanisms, developing treatments, and assessing risks</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.006">Analyse de drogues avec un FTIR –&nbsp;Crash test CEID&nbsp;– ATP IdF drogues de rue et préparations</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.023">Cannabidiol adultéré par des cannabinoïdes synthétiques et hémi-synthétiques&nbsp;: analyse d’une série de cas</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.028">Caractéristiques des notifications impliquant le fentanyl dans Vigibase™&nbsp;: focus sur les issues fatales</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.007">Connaissance et diffusion de la naloxone dans le réseau officinal et des microstructures médicales addiction&nbsp;: résultats de l’enquête NAL-OFF</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.008">Continuité des traitements de substitution aux opioïdes au cours de l’hospitalisation&nbsp;: audit des pratiques de prescription et de sécurisation</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.020">Différences entre les sexes concernant les intoxications mortelles chez les usagers de substances en France&nbsp;: une analyse exploratoire du registre DRAMES</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.027">Fentanyl transdermique&nbsp;: bilan national d’addictovigilance 2023–2025</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.003">Identification d’un trouble de l’usage de GHB/GBL chez des patients ayant un trouble lié à l’utilisation de ces produits</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.011">Impact de la mise en place d’une équipe spécialisée en addictologie sur les prescriptions de traitements addictolytiques en milieu carcéral</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.025">Impact des informations institutionnelles sur la connaissance du risque de prescription hors AMM du fentanyl transmuqueux&nbsp;: étude auprès des pharmaciens d’officine du Grand Est et de Bourgogne Franche-Comté</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.029">Infections bactériennes post-injection de substances psychoactives&nbsp;: analyse des données du CEIP-A de Montpellier de 2019–2025</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.031">Intoxications aiguës prises en charge par le SMUR de Lariboisière&nbsp;: changement de regard</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.014">Intoxications aux cannabinoïdes de synthèse&nbsp;: cluster de cas liés au vapotage de 5F-ADB</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.015">Intoxications graves aux cannabinoïdes de synthèse&nbsp;: état de mal épileptique avec atteinte cardiaque, à propos d’une série de trois cas</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.002">Intérêt de l’analyse toxicologique dans les intoxications de nouveau-nés à la cocaïne&nbsp;: à propos de deux observations mère-enfant</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.005">Mésusage des antipsychotiques de seconde génération en France&nbsp;: analyse des notifications spontanées d’addictovigilance et des données OPPIDUM, 2015–2024</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.018">Méthadone&nbsp;: état des lieux des connaissances, pratiques, difficultés et besoins sur la co-consommation avec la cocaïne et les effets cardiaques</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.022">Opioïdes et sujets âgés&nbsp;: une population à haut risque de surdose insuffisamment identifiée&nbsp;–&nbsp;Étude OPERA à partir des données du SNDS</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.032">Où en est la consommation des puffs depuis leur interdiction en France&nbsp;? Éléments de réponse en Pays de la Loire à travers les signalements d’addictovigilance</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.013">POMI&nbsp;: et après&nbsp;? Mésusage des opioïdes de palier II, que font les pharmaciens après le repérage&nbsp;: données en vie réelle des Pays de la Loire</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.033">Produits «&nbsp;dits au CBD&nbsp;», à propos des notifications reçues en Bretagne-Normandie entre le 1er&nbsp;janvier 2023&nbsp;et le 30&nbsp;juin 2026</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.034">Profil de pharmacovigilance en vie réelle des produits à base de cannabis en France&nbsp;: analyse d’une base de données nationale de surveillance</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.004">Profils des usagers de kétamine pris en charge en structures spécialisées en addictologie en France&nbsp;: analyse à partir du programme OPPIDUM de 2015&nbsp;à 2024</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.035">Programme POP PACA&nbsp;: un programme régional multidisciplinaire de prévention des surdoses liées aux opioïdes en Provence-Alpes-Côte d’Azur</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.036">Progression des recours hospitaliers codés cocaïne en France&nbsp;: mise à jour 2012–2025&nbsp;à partir des données PMSI MCO et psychiatrie</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.037">Proposition d’un nouveau cut-off sur la methémoglobinémie permettant la détection de cas de consommation de poppers via les données biologiques</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.038">QuizzOpio&nbsp;: une intervention éducative innovante pour réduire les risques de surdoses d’opioïdes et promouvoir l’utilisation de la naloxone</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.039">Rôle du pharmacien d’officine dans la prise en charge de la pharmacodépendance aux opioïdes</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.012">Surveillance des ordonnances suspectes de falsification par le Réseau français d’addictovigilance&nbsp;: à 25&nbsp;ans, le programme national OSIAP se réinvente</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.040">Sémiologie et évolution temporelle des manifestations psychotiques associées à l’usage de cathinones de synthèse en contexte de chemsex&nbsp;: symptômes psychotiques aigus induits par une substance ou émergence de troubles psychotiques persistants&nbsp;?</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.041">Troubles acido-basiques associés à la consommation de GHB et de ses précurseurs&nbsp;: série de 18&nbsp;cas</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.042">Utilisation d’un entrepôt de données de santé hospitalier pour la détection des cas d’addictovigilance</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.021">Émergence d’une consommation de cathinones de synthèse à La Réunion&nbsp;: caractéristiques cliniques, implications criminelles et enjeux politiques</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.009">État des lieux sur la naloxone dans les structures d’addictologie et de la douleur en régions Est</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.010">Étude des pratiques d’injection en région parisienne par l’analyse des fonds de seringues usagées&nbsp;: focus 2023&nbsp;et 2025</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.019">Évaluation des manifestations cliniques associées à l’usage de substances psychédéliques en France à partir de l’approche multisources en addictovigilance</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.030">Évaluation du risque de trouble de l’usage des antalgiques opioïdes stupéfiants au cours de l’enquête ASOS 2025</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.026">Évolution des délivrances de fentanyl transmuqueux en France de 2012&nbsp;à 2026&nbsp;: analyse par régression joinpoint et impact des communications institutionnelles sur la trajectoire observée</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-10">10/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.09.017">Évolution des impacts des informations institutionnelles</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-07">07/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.11.001">Vers une meilleure utilisation des données de valeur dans les processus d’accès au marché des dispositifs médicaux en France</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-05">05/11/2026</time></p><p class="fil-titre"><a href="https://doi.org/10.1016/j.therap.2026.10.007">Intelligence artificielle pour les revues systématiques et méta-analyses: recommandations pour un usage responsable et acceptable*</a></p></li>
+<li class="fil-alerte"><p class="fil-meta"><time datetime="2026-11-04">04/11/2026</time></p><p class="fil-titre" lang="en"><a href="https://doi.org/10.1016/j.therap.2026.10.008">Drug-induced mast cell–mediated angioedema: Mechanisms and management</a></p></li>
+</ul>
+
+
+</section>
+<section id="sources-et-relecture" class="level2 sources-relecture">
+<h2 class="anchored" data-anchor-id="sources-et-relecture">Sources et relecture</h2>
+<ul>
+<li><a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref, base de métadonnées des articles (interface REST)</a></li>
+</ul>
+<p>Pas encore relu.</p>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/basilechretien\.github\.io\/pharmacovigilance-normandie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><strong>Pharmacovigilance Normandie</strong>, de la Hague au pays de Bray.<br>
+<strong>Urgence vitale</strong> : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. <strong>Intoxication</strong> : centre antipoison d’Angers, <a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><br>
+<strong>CRPV de Caen</strong> (Calvados, Manche, Orne) : <a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a><br>
+<strong>CRPV de Rouen</strong> (Eure, Seine-Maritime) : <a href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a><br>
+Prototype non officiel.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="../assets/img/logos/crpv-caen.png" class="logo-partenaire img-fluid" alt="Logo du CRPV Normandie Caen"> <img src="../assets/img/logos/chu-caen-normandie.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Caen Normandie"> <img src="../assets/img/logos/chu-rouen.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Rouen Normandie"></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/politique-editoriale.html">
+<p>Politique éditoriale</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/mentions-legales.html">
+<p>Mentions légales</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/accessibilite.html">
+<p>Accessibilité : non conforme</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../normandie/en/index.html">
+<p>In English (visitors)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+
+// The mascot in the empty state of the site search (docs/mascotte/README.md; tests:
+
+// tests/js/mascotte-recherche.test.mjs). When a search finds nothing, the mascot stands above
+
+// Quarto's "no results" text, on every page (its variant is a gentle one, tests/test_mascotte.py).
+
+// Decorative: alt="" and aria-hidden.
+
+(function () {
+
+  "use strict";
+
+  var VIDE = ".quarto-search-no-results:not(.no-query)";
+
+
+
+  // Quarto's offset from the page to the site root ("../", or an absolute path on the 404 page).
+
+  function source(doc) {
+
+    var meta = doc.querySelector('meta[name="quarto:offset"]');
+
+    return (meta ? meta.getAttribute("content") : "./") + "assets/img/mascotte/mascotte-recherche.svg";
+
+  }
+
+
+
+  function orner(doc) {
+
+    doc.querySelectorAll(VIDE).forEach(function (vide) {
+
+      if (vide.querySelector(".mascotte")) { return; }
+
+      var img = doc.createElement("img");
+
+      img.className = "mascotte";
+
+      img.setAttribute("src", source(doc));
+
+      img.setAttribute("alt", "");
+
+      img.setAttribute("aria-hidden", "true");
+
+      img.setAttribute("width", "60");
+
+      img.setAttribute("height", "70");
+
+      vide.insertBefore(img, vide.firstChild);
+
+    });
+
+  }
+
+
+
+  // The search panel is drawn and redrawn as the reader types.
+
+  new window.MutationObserver(function () { orner(document); })
+
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+
+</script>
+
+<script>
+// The navbar toggle opens a disclosure, not an ARIA menu (user panel, round 2).
+document.querySelectorAll(".navbar-toggler[role='menu']").forEach(function (b) { b.removeAttribute("role"); });
+// "In English" is English text in a French page (RGAA 8.7).
+document.querySelectorAll("a[href*='normandie/en/']").forEach(function (a) {
+  if (/^In English/.test(a.textContent.trim())) { a.setAttribute("lang", "en"); }
+});
+// The correction email carries the address of the page being read.
+document.querySelectorAll("a.signaler-correction").forEach(function (a) {
+  a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
+});
+</script>
+<script>
+(function () {
+  if (!document.querySelector(".tableau-defile")) { return; }
+  var offset = document.querySelector('meta[name="quarto:offset"]');
+  var script = document.createElement("script");
+  script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+  document.body.appendChild(script);
+})();
+</script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

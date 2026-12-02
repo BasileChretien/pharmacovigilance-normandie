@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Les centres régionaux de pharmacovigilance de Caen et de Rouen informent les professionnels de santé et les patients de Normandie sur les médicaments.">
+
+<title>Pharmacovigilance Normandie</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-665dba2ce09483bc6b3c1ab7f93afd17.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-922c333637ba89195b2fa107fb2aad79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-dernieres-actualites .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-date','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-dernieres-actualites'] = new List('listing-dernieres-actualites', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Dark theme and Dark Reader (docs/mode-sombre.md; tests: tests/js/theme-sombre.test.mjs).
+
+// Quarto layers the dark stylesheet (assets/theme-sombre.scss) on the light one when the
+
+// reader chose it with the switch of the navigation bar, or else when the system is dark.
+
+// 1. While the dark theme is on, a <meta name="darkreader-lock"> asks Dark Reader to leave
+
+//    the page alone: the site's own dark theme, checked for contrast, shows instead of
+
+//    Dark Reader's rewrite of it. With the light theme, Dark Reader works as usual.
+
+//    This script runs in <head>, before Quarto picks the theme at the top of <body>, so it
+
+//    applies Quarto's rule itself; then it follows the class Quarto sets on <body>.
+
+// 2. A page always prints in the light theme: the dark stylesheet is set aside for printing.
+
+// 3. The switch is a link: it gets the role and the state of a toggle button.
+
+(function () {
+
+  "use strict";
+
+  var KEY = "quarto-color-scheme"; // Quarto's storage: "alternate" = dark, "default" = light
+
+  var LOCK = "darkreader-lock";
+
+
+
+  // Quarto's rule: the reader's last choice on the switch, otherwise the system setting.
+
+  function sombreChoisi(choix, systemeSombre) {
+
+    if (choix === "alternate") { return true; }
+
+    if (choix === "default") { return false; }
+
+    return systemeSombre;
+
+  }
+
+
+
+  function choixEnregistre(win) {
+
+    if (win.location && win.location.protocol === "file:") { return null; } // Quarto keeps no choice there
+
+    try { return win.localStorage.getItem(KEY); } catch (e) { return null; }
+
+  }
+
+
+
+  function systemeSombre(win) {
+
+    return !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  }
+
+
+
+  function verrou(doc, actif) {
+
+    var meta = doc.head.querySelector('meta[name="' + LOCK + '"]');
+
+    if (actif && !meta) {
+
+      meta = doc.createElement("meta");
+
+      meta.setAttribute("name", LOCK);
+
+      doc.head.appendChild(meta);
+
+    } else if (!actif && meta) {
+
+      meta.parentNode.removeChild(meta);
+
+    }
+
+  }
+
+
+
+  function feuillesSombres(doc) {
+
+    return Array.prototype.slice.call(doc.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate"));
+
+  }
+
+
+
+  function bouton(doc, sombre) {
+
+    var liens = doc.querySelectorAll(".quarto-color-scheme-toggle");
+
+    for (var i = 0; i < liens.length; i++) {
+
+      liens[i].setAttribute("role", "button");
+
+      liens[i].setAttribute("aria-label", "Thème sombre");
+
+      liens[i].setAttribute("aria-pressed", sombre ? "true" : "false");
+
+    }
+
+  }
+
+
+
+  function installer(win, doc) {
+
+    verrou(doc, sombreChoisi(choixEnregistre(win), systemeSombre(win)));
+
+
+
+    var misDeCote = [];
+
+    win.addEventListener("beforeprint", function () {
+
+      misDeCote = feuillesSombres(doc).filter(function (l) { return l.rel === "stylesheet"; });
+
+      misDeCote.forEach(function (l) { l.rel = "disabled-stylesheet"; });
+
+    });
+
+    win.addEventListener("afterprint", function () {
+
+      misDeCote.forEach(function (l) { l.rel = "stylesheet"; });
+
+      misDeCote = [];
+
+    });
+
+
+
+    function suivre() {
+
+      var sombre = doc.body.classList.contains("quarto-dark");
+
+      verrou(doc, sombre);
+
+      bouton(doc, sombre);
+
+    }
+
+    function demarrer() {
+
+      suivre();
+
+      new win.MutationObserver(suivre).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+
+    }
+
+    if (doc.readyState === "loading") {
+
+      doc.addEventListener("DOMContentLoaded", demarrer);
+
+    } else {
+
+      demarrer();
+
+    }
+
+  }
+
+
+
+  window.pvThemeSombre = { sombreChoisi: sombreChoisi, installer: installer }; // for the tests
+
+  installer(window, document);
+
+})();
+
+</script>
+
+<meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/img/logo-mark.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo light-content">
+    <img src="./assets/img/logo-mark-sombre.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Pharmacovigilance Normandie</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./medicaments/index.html"> 
+<span class="menu-text">Médicaments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./bon-usage/index.html"> 
+<span class="menu-text">Bon usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./comprendre/index.html"> 
+<span class="menu-text">Comprendre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./vigiking/index.html"> 
+<span class="menu-text">Vigiking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./actualites/index.html"> 
+<span class="menu-text">Actualités</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./normandie/index.html"> 
+<span class="menu-text">En Normandie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./outils/index.html"> 
+<span class="menu-text">Outils (essai)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./crpv/index.html"> 
+<span class="menu-text">Les CRPV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./declarer.html"> 
+<span class="menu-text">Déclarer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./poser-une-question.html"> 
+<span class="menu-text">Poser une question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./normandie/en/index.html"> 
+<span class="menu-text">In English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="310808e0ee3e49134682b636136114bf" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Prototype non officiel</strong> : brouillons en cours de relecture, à ne pas utiliser pour une décision de soin. <a href="mailto:pharmacovigilance@chu-caen.fr?subject=Prototype%20Pharmacovigilance%20Normandie%20%3A%20correction" class="signaler-correction">Signaler une correction</a></p>
+</div></div>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full column-page" id="quarto-document-content">
+
+<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
+
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page">
+      
+      <h1 class="title">Pharmacovigilance Normandie</h1>
+                  <div>
+        <div class="description">
+          Les centres régionaux de pharmacovigilance de Caen et de Rouen informent les professionnels de santé et les patients de Normandie sur les médicaments.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta column-page">
+
+      
+    
+      
+    </div>
+    
+  
+  </header>
+
+
+<div class="accueil">
+<div class="hero">
+<div class="hero-grille">
+<div class="hero-texte">
+<p class="hero-surtitre">CRPV de Caen et de Rouen · Normandie · <a href="normandie/en/index.html" lang="en">In English</a></p>
+<h1>Un doute sur&nbsp;un <span class="surligne">médicament</span>&nbsp;?</h1>
+<p class="hero-chapo">Les centres régionaux de pharmacovigilance vous aident à bien utiliser vos médicaments, à repérer leurs effets indésirables et à les déclarer.</p>
+<button type="button" class="hero-recherche">
+  <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+  <span>Rechercher un médicament, un symptôme…</span>
+</button>
+<p class="hero-exemples">Par exemple&nbsp;:
+  <a href="?q=paracétamol&amp;show-results=1">paracétamol</a>
+  <a href="?q=anticoagulant&amp;show-results=1">anticoagulant</a>
+  <a href="?q=écraser&amp;show-results=1">écraser un comprimé</a>
+  <a href="?q=grossesse&amp;show-results=1">grossesse</a>
+</p>
+<p class="hero-actions">
+  <img class="mascotte mascotte-accueil" src="assets/img/mascotte/mascotte-accueil.svg" alt="" aria-hidden="true" width="60" height="70">
+  <a class="btn btn-primary btn-lg" href="declarer.html">Déclarer un effet indésirable</a>
+  <a class="btn btn-outline-primary btn-lg" href="poser-une-question.html">Poser une question</a>
+</p>
+</div>
+<div class="hero-figure">
+<!-- Generated by tools/design/make_signal.py from data/normandie-carte.json: edit the script, not this file. -->
+<svg viewbox="0 0 560 440" aria-hidden="true" focusable="false">
+<defs>
+<lineargradient id="signal-degrade" gradientunits="userSpaceOnUse" x1="0" y1="0" x2="560" y2="440">
+<stop offset="0" stop-color="#19a6e3"></stop><stop offset="1" stop-color="#2bcf8c"></stop>
+</lineargradient>
+</defs>
+<path class="signal-carte" d="M332.4 154.0 L334.2 162.7 L333.2 166.7 L336.5 173.6 L332.6 179.0 L335.1 179.7 L336.1 182.9 L334.1 185.8 L336.5 187.0 L338.9 183.1 L341.7 182.8 L344.7 185.2 L344.6 190.0 L335.8 193.4 L338.5 197.3 L346.3 201.8 L345.0 213.7 L351.8 216.7 L348.2 219.3 L346.9 225.7 L349.2 226.4 L346.7 227.6 L349.4 228.3 L349.6 231.3 L345.8 230.3 L342.4 235.9 L345.7 239.8 L351.0 240.2 L353.6 243.1 L350.6 250.4 L351.5 254.3 L348.9 258.0 L347.1 257.4 L347.9 255.2 L343.9 253.2 L340.9 258.1 L337.5 259.7 L334.1 257.1 L329.7 258.0 L330.1 255.2 L327.9 254.8 L325.0 256.1 L323.3 260.4 L318.0 259.5 L312.1 263.6 L308.4 257.5 L304.6 261.4 L301.8 260.6 L298.3 268.5 L288.9 272.4 L289.4 274.9 L287.0 273.6 L280.7 281.7 L274.0 282.1 L272.6 280.2 L272.3 282.4 L269.5 283.1 L272.2 287.0 L266.2 285.2 L261.2 280.4 L260.0 281.9 L253.3 279.0 L247.9 279.9 L246.9 277.9 L243.7 278.1 L243.9 282.1 L241.3 285.8 L237.4 282.6 L239.2 280.1 L235.3 280.5 L232.7 275.5 L229.8 276.3 L229.2 274.6 L224.4 275.2 L222.7 277.8 L219.9 277.9 L219.0 280.5 L212.3 280.2 L209.5 283.9 L207.9 282.3 L198.7 284.6 L199.0 281.7 L191.9 280.3 L190.3 282.6 L193.5 285.8 L189.0 290.6 L179.5 293.5 L173.2 300.9 L171.0 300.9 L173.5 296.7 L164.9 300.0 L155.4 292.9 L153.1 293.6 L152.5 296.5 L149.7 295.3 L146.4 296.7 L142.2 294.1 L140.1 296.3 L136.7 295.4 L134.1 292.8 L135.5 292.0 L133.9 287.5 L125.8 284.6 L126.1 282.7 L131.2 280.1 L134.4 274.1 L138.5 275.2 L146.5 265.6 L145.5 262.9 L139.0 264.7 L144.2 260.8 L147.8 261.2 L150.7 257.1 L156.6 254.1 L161.9 244.7 L168.1 240.6 L163.8 237.3 L167.0 232.5 L165.6 221.9 L163.9 221.3 L159.1 225.2 L164.6 219.3 L157.9 215.5 L158.2 213.0 L154.3 212.2 L155.5 210.9 L159.0 211.7 L161.7 207.4 L160.6 205.7 L164.1 202.9 L162.5 203.2 L158.9 197.2 L152.2 205.4 L145.0 203.0 L143.1 199.0 L137.8 196.9 L134.8 192.3 L129.2 188.3 L131.3 186.5 L129.4 185.1 L128.5 180.3 L132.5 176.7 L134.1 177.6 L131.6 169.0 L137.3 163.0 L155.9 161.4 L166.6 167.3 L177.1 170.5 L205.2 173.5 L216.8 172.4 L233.9 174.9 L247.1 182.3 L255.3 183.8 L254.9 186.2 L258.0 187.5 L255.4 187.9 L254.8 190.7 L258.8 188.9 L258.2 185.3 L275.7 182.8 L274.5 185.2 L279.0 181.3 L290.7 176.3 L300.3 167.5 L302.4 168.9 L301.0 167.6 L309.1 159.7 L321.9 154.4 L332.4 154.0 Z" fill="#d3e9f5" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<path class="signal-carte" d="M448.3 302.3 L444.7 299.9 L442.1 301.7 L441.1 299.4 L436.8 306.1 L435.3 304.7 L430.8 306.7 L429.1 305.5 L421.0 310.3 L417.9 310.0 L416.6 307.8 L414.1 309.4 L412.9 314.9 L400.8 319.4 L398.3 316.5 L399.2 313.2 L393.7 310.8 L400.3 304.1 L396.6 299.0 L398.0 297.6 L376.5 283.5 L380.6 278.8 L376.7 279.0 L377.6 273.8 L374.0 274.8 L374.7 271.4 L372.3 270.3 L368.5 274.4 L356.0 271.4 L354.5 273.4 L353.1 272.6 L354.2 270.8 L350.3 271.8 L350.1 269.2 L345.1 266.6 L351.5 254.3 L350.6 250.4 L353.6 243.1 L351.0 240.2 L345.7 239.8 L342.4 235.9 L345.8 230.3 L349.6 231.3 L349.4 228.3 L346.7 227.6 L349.2 226.4 L346.9 225.7 L348.2 219.3 L351.8 216.7 L345.0 213.7 L346.3 201.8 L338.5 197.3 L335.8 193.4 L344.6 190.0 L344.7 185.2 L341.7 182.8 L338.9 183.1 L336.5 187.0 L334.1 185.8 L336.1 182.9 L335.1 179.7 L332.6 179.0 L336.5 173.6 L333.2 166.7 L334.2 162.7 L332.4 154.0 L338.1 153.1 L338.3 150.6 L349.8 148.7 L361.6 142.0 L374.3 153.9 L377.5 154.0 L381.5 150.8 L379.6 155.2 L381.9 154.8 L382.0 157.1 L382.8 155.7 L383.9 157.1 L382.4 158.5 L384.6 160.1 L390.4 160.0 L390.8 158.1 L395.1 158.7 L399.2 156.2 L404.5 158.0 L404.2 154.5 L407.1 161.3 L414.9 161.3 L415.0 166.5 L420.5 163.7 L422.4 172.7 L420.9 173.9 L412.4 172.0 L410.1 176.8 L417.7 178.4 L418.2 182.6 L423.7 177.2 L425.1 182.9 L427.5 185.1 L425.0 186.7 L426.4 188.0 L428.0 186.4 L430.2 189.8 L433.1 189.7 L431.2 192.3 L432.9 192.9 L439.3 190.1 L441.1 191.1 L439.6 187.9 L441.9 187.2 L439.0 182.6 L444.4 180.1 L451.1 180.0 L451.3 176.8 L454.9 173.1 L459.7 174.0 L461.9 170.8 L470.8 172.1 L472.8 163.3 L475.9 161.5 L477.0 158.1 L476.1 154.3 L479.9 154.5 L480.0 152.1 L481.8 152.7 L481.1 150.1 L487.0 146.8 L486.8 149.8 L488.8 148.3 L499.7 149.3 L503.6 152.2 L507.3 151.3 L508.4 154.0 L509.7 151.8 L514.0 151.7 L518.0 158.0 L521.3 157.2 L525.4 160.7 L528.7 159.1 L530.7 161.6 L532.1 158.2 L533.8 159.8 L537.2 159.3 L534.3 161.5 L539.9 167.4 L542.0 174.0 L541.7 184.1 L545.3 184.7 L544.3 193.7 L541.0 192.6 L539.8 188.2 L532.6 190.6 L532.0 197.5 L527.5 202.5 L525.5 218.6 L518.5 230.4 L518.0 228.7 L511.3 232.2 L506.1 232.4 L504.5 229.0 L503.5 234.4 L500.1 235.9 L497.7 233.3 L495.6 235.6 L500.3 245.6 L497.7 249.6 L499.0 252.6 L504.2 250.7 L505.7 251.9 L501.9 254.9 L504.7 257.3 L503.0 260.5 L497.6 260.8 L495.7 263.6 L499.1 269.4 L497.5 274.8 L489.8 277.3 L483.7 283.0 L482.7 286.9 L485.7 292.9 L478.7 299.2 L474.2 297.5 L468.3 299.6 L467.0 297.2 L463.8 297.7 L463.8 299.7 L458.8 296.4 L455.3 297.3 L453.7 293.6 L449.4 292.9 L448.3 302.3 Z" fill="#d4efe2" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<path class="signal-carte" d="M69.0 238.9 L66.4 247.5 L62.6 234.2 L63.7 231.3 L61.8 229.1 L64.5 218.0 L61.5 199.8 L67.9 199.3 L65.4 196.6 L61.4 196.3 L59.3 201.3 L52.1 185.3 L55.3 186.2 L51.0 184.6 L48.0 178.3 L47.9 176.4 L51.0 175.6 L46.5 172.2 L47.7 174.4 L45.7 176.3 L36.8 165.9 L39.9 166.8 L38.9 164.8 L36.4 167.0 L33.8 166.5 L27.8 137.1 L22.7 133.0 L22.9 129.9 L26.7 127.7 L29.0 123.1 L28.0 111.0 L24.7 104.7 L14.1 100.9 L15.6 98.0 L14.0 93.9 L14.9 89.9 L19.8 90.7 L23.1 94.2 L27.5 92.1 L31.3 97.4 L50.8 101.2 L53.0 104.5 L59.1 104.2 L58.3 106.1 L60.6 108.6 L60.8 106.6 L62.9 107.1 L63.3 104.0 L65.2 106.1 L71.5 105.4 L79.2 102.4 L81.1 96.3 L84.4 97.2 L95.6 94.0 L110.6 96.7 L109.8 99.1 L114.4 105.3 L116.0 115.9 L112.1 114.4 L111.3 120.4 L106.5 120.7 L104.9 130.3 L106.9 135.2 L123.2 156.1 L125.4 162.1 L123.0 165.3 L122.3 172.2 L116.7 177.7 L114.5 176.6 L116.5 178.3 L124.2 169.8 L128.6 169.4 L131.7 172.4 L132.2 176.3 L128.5 180.3 L129.4 185.1 L131.3 186.5 L129.2 188.3 L134.8 192.3 L137.8 196.9 L143.1 199.0 L145.0 203.0 L152.2 205.4 L159.6 197.2 L162.5 203.2 L164.4 203.5 L160.6 205.7 L161.7 207.4 L159.0 211.7 L155.5 210.9 L154.3 212.2 L158.2 213.0 L157.9 215.5 L164.6 219.3 L159.1 225.2 L163.9 221.3 L165.6 221.9 L167.0 232.5 L163.8 237.3 L167.1 238.8 L167.9 241.5 L161.9 244.7 L160.4 249.7 L149.5 259.8 L144.2 260.8 L139.0 264.7 L145.5 262.9 L146.5 265.6 L138.5 275.2 L134.4 274.1 L131.2 280.1 L126.1 282.7 L125.8 284.6 L133.9 287.5 L135.5 292.0 L134.1 292.8 L140.1 296.3 L142.2 294.1 L146.4 296.7 L149.7 295.3 L152.5 296.5 L153.1 293.6 L155.4 292.9 L164.9 300.0 L173.5 296.7 L169.4 302.3 L169.7 305.5 L174.1 305.4 L178.3 311.4 L186.0 315.3 L180.6 321.4 L182.0 327.1 L185.5 329.1 L183.5 329.1 L180.5 341.9 L170.1 350.9 L168.3 355.3 L161.3 356.3 L159.2 352.7 L154.8 351.9 L152.3 356.8 L148.0 358.0 L139.8 352.2 L138.0 353.9 L131.8 350.9 L127.6 351.7 L124.3 348.8 L121.1 349.4 L119.1 346.4 L114.5 347.4 L112.7 346.1 L109.7 348.3 L108.9 353.6 L101.9 356.0 L101.8 358.6 L100.3 357.6 L98.9 359.6 L99.5 361.5 L94.3 365.0 L87.5 363.8 L84.6 358.3 L78.9 357.9 L75.1 347.5 L72.8 345.6 L74.8 341.1 L73.0 338.1 L71.4 338.3 L72.2 334.2 L67.4 328.2 L71.4 327.2 L75.8 330.1 L80.4 330.0 L84.6 328.9 L88.1 324.5 L95.2 324.7 L99.4 326.8 L91.8 322.0 L95.5 313.8 L85.1 322.0 L84.6 318.7 L77.3 315.2 L73.4 305.8 L67.5 302.8 L67.0 285.9 L64.2 283.0 L61.3 283.2 L65.8 279.1 L69.1 262.5 L70.6 270.3 L71.9 261.9 L68.6 259.9 L68.9 247.6 L70.6 249.5 L69.4 241.4 L72.8 239.8 L76.7 243.0 L71.5 238.3 L69.0 238.9 Z" fill="#d3e9f5" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<path class="signal-carte" d="M29.4 273.9 L31.7 274.9 L29.4 273.9 Z" fill="#d3e9f5" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<path class="signal-carte" d="M113.1 119.7 L114.5 119.5 L113.1 119.7 Z" fill="#d3e9f5" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<path class="signal-carte" d="M303.0 375.0 L299.4 376.6 L297.9 379.0 L299.0 381.7 L292.4 381.2 L290.1 377.8 L283.0 382.6 L283.1 365.8 L280.3 364.6 L279.9 366.3 L274.9 366.9 L269.5 365.1 L268.2 356.5 L265.8 353.3 L269.8 349.6 L260.8 341.7 L259.5 343.0 L255.9 340.9 L253.1 345.1 L256.1 347.7 L251.6 351.8 L251.8 354.0 L244.9 350.6 L242.7 355.2 L239.8 356.5 L240.2 359.1 L233.9 353.3 L230.2 354.1 L226.8 352.3 L223.7 352.9 L222.5 355.3 L218.0 353.7 L212.2 361.3 L205.6 361.7 L197.9 367.8 L196.3 359.1 L192.1 362.5 L187.5 361.4 L185.7 363.5 L188.7 366.8 L181.8 369.4 L179.7 367.3 L179.9 363.1 L175.0 365.4 L174.7 361.6 L168.2 355.1 L174.8 345.8 L180.5 341.9 L183.5 329.1 L185.5 329.1 L182.0 327.1 L180.6 321.4 L186.0 315.3 L178.3 311.4 L174.1 305.4 L169.7 305.5 L169.4 302.3 L173.9 300.7 L179.5 293.5 L189.2 290.4 L193.5 285.8 L190.3 282.6 L191.9 280.3 L199.0 281.7 L198.7 284.6 L207.9 282.3 L209.5 283.9 L212.3 280.2 L219.0 280.5 L219.9 277.9 L222.7 277.8 L224.4 275.2 L229.2 274.6 L229.8 276.3 L232.7 275.5 L235.3 280.5 L239.2 280.1 L237.4 282.6 L241.3 285.8 L243.9 282.1 L243.7 278.1 L246.9 277.9 L247.9 279.9 L253.3 279.0 L260.0 281.9 L261.2 280.4 L266.2 285.2 L272.2 287.0 L269.5 283.1 L272.3 282.4 L272.6 280.2 L274.0 282.1 L280.7 281.7 L287.0 273.6 L289.4 274.9 L288.9 272.4 L298.3 268.5 L301.8 260.6 L304.6 261.4 L308.4 257.5 L312.1 263.6 L314.4 263.2 L318.0 259.5 L323.3 260.4 L325.3 255.8 L329.7 254.6 L329.7 258.0 L334.1 257.1 L337.5 259.7 L340.9 258.1 L343.9 253.2 L347.9 255.2 L347.1 257.4 L348.9 258.0 L345.1 266.6 L350.1 269.2 L349.8 271.5 L354.2 270.8 L353.1 272.6 L354.5 273.4 L356.0 271.4 L368.5 274.4 L372.3 270.3 L374.7 271.4 L374.0 274.8 L377.6 273.8 L376.7 279.0 L380.6 278.8 L376.5 283.5 L398.0 297.6 L396.6 299.0 L400.3 304.1 L393.7 310.8 L399.2 313.2 L399.4 318.8 L405.9 318.7 L406.9 326.1 L408.3 326.7 L406.6 331.8 L410.5 331.8 L411.2 337.9 L421.6 342.6 L423.5 344.6 L421.2 347.4 L427.6 350.4 L423.9 355.9 L426.0 359.4 L423.1 360.9 L426.3 368.1 L428.9 368.4 L424.4 373.3 L425.1 377.4 L415.6 386.7 L409.5 387.5 L407.8 389.8 L406.4 388.2 L402.6 389.7 L399.4 394.2 L397.6 398.8 L400.8 398.2 L404.9 401.2 L402.6 403.1 L402.0 407.2 L408.1 418.3 L397.8 425.0 L393.0 421.0 L387.4 408.9 L380.9 407.5 L380.0 413.1 L378.8 410.8 L366.5 410.0 L365.9 406.6 L360.5 402.9 L362.3 400.0 L359.9 396.9 L358.5 399.3 L351.5 397.5 L349.8 394.3 L347.9 395.8 L346.4 394.6 L343.4 380.1 L344.6 371.8 L340.9 364.7 L336.7 361.7 L328.0 358.9 L325.6 361.2 L314.9 363.1 L314.9 366.3 L311.1 364.8 L312.5 368.7 L307.0 369.4 L304.5 375.1 L303.0 375.0 Z" fill="#d3e9f5" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<path class="signal-carte" d="M538.9 75.5 L543.4 82.8 L538.6 81.6 L538.0 87.1 L533.4 88.0 L533.7 93.5 L529.9 96.5 L532.2 99.5 L537.6 95.1 L538.9 99.5 L534.7 101.5 L534.3 104.9 L531.3 107.5 L534.5 112.1 L530.6 116.9 L532.7 119.9 L534.6 119.5 L534.3 121.1 L530.3 121.7 L531.6 121.5 L531.2 123.1 L533.5 122.0 L535.7 125.5 L534.7 129.2 L538.3 130.4 L533.8 138.0 L538.1 141.0 L538.7 138.0 L541.6 136.0 L544.4 139.2 L541.7 142.1 L542.4 144.6 L535.0 151.6 L533.8 158.2 L532.1 158.2 L530.7 161.6 L528.7 159.1 L525.4 160.7 L521.3 157.2 L518.0 158.0 L514.0 151.7 L509.7 151.8 L508.4 154.0 L507.3 151.3 L503.6 152.2 L499.7 149.3 L488.8 148.3 L486.8 149.8 L487.0 146.8 L481.1 150.1 L481.8 152.7 L480.0 152.1 L479.9 154.5 L476.1 154.3 L477.0 158.1 L475.9 161.5 L472.8 163.3 L470.8 172.1 L460.5 171.1 L460.8 173.6 L458.1 172.7 L456.1 174.4 L455.5 172.8 L452.8 174.5 L451.1 180.0 L444.4 180.1 L439.0 182.6 L441.9 187.2 L439.6 187.9 L441.1 191.1 L431.2 192.3 L433.1 189.7 L430.2 189.8 L428.0 186.4 L426.4 188.0 L425.0 186.7 L427.5 185.1 L425.1 182.9 L423.7 177.2 L418.2 182.6 L417.7 178.4 L410.1 176.8 L412.4 172.0 L420.9 173.9 L422.4 172.7 L420.5 163.7 L415.0 166.5 L414.9 161.3 L407.1 161.3 L404.2 154.5 L404.5 158.0 L399.2 156.2 L395.1 158.7 L390.8 158.1 L390.4 160.0 L384.6 160.1 L382.4 158.5 L383.9 157.1 L382.8 155.7 L382.0 157.1 L381.9 154.8 L379.6 155.2 L381.5 150.8 L377.5 154.0 L374.3 153.9 L361.6 142.0 L343.8 150.7 L317.6 149.3 L307.4 146.8 L305.0 143.9 L311.9 145.9 L315.2 145.0 L305.3 142.9 L306.8 142.3 L304.8 142.3 L299.6 136.1 L312.1 107.3 L313.5 98.6 L319.6 92.4 L343.7 82.1 L342.1 81.3 L372.7 62.5 L388.4 58.4 L402.0 57.6 L426.9 47.8 L435.0 48.7 L444.0 44.7 L444.3 46.2 L444.9 44.1 L460.9 36.5 L484.4 16.6 L490.2 18.0 L492.2 15.0 L495.9 15.4 L497.3 16.8 L496.4 22.0 L505.4 27.8 L517.8 42.8 L528.5 48.5 L533.2 55.0 L533.9 63.3 L538.9 75.5 Z" fill="#d4efe2" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"></path>
+<line class="signal-lien" style="--d:0.10s;--len:136.7px" x1="308.9" y1="139.7" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.63s;--t:2.90s;--len:136.7px" x1="308.9" y1="139.7" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.15s;--len:203.3px" x1="58.3" y1="111.1" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.81s;--t:4.19s;--len:203.3px" x1="58.3" y1="111.1" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.20s;--len:92.0px" x1="452.1" y1="243.3" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:2.28s;--t:1.69s;--len:92.0px" x1="452.1" y1="243.3" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.25s;--len:103.8px" x1="444.1" y1="47.8" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:4.14s;--t:2.35s;--len:103.8px" x1="444.1" y1="47.8" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.30s;--len:176.2px" x1="303.4" y1="370.6" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:2.41s;--t:3.47s;--len:176.2px" x1="303.4" y1="370.6" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.35s;--len:93.8px" x1="500.7" y1="227.2" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:2.79s;--t:2.34s;--len:93.8px" x1="500.7" y1="227.2" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.40s;--len:87.6px" x1="324.7" y1="215.2" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.67s;--t:1.58s;--len:87.6px" x1="324.7" y1="215.2" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.45s;--len:101.8px" x1="136.9" y1="222.9" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:4.81s;--t:1.96s;--len:101.8px" x1="136.9" y1="222.9" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.50s;--len:48.5px" x1="454.3" y1="199.2" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:2.24s;--t:1.69s;--len:48.5px" x1="454.3" y1="199.2" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.55s;--len:106.0px" x1="166.9" y1="286.3" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.73s;--t:1.77s;--len:106.0px" x1="166.9" y1="286.3" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.60s;--len:118.3px" x1="347.2" y1="85.1" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.41s;--t:2.58s;--len:118.3px" x1="347.2" y1="85.1" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.65s;--len:37.9px" x1="431.8" y1="187.1" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.86s;--t:1.35s;--len:37.9px" x1="431.8" y1="187.1" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.70s;--len:100.2px" x1="210.8" y1="303.8" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.69s;--t:1.91s;--len:100.2px" x1="210.8" y1="303.8" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.75s;--len:111.6px" x1="288.5" y1="306.5" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.53s;--t:1.92s;--len:111.6px" x1="288.5" y1="306.5" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.80s;--len:42.2px" x1="462.6" y1="190.0" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:5.11s;--t:1.12s;--len:42.2px" x1="462.6" y1="190.0" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.85s;--len:50.8px" x1="190.8" y1="187.1" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:5.16s;--t:1.29s;--len:50.8px" x1="190.8" y1="187.1" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.90s;--len:209.0px" x1="39.8" y1="274.9" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.63s;--t:4.19s;--len:209.0px" x1="39.8" y1="274.9" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:0.95s;--len:101.8px" x1="540.6" y1="187.0" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.95s;--t:1.67s;--len:101.8px" x1="540.6" y1="187.0" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.00s;--len:20.8px" x1="442.8" y1="172.3" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.56s;--t:1.07s;--len:20.8px" x1="442.8" y1="172.3" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.05s;--len:29.3px" x1="425.8" y1="129.5" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.92s;--t:0.55s;--len:29.3px" x1="425.8" y1="129.5" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.10s;--len:91.1px" x1="358.8" y1="122.4" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:4.70s;--t:1.99s;--len:91.1px" x1="358.8" y1="122.4" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.15s;--len:229.5px" x1="31.9" y1="105.3" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:1.98s;--t:3.99s;--len:229.5px" x1="31.9" y1="105.3" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.20s;--len:59.8px" x1="399.3" y1="113.2" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:2.07s;--t:1.86s;--len:59.8px" x1="399.3" y1="113.2" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.25s;--len:73.4px" x1="373.1" y1="137.5" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:3.20s;--t:1.23s;--len:73.4px" x1="373.1" y1="137.5" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.30s;--len:122.0px" x1="118.4" y1="180.8" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:4.47s;--t:1.94s;--len:122.0px" x1="118.4" y1="180.8" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.35s;--len:176.7px" x1="99.5" y1="317.5" x2="237.5" y2="207.2" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:2.32s;--t:2.69s;--len:176.7px" x1="99.5" y1="317.5" x2="237.5" y2="207.2" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<line class="signal-lien" style="--d:1.40s;--len:82.7px" x1="364.9" y1="171.9" x2="445.1" y2="151.6" stroke="#9bb9cb" stroke-width="1.4" stroke-linecap="round"></line>
+<line class="signal-flux" style="--d:4.16s;--t:1.38s;--len:82.7px" x1="364.9" y1="171.9" x2="445.1" y2="151.6" stroke="#0a5c9e" stroke-width="3.2" stroke-linecap="round"></line>
+<circle cx="308.9" cy="139.7" r="11.0" fill="url(#signal-degrade)"></circle>
+<circle cx="58.3" cy="111.1" r="7.6" fill="url(#signal-degrade)"></circle>
+<circle cx="452.1" cy="243.3" r="6.0" fill="url(#signal-degrade)"></circle>
+<circle cx="444.1" cy="47.8" r="4.6" fill="url(#signal-degrade)"></circle>
+<circle cx="303.4" cy="370.6" r="4.3" fill="url(#signal-degrade)"></circle>
+<circle cx="500.7" cy="227.2" r="4.3" fill="url(#signal-degrade)"></circle>
+<circle cx="324.7" cy="215.2" r="3.8" fill="url(#signal-degrade)"></circle>
+<circle cx="136.9" cy="222.9" r="3.8" fill="url(#signal-degrade)"></circle>
+<circle cx="454.3" cy="199.2" r="3.7" fill="url(#signal-degrade)"></circle>
+<circle cx="166.9" cy="286.3" r="3.6" fill="url(#signal-degrade)"></circle>
+<circle cx="347.2" cy="85.1" r="3.6" fill="url(#signal-degrade)"></circle>
+<circle cx="431.8" cy="187.1" r="3.4" fill="url(#signal-degrade)"></circle>
+<circle cx="210.8" cy="303.8" r="3.2" fill="url(#signal-degrade)"></circle>
+<circle cx="288.5" cy="306.5" r="3.1" fill="url(#signal-degrade)"></circle>
+<circle cx="462.6" cy="190.0" r="3.1" fill="url(#signal-degrade)"></circle>
+<circle cx="190.8" cy="187.1" r="3.0" fill="url(#signal-degrade)"></circle>
+<circle cx="39.8" cy="274.9" r="3.0" fill="url(#signal-degrade)"></circle>
+<circle cx="540.6" cy="187.0" r="3.0" fill="url(#signal-degrade)"></circle>
+<circle cx="442.8" cy="172.3" r="3.0" fill="url(#signal-degrade)"></circle>
+<circle cx="425.8" cy="129.5" r="3.0" fill="url(#signal-degrade)"></circle>
+<circle cx="358.8" cy="122.4" r="2.9" fill="url(#signal-degrade)"></circle>
+<circle cx="31.9" cy="105.3" r="2.9" fill="url(#signal-degrade)"></circle>
+<circle cx="399.3" cy="113.2" r="2.9" fill="url(#signal-degrade)"></circle>
+<circle cx="373.1" cy="137.5" r="2.8" fill="url(#signal-degrade)"></circle>
+<circle cx="118.4" cy="180.8" r="2.7" fill="url(#signal-degrade)"></circle>
+<circle cx="99.5" cy="317.5" r="2.7" fill="url(#signal-degrade)"></circle>
+<circle cx="364.9" cy="171.9" r="2.7" fill="url(#signal-degrade)"></circle>
+<circle cx="433.6" cy="171.2" r="2.7" fill="#7f9fb3"></circle>
+<circle cx="287.9" cy="228.6" r="2.7" fill="#7f9fb3"></circle>
+<circle cx="375.1" cy="227.4" r="2.7" fill="#7f9fb3"></circle>
+<circle cx="465.4" cy="38.8" r="2.6" fill="#7f9fb3"></circle>
+<circle cx="253.9" cy="188.5" r="2.6" fill="#7f9fb3"></circle>
+<circle cx="437.0" cy="164.5" r="2.5" fill="#7f9fb3"></circle>
+<circle cx="171.1" cy="255.5" r="2.5" fill="#7f9fb3"></circle>
+<circle cx="85.3" cy="235.2" r="2.5" fill="#7f9fb3"></circle>
+<circle cx="439.2" cy="187.0" r="2.5" fill="#7f9fb3"></circle>
+<circle cx="492.3" cy="195.4" r="2.4" fill="#7f9fb3"></circle>
+<circle cx="263.0" cy="269.2" r="2.4" fill="#7f9fb3"></circle>
+<circle cx="377.1" cy="300.0" r="2.4" fill="#7f9fb3"></circle>
+<circle cx="416.5" cy="298.2" r="2.3" fill="#7f9fb3"></circle>
+<circle cx="293.9" cy="250.0" r="2.3" fill="#7f9fb3"></circle>
+<circle cx="80.9" cy="136.2" r="2.3" fill="#7f9fb3"></circle>
+<circle cx="480.5" cy="212.5" r="2.2" fill="#7f9fb3"></circle>
+<circle cx="322.9" cy="158.6" r="2.2" fill="#7f9fb3"></circle>
+<circle cx="493.2" cy="21.3" r="2.2" fill="#7f9fb3"></circle>
+<circle cx="439.0" cy="133.3" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="322.0" cy="246.9" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="213.7" cy="204.7" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="458.6" cy="159.7" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="247.1" cy="197.6" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="439.0" cy="277.4" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="425.0" cy="121.8" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="513.2" cy="209.2" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="208.3" cy="272.1" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="54.4" cy="147.0" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="128.8" cy="340.9" r="2.1" fill="#7f9fb3"></circle>
+<circle cx="533.9" cy="143.9" r="2.0" fill="#7f9fb3"></circle>
+<circle cx="188.5" cy="277.1" r="2.0" fill="#7f9fb3"></circle>
+<circle cx="316.3" cy="184.2" r="1.9" fill="#7f9fb3"></circle>
+<circle cx="235.3" cy="183.8" r="1.9" fill="#7f9fb3"></circle>
+<circle cx="277.6" cy="186.1" r="1.9" fill="#7f9fb3"></circle>
+<circle cx="239.3" cy="340.7" r="1.9" fill="#7f9fb3"></circle>
+<circle cx="485.6" cy="243.1" r="1.9" fill="#7f9fb3"></circle>
+<circle cx="96.8" cy="351.1" r="1.9" fill="#7f9fb3"></circle>
+<circle class="signal-anneau" style="--d:0.0s" cx="445.1" cy="151.6" r="17.3" fill="none" stroke="#2bcf8c" stroke-width="3"></circle>
+<circle cx="445.1" cy="151.6" r="9.3" fill="url(#signal-degrade)" stroke="#ffffff" stroke-width="3"></circle>
+<text x="445.1" y="130.3" text-anchor="middle" font-family="Atkinson Hyperlegible Mono Variable, monospace" font-size="15" font-weight="700" fill="#10283a" stroke="#eef6fa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">CRPV Rouen</text>
+<circle class="signal-anneau" style="--d:1.3s" cx="237.5" cy="207.2" r="16.9" fill="none" stroke="#2bcf8c" stroke-width="3"></circle>
+<circle cx="237.5" cy="207.2" r="8.9" fill="url(#signal-degrade)" stroke="#ffffff" stroke-width="3"></circle>
+<text x="237.5" y="186.3" text-anchor="middle" font-family="Atkinson Hyperlegible Mono Variable, monospace" font-size="15" font-weight="700" fill="#10283a" stroke="#eef6fa" stroke-width="6" stroke-linejoin="round" paint-order="stroke">CRPV Caen</text>
+</svg>
+</div>
+</div>
+</div>
+<div class="urgence" role="region" aria-label="En cas d'urgence">
+  <div class="urgence-titre">En cas d'urgence</div>
+  <div><span class="urgence-numero"><a href="tel:15">15</a> ou <a href="tel:112">112</a></span><span class="urgence-libelle">Urgence vitale : malaise grave, gêne pour respirer</span></div>
+  <div><a class="urgence-numero" href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><span class="urgence-libelle">Intoxication : centre antipoison d'Angers, 24 h sur 24</span></div>
+  <div><a href="que-faire-effet-indesirable.html">Un effet inattendu après un médicament&nbsp;? Que faire&nbsp;→</a><br><a href="normandie/qui-contacter.html">Qui contacter dans les autres situations&nbsp;→</a></div>
+</div>
+
+<section class="section-accueil" aria-labelledby="titre-publics">
+  <h2 id="titre-publics" class="anchored">Vous êtes…</h2>
+  <div class="publics">
+    <div class="public">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"></circle><path d="M5 20.5c.8-4 3.6-6 7-6s6.2 2 7 6"></path></svg></span>
+      <h3 class="anchored">Patient ou proche</h3>
+      <ul>
+        <li><a href="comprendre/lire-une-notice.html">Comprendre la notice</a></li>
+        <li><a href="bon-usage/quand-prendre.html">Quand prendre ses médicaments</a></li>
+        <li><a href="medicaments/situations/conduite.html">Médicaments et conduite</a></li>
+        <li><a href="medicaments/situations/grossesse-allaitement.html">Grossesse et allaitement</a></li>
+        <li><a href="declarer.html">Déclarer un effet indésirable</a></li>
+      </ul>
+    </div>
+    <div class="public">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v5a4 4 0 0 0 8 0v-5"></path><path d="M10 12.5v2a5 5 0 0 0 10 0V13"></path><circle cx="20" cy="11" r="2"></circle></svg></span>
+      <h3 class="anchored">Médecin, pharmacien, soignant</h3>
+      <ul>
+        <li><a href="bon-usage/interactions-ville.html">Interactions fréquentes en ville</a></li>
+        <li><a href="bon-usage/cytochromes.html">Tableau des cytochromes</a></li>
+        <li><a href="medicaments/situations/grossesse-allaitement.html#pour-les-professionnels">Grossesse et allaitement</a></li>
+        <li><a href="declarer.html#professionnels">Déclarer quand on est professionnel</a></li>
+        <li><a href="poser-une-question.html">Poser une question au CRPV</a></li>
+      </ul>
+    </div>
+    <div class="public">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"></path><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"></path><path d="M21.5 9v5"></path></svg></span>
+      <h3 class="anchored">Étudiant en santé</h3>
+      <ul>
+        <li><a href="comprendre/lire-un-rcp.html">Lire un RCP</a></li>
+        <li><a href="comprendre/frequences.html">« Fréquent », « rare » : les fréquences</a></li>
+        <li><a href="comprendre/pourquoi-declarer.html">Pourquoi déclarer</a></li>
+        <li><a href="crpv/enseignement.html">Enseignement et stages</a></li>
+      </ul>
+    </div>
+    <div class="public">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5"></path><path d="M5.5 9v11h13V9"></path><path d="M12 17.5s-3-1.9-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.1-3 4-3 4Z"></path></svg></span>
+      <h3 class="anchored">Soignant en EHPAD ou à domicile</h3>
+      <ul>
+        <li><a href="bon-usage/ecraser-fiche.html">Écraser un comprimé : la fiche à imprimer</a></li>
+        <li><a href="medicaments/situations/sujet-age.html">Médicaments et personnes âgées, chutes</a></li>
+        <li><a href="medicaments/classes/benzodiazepines-apparentes.html">Somnifères et anxiolytiques</a></li>
+        <li><a href="declarer.html#professionnels">Déclarer un effet chez un résident</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-accueil" aria-labelledby="titre-rubriques">
+  <h2 id="titre-rubriques" class="anchored">Explorer le site</h2>
+  <div class="rubriques">
+    <a class="rubrique" href="medicaments/index.html">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-35 12 12)"></rect><path d="m9.4 8.4 5.2 7.2"></path></svg></span>
+      <span><strong>Médicaments</strong><span>Fiches par classe et par maladie courante.</span></span>
+    </a>
+    <a class="rubrique" href="bon-usage/index.html">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V2.8h6V4"></path><path d="m8.8 12.5 2.2 2.2 4.2-4.4"></path></svg></span>
+      <span><strong>Bon usage</strong><span>Quand prendre, écraser un comprimé, interactions.</span></span>
+    </a>
+    <a class="rubrique" href="comprendre/index.html">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z"></path><path d="M12 6.5v13"></path></svg></span>
+      <span><strong>Comprendre</strong><span>La notice, le RCP, les fréquences, le triangle noir.</span></span>
+    </a>
+    <a class="rubrique" href="vigiking/index.html">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg></span>
+      <span><strong>Vigiking</strong><span>Le bulletin des CRPV de Caen et de Rouen.</span></span>
+    </a>
+    <a class="rubrique" href="actualites/index.html">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"></path><path d="M17 9h3v8a2 2 0 0 1-2 2"></path><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"></path></svg></span>
+      <span><strong>Actualités</strong><span>Le digest de la semaine et les alertes officielles.</span></span>
+    </a>
+    <a class="rubrique" href="normandie/index.html">
+      <span class="icone"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></span>
+      <span><strong>En Normandie</strong><span>Qui contacter, les chiffres, les sujets régionaux.</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="section-accueil" aria-labelledby="titre-questions">
+  <h2 id="titre-questions" class="anchored">Les questions qu'on nous pose souvent</h2>
+  <ul class="raccourcis">
+    <li><a href="que-faire-effet-indesirable.html">Je pense avoir un effet indésirable</a></li>
+    <li><a href="bon-usage/ecraser-couper.html">Puis-je écraser ce comprimé&nbsp;?</a></li>
+    <li><a href="medicaments/maux-courants/fievre-douleur-enfant.html">Mon enfant a de la fièvre</a></li>
+    <li><a href="medicaments/classes/anticoagulants-oraux.html">Je prends un anticoagulant</a></li>
+    <li><a href="bon-usage/interactions.html">Puis-je associer ces médicaments&nbsp;?</a></li>
+    <li><a href="medicaments/situations/grossesse-allaitement.html">Je suis enceinte ou j'allaite</a></li>
+  </ul>
+</section>
+<section class="centres" aria-labelledby="titre-centres">
+  <div class="centres-grille">
+    <h2 id="titre-centres" class="anchored">De la Hague au pays de Bray, deux centres pour vous répondre</h2>
+    <p class="centres-chapo">Un effet inattendu, une question sur un médicament&nbsp;? Appelez le centre de votre département.</p>
+    <div class="centres-cartes">
+      <div class="centre">
+        <h3 class="anchored">CRPV de Caen</h3>
+        <p class="centre-departements">Calvados, Manche, Orne</p>
+        <a class="centre-telephone" href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a>
+        <p><a href="crpv/acces.html">Accès et contacts&nbsp;→</a></p>
+      </div>
+      <div class="centre">
+        <h3 class="anchored">CRPV de Rouen</h3>
+        <p class="centre-departements">Eure, Seine-Maritime</p>
+        <a class="centre-telephone" href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a>
+        <p><a href="crpv/acces.html">Accès et contacts&nbsp;→</a></p>
+      </div>
+    </div>
+    <p class="centres-ailleurs">Vous n'habitez pas en Normandie&nbsp;? <a href="crpv/trouver-mon-crpv.html">Trouvez votre centre avec votre code postal&nbsp;→</a></p>
+  </div>
+</section>
+<section id="dernières-actualités" class="level2 accueil-actualites">
+<h2 class="anchored" data-anchor-id="dernières-actualités">Dernières actualités</h2>
+<div id="listing-dernieres-actualites" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-categories="YWxlcnRlcyUyMG9mZmljaWVsbGVz" data-listing-date-sort="1795532400000" data-listing-file-modified-sort="1796198163935" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="129">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./actualites/posts/alertes-officielles.html" class="no-external">Le fil des alertes officielles</a>
+</h3>
+<div class="delink listing-description"><a href="./actualites/posts/alertes-officielles.html" class="no-external">
+<p>Les dernières communications de l’ANSM sur les risques des médicaments et les résumés du comité européen de pharmacovigilance, avec un lien vers chaque source.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./actualites/posts/alertes-officielles.html" class="no-external">
+<div class="listing-date">
+25 nov. 2026
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="ZGlnZXN0" data-listing-date-sort="1795446000000" data-listing-file-modified-sort="1796198163936" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="77">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./actualites/posts/format-digest.html" class="no-external">Digest de la semaine (format de démonstration)</a>
+</h3>
+<div class="delink listing-description"><a href="./actualites/posts/format-digest.html" class="no-external">
+<p>À quoi ressemblera le digest hebdomadaire : trois à cinq informations, deux lignes chacune, la référence et ce que cela change.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./actualites/posts/format-digest.html" class="no-external">
+<div class="listing-date">
+24 nov. 2026
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="ZCVDMyVBOWNyeXB0YWdl" data-listing-date-sort="1795359600000" data-listing-file-modified-sort="1796198163938" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="57">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./actualites/posts/format-etude-buzz.html" class="no-external">Une étude fait le buzz (format de démonstration)</a>
+</h3>
+<div class="delink listing-description"><a href="./actualites/posts/format-etude-buzz.html" class="no-external">
+<p>À quoi ressemblera le décryptage d’une étude dont parlent les médias : ce qu’elle montre, ses limites, que dire aux patients.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./actualites/posts/format-etude-buzz.html" class="no-external">
+<div class="listing-date">
+23 nov. 2026
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">Aucun article correspondant</div>
+</div>
+</section>
+</div>
+<script src="assets/js/accueil.js" defer=""></script>
+
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/basilechretien\.github\.io\/pharmacovigilance-normandie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><strong>Pharmacovigilance Normandie</strong>, de la Hague au pays de Bray.<br>
+<strong>Urgence vitale</strong> : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. <strong>Intoxication</strong> : centre antipoison d’Angers, <a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><br>
+<strong>CRPV de Caen</strong> (Calvados, Manche, Orne) : <a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a><br>
+<strong>CRPV de Rouen</strong> (Eure, Seine-Maritime) : <a href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a><br>
+Prototype non officiel.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="./assets/img/logos/crpv-caen.png" class="logo-partenaire img-fluid" alt="Logo du CRPV Normandie Caen"> <img src="./assets/img/logos/chu-caen-normandie.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Caen Normandie"> <img src="./assets/img/logos/chu-rouen.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Rouen Normandie"></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./a-propos/politique-editoriale.html">
+<p>Politique éditoriale</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./a-propos/mentions-legales.html">
+<p>Mentions légales</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./a-propos/accessibilite.html">
+<p>Accessibilité : non conforme</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./normandie/en/index.html">
+<p>In English (visitors)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+
+// The mascot in the empty state of the site search (docs/mascotte/README.md; tests:
+
+// tests/js/mascotte-recherche.test.mjs). When a search finds nothing, the mascot stands above
+
+// Quarto's "no results" text, on every page (its variant is a gentle one, tests/test_mascotte.py).
+
+// Decorative: alt="" and aria-hidden.
+
+(function () {
+
+  "use strict";
+
+  var VIDE = ".quarto-search-no-results:not(.no-query)";
+
+
+
+  // Quarto's offset from the page to the site root ("../", or an absolute path on the 404 page).
+
+  function source(doc) {
+
+    var meta = doc.querySelector('meta[name="quarto:offset"]');
+
+    return (meta ? meta.getAttribute("content") : "./") + "assets/img/mascotte/mascotte-recherche.svg";
+
+  }
+
+
+
+  function orner(doc) {
+
+    doc.querySelectorAll(VIDE).forEach(function (vide) {
+
+      if (vide.querySelector(".mascotte")) { return; }
+
+      var img = doc.createElement("img");
+
+      img.className = "mascotte";
+
+      img.setAttribute("src", source(doc));
+
+      img.setAttribute("alt", "");
+
+      img.setAttribute("aria-hidden", "true");
+
+      img.setAttribute("width", "60");
+
+      img.setAttribute("height", "70");
+
+      vide.insertBefore(img, vide.firstChild);
+
+    });
+
+  }
+
+
+
+  // The search panel is drawn and redrawn as the reader types.
+
+  new window.MutationObserver(function () { orner(document); })
+
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+
+</script>
+
+<script>
+// The navbar toggle opens a disclosure, not an ARIA menu (user panel, round 2).
+document.querySelectorAll(".navbar-toggler[role='menu']").forEach(function (b) { b.removeAttribute("role"); });
+// "In English" is English text in a French page (RGAA 8.7).
+document.querySelectorAll("a[href*='normandie/en/']").forEach(function (a) {
+  if (/^In English/.test(a.textContent.trim())) { a.setAttribute("lang", "en"); }
+});
+// The correction email carries the address of the page being read.
+document.querySelectorAll("a.signaler-correction").forEach(function (a) {
+  a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
+});
+</script>
+<script>
+(function () {
+  if (!document.querySelector(".tableau-defile")) { return; }
+  var offset = document.querySelector('meta[name="quarto:offset"]');
+  var script = document.createElement("script");
+  script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+  document.body.appendChild(script);
+})();
+</script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

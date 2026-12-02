@@ -464,7 +464,7 @@ erreurs médicamenteuses » (29/05/2026).
 
 ## Outils cliniques, en essai (02/12/2026) : outils/
 
-Trois outils, hors du site publié (`docs/outils.md`) : QT corrigé, fonction rénale, rapport R. Chaque formule est testée sur des valeurs publiées, citées dans `tests/js/`. Sources ouvertes le 02/12/2026 ; celles qui ont refusé la lecture sont nommées ici.
+Quatre outils, hors du site publié (`docs/outils.md`) : QT corrigé, fonction rénale, rapport R, méthode française d'imputabilité. Chaque formule est testée sur des valeurs publiées, citées dans `tests/js/`. Sources ouvertes le 02/12/2026 ; celles qui ont refusé la lecture sont nommées ici.
 
 | Outil | Ce que dit la page | À vérifier par un pharmacologue |
 |---|---|---|
@@ -484,4 +484,5 @@ Trois outils, hors du site publié (`docs/outils.md`) : QT corrigé, fonction r�
 | Méthode française d'imputabilité | Réactualisation de 2011 (version choisie le 02/12/2026). Tables de décision des scores C et S, combinaison en I0 à I6, informativité NI0 à NI2, score bibliographique B1 à B4 | **Les articles d'origine (Arimone 2011 et 2013) sont payants et n'ont pas été lus.** Les tables C et S viennent de deux reprises qui concordent case par case : les images publiées par le Vidal (2023) et une thèse de pharmacie de Limoges (2023). La table de combinaison en I, l'informativité et le score bibliographique ne viennent que de la thèse ; ses dix combinaisons imprimées en annexe concordent avec la table. **À comparer à l'article par un pharmacologue qui y a accès, avant toute publication** |
 | Méthode française d'imputabilité | Les définitions des critères (évolution suggestive, non concluante, non suggestive ; sémiologie évocatrice) sont reformulées d'après la table reproduite par le Vidal | Reformulation à valider ; les exemples de délai sont ceux du texte du Vidal, pas de l'article |
 | Méthode française d'imputabilité | « Selon le Vidal (2023), la version de 1985 est celle que les CRPV et les laboratoires sont tenus d'utiliser » ; l'outil suit celle de 2011 | La thèse de Limoges écrit l'inverse (que la méthode de 2011 est celle des CRPV). Phrase à confirmer ou à retirer par les centres |
+| Méthode française d'imputabilité | « Lui attacher un adjectif peut prêter à confusion » ; la méthode « ne tient pas compte des excipients » | Deux remarques de la thèse de Limoges, qui cite pour la première un article de 2016 (Miremont-Salamé) non lu |
 | Méthode française d'imputabilité | Délai incompatible : l'outil donne C0 sans demander l'évolution ni la réadministration. Les deux questions d'informativité et le score bibliographique sont facultatifs | Choix de l'outil |

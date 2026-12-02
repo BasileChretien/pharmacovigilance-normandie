@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Vérifier si deux médicaments partagent un cytochrome P450 ou la P-glycoprotéine, l’un substrat, l’autre inhibiteur ou inducteur, puis lire la grille des substrats, inhibiteurs et inducteurs, d’après la carte des HUG recoupée avec la FDA. Outil daté, qui ne remplace pas le Thésaurus de l’ANSM.">
+
+<title>Tableau des cytochromes P450 et de la P-glycoprotéine – Pharmacovigilance Normandie</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-665dba2ce09483bc6b3c1ab7f93afd17.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-922c333637ba89195b2fa107fb2aad79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Dark theme and Dark Reader (docs/mode-sombre.md; tests: tests/js/theme-sombre.test.mjs).
+
+// Quarto layers the dark stylesheet (assets/theme-sombre.scss) on the light one when the
+
+// reader chose it with the switch of the navigation bar, or else when the system is dark.
+
+// 1. While the dark theme is on, a <meta name="darkreader-lock"> asks Dark Reader to leave
+
+//    the page alone: the site's own dark theme, checked for contrast, shows instead of
+
+//    Dark Reader's rewrite of it. With the light theme, Dark Reader works as usual.
+
+//    This script runs in <head>, before Quarto picks the theme at the top of <body>, so it
+
+//    applies Quarto's rule itself; then it follows the class Quarto sets on <body>.
+
+// 2. A page always prints in the light theme: the dark stylesheet is set aside for printing.
+
+// 3. The switch is a link: it gets the role and the state of a toggle button.
+
+(function () {
+
+  "use strict";
+
+  var KEY = "quarto-color-scheme"; // Quarto's storage: "alternate" = dark, "default" = light
+
+  var LOCK = "darkreader-lock";
+
+
+
+  // Quarto's rule: the reader's last choice on the switch, otherwise the system setting.
+
+  function sombreChoisi(choix, systemeSombre) {
+
+    if (choix === "alternate") { return true; }
+
+    if (choix === "default") { return false; }
+
+    return systemeSombre;
+
+  }
+
+
+
+  function choixEnregistre(win) {
+
+    if (win.location && win.location.protocol === "file:") { return null; } // Quarto keeps no choice there
+
+    try { return win.localStorage.getItem(KEY); } catch (e) { return null; }
+
+  }
+
+
+
+  function systemeSombre(win) {
+
+    return !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  }
+
+
+
+  function verrou(doc, actif) {
+
+    var meta = doc.head.querySelector('meta[name="' + LOCK + '"]');
+
+    if (actif && !meta) {
+
+      meta = doc.createElement("meta");
+
+      meta.setAttribute("name", LOCK);
+
+      doc.head.appendChild(meta);
+
+    } else if (!actif && meta) {
+
+      meta.parentNode.removeChild(meta);
+
+    }
+
+  }
+
+
+
+  function feuillesSombres(doc) {
+
+    return Array.prototype.slice.call(doc.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate"));
+
+  }
+
+
+
+  function bouton(doc, sombre) {
+
+    var liens = doc.querySelectorAll(".quarto-color-scheme-toggle");
+
+    for (var i = 0; i < liens.length; i++) {
+
+      liens[i].setAttribute("role", "button");
+
+      liens[i].setAttribute("aria-label", "Thème sombre");
+
+      liens[i].setAttribute("aria-pressed", sombre ? "true" : "false");
+
+    }
+
+  }
+
+
+
+  function installer(win, doc) {
+
+    verrou(doc, sombreChoisi(choixEnregistre(win), systemeSombre(win)));
+
+
+
+    var misDeCote = [];
+
+    win.addEventListener("beforeprint", function () {
+
+      misDeCote = feuillesSombres(doc).filter(function (l) { return l.rel === "stylesheet"; });
+
+      misDeCote.forEach(function (l) { l.rel = "disabled-stylesheet"; });
+
+    });
+
+    win.addEventListener("afterprint", function () {
+
+      misDeCote.forEach(function (l) { l.rel = "stylesheet"; });
+
+      misDeCote = [];
+
+    });
+
+
+
+    function suivre() {
+
+      var sombre = doc.body.classList.contains("quarto-dark");
+
+      verrou(doc, sombre);
+
+      bouton(doc, sombre);
+
+    }
+
+    function demarrer() {
+
+      suivre();
+
+      new win.MutationObserver(suivre).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+
+    }
+
+    if (doc.readyState === "loading") {
+
+      doc.addEventListener("DOMContentLoaded", demarrer);
+
+    } else {
+
+      demarrer();
+
+    }
+
+  }
+
+
+
+  window.pvThemeSombre = { sombreChoisi: sombreChoisi, installer: installer }; // for the tests
+
+  installer(window, document);
+
+})();
+
+</script>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/img/logo-mark.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo light-content">
+    <img src="../assets/img/logo-mark-sombre.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Pharmacovigilance Normandie</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../medicaments/index.html"> 
+<span class="menu-text">Médicaments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bon-usage/index.html"> 
+<span class="menu-text">Bon usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../comprendre/index.html"> 
+<span class="menu-text">Comprendre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../vigiking/index.html"> 
+<span class="menu-text">Vigiking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../actualites/index.html"> 
+<span class="menu-text">Actualités</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../normandie/index.html"> 
+<span class="menu-text">En Normandie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outils/index.html"> 
+<span class="menu-text">Outils (essai)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../crpv/index.html"> 
+<span class="menu-text">Les CRPV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../declarer.html"> 
+<span class="menu-text">Déclarer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../poser-une-question.html"> 
+<span class="menu-text">Poser une question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../normandie/en/index.html"> 
+<span class="menu-text">In English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="310808e0ee3e49134682b636136114bf" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Prototype non officiel</strong> : brouillons en cours de relecture, à ne pas utiliser pour une décision de soin. <a href="mailto:pharmacovigilance@chu-caen.fr?subject=Prototype%20Pharmacovigilance%20Normandie%20%3A%20correction" class="signaler-correction">Signaler une correction</a></p>
+</div></div>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <img class="mascotte mascotte-titre" src="../assets/img/mascotte/mascotte-bon-usage.svg" alt="" aria-hidden="true" width="82" height="96">
+      <h1 class="title">Tableau des cytochromes P450 et de la P-glycoprotéine</h1>
+                  <div>
+        <div class="description">
+          Vérifier si deux médicaments partagent un cytochrome P450 ou la P-glycoprotéine, l’un substrat, l’autre inhibiteur ou inducteur, puis lire la grille des substrats, inhibiteurs et inducteurs, d’après la carte des HUG recoupée avec la FDA. Outil daté, qui ne remplace pas le Thésaurus de l’ANSM.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#vérifier-deux-médicaments" id="toc-vérifier-deux-médicaments" class="nav-link active" data-scroll-target="#vérifier-deux-médicaments">Vérifier deux médicaments</a></li>
+  <li><a href="#comment-lire-la-grille" id="toc-comment-lire-la-grille" class="nav-link" data-scroll-target="#comment-lire-la-grille">Comment lire la grille</a></li>
+  <li><a href="#la-grille" id="toc-la-grille" class="nav-link" data-scroll-target="#la-grille">La grille</a></li>
+  <li><a href="#exemples-du-thésaurus-enzyme-par-enzyme" id="toc-exemples-du-thésaurus-enzyme-par-enzyme" class="nav-link" data-scroll-target="#exemples-du-thésaurus-enzyme-par-enzyme">Exemples du Thésaurus, enzyme par enzyme</a></li>
+  <li><a href="#sources-et-méthode" id="toc-sources-et-méthode" class="nav-link" data-scroll-target="#sources-et-méthode">Sources et méthode</a></li>
+  <li><a href="#désaccords-entre-les-hug-et-la-fda" id="toc-désaccords-entre-les-hug-et-la-fda" class="nav-link" data-scroll-target="#désaccords-entre-les-hug-et-la-fda">Désaccords entre les HUG et la FDA</a></li>
+  <li><a href="#ce-que-le-vérificateur-et-la-grille-ne-couvrent-pas" id="toc-ce-que-le-vérificateur-et-la-grille-ne-couvrent-pas" class="nav-link" data-scroll-target="#ce-que-le-vérificateur-et-la-grille-ne-couvrent-pas">Ce que le vérificateur et la grille ne couvrent pas</a></li>
+  <li><a href="#pour-aller-plus-loin" id="toc-pour-aller-plus-loin" class="nav-link" data-scroll-target="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+  <li><a href="#sources-et-relecture" id="toc-sources-et-relecture" class="nav-link" data-scroll-target="#sources-et-relecture">Sources et relecture</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
+
+
+
+
+
+<div class="statut-brouillon" role="note">
+<p>Brouillon à relire : ce contenu n’a pas encore été validé par un pharmacologue.</p>
+</div>
+<p class="imprimer"><button type="button" class="btn btn-outline-primary" onclick="window.print()">Imprimer cette fiche</button></p>
+<div class="ligne-impression" data-texte="Page imprimée depuis https://basilechretien.github.io/pharmacovigilance-normandie/bon-usage/cytochromes.html. Pas encore relu. Vérifiez en ligne qu’elle est à jour.">
+
+</div>
+<!-- NOTE DE RÉDACTION (à retirer avant publication) : les classements HUG ont été relevés le 25/11/2026 sur le PDF « carte_des_cytochromes_2020.pdf », puis revérifiés le 28/11/2026 en relisant par script la couleur et la position de chaque case (substrats, inhibiteurs, inducteurs) : les données concordent avec la carte, sauf le cobicistat, ajouté d'après la liste du Thésaurus. Le gliclazide (substrat du CYP2C9), le sulfaméthoxazole (inhibiteur du CYP2C9) et le cobicistat (inhibiteur de la P-gp), absents de la carte, ont été retirés. Ajouté le 28/11/2026 d'après la carte (case claire avec « ! ») : clopidogrel, substrat mineur du CYP2C19, dont dépend l'exemple clopidogrel + oméprazole. Commercialisation en France vérifiée le 28/11/2026 sur le fichier de la base de données publique du 20/11/2026. Les classements FDA n'ont pas pu être revérifiés le 28/11/2026 (le site de la FDA refuse les accès automatisés). Le PDF renvoie à des tableaux dynamiques sur www.pharmacoclin.ch : ce domaine est en vente au 25/11/2026, aucune version plus récente n'a été trouvée sur hug.ch. Le relecteur peut demander au CIT-PV de Genève s'il existe une mise à jour.
+Données : la grille et le vérificateur sont produits par tools/build/make_cytochromes.py à partir d'un seul fichier, data/cytochromes.yml ; c'est lui qu'il faut corriger. Droits : la carte porte la mention « Copyright SPTC - Genève, mars 2020 » et le site hug.ch n'accorde aucun droit de réutilisation. La page reprend la présentation de la carte (trois tableaux, une ligne par médicament, une colonne par enzyme) et une sélection sourcée de ses classements, filtrée pour la France ; elle ne reproduit pas la carte. Avant publication, demander au CIT-PV de Genève s'il accepte cette reprise. -->
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Une aide pour repérer un mécanisme, pas un avis sur une association
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le vérificateur et la grille aident à repérer un mécanisme pharmacocinétique. Ils sont datés (sources de 2020 à 2026, voir plus bas) et ne citent que des exemples. Ils ne disent pas si une association donnée est autorisée, déconseillée ou contre-indiquée.</p>
+<p>La référence française des interactions est le <a href="https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1">Thésaurus des interactions médicamenteuses de l’ANSM</a>, avec la rubrique 4.5 du RCP de chaque spécialité. L’ANSM précise que la version du 15 septembre 2023 est la dernière : le Thésaurus reste en ligne sans mise à jour jusqu’au 15 juin 2027, et le RCP et la notice sont les seuls documents opposables.</p>
+<p>Chaque résultat est <strong>à revérifier sur le Thésaurus de l’ANSM et le RCP</strong> avant toute décision.</p>
+</div>
+</div>
+<section id="vérifier-deux-médicaments" class="level2">
+<h2 class="anchored" data-anchor-id="vérifier-deux-médicaments">Vérifier deux médicaments</h2>
+<p>Choisissez deux médicaments. Pour chaque cytochrome de la grille (CYP1A2, 2B6, 2C8, 2C9, 2C19, 2D6 et 3A4/5) et pour la P-glycoprotéine (P-gp), le vérificateur cherche si l’un est substrat et l’autre inhibiteur ou inducteur. Il dit alors dans quel sens l’exposition peut varier, et pour lequel des deux.</p>
+<form id="cyp-verificateur" class="cyp-verificateur" hidden="" novalidate="">
+  <div class="cyp-champs">
+    <div class="cyp-champ">
+      <label for="cyp-a">Médicament A</label>
+      <input id="cyp-a" name="cyp-a" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cyp-a-liste" aria-describedby="cyp-aide" autocomplete="off" spellcheck="false">
+      <ul id="cyp-a-liste" class="cyp-suggestions" role="listbox" aria-label="Suggestions pour le médicament A" hidden=""></ul>
+    </div>
+    <div class="cyp-champ">
+      <label for="cyp-b">Médicament B</label>
+      <input id="cyp-b" name="cyp-b" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cyp-b-liste" aria-describedby="cyp-aide" autocomplete="off" spellcheck="false">
+      <ul id="cyp-b-liste" class="cyp-suggestions" role="listbox" aria-label="Suggestions pour le médicament B" hidden=""></ul>
+    </div>
+    <button type="submit" class="btn btn-primary">Vérifier</button>
+  </div>
+  <p id="cyp-aide" class="cyp-aide">Tapez le début d'un nom, avec ou sans accents, puis choisissez dans la liste (flèches, puis Entrée). Votre saisie reste sur votre appareil : elle n'est envoyée nulle part.</p>
+</form>
+<noscript><p class="cyp-aide">Le vérificateur a besoin de JavaScript. La grille plus bas donne les mêmes informations, médicament par médicament.</p></noscript>
+<p id="cyp-statut" class="cyp-statut" role="status" aria-live="polite"></p>
+<div id="cyp-resultat" class="cyp-resultat"></div>
+<div class="cyp-rappel">
+<p><strong>Aucun mécanisme trouvé ne veut pas dire aucune interaction.</strong> Le vérificateur ne lit que la grille ci-dessous, qui ne cite que des exemples. Il ne couvre pas les interactions pharmacodynamiques (effets qui s’additionnent : sédation, saignement, allongement du QT…), les autres transporteurs, ni le polymorphisme génétique. Le niveau officiel d’une association (contre-indication, association déconseillée, précaution d’emploi, à prendre en compte) est donné par le <a href="https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1">Thésaurus des interactions médicamenteuses de l’ANSM</a> et par la rubrique 4.5 du RCP.</p>
+</div>
+<!-- Generated by tools/build/make_cytochromes.py from data/cytochromes.yml: edit the data, not this file. -->
+<script type="application/json" id="cyp-donnees">{"enzymes":[{"id":"CYP1A2","de":"du CYP1A2","ancre":"exemples-cyp1a2"},{"id":"CYP2B6","de":"du CYP2B6","ancre":"exemples-cyp2b6"},{"id":"CYP2C8","de":"du CYP2C8","ancre":"exemples-cyp2c8"},{"id":"CYP2C9","de":"du CYP2C9","ancre":"exemples-cyp2c9"},{"id":"CYP2C19","de":"du CYP2C19","ancre":"exemples-cyp2c19"},{"id":"CYP2D6","de":"du CYP2D6","ancre":"exemples-cyp2d6"},{"id":"CYP3A4/5","de":"du CYP3A4/5","ancre":"exemples-cyp3a4-5"},{"id":"P-gp","de":"de la P-gp","ancre":"exemples-p-gp"}],"sources":{"hug":{"court":"HUG","long":"la carte « Interactions médicamenteuses, cytochromes P450 et P-glycoprotéine » des HUG (mars 2020)"},"thesaurus":{"court":"Thésaurus","long":"la liste des inhibiteurs puissants du CYP3A4 du Thésaurus de l'ANSM (septembre 2023)"}},"source_par_defaut":"hug","medicaments":[{"nom":"Acénocoumarol","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Acide valproïque","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Agomélatine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Alprazolam","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Amiodarone","precision":"","roles":{"CYP1A2":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2D6":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Amitriptyline","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Amlodipine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Apixaban","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"mineure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Aripiprazole","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Atazanavir","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Atorvastatine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Bosentan","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Bupropion","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":true,"source":"hug"}},"CYP2D6":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Caféine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Carbamazépine","precision":"","roles":{"CYP1A2":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C9":{"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}},"P-gp":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Carvédilol","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Célécoxib","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Céliprolol","precision":"","roles":{"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Ciclosporine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Ciprofloxacine","precision":"","roles":{"CYP1A2":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Citalopram","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2D6":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Clarithromycine","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Clobazam","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Clomipramine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Clopidogrel","precision":"","roles":{"CYP2B6":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"substrat":{"voie":"mineure","prodrogue":true,"actif":false,"source":"hug"}}}},{"nom":"Clozapine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Cobicistat","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"thesaurus"}}}},{"nom":"Codéine","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"mineure","prodrogue":true,"actif":false,"source":"hug"}}}},{"nom":"Colchicine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Cyclophosphamide","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":true,"actif":false,"source":"hug"}}}},{"nom":"Dabigatran","precision":"","roles":{"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Dasatinib","precision":"","roles":{"CYP2C8":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Dexaméthasone","precision":"","roles":{"CYP2C8":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C9":{"inducteur":{"force":"modéré","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Dextrométhorphane","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Diazépam","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Diclofénac","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Digoxine","precision":"","roles":{"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Diltiazem","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Doxycycline","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Dronédarone","precision":"","roles":{"CYP2D6":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP3A4/5":{"inhibiteur":{"force":"modéré","source":"hug"}},"P-gp":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Duloxétine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2D6":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Éfavirenz","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"modéré","source":"hug"},"inducteur":{"force":"modéré","source":"hug"}},"CYP2C9":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Enzalutamide","precision":"","roles":{"CYP2C8":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2C9":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"inducteur":{"force":"modéré","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Erlotinib","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Érythromycine","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Ésoméprazole","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Éthinylestradiol","precision":"contraceptifs oraux","roles":{"CYP1A2":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Étravirine","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Évérolimus","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Felbamate","precision":"","roles":{"CYP2C19":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Félodipine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Fentanyl","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Fexofénadine","precision":"","roles":{"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Flécaïnide","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Fluconazole","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2C19":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Fluoxétine","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2D6":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Fluvastatine","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Fluvoxamine","precision":"","roles":{"CYP1A2":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Gemfibrozil","precision":"","roles":{"CYP2C8":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Glibenclamide","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Glimépiride","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Halopéridol","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Ibuprofène","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Imatinib","precision":"","roles":{"CYP2C8":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Imipramine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Irbésartan","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Itraconazole","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Kétoconazole","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Lansoprazole","precision":"","roles":{"CYP1A2":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Légumes crucifères","precision":"chou, brocoli","roles":{"CYP1A2":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Lopéramide","precision":"","roles":{"CYP2C8":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Losartan","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Méthadone","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Métoprolol","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Métronidazole","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Miconazole","precision":"","roles":{"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Midazolam","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Millepertuis","precision":"","roles":{"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}},"P-gp":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Moclobémide","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Modafinil","precision":"","roles":{"CYP1A2":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2B6":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Montélukast","precision":"","roles":{"CYP2C8":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Nébivolol","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Névirapine","precision":"","roles":{"CYP2B6":{"inducteur":{"force":"modéré","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Nifédipine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Nilotinib","precision":"","roles":{"CYP2C8":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Norfloxacine","precision":"","roles":{"CYP1A2":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Olanzapine","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Oméprazole","precision":"","roles":{"CYP1A2":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Oxycodone","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Paclitaxel","precision":"","roles":{"CYP2C8":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Pamplemousse","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Pantoprazole","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Paroxétine","precision":"","roles":{"CYP2D6":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Phénobarbital","precision":"","roles":{"CYP2B6":{"inducteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inducteur":{"force":"puissant","source":"hug"}},"CYP2C19":{"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}},"P-gp":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Phénytoïne","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inducteur":{"force":"puissant","source":"hug"}},"CYP2C19":{"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}},"P-gp":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Piroxicam","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Posaconazole","precision":"","roles":{"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Prasugrel","precision":"","roles":{"CYP2B6":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Primidone","precision":"","roles":{"CYP2B6":{"inducteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inducteur":{"force":"puissant","source":"hug"}},"CYP2C19":{"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}},"P-gp":{"inducteur":{"force":"modéré","source":"hug"}}}},{"nom":"Proguanil","precision":"","roles":{"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":true,"actif":false,"source":"hug"}}}},{"nom":"Propafénone","precision":"","roles":{"CYP1A2":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Propofol","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Quétiapine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Quinidine","precision":"","roles":{"CYP2D6":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Répaglinide","precision":"","roles":{"CYP2C8":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Rifabutine","precision":"","roles":{"CYP3A4/5":{"inducteur":{"force":"modéré","source":"hug"}},"P-gp":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Rifampicine","precision":"","roles":{"CYP2B6":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C8":{"inducteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inducteur":{"force":"puissant","source":"hug"}},"CYP2C19":{"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inducteur":{"force":"puissant","source":"hug"}},"P-gp":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Rispéridone","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Ritonavir","precision":"","roles":{"CYP1A2":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C9":{"inducteur":{"force":"modéré","source":"hug"}},"CYP2C19":{"inducteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Rivaroxaban","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"mineure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Sertraline","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"modéré","source":"hug"}},"CYP2D6":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Sildénafil","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Silibinine","precision":"chardon-Marie","roles":{"CYP2C8":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Simvastatine","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Sirolimus","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Sorafénib","precision":"","roles":{"CYP2C8":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Tabac","precision":"goudrons","roles":{"CYP1A2":{"inducteur":{"force":"puissant","source":"hug"}}}},{"nom":"Tacrolimus","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Tadalafil","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Tamoxifène","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":true,"actif":false,"source":"hug"}}}},{"nom":"Terbinafine","precision":"","roles":{"CYP2D6":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Théophylline","precision":"","roles":{"CYP1A2":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Ticagrélor","precision":"","roles":{"CYP3A4/5":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"P-gp":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Tramadol","precision":"","roles":{"CYP2B6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}},"CYP2D6":{"substrat":{"voie":"mineure","prodrogue":true,"actif":false,"source":"hug"}}}},{"nom":"Triméthoprime","precision":"","roles":{"CYP2C8":{"inhibiteur":{"force":"modéré","source":"hug"}}}},{"nom":"Venlafaxine","precision":"","roles":{"CYP2D6":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}},{"nom":"Vérapamil","precision":"","roles":{"CYP1A2":{"inhibiteur":{"force":"modéré","source":"hug"}},"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}},"P-gp":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Voriconazole","precision":"","roles":{"CYP2B6":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2C9":{"inhibiteur":{"force":"puissant","source":"hug"}},"CYP2C19":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"},"inhibiteur":{"force":"puissant","source":"hug"}},"CYP3A4/5":{"inhibiteur":{"force":"puissant","source":"hug"}}}},{"nom":"Warfarine","precision":"","roles":{"CYP2C9":{"substrat":{"voie":"majeure","prodrogue":false,"actif":false,"source":"hug"}}}}]}</script>
+</section>
+<section id="comment-lire-la-grille" class="level2">
+<h2 class="anchored" data-anchor-id="comment-lire-la-grille">Comment lire la grille</h2>
+<ul>
+<li><strong>Trois tableaux</strong>, comme sur la carte des HUG : les substrats, puis les inhibiteurs, puis les inducteurs. Une ligne par médicament, une colonne par enzyme. La force est écrite en toutes lettres et marquée d’un carré plein (inhibiteur ou inducteur puissant, voie majeure) ou vide (modéré, voie mineure).</li>
+<li><strong>Substrats</strong> : médicaments éliminés par l’enzyme ou transportés par la P-gp. Les HUG distinguent une voie majeure et une voie mineure. Le signe « ! » des HUG, qui signale un métabolite actif, devient « métabolite actif », ou « prodrogue » quand l’effet vient du métabolite. Pour une prodrogue (codéine, tramadol, tamoxifène, clopidogrel), l’inhibition de la voie d’activation peut diminuer l’effet au lieu de l’augmenter : la carte cite la fluoxétine, qui peut abolir l’efficacité de la codéine.</li>
+<li><strong>Inhibiteurs puissants et modérés</strong> : classement des HUG. Pour la FDA, un inhibiteur puissant multiplie par 5 au moins l’aire sous la courbe (ASC) d’un substrat sensible, un inhibiteur modéré la multiplie par 2 à moins de 5.</li>
+<li><strong>Inducteurs</strong> : classement des HUG. Pour la FDA, un inducteur puissant diminue l’ASC d’un substrat sensible de 80 % au moins, un inducteur modéré de 50 % à moins de 80 %. Le CYP2D6 n’a pas d’inducteur cliniquement notable (HUG, FDA) : sa colonne du tableau 3 est vide.</li>
+<li><strong>Une case vide</strong> veut dire que la grille ne cite pas ce médicament pour cette enzyme, pas qu’il n’a aucun effet sur elle.</li>
+<li><strong>Délais</strong> (carte des HUG) : après l’arrêt d’un inhibiteur, l’activité de l’enzyme revient progressivement à la normale en environ 4 demi-vies. Après l’arrêt d’un inducteur, le retour à la normale prend plus de 2 semaines après la disparition de l’inducteur du sang.</li>
+<li><strong>Importance clinique</strong> (carte des HUG) : elle dépend de la part de la voie inhibée ou induite dans la clairance totale, de l’existence de métabolites actifs et des concentrations de l’inhibiteur ou de l’inducteur. Pour la P-gp, elle dépend de l’affinité du substrat pour le transporteur.</li>
+</ul>
+<figure class="figure-pv figure" id="figure-cytochromes-1">
+<svg role="img" aria-labelledby="figure-cytochromes-1-titre" aria-describedby="figure-cytochromes-1-desc" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 440 744" width="440" height="744" font-family="'Atkinson Hyperlegible Next Variable', system-ui, sans-serif" font-size="16" fill="currentColor"><title id="figure-cytochromes-1-titre">Effet d'un inhibiteur et d'un inducteur sur un médicament substrat et sur une prodrogue.</title><desc id="figure-cytochromes-1-desc">Le médicament passe de l'intestin à l'entérocyte, puis par la veine porte à l'hépatocyte, puis dans le sang. Dans l'entérocyte, la P-gp le renvoie vers l'intestin et le CYP3A4 le transforme en métabolites ; dans l'hépatocyte, le CYP3A4 le transforme aussi. Avec un inhibiteur du CYP3A4 ou de la P-gp, plus de substrat atteint le sang : risque de surdosage. Avec un inducteur, moins de substrat atteint le sang : effet diminué. Cas inverse, une prodrogue : la codéine est transformée en morphine par le CYP2D6 ; avec un inhibiteur du CYP2D6 comme la fluoxétine, moins de morphine, effet diminué.</desc>
+
+  <defs>
+
+    <marker id="cytochromes-1-fleche" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+
+      <path d="M0 0 L10 5 L0 10 Z" fill="#073f6e"></path>
+
+    </marker>
+
+    <marker id="cytochromes-1-fleche-grise" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+
+      <path d="M0 0 L10 5 L0 10 Z" fill="#46586a"></path>
+
+    </marker>
+
+  </defs>
+
+
+
+  <!-- Gut lumen -->
+
+  <rect x="8" y="8" width="424" height="48" rx="8" fill="#eef6fa"></rect>
+
+  <text x="160" y="38" font-weight="700">Médicament dans l'intestin</text>
+
+
+
+  <!-- Enterocyte -->
+
+  <rect x="24" y="72" width="392" height="96" rx="14" fill="#ffffff" stroke="#46586a" stroke-width="2"></rect>
+
+  <text x="404" y="96" text-anchor="end" font-weight="700">Entérocyte</text>
+
+  <rect x="56" y="62" width="16" height="22" rx="3" fill="#dcebf3" stroke="#10283a" stroke-width="2"></rect>
+
+  <path d="M140 104 H64 V46" fill="none" stroke="#46586a" stroke-width="2.5" marker-end="url(#cytochromes-1-fleche-grise)"></path>
+
+  <text x="76" y="128" font-weight="700">P-gp</text>
+
+  <path d="M140 140 H174" stroke="#46586a" stroke-width="2.5" marker-end="url(#cytochromes-1-fleche-grise)"></path>
+
+  <rect x="180" y="126" width="88" height="28" rx="6" fill="#e7b03b"></rect>
+
+  <text x="224" y="146" text-anchor="middle" font-weight="700">CYP3A4</text>
+
+  <path d="M268 140 H298" stroke="#46586a" stroke-width="2.5" marker-end="url(#cytochromes-1-fleche-grise)"></path>
+
+  <text x="304" y="146">métabolites</text>
+
+
+
+  <text x="152" y="192" fill="#46586a">veine porte</text>
+
+
+
+  <!-- Hepatocyte -->
+
+  <rect x="24" y="204" width="392" height="88" rx="14" fill="#ffffff" stroke="#46586a" stroke-width="2"></rect>
+
+  <text x="404" y="228" text-anchor="end" font-weight="700">Hépatocyte</text>
+
+  <path d="M140 262 H174" stroke="#46586a" stroke-width="2.5" marker-end="url(#cytochromes-1-fleche-grise)"></path>
+
+  <rect x="180" y="248" width="88" height="28" rx="6" fill="#e7b03b"></rect>
+
+  <text x="224" y="268" text-anchor="middle" font-weight="700">CYP3A4</text>
+
+  <path d="M268 262 H298" stroke="#46586a" stroke-width="2.5" marker-end="url(#cytochromes-1-fleche-grise)"></path>
+
+  <text x="304" y="268">métabolites</text>
+
+
+
+  <!-- Blood -->
+
+  <rect x="8" y="316" width="424" height="44" rx="8" fill="#fdeceb"></rect>
+
+  <text x="160" y="344" font-weight="700">Sang : circulation générale</text>
+
+
+
+  <!-- The substrate's path, drawn last so that it stays on top -->
+
+  <path d="M140 30 V310" stroke="#073f6e" stroke-width="5" marker-end="url(#cytochromes-1-fleche)"></path>
+
+  <circle cx="140" cy="30" r="9" fill="#073f6e"></circle>
+
+
+
+  <!-- With an inhibitor -->
+
+  <rect x="8" y="380" width="424" height="92" rx="10" fill="#fdeceb"></rect>
+
+  <circle cx="40" cy="426" r="19" fill="#ffffff" stroke="#b3261e" stroke-width="2"></circle>
+
+  <path d="M40 437 V416 M32 423 L40 414 L48 423" fill="none" stroke="#b3261e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <text x="72" y="406" font-weight="700">Avec un inhibiteur (CYP3A4, P-gp)</text>
+
+  <text x="72" y="430">plus de substrat atteint le sang :</text>
+
+  <text x="72" y="454" font-weight="700" fill="#b3261e">risque de surdosage</text>
+
+
+
+  <!-- With an inducer -->
+
+  <rect x="8" y="480" width="424" height="92" rx="10" fill="#eef6fa"></rect>
+
+  <circle cx="40" cy="526" r="19" fill="#ffffff" stroke="#073f6e" stroke-width="2"></circle>
+
+  <path d="M40 515 V536 M32 529 L40 538 L48 529" fill="none" stroke="#073f6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <text x="72" y="506" font-weight="700">Avec un inducteur</text>
+
+  <text x="72" y="530">moins de substrat atteint le sang :</text>
+
+  <text x="72" y="554" font-weight="700" fill="#073f6e">effet diminué</text>
+
+
+
+  <!-- Prodrug: the reverse -->
+
+  <rect x="8" y="580" width="424" height="156" rx="10" fill="#ffffff" stroke="#073f6e" stroke-width="2" stroke-dasharray="7 4"></rect>
+
+  <circle cx="40" cy="640" r="19" fill="#ffffff" stroke="#073f6e" stroke-width="2"></circle>
+
+  <path d="M40 629 V650 M32 643 L40 652 L48 643" fill="none" stroke="#073f6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <text x="72" y="606" font-weight="700">Cas inverse, une prodrogue :</text>
+
+  <text x="72" y="630">la codéine est transformée en</text>
+
+  <text x="72" y="654">morphine par le CYP2D6.</text>
+
+  <text x="72" y="682">Avec un inhibiteur du CYP2D6,</text>
+
+  <text x="72" y="706">comme la fluoxétine : moins de</text>
+
+  <text x="72" y="728" font-weight="700" fill="#073f6e">morphine, effet diminué</text>
+
+</svg>
+
+
+<figcaption>Le CYP3A4 et la P-gp limitent la quantité de substrat qui atteint le sang : un inhibiteur l'augmente, un inducteur la diminue. Pour une prodrogue, c'est l'inverse.</figcaption>
+</figure>
+</section>
+<section id="la-grille" class="level2">
+<h2 class="anchored" data-anchor-id="la-grille">La grille</h2>
+<p>Sur téléphone, faites défiler chaque tableau de côté : la colonne des médicaments reste visible.</p>
+<div class="tableau-filtrable" data-libelle="Filtrer la grille par médicament" data-cible="premiere-colonne">
+<!-- Generated by tools/build/make_cytochromes.py from data/cytochromes.yml: edit the data, not this file. -->
+<div id="grille-substrats" class="tableau-defile tableau-large">
+<div class="tableau-defile-cadre" role="region" aria-label="Tableau 1 : substrats" tabindex="0">
+
+<table class="cyp-grille tableau-encadre caption-top table">
+<caption>Tableau 1. Substrats : voie d'élimination majeure ou mineure du médicament par chaque enzyme, ou transport par la P-gp.</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Médicament</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP1A2</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2B6</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C8</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C9</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C19</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2D6</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP3A4/5</th>
+<th data-quarto-table-cell-role="th" scope="col">P-gp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Acénocoumarol</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Agomélatine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Alprazolam</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Amitriptyline</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Amlodipine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Apixaban</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Mineure</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Aripiprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Atorvastatine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Bosentan</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Bupropion</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span> <span class="cyp-drapeau">métabolite actif</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Caféine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Carvédilol</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Célécoxib</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Céliprolol</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Ciclosporine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Citalopram</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Clobazam</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Clomipramine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Clopidogrel</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Mineure</span> <span class="cyp-drapeau">prodrogue</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Clozapine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Codéine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Mineure</span> <span class="cyp-drapeau">prodrogue</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Colchicine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Cyclophosphamide</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span> <span class="cyp-drapeau">prodrogue</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Dabigatran</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Dextrométhorphane</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Diazépam</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Diclofénac</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Digoxine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Duloxétine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Éfavirenz</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Enzalutamide</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Erlotinib</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Ésoméprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Évérolimus</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Félodipine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Fentanyl</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Fexofénadine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Flécaïnide</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Fluvastatine</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Glibenclamide</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Glimépiride</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Halopéridol</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Ibuprofène</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Imipramine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Irbésartan</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Lansoprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Lopéramide</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Losartan</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Méthadone</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Métoprolol</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Midazolam</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Moclobémide</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Montélukast</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Nébivolol</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Nifédipine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Olanzapine</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Oméprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Oxycodone</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Paclitaxel</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Pantoprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Phénytoïne</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Piroxicam</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Proguanil</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span> <span class="cyp-drapeau">prodrogue</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Propafénone</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Propofol</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Quétiapine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Répaglinide</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Rispéridone</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Rivaroxaban</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Mineure</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Sertraline</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Sildénafil</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Simvastatine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Sirolimus</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Tacrolimus</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Tadalafil</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Tamoxifène</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span> <span class="cyp-drapeau">prodrogue</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Théophylline</th>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Ticagrélor</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Tramadol</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Mineure</span> <span class="cyp-drapeau">prodrogue</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Venlafaxine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Voriconazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Warfarine</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Majeure</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div id="grille-inhibiteurs" class="tableau-defile tableau-large">
+<div class="tableau-defile-cadre" role="region" aria-label="Tableau 2 : inhibiteurs" tabindex="0">
+
+<table class="cyp-grille tableau-encadre caption-top table">
+<caption>Tableau 2. Inhibiteurs puissants ou modérés de chaque enzyme ou de la P-gp.</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Médicament</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP1A2</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2B6</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C8</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C9</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C19</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2D6</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP3A4/5</th>
+<th data-quarto-table-cell-role="th" scope="col">P-gp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Acide valproïque</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Amiodarone</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Atazanavir</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Bupropion</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Ciclosporine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Ciprofloxacine</th>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Citalopram</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Clarithromycine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Clobazam</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Clopidogrel</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Cobicistat</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span> <span class="cyp-source">(Thésaurus)</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Dasatinib</th>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Diltiazem</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Doxycycline</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Dronédarone</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Duloxétine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Éfavirenz</th>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Érythromycine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Ésoméprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Éthinylestradiol <span class="cyp-precision">(contraceptifs oraux)</span></th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Étravirine</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Felbamate</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Fluconazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Fluoxétine</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Fluvoxamine</th>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Gemfibrozil</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Halopéridol</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Imatinib</th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Itraconazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Kétoconazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Lansoprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Métronidazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Miconazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Modafinil</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Nilotinib</th>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Norfloxacine</th>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Oméprazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Pamplemousse</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Paroxétine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Posaconazole</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Prasugrel</th>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Propafénone</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Quinidine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Ritonavir</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Sertraline</th>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Silibinine <span class="cyp-precision">(chardon-Marie)</span></th>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Sorafénib</th>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Terbinafine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Triméthoprime</th>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Vérapamil</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Voriconazole</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div id="grille-inducteurs" class="tableau-defile tableau-large">
+<div class="tableau-defile-cadre" role="region" aria-label="Tableau 3 : inducteurs" tabindex="0">
+
+<table class="cyp-grille tableau-encadre caption-top table">
+<caption>Tableau 3. Inducteurs puissants ou modérés de chaque enzyme ou de la P-gp.</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Médicament</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP1A2</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2B6</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C8</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C9</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2C19</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP2D6</th>
+<th data-quarto-table-cell-role="th" scope="col">CYP3A4/5</th>
+<th data-quarto-table-cell-role="th" scope="col">P-gp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Bosentan</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Carbamazépine</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Dexaméthasone</th>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Éfavirenz</th>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Enzalutamide</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Étravirine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Lansoprazole</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Légumes crucifères <span class="cyp-precision">(chou, brocoli)</span></th>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Millepertuis</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Modafinil</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Névirapine</th>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Oméprazole</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Phénobarbital</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Phénytoïne</th>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Primidone</th>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Rifabutine</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Rifampicine</th>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Ritonavir</th>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td></td>
+<td></td>
+<td class="cyp-moyen"><span class="cyp-marque">Modéré</span></td>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">Tabac <span class="cyp-precision">(goudrons)</span></th>
+<td class="cyp-fort"><span class="cyp-marque">Puissant</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="exemples-du-thésaurus-enzyme-par-enzyme" class="level2">
+<h2 class="anchored" data-anchor-id="exemples-du-thésaurus-enzyme-par-enzyme">Exemples du Thésaurus, enzyme par enzyme</h2>
+<p>Chaque exemple et son niveau viennent du Thésaurus de l’ANSM, version de septembre 2023, sauf mention contraire. <em>À revérifier sur le Thésaurus de l’ANSM et le RCP.</em></p>
+<ul>
+<li><span id="exemples-cyp1a2"><strong>CYP1A2</strong></span>. Théophylline + fluvoxamine, théophylline + ciprofloxacine : précaution d’emploi (hausse de la théophyllinémie, surdosage). Clozapine + fluvoxamine : précaution d’emploi. Arrêt du tabac chez un patient sous clozapine ou théophylline : la fumée du tabac induit le CYP1A2 ; à l’arrêt, avec ou sans substitut nicotinique, les concentrations peuvent augmenter (RCP de Leponex et de Nicopatchlib). Le RCP de Nicopatchlib demande d’envisager une réduction graduelle de la dose ; celui de Nicoretteskin classe l’association « à prendre en compte » (risque de surdosage). Clairance de la théophylline diminuée de 32 % après l’arrêt (Benowitz 1989, volontaires sains). Dose de clozapine à l’arrêt : <span class="a-completer" title="Élément à compléter avant publication">[à compléter : conduite chiffrée, par le pharmacologue relecteur ; aucun chiffre dans ces RCP, et les méta-analyses proposent 30 % de réduction guidés par les concentrations résiduelles (Wagner 2020) ou 50 % chez le non-fumeur (Tsuda 2014)]</span>.</li>
+<li><span id="exemples-cyp2b6"><strong>CYP2B6</strong></span>. Méthadone + inducteurs enzymatiques : précaution d’emploi (baisse des concentrations de méthadone ; prises fractionnées en 2 à 3 par jour). Bupropion + éfavirenz (inducteur du CYP2B6) : ASC du bupropion diminuée de 55 % ; dose de bupropion guidée par la réponse clinique, sans dépasser la dose maximale recommandée (RCP d’Éfavirenz Arrow, rubrique 4.5). Le même RCP contre-indique l’association éfavirenz + méthadone (allongement de l’intervalle QTc, rubrique 4.3).</li>
+<li><span id="exemples-cyp2c8"><strong>CYP2C8</strong></span>. Répaglinide + gemfibrozil : contre-indication (hypoglycémie sévère, voire coma). Répaglinide + clopidogrel : à prendre en compte.</li>
+<li><span id="exemples-cyp2c9"><strong>CYP2C9</strong></span>. AVK + miconazole : contre-indication. AVK + fluconazole : précaution d’emploi (INR, jusqu’à 8 jours après l’arrêt). AVK + amiodarone : précaution d’emploi (jusqu’à 4 semaines après l’arrêt). Phénytoïne + fluconazole : précaution d’emploi.</li>
+<li><span id="exemples-cyp2c19"><strong>CYP2C19</strong></span>. Voriconazole + rifampicine : contre-indication (perte d’efficacité). Escitalopram + oméprazole ou ésoméprazole : précaution d’emploi (surveillance clinique et électrocardiographique). Clopidogrel (prodrogue) + oméprazole ou ésoméprazole : pas d’entrée dans le Thésaurus 2023 ; association déconseillée par le RCP de Plavix (baisse de l’exposition au métabolite actif), qui précise que le pantoprazole peut être associé.</li>
+<li><span id="exemples-cyp2d6"><strong>CYP2D6</strong></span>. Codéine ou tramadol + fluoxétine, paroxétine, bupropion, quinidine, terbinafine ou duloxétine : association déconseillée (inefficacité de l’opiacé). Tamoxifène + paroxétine, fluoxétine, bupropion, quinidine ou terbinafine : association déconseillée (baisse d’efficacité). Métoprolol + paroxétine : précaution d’emploi (bradycardie).</li>
+<li><span id="exemples-cyp3a4-5"><strong>CYP3A4/5</strong></span>. Simvastatine, ticagrélor + inhibiteurs puissants du CYP3A4 : contre-indication. Colchicine + macrolides (sauf spiramycine) : contre-indication. Apixaban, rivaroxaban + inhibiteurs puissants : association déconseillée. Immunosuppresseurs + clarithromycine, itraconazole ou kétoconazole : association déconseillée. Estroprogestatifs + inducteurs enzymatiques : association déconseillée ; + millepertuis : contre-indication.</li>
+<li><span id="exemples-p-gp"><strong>P-glycoprotéine (P-gp)</strong></span>. Dabigatran + ciclosporine, dronédarone, itraconazole ou kétoconazole : contre-indication. Dabigatran + amiodarone ou vérapamil : précaution d’emploi (adaptation de dose). Dabigatran + inducteurs enzymatiques puissants : association déconseillée. Digoxine + dronédarone : association déconseillée ; + amiodarone, vérapamil, propafénone ou quinidine : précaution d’emploi.</li>
+</ul>
+</section>
+<section id="sources-et-méthode" class="level2">
+<h2 class="anchored" data-anchor-id="sources-et-méthode">Sources et méthode</h2>
+<p><strong>Base de la grille.</strong> La grille reprend la carte <a href="https://www.hug.ch/sites/interhug/files/structures/pharmacologie_et_toxicologie_cliniques/images/carte_des_cytochromes_2020.pdf">« Interactions médicamenteuses, cytochromes P450 et P-glycoprotéine (Pgp) »</a> du Centre d’informations thérapeutiques et de pharmacovigilance, Service de pharmacologie et toxicologie cliniques des Hôpitaux universitaires de Genève (HUG), version de mars 2020. C’est la version proposée sur la <a href="https://www.hug.ch/pharmacologie-toxicologie-cliniques/ressources">page Ressources du service</a> (« Carte Cytochromes (CYP) 2020 ») au 25 novembre 2026. La carte comprend trois tableaux (substrats, inhibiteurs, inducteurs) pour les CYP1A2, 2B6, 2C8, 2C9, 2C19, 2D6, 2E1, 3A4/5 et la P-gp. La grille en garde la présentation et une sélection de classements, sans le CYP2E1. Pour la carte complète, voir le PDF des HUG.</p>
+<p><strong>Recoupement.</strong> Chaque ligne a été comparée aux listes de la FDA : la <a href="https://www.fda.gov/drugs/drug-interactions-labeling/drug-development-and-drug-interactions-table-substrates-inhibitors-and-inducers">table des substrats, inhibiteurs et inducteurs</a> (à jour au 5 juin 2023) et les <a href="https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems">exemples destinés aux professionnels de santé</a> (à jour au 29 mai 2026). Les désaccords de classement sont signalés plus bas.</p>
+<p><strong>Une exception.</strong> Le cobicistat, absent de la carte des HUG, figure comme inhibiteur puissant du CYP3A4/5 d’après la liste du Thésaurus ; sa case le dit.</p>
+<p><strong>Filtre France.</strong> Ne sont cités que des médicaments commercialisés en France d’après la base de données publique des médicaments (fichier du 20 novembre 2026), plus quelques aliments, plantes et le tabac. Ont été retirées les molécules de la carte des HUG absentes de cette base ou non commercialisées, par exemple : atomoxétine, édoxaban, métamizole, nortriptyline, phenprocoumone, pioglitazone, tizanidine, tolbutamide, triazolam.</p>
+<p><strong>Vérificateur.</strong> Il lit les mêmes données que la grille et les compare enzyme par enzyme. Le sens de la variation suit la figure plus haut : un inhibiteur augmente l’exposition à un substrat et un inducteur la diminue ; pour une prodrogue, c’est l’inverse.</p>
+</section>
+<section id="désaccords-entre-les-hug-et-la-fda" class="level2">
+<h2 class="anchored" data-anchor-id="désaccords-entre-les-hug-et-la-fda">Désaccords entre les HUG et la FDA</h2>
+<p>Les deux sources ne classent pas toujours une molécule de la même façon. Les différences relevées le 25 novembre 2026 :</p>
+<div class="tableau-defile tableau-cartes">
+<div class="tableau-defile-cadre">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Molécule</th>
+<th>HUG (2020)</th>
+<th>FDA (2023-2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Molécule">Ciprofloxacine (CYP1A2)</td>
+<td data-label="HUG (2020)">Inhibiteur puissant</td>
+<td data-label="FDA (2023-2026)">Inhibiteur modéré</td>
+</tr>
+<tr class="even">
+<td data-label="Molécule">Tabac (CYP1A2)</td>
+<td data-label="HUG (2020)">Inducteur puissant</td>
+<td data-label="FDA (2023-2026)">Inducteur modéré</td>
+</tr>
+<tr class="odd">
+<td data-label="Molécule">Clopidogrel (CYP2B6)</td>
+<td data-label="HUG (2020)">Inhibiteur puissant</td>
+<td data-label="FDA (2023-2026)">Inhibiteur faible</td>
+</tr>
+<tr class="even">
+<td data-label="Molécule">Carbamazépine (CYP2B6)</td>
+<td data-label="HUG (2020)">Non classée comme inducteur du 2B6</td>
+<td data-label="FDA (2023-2026)">Inducteur puissant</td>
+</tr>
+<tr class="odd">
+<td data-label="Molécule">Clopidogrel (CYP2C8)</td>
+<td data-label="HUG (2020)">Non classé</td>
+<td data-label="FDA (2023-2026)">Inhibiteur modéré</td>
+</tr>
+<tr class="even">
+<td data-label="Molécule">Fluconazole, miconazole (CYP2C9)</td>
+<td data-label="HUG (2020)">Inhibiteurs puissants</td>
+<td data-label="FDA (2023-2026)">Inhibiteurs modérés (aucun inhibiteur puissant listé)</td>
+</tr>
+<tr class="odd">
+<td data-label="Molécule">Fluoxétine (CYP2C19)</td>
+<td data-label="HUG (2020)">Inhibiteur modéré</td>
+<td data-label="FDA (2023-2026)">Inhibiteur puissant</td>
+</tr>
+<tr class="even">
+<td data-label="Molécule">Oméprazole (CYP2C19)</td>
+<td data-label="HUG (2020)">Inhibiteur puissant</td>
+<td data-label="FDA (2023-2026)">Inhibiteur faible</td>
+</tr>
+<tr class="odd">
+<td data-label="Molécule">Amiodarone (CYP2D6)</td>
+<td data-label="HUG (2020)">Inhibiteur puissant</td>
+<td data-label="FDA (2023-2026)">Inhibiteur faible</td>
+</tr>
+<tr class="even">
+<td data-label="Molécule">Érythromycine, diltiazem, vérapamil, pamplemousse (CYP3A)</td>
+<td data-label="HUG (2020)">Inhibiteurs puissants</td>
+<td data-label="FDA (2023-2026)">Inhibiteurs modérés</td>
+</tr>
+<tr class="odd">
+<td data-label="Molécule">Phénobarbital, primidone (CYP3A)</td>
+<td data-label="HUG (2020)">Inducteurs puissants</td>
+<td data-label="FDA (2023-2026)">Inducteurs modérés</td>
+</tr>
+<tr class="even">
+<td data-label="Molécule">Éfavirenz, bosentan (CYP3A)</td>
+<td data-label="HUG (2020)">Inducteurs puissants</td>
+<td data-label="FDA (2023-2026)">Inducteurs modérés</td>
+</tr>
+<tr class="odd">
+<td data-label="Molécule">Rifampicine (CYP2C8, 2C9, 2B6)</td>
+<td data-label="HUG (2020)">Inducteur puissant (2C8, 2C9)</td>
+<td data-label="FDA (2023-2026)">Inducteur modéré (2C8, 2C9, 2B6)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Le Thésaurus de l’ANSM a sa propre liste d’inhibiteurs puissants du CYP3A4 : clarithromycine, cobicistat, érythromycine, itraconazole, kétoconazole, posaconazole, ritonavir, télithromycine, tucatinib et voriconazole. Ses inducteurs enzymatiques puissants sont l’apalutamide, la carbamazépine, l’enzalutamide, la fosphénytoïne, le phénobarbital, la phénytoïne et la primidone. Pour une décision en France, c’est ce classement, avec le RCP, qui s’applique.</p>
+</section>
+<section id="ce-que-le-vérificateur-et-la-grille-ne-couvrent-pas" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-le-vérificateur-et-la-grille-ne-couvrent-pas">Ce que le vérificateur et la grille ne couvrent pas</h2>
+<ul>
+<li>Les médicaments absents de la grille : elle ne cite que des exemples.</li>
+<li>Les autres transporteurs (OATP1B1, OATP1B3, BCRP, OCT2, MATE) et les enzymes de conjugaison : voir les tables de la FDA.</li>
+<li>Les interactions pharmacodynamiques (addition d’effets sédatifs, hémorragiques, allongement du QT…) : voir le Thésaurus de l’ANSM et la page <a href="../bon-usage/interactions.html">Les interactions à connaître</a>.</li>
+<li>Le CYP2E1, présent dans la carte des HUG.</li>
+<li>Le polymorphisme génétique des CYP (métaboliseurs lents ou ultrarapides). Exemple du CYP2D6 : la codéine produit trop peu de morphine chez les métaboliseurs lents et trop chez les métaboliseurs ultrarapides (HAS, alternatives à la codéine chez l’enfant, 2016).</li>
+</ul>
+<p>Pour une question sur un patient, contactez le centre régional de pharmacovigilance.</p>
+<script src="../assets/js/table-filter.js" defer=""></script>
+<script src="../assets/js/cyp-verificateur.js" defer=""></script>
+
+
+</section>
+<section id="pour-aller-plus-loin" class="level2 plus-loin">
+<h2 class="anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li><a href="https://pharmacomedicale.org/pharmacologie/les-sources-de-variabilite-de-la-reponse-au-medicament/45-variabilites-pharmacocinetiques">Variabilités pharmacocinétiques</a> — Collège national de pharmacologie médicale (pour les professionnels et les étudiants)</li>
+<li><a href="https://www.rfcrpv.fr/codeine-oxycodone-tramadol-et-le-cytochrome-cyp2d6-attention-aux-metabolites-actifs/">Codéine, oxycodone, tramadol et le cytochrome CYP2D6 : attention aux métabolites actifs !</a> — Réseau français des centres régionaux de pharmacovigilance</li>
+<li><a href="https://www.theriaque.org/">Thériaque : base de données sur le médicament, inscription gratuite</a> — Centre national hospitalier d’information sur le médicament</li>
+</ul>
+</section>
+<section id="sources-et-relecture" class="level2 sources-relecture">
+<h2 class="anchored" data-anchor-id="sources-et-relecture">Sources et relecture</h2>
+<ul>
+<li><a href="https://www.hug.ch/sites/interhug/files/structures/pharmacologie_et_toxicologie_cliniques/images/carte_des_cytochromes_2020.pdf">Hôpitaux universitaires de Genève (HUG), Service de pharmacologie et toxicologie cliniques, Centre d’informations thérapeutiques et de pharmacovigilance : Interactions médicamenteuses, cytochromes P450 et P-glycoprotéine (Pgp), mars 2020 (« Carte Cytochromes (CYP) 2020 »)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.hug.ch/pharmacologie-toxicologie-cliniques/ressources">HUG, Pharmacologie et toxicologie cliniques, page Ressources (lien vers la carte des cytochromes)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.fda.gov/drugs/drug-interactions-labeling/drug-development-and-drug-interactions-table-substrates-inhibitors-and-inducers">FDA, Drug Development and Drug Interactions: Table of Substrates, Inhibitors and Inducers (contenu à jour au 05/<wbr>06/<wbr>2023)</a> (consulté le 25/11/2026)</li>
+<li><a href="https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems">FDA, For Healthcare Professionals: FDA’s Examples of Drugs that Interact with CYP Enzymes and Transporter Systems (contenu à jour au 29/<wbr>05/<wbr>2026)</a> (consulté le 25/11/2026)</li>
+<li><a href="https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1">ANSM, Thésaurus des interactions médicamenteuses (page de référence ; dernière version du 15 septembre 2023, en ligne sans mise à jour jusqu’au 15 juin 2027)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://ansm.sante.fr/uploads/2024/06/07/20230915-thesaurus-interactions-medicamenteuses-septembre-2023.pdf">ANSM, Thésaurus des interactions médicamenteuses, septembre 2023 (PDF)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.ema.europa.eu/fr/documents/product-information/plavix-epar-product-information_fr.pdf">EMA, Plavix (clopidogrel) : informations sur le produit, RCP, rubrique 4.5 (oméprazole, ésoméprazole, pantoprazole)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.has-sante.fr/jcms/c_2010340/fr/prise-en-charge-medicamenteuse-de-la-douleur-chez-l-enfant-alternatives-a-la-codeine">HAS, Prise en charge médicamenteuse de la douleur chez l’enfant : alternatives à la codéine, 2016 (polymorphisme du CYP2D6)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/telechargement">Base de données publique des médicaments, fichiers téléchargeables du 20/<wbr>11/<wbr>2026 (statut de commercialisation des molécules citées)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/62552920/extrait">RCP LEPONEX 100 mg, comprimé sécable, rubrique 4.5 (clozapine et arrêt du tabac) (base de données publique des médicaments)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/62155071/extrait">RCP NICOPATCHLIB 21 mg/<wbr>24 heures, dispositif transdermique, rubriques 4.4 et 4.5 (arrêt du tabac et CYP1A2) (base de données publique des médicaments)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/67862848/extrait">RCP NICORETTESKIN 25 mg/<wbr>16 heures, dispositif transdermique, rubrique 4.5 (médicaments à risque lors du sevrage tabagique) (base de données publique des médicaments)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/65716353/extrait">RCP EFAVIRENZ ARROW 600 mg, comprimé pelliculé, rubriques 4.3 et 4.5 (bupropion, méthadone) (base de données publique des médicaments)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://doi.org/10.1016/0753-3322(89)90183-2">Benowitz NL et al.&nbsp;Nicotine gum and theophylline metabolism. Biomed Pharmacother 1989;<wbr>43:<wbr>1-3. doi:<wbr>10.<wbr>1016/<wbr>0753-3322(89)90183-2 (volontaires sains)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://doi.org/10.1111/acps.13228">Wagner E et al.&nbsp;Impact of smoking behavior on clozapine blood levels: a systematic review and meta-analysis. Acta Psychiatr Scand 2020;<wbr>142:<wbr>456-66. doi:<wbr>10.<wbr>1111/<wbr>acps.<wbr>13228</a> (consulté le 29/11/2026)</li>
+<li><a href="https://doi.org/10.1136/bmjopen-2013-004216">Tsuda Y et al.&nbsp;Meta-analysis: the effects of smoking on the disposition of two commonly used antipsychotic agents, olanzapine and clozapine. BMJ Open 2014;<wbr>4:<wbr>e004216. doi:<wbr>10.<wbr>1136/<wbr>bmjopen-2013-004216</a> (consulté le 29/11/2026)</li>
+</ul>
+<p>Pas encore relu.</p>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/basilechretien\.github\.io\/pharmacovigilance-normandie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><strong>Pharmacovigilance Normandie</strong>, de la Hague au pays de Bray.<br>
+<strong>Urgence vitale</strong> : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. <strong>Intoxication</strong> : centre antipoison d’Angers, <a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><br>
+<strong>CRPV de Caen</strong> (Calvados, Manche, Orne) : <a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a><br>
+<strong>CRPV de Rouen</strong> (Eure, Seine-Maritime) : <a href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a><br>
+Prototype non officiel.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="../assets/img/logos/crpv-caen.png" class="logo-partenaire img-fluid" alt="Logo du CRPV Normandie Caen"> <img src="../assets/img/logos/chu-caen-normandie.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Caen Normandie"> <img src="../assets/img/logos/chu-rouen.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Rouen Normandie"></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/politique-editoriale.html">
+<p>Politique éditoriale</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/mentions-legales.html">
+<p>Mentions légales</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../a-propos/accessibilite.html">
+<p>Accessibilité : non conforme</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../normandie/en/index.html">
+<p>In English (visitors)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+
+// The mascot in the empty state of the site search (docs/mascotte/README.md; tests:
+
+// tests/js/mascotte-recherche.test.mjs). When a search finds nothing, the mascot stands above
+
+// Quarto's "no results" text, on every page (its variant is a gentle one, tests/test_mascotte.py).
+
+// Decorative: alt="" and aria-hidden.
+
+(function () {
+
+  "use strict";
+
+  var VIDE = ".quarto-search-no-results:not(.no-query)";
+
+
+
+  // Quarto's offset from the page to the site root ("../", or an absolute path on the 404 page).
+
+  function source(doc) {
+
+    var meta = doc.querySelector('meta[name="quarto:offset"]');
+
+    return (meta ? meta.getAttribute("content") : "./") + "assets/img/mascotte/mascotte-recherche.svg";
+
+  }
+
+
+
+  function orner(doc) {
+
+    doc.querySelectorAll(VIDE).forEach(function (vide) {
+
+      if (vide.querySelector(".mascotte")) { return; }
+
+      var img = doc.createElement("img");
+
+      img.className = "mascotte";
+
+      img.setAttribute("src", source(doc));
+
+      img.setAttribute("alt", "");
+
+      img.setAttribute("aria-hidden", "true");
+
+      img.setAttribute("width", "60");
+
+      img.setAttribute("height", "70");
+
+      vide.insertBefore(img, vide.firstChild);
+
+    });
+
+  }
+
+
+
+  // The search panel is drawn and redrawn as the reader types.
+
+  new window.MutationObserver(function () { orner(document); })
+
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+
+</script>
+
+<script>
+// The navbar toggle opens a disclosure, not an ARIA menu (user panel, round 2).
+document.querySelectorAll(".navbar-toggler[role='menu']").forEach(function (b) { b.removeAttribute("role"); });
+// "In English" is English text in a French page (RGAA 8.7).
+document.querySelectorAll("a[href*='normandie/en/']").forEach(function (a) {
+  if (/^In English/.test(a.textContent.trim())) { a.setAttribute("lang", "en"); }
+});
+// The correction email carries the address of the page being read.
+document.querySelectorAll("a.signaler-correction").forEach(function (a) {
+  a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
+});
+</script>
+<script>
+(function () {
+  if (!document.querySelector(".tableau-defile")) { return; }
+  var offset = document.querySelector('meta[name="quarto:offset"]');
+  var script = document.createElement("script");
+  script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+  document.body.appendChild(script);
+})();
+</script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="ISRS, IRSN, tricycliques et mirtazapine : délai d’action, symptômes à l’arrêt, syndrome sérotoninergique, manque de sel chez la personne âgée et interactions.">
+
+<title>Les antidépresseurs – Pharmacovigilance Normandie</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-665dba2ce09483bc6b3c1ab7f93afd17.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-09b9b662b2a48b021733486d7b69136c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-3437e9f7617b80e6c539900c9cfd64e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-09b9b662b2a48b021733486d7b69136c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Dark theme and Dark Reader (docs/mode-sombre.md; tests: tests/js/theme-sombre.test.mjs).
+
+// Quarto layers the dark stylesheet (assets/theme-sombre.scss) on the light one when the
+
+// reader chose it with the switch of the navigation bar, or else when the system is dark.
+
+// 1. While the dark theme is on, a <meta name="darkreader-lock"> asks Dark Reader to leave
+
+//    the page alone: the site's own dark theme, checked for contrast, shows instead of
+
+//    Dark Reader's rewrite of it. With the light theme, Dark Reader works as usual.
+
+//    This script runs in <head>, before Quarto picks the theme at the top of <body>, so it
+
+//    applies Quarto's rule itself; then it follows the class Quarto sets on <body>.
+
+// 2. A page always prints in the light theme: the dark stylesheet is set aside for printing.
+
+// 3. The switch is a link: it gets the role and the state of a toggle button.
+
+(function () {
+
+  "use strict";
+
+  var KEY = "quarto-color-scheme"; // Quarto's storage: "alternate" = dark, "default" = light
+
+  var LOCK = "darkreader-lock";
+
+
+
+  // Quarto's rule: the reader's last choice on the switch, otherwise the system setting.
+
+  function sombreChoisi(choix, systemeSombre) {
+
+    if (choix === "alternate") { return true; }
+
+    if (choix === "default") { return false; }
+
+    return systemeSombre;
+
+  }
+
+
+
+  function choixEnregistre(win) {
+
+    if (win.location && win.location.protocol === "file:") { return null; } // Quarto keeps no choice there
+
+    try { return win.localStorage.getItem(KEY); } catch (e) { return null; }
+
+  }
+
+
+
+  function systemeSombre(win) {
+
+    return !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  }
+
+
+
+  function verrou(doc, actif) {
+
+    var meta = doc.head.querySelector('meta[name="' + LOCK + '"]');
+
+    if (actif && !meta) {
+
+      meta = doc.createElement("meta");
+
+      meta.setAttribute("name", LOCK);
+
+      doc.head.appendChild(meta);
+
+    } else if (!actif && meta) {
+
+      meta.parentNode.removeChild(meta);
+
+    }
+
+  }
+
+
+
+  function feuillesSombres(doc) {
+
+    return Array.prototype.slice.call(doc.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate"));
+
+  }
+
+
+
+  function bouton(doc, sombre) {
+
+    var liens = doc.querySelectorAll(".quarto-color-scheme-toggle");
+
+    for (var i = 0; i < liens.length; i++) {
+
+      liens[i].setAttribute("role", "button");
+
+      liens[i].setAttribute("aria-label", "Thème sombre");
+
+      liens[i].setAttribute("aria-pressed", sombre ? "true" : "false");
+
+    }
+
+  }
+
+
+
+  function installer(win, doc) {
+
+    verrou(doc, sombreChoisi(choixEnregistre(win), systemeSombre(win)));
+
+
+
+    var misDeCote = [];
+
+    win.addEventListener("beforeprint", function () {
+
+      misDeCote = feuillesSombres(doc).filter(function (l) { return l.rel === "stylesheet"; });
+
+      misDeCote.forEach(function (l) { l.rel = "disabled-stylesheet"; });
+
+    });
+
+    win.addEventListener("afterprint", function () {
+
+      misDeCote.forEach(function (l) { l.rel = "stylesheet"; });
+
+      misDeCote = [];
+
+    });
+
+
+
+    function suivre() {
+
+      var sombre = doc.body.classList.contains("quarto-dark");
+
+      verrou(doc, sombre);
+
+      bouton(doc, sombre);
+
+    }
+
+    function demarrer() {
+
+      suivre();
+
+      new win.MutationObserver(suivre).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+
+    }
+
+    if (doc.readyState === "loading") {
+
+      doc.addEventListener("DOMContentLoaded", demarrer);
+
+    } else {
+
+      demarrer();
+
+    }
+
+  }
+
+
+
+  window.pvThemeSombre = { sombreChoisi: sombreChoisi, installer: installer }; // for the tests
+
+  installer(window, document);
+
+})();
+
+</script>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/img/logo-mark.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo light-content">
+    <img src="../../assets/img/logo-mark-sombre.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Pharmacovigilance Normandie</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../medicaments/index.html"> 
+<span class="menu-text">Médicaments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../bon-usage/index.html"> 
+<span class="menu-text">Bon usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../comprendre/index.html"> 
+<span class="menu-text">Comprendre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../vigiking/index.html"> 
+<span class="menu-text">Vigiking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../actualites/index.html"> 
+<span class="menu-text">Actualités</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../normandie/index.html"> 
+<span class="menu-text">En Normandie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../outils/index.html"> 
+<span class="menu-text">Outils (essai)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../crpv/index.html"> 
+<span class="menu-text">Les CRPV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../declarer.html"> 
+<span class="menu-text">Déclarer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../poser-une-question.html"> 
+<span class="menu-text">Poser une question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../normandie/en/index.html"> 
+<span class="menu-text">In English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="310808e0ee3e49134682b636136114bf" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Prototype non officiel</strong> : brouillons en cours de relecture, à ne pas utiliser pour une décision de soin. <a href="mailto:pharmacovigilance@chu-caen.fr?subject=Prototype%20Pharmacovigilance%20Normandie%20%3A%20correction" class="signaler-correction">Signaler une correction</a></p>
+</div></div>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <img class="mascotte mascotte-titre" src="../../assets/img/mascotte/mascotte-medicaments.svg" alt="" aria-hidden="true" width="82" height="96">
+      <h1 class="title">Les antidépresseurs</h1>
+                  <div>
+        <div class="description">
+          ISRS, IRSN, tricycliques et mirtazapine : délai d’action, symptômes à l’arrêt, syndrome sérotoninergique, manque de sel chez la personne âgée et interactions.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#pour-les-patients" id="toc-pour-les-patients" class="nav-link active" data-scroll-target="#pour-les-patients">Pour les patients</a>
+  <ul class="collapse">
+  <li><a href="#à-quoi-sert-ce-traitement" id="toc-à-quoi-sert-ce-traitement" class="nav-link" data-scroll-target="#à-quoi-sert-ce-traitement">À quoi sert ce traitement ?</a></li>
+  <li><a href="#comment-le-prendre" id="toc-comment-le-prendre" class="nav-link" data-scroll-target="#comment-le-prendre">Comment le prendre ?</a></li>
+  <li><a href="#quels-effets-indésirables" id="toc-quels-effets-indésirables" class="nav-link" data-scroll-target="#quels-effets-indésirables">Quels effets indésirables ?</a></li>
+  <li><a href="#quel-risque-particulier-chez-les-personnes-âgées" id="toc-quel-risque-particulier-chez-les-personnes-âgées" class="nav-link" data-scroll-target="#quel-risque-particulier-chez-les-personnes-âgées">Quel risque particulier chez les personnes âgées ?</a></li>
+  <li><a href="#avec-quels-médicaments-faut-il-être-prudent" id="toc-avec-quels-médicaments-faut-il-être-prudent" class="nav-link" data-scroll-target="#avec-quels-médicaments-faut-il-être-prudent">Avec quels médicaments faut-il être prudent ?</a></li>
+  <li><a href="#grossesse-allaitement-conduite" id="toc-grossesse-allaitement-conduite" class="nav-link" data-scroll-target="#grossesse-allaitement-conduite">Grossesse, allaitement, conduite</a></li>
+  <li><a href="#puis-je-arrêter-mon-traitement" id="toc-puis-je-arrêter-mon-traitement" class="nav-link" data-scroll-target="#puis-je-arrêter-mon-traitement">Puis-je arrêter mon traitement ?</a></li>
+  <li><a href="#signaler-un-effet-indésirable" id="toc-signaler-un-effet-indésirable" class="nav-link" data-scroll-target="#signaler-un-effet-indésirable">Signaler un effet indésirable</a></li>
+  </ul></li>
+  <li><a href="#pour-les-professionnels" id="toc-pour-les-professionnels" class="nav-link" data-scroll-target="#pour-les-professionnels">Pour les professionnels</a>
+  <ul class="collapse">
+  <li><a href="#points-clés-de-sécurité" id="toc-points-clés-de-sécurité" class="nav-link" data-scroll-target="#points-clés-de-sécurité">Points clés de sécurité</a></li>
+  <li><a href="#surveillance" id="toc-surveillance" class="nav-link" data-scroll-target="#surveillance">Surveillance</a></li>
+  <li><a href="#interactions-majeures" id="toc-interactions-majeures" class="nav-link" data-scroll-target="#interactions-majeures">Interactions majeures</a></li>
+  <li><a href="#adaptation-des-doses" id="toc-adaptation-des-doses" class="nav-link" data-scroll-target="#adaptation-des-doses">Adaptation des doses</a></li>
+  <li><a href="#pièges-fréquents" id="toc-pièges-fréquents" class="nav-link" data-scroll-target="#pièges-fréquents">Pièges fréquents</a></li>
+  <li><a href="#mesures-de-réduction-du-risque" id="toc-mesures-de-réduction-du-risque" class="nav-link" data-scroll-target="#mesures-de-réduction-du-risque">Mesures de réduction du risque</a></li>
+  </ul></li>
+  <li><a href="#notices-et-rcp-officiels" id="toc-notices-et-rcp-officiels" class="nav-link" data-scroll-target="#notices-et-rcp-officiels">Notices et RCP officiels</a></li>
+  <li><a href="#pour-aller-plus-loin" id="toc-pour-aller-plus-loin" class="nav-link" data-scroll-target="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+  <li><a href="#sources-et-relecture" id="toc-sources-et-relecture" class="nav-link" data-scroll-target="#sources-et-relecture">Sources et relecture</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
+
+
+
+
+
+<div class="statut-brouillon" role="note">
+<p>Brouillon à relire : ce contenu n’a pas encore été validé par un pharmacologue.</p>
+</div>
+<p class="imprimer"><button type="button" class="btn btn-outline-primary" onclick="window.print()">Imprimer cette fiche</button></p>
+<div class="ligne-impression" data-texte="Page imprimée depuis https://basilechretien.github.io/pharmacovigilance-normandie/medicaments/classes/antidepresseurs.html. Pas encore relu. Vérifiez en ligne qu’elle est à jour.">
+
+</div>
+<div class="versions" role="navigation" aria-label="Versions de la page">
+Aller à la version : <a href="#pour-les-patients">Pour les patients</a><span class="versions-sep" aria-hidden="true"> · </span><a href="#pour-les-professionnels">Pour les professionnels</a>
+</div>
+<section id="pour-les-patients" class="level2 partie partie-patients">
+<h2 class="anchored" data-anchor-id="pour-les-patients">Pour les patients</h2>
+<div class="a-retenir encadre" role="note" aria-label="À retenir">
+<div class="encadre-titre">
+À retenir
+</div>
+<ul>
+<li>L’effet n’est pas immédiat : il faut en général 2 à 4 semaines.</li>
+<li>N’arrêtez jamais d’un coup : la dose se diminue peu à peu, avec votre médecin.</li>
+<li>Agitation, fièvre, tremblements ou diarrhée après un nouveau médicament : consultez vite.</li>
+</ul>
+</div>
+<section id="à-quoi-sert-ce-traitement" class="level3">
+<h3 class="anchored" data-anchor-id="à-quoi-sert-ce-traitement">À quoi sert ce traitement ?</h3>
+<p>Les antidépresseurs traitent la dépression. Certains traitent aussi l’anxiété, les troubles obsessionnels ou certaines douleurs des nerfs.</p>
+<p>Il existe plusieurs familles :</p>
+<ul>
+<li>les plus prescrits agissent sur la sérotonine (un messager du cerveau) : sertraline (Zoloft), escitalopram (Seroplex), fluoxétine, paroxétine ;</li>
+<li>les mixtes : venlafaxine (Effexor), duloxétine ;</li>
+<li>les tricycliques, plus anciens : amitriptyline (Laroxyl), clomipramine ;</li>
+<li>la mirtazapine (Norset).</li>
+</ul>
+</section>
+<section id="comment-le-prendre" class="level3">
+<h3 class="anchored" data-anchor-id="comment-le-prendre">Comment le prendre ?</h3>
+<p>Prenez votre comprimé une fois par jour, à heure fixe. La sertraline se prend pendant un repas.</p>
+<p>Vous vous sentirez mieux après 2 à 4 semaines en général. Continuez même si vous ne sentez encore rien. Après la guérison, le traitement dure en général encore au moins 6 mois. Cela évite une rechute.</p>
+<figure class="figure-pv figure" id="figure-antidepresseurs-1">
+<svg role="img" aria-labelledby="figure-antidepresseurs-1-titre" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 440 340" width="440" height="340" font-family="'Atkinson Hyperlegible Next Variable', system-ui, sans-serif" font-size="16" fill="currentColor"><title id="figure-antidepresseurs-1-titre">Frise du traitement. Semaines 1 à 2 : effets indésirables possibles, pas encore d'effet. Semaines 2 à 4 : l'effet commence. Après la guérison : au moins 6 mois encore, pour éviter une rechute. Ensuite : baisse progressive de la dose, avec le médecin.</title>
+
+  <!-- Time line -->
+
+  <line x1="116" y1="44" x2="116" y2="292" stroke="#d5e2ea" stroke-width="4"></line>
+
+  <g fill="#ffffff" stroke="#073f6e" stroke-width="3">
+
+    <circle cx="116" cy="44" r="8"></circle><circle cx="116" cy="124" r="8"></circle><circle cx="116" cy="204" r="8"></circle><circle cx="116" cy="292" r="8"></circle>
+
+  </g>
+
+
+
+  <!-- Weeks 1 to 2 -->
+
+  <text x="16" y="38" font-weight="700">Semaines</text>
+
+  <text x="16" y="58" font-weight="700">1 à 2</text>
+
+  <rect x="136" y="12" width="288" height="64" rx="10" fill="#ffffff" stroke="#46586a" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+
+  <text x="150" y="38">Effets indésirables possibles,</text>
+
+  <text x="150" y="60">pas encore d'effet</text>
+
+
+
+  <!-- Weeks 2 to 4 -->
+
+  <text x="16" y="118" font-weight="700">Semaines</text>
+
+  <text x="16" y="138" font-weight="700">2 à 4</text>
+
+  <rect x="136" y="92" width="288" height="64" rx="10" fill="#eef6fa"></rect>
+
+  <text x="150" y="130" font-size="17" font-weight="700">L'effet commence</text>
+
+
+
+  <!-- After recovery -->
+
+  <text x="16" y="198" font-weight="700">Après la</text>
+
+  <text x="16" y="218" font-weight="700">guérison</text>
+
+  <rect x="136" y="172" width="288" height="64" rx="10" fill="#e6f7ef" stroke="#0b6b45" stroke-width="2"></rect>
+
+  <text x="150" y="198" font-size="17" font-weight="700" fill="#0b6b45">Au moins 6 mois encore,</text>
+
+  <text x="150" y="220">pour éviter une rechute</text>
+
+
+
+  <!-- Then -->
+
+  <text x="16" y="298" font-weight="700">Ensuite</text>
+
+  <rect x="136" y="252" width="288" height="76" rx="10" fill="#eef6fa"></rect>
+
+  <text x="150" y="282">Baisse progressive de la</text>
+
+  <text x="150" y="304">dose, avec le médecin</text>
+
+  <path d="M352 272 H368 V284 H384 V296 H400 V308 H412" fill="none" stroke="#073f6e" stroke-width="3" stroke-linejoin="round"></path>
+
+</svg>
+
+
+<figcaption>L'effet arrive en 2 à 4 semaines. Le traitement continue au moins 6 mois après la guérison.</figcaption>
+</figure>
+<p>En cas d’oubli, ne prenez pas de dose double. Prenez la dose suivante à l’heure habituelle.</p>
+</section>
+<section id="quels-effets-indésirables" class="level3">
+<h3 class="anchored" data-anchor-id="quels-effets-indésirables">Quels effets indésirables ?</h3>
+<p>Ils sont plus fréquents les premières semaines et diminuent souvent ensuite. Avec la sertraline, plus de 1 personne sur 10 a des nausées, une diarrhée, des vertiges, des maux de tête, une insomnie ou une somnolence.</p>
+<p>Les troubles sexuels sont fréquents : baisse du désir, difficulté à éjaculer. Des cas de troubles qui ont duré après l’arrêt ont été rapportés. Parlez-en à votre médecin.</p>
+<p>Les tricycliques peuvent donner une bouche sèche, une constipation et des vertiges en se levant. La mirtazapine donne souvent envie de dormir et fait prendre du poids.</p>
+<p>Les antidépresseurs qui agissent sur la sérotonine peuvent favoriser les saignements. Ce risque augmente avec l’aspirine, les anti-inflammatoires ou les médicaments qui fluidifient le sang.</p>
+</section>
+<section id="quel-risque-particulier-chez-les-personnes-âgées" class="level3">
+<h3 class="anchored" data-anchor-id="quel-risque-particulier-chez-les-personnes-âgées">Quel risque particulier chez les personnes âgées ?</h3>
+<p>Ces mêmes antidépresseurs peuvent faire baisser le sel dans le sang (hyponatrémie). Le risque est plus grand chez les personnes âgées et sous diurétique (médicament qui fait uriner). Les signes sont des maux de tête, une confusion, des troubles de la mémoire, une faiblesse et des chutes.</p>
+<div class="quand-consulter encadre" role="note" aria-label="Quand consulter">
+<div class="encadre-titre">
+Quand consulter
+</div>
+<ul>
+<li>Idées de suicide ou envie de vous faire du mal : appelez le 3114 (gratuit, jour et nuit) ou le 15.</li>
+<li>Agitation, confusion, fièvre, sueurs, tremblements, raideur ou diarrhée : consultez en urgence.</li>
+<li>Chez une personne âgée : confusion, faiblesse ou chute.</li>
+<li>Saignement inhabituel du nez, des gencives, ou selles noires.</li>
+<li>Sous mirtazapine : fièvre, mal de gorge ou aphtes.</li>
+<li>Douleur de l’œil ou vue trouble.</li>
+</ul>
+</div>
+<p>Au début du traitement, les idées noires peuvent augmenter. Vos proches peuvent aider à repérer un changement.</p>
+</section>
+<section id="avec-quels-médicaments-faut-il-être-prudent" class="level3">
+<h3 class="anchored" data-anchor-id="avec-quels-médicaments-faut-il-être-prudent">Avec quels médicaments faut-il être prudent ?</h3>
+<p>Certaines associations provoquent un excès de sérotonine, appelé syndrome sérotoninergique (agitation, fièvre, tremblements, diarrhée). Demandez conseil avant de prendre :</p>
+<ul>
+<li>du tramadol (antidouleur) ;</li>
+<li>un triptan (contre la migraine) ;</li>
+<li>du millepertuis, une plante vendue sans ordonnance ;</li>
+<li>du lithium ou un autre antidépresseur.</li>
+</ul>
+<p>Avec l’escitalopram, de nombreux médicaments sont interdits car ils dérèglent le rythme du cœur. Montrez toujours votre ordonnance au pharmacien.</p>
+</section>
+<section id="grossesse-allaitement-conduite" class="level3">
+<h3 class="anchored" data-anchor-id="grossesse-allaitement-conduite">Grossesse, allaitement, conduite</h3>
+<p>Si vous envisagez une grossesse, parlez-en à votre médecin sans arrêter seul votre traitement. Le Centre de référence sur les agents tératogènes (CRAT) informe les professionnels sur <a href="https://www.lecrat.fr">lecrat.fr</a>.</p>
+<p>Certains antidépresseurs donnent envie de dormir, surtout au début. Soyez prudent au volant.</p>
+</section>
+<section id="puis-je-arrêter-mon-traitement" class="level3">
+<h3 class="anchored" data-anchor-id="puis-je-arrêter-mon-traitement">Puis-je arrêter mon traitement ?</h3>
+<p>Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien.</p>
+<p>Un arrêt brutal peut donner des vertiges, des fourmillements, une anxiété, des nausées ou des troubles du sommeil. Dans une étude sur la sertraline, 23 personnes sur 100 qui arrêtaient ont eu ces signes. C’était 12 sur 100 chez celles qui continuaient. Ils passent souvent en 2 semaines, parfois en plusieurs mois. Votre médecin baisse donc la dose peu à peu.</p>
+<figure class="figure-pv figure" id="figure-antidepresseurs-2">
+<svg role="img" aria-labelledby="figure-antidepresseurs-2-titre" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 440 352" width="440" height="352" font-family="'Atkinson Hyperlegible Next Variable', system-ui, sans-serif" font-size="16" fill="currentColor"><title id="figure-antidepresseurs-2-titre">Deux grilles de 100 personnes. Parmi celles qui ont arrêté la sertraline, 23 sur 100 ont eu des symptômes à l'arrêt. Parmi celles qui ont continué, 12 sur 100.</title>
+
+  <defs><g id="antidepresseurs-2-plein"><circle cx="9.5" cy="4.6" r="3.4" fill="#073f6e"></circle><path d="M4 19 v-5.2 a5.5 5.5 0 0 1 11 0 v5.2 Z" fill="#073f6e"></path></g><g id="antidepresseurs-2-vide"><circle cx="9.5" cy="4.6" r="3" fill="#ffffff" stroke="#46586a" stroke-width="1.2"></circle><path d="M4.6 18.4 v-4.6 a4.9 4.9 0 0 1 9.8 0 v4.6 Z" fill="#ffffff" stroke="#46586a" stroke-width="1.2"></path></g></defs>
+
+  <text x="16" y="24" font-size="17" font-weight="700">Ont arrêté</text>
+
+  <text x="16" y="46" font-size="17">la sertraline</text>
+
+  <use href="#antidepresseurs-2-plein" x="16" y="60"></use><use href="#antidepresseurs-2-plein" x="35" y="60"></use><use href="#antidepresseurs-2-plein" x="54" y="60"></use><use href="#antidepresseurs-2-plein" x="73" y="60"></use><use href="#antidepresseurs-2-plein" x="92" y="60"></use><use href="#antidepresseurs-2-plein" x="111" y="60"></use><use href="#antidepresseurs-2-plein" x="130" y="60"></use><use href="#antidepresseurs-2-plein" x="149" y="60"></use><use href="#antidepresseurs-2-plein" x="168" y="60"></use><use href="#antidepresseurs-2-plein" x="187" y="60"></use><use href="#antidepresseurs-2-plein" x="16" y="81"></use><use href="#antidepresseurs-2-plein" x="35" y="81"></use><use href="#antidepresseurs-2-plein" x="54" y="81"></use><use href="#antidepresseurs-2-plein" x="73" y="81"></use><use href="#antidepresseurs-2-plein" x="92" y="81"></use><use href="#antidepresseurs-2-plein" x="111" y="81"></use><use href="#antidepresseurs-2-plein" x="130" y="81"></use><use href="#antidepresseurs-2-plein" x="149" y="81"></use><use href="#antidepresseurs-2-plein" x="168" y="81"></use><use href="#antidepresseurs-2-plein" x="187" y="81"></use><use href="#antidepresseurs-2-plein" x="16" y="102"></use><use href="#antidepresseurs-2-plein" x="35" y="102"></use><use href="#antidepresseurs-2-plein" x="54" y="102"></use><use href="#antidepresseurs-2-vide" x="73" y="102"></use><use href="#antidepresseurs-2-vide" x="92" y="102"></use><use href="#antidepresseurs-2-vide" x="111" y="102"></use><use href="#antidepresseurs-2-vide" x="130" y="102"></use><use href="#antidepresseurs-2-vide" x="149" y="102"></use><use href="#antidepresseurs-2-vide" x="168" y="102"></use><use href="#antidepresseurs-2-vide" x="187" y="102"></use><use href="#antidepresseurs-2-vide" x="16" y="123"></use><use href="#antidepresseurs-2-vide" x="35" y="123"></use><use href="#antidepresseurs-2-vide" x="54" y="123"></use><use href="#antidepresseurs-2-vide" x="73" y="123"></use><use href="#antidepresseurs-2-vide" x="92" y="123"></use><use href="#antidepresseurs-2-vide" x="111" y="123"></use><use href="#antidepresseurs-2-vide" x="130" y="123"></use><use href="#antidepresseurs-2-vide" x="149" y="123"></use><use href="#antidepresseurs-2-vide" x="168" y="123"></use><use href="#antidepresseurs-2-vide" x="187" y="123"></use><use href="#antidepresseurs-2-vide" x="16" y="144"></use><use href="#antidepresseurs-2-vide" x="35" y="144"></use><use href="#antidepresseurs-2-vide" x="54" y="144"></use><use href="#antidepresseurs-2-vide" x="73" y="144"></use><use href="#antidepresseurs-2-vide" x="92" y="144"></use><use href="#antidepresseurs-2-vide" x="111" y="144"></use><use href="#antidepresseurs-2-vide" x="130" y="144"></use><use href="#antidepresseurs-2-vide" x="149" y="144"></use><use href="#antidepresseurs-2-vide" x="168" y="144"></use><use href="#antidepresseurs-2-vide" x="187" y="144"></use><use href="#antidepresseurs-2-vide" x="16" y="165"></use><use href="#antidepresseurs-2-vide" x="35" y="165"></use><use href="#antidepresseurs-2-vide" x="54" y="165"></use><use href="#antidepresseurs-2-vide" x="73" y="165"></use><use href="#antidepresseurs-2-vide" x="92" y="165"></use><use href="#antidepresseurs-2-vide" x="111" y="165"></use><use href="#antidepresseurs-2-vide" x="130" y="165"></use><use href="#antidepresseurs-2-vide" x="149" y="165"></use><use href="#antidepresseurs-2-vide" x="168" y="165"></use><use href="#antidepresseurs-2-vide" x="187" y="165"></use><use href="#antidepresseurs-2-vide" x="16" y="186"></use><use href="#antidepresseurs-2-vide" x="35" y="186"></use><use href="#antidepresseurs-2-vide" x="54" y="186"></use><use href="#antidepresseurs-2-vide" x="73" y="186"></use><use href="#antidepresseurs-2-vide" x="92" y="186"></use><use href="#antidepresseurs-2-vide" x="111" y="186"></use><use href="#antidepresseurs-2-vide" x="130" y="186"></use><use href="#antidepresseurs-2-vide" x="149" y="186"></use><use href="#antidepresseurs-2-vide" x="168" y="186"></use><use href="#antidepresseurs-2-vide" x="187" y="186"></use><use href="#antidepresseurs-2-vide" x="16" y="207"></use><use href="#antidepresseurs-2-vide" x="35" y="207"></use><use href="#antidepresseurs-2-vide" x="54" y="207"></use><use href="#antidepresseurs-2-vide" x="73" y="207"></use><use href="#antidepresseurs-2-vide" x="92" y="207"></use><use href="#antidepresseurs-2-vide" x="111" y="207"></use><use href="#antidepresseurs-2-vide" x="130" y="207"></use><use href="#antidepresseurs-2-vide" x="149" y="207"></use><use href="#antidepresseurs-2-vide" x="168" y="207"></use><use href="#antidepresseurs-2-vide" x="187" y="207"></use><use href="#antidepresseurs-2-vide" x="16" y="228"></use><use href="#antidepresseurs-2-vide" x="35" y="228"></use><use href="#antidepresseurs-2-vide" x="54" y="228"></use><use href="#antidepresseurs-2-vide" x="73" y="228"></use><use href="#antidepresseurs-2-vide" x="92" y="228"></use><use href="#antidepresseurs-2-vide" x="111" y="228"></use><use href="#antidepresseurs-2-vide" x="130" y="228"></use><use href="#antidepresseurs-2-vide" x="149" y="228"></use><use href="#antidepresseurs-2-vide" x="168" y="228"></use><use href="#antidepresseurs-2-vide" x="187" y="228"></use><use href="#antidepresseurs-2-vide" x="16" y="249"></use><use href="#antidepresseurs-2-vide" x="35" y="249"></use><use href="#antidepresseurs-2-vide" x="54" y="249"></use><use href="#antidepresseurs-2-vide" x="73" y="249"></use><use href="#antidepresseurs-2-vide" x="92" y="249"></use><use href="#antidepresseurs-2-vide" x="111" y="249"></use><use href="#antidepresseurs-2-vide" x="130" y="249"></use><use href="#antidepresseurs-2-vide" x="149" y="249"></use><use href="#antidepresseurs-2-vide" x="168" y="249"></use><use href="#antidepresseurs-2-vide" x="187" y="249"></use>
+
+  <text x="16" y="296" font-size="18" font-weight="700">23 sur 100</text>
+
+  <text x="244" y="24" font-size="17" font-weight="700">Ont continué</text>
+
+  <text x="244" y="46" font-size="17">la sertraline</text>
+
+  <use href="#antidepresseurs-2-plein" x="244" y="60"></use><use href="#antidepresseurs-2-plein" x="263" y="60"></use><use href="#antidepresseurs-2-plein" x="282" y="60"></use><use href="#antidepresseurs-2-plein" x="301" y="60"></use><use href="#antidepresseurs-2-plein" x="320" y="60"></use><use href="#antidepresseurs-2-plein" x="339" y="60"></use><use href="#antidepresseurs-2-plein" x="358" y="60"></use><use href="#antidepresseurs-2-plein" x="377" y="60"></use><use href="#antidepresseurs-2-plein" x="396" y="60"></use><use href="#antidepresseurs-2-plein" x="415" y="60"></use><use href="#antidepresseurs-2-plein" x="244" y="81"></use><use href="#antidepresseurs-2-plein" x="263" y="81"></use><use href="#antidepresseurs-2-vide" x="282" y="81"></use><use href="#antidepresseurs-2-vide" x="301" y="81"></use><use href="#antidepresseurs-2-vide" x="320" y="81"></use><use href="#antidepresseurs-2-vide" x="339" y="81"></use><use href="#antidepresseurs-2-vide" x="358" y="81"></use><use href="#antidepresseurs-2-vide" x="377" y="81"></use><use href="#antidepresseurs-2-vide" x="396" y="81"></use><use href="#antidepresseurs-2-vide" x="415" y="81"></use><use href="#antidepresseurs-2-vide" x="244" y="102"></use><use href="#antidepresseurs-2-vide" x="263" y="102"></use><use href="#antidepresseurs-2-vide" x="282" y="102"></use><use href="#antidepresseurs-2-vide" x="301" y="102"></use><use href="#antidepresseurs-2-vide" x="320" y="102"></use><use href="#antidepresseurs-2-vide" x="339" y="102"></use><use href="#antidepresseurs-2-vide" x="358" y="102"></use><use href="#antidepresseurs-2-vide" x="377" y="102"></use><use href="#antidepresseurs-2-vide" x="396" y="102"></use><use href="#antidepresseurs-2-vide" x="415" y="102"></use><use href="#antidepresseurs-2-vide" x="244" y="123"></use><use href="#antidepresseurs-2-vide" x="263" y="123"></use><use href="#antidepresseurs-2-vide" x="282" y="123"></use><use href="#antidepresseurs-2-vide" x="301" y="123"></use><use href="#antidepresseurs-2-vide" x="320" y="123"></use><use href="#antidepresseurs-2-vide" x="339" y="123"></use><use href="#antidepresseurs-2-vide" x="358" y="123"></use><use href="#antidepresseurs-2-vide" x="377" y="123"></use><use href="#antidepresseurs-2-vide" x="396" y="123"></use><use href="#antidepresseurs-2-vide" x="415" y="123"></use><use href="#antidepresseurs-2-vide" x="244" y="144"></use><use href="#antidepresseurs-2-vide" x="263" y="144"></use><use href="#antidepresseurs-2-vide" x="282" y="144"></use><use href="#antidepresseurs-2-vide" x="301" y="144"></use><use href="#antidepresseurs-2-vide" x="320" y="144"></use><use href="#antidepresseurs-2-vide" x="339" y="144"></use><use href="#antidepresseurs-2-vide" x="358" y="144"></use><use href="#antidepresseurs-2-vide" x="377" y="144"></use><use href="#antidepresseurs-2-vide" x="396" y="144"></use><use href="#antidepresseurs-2-vide" x="415" y="144"></use><use href="#antidepresseurs-2-vide" x="244" y="165"></use><use href="#antidepresseurs-2-vide" x="263" y="165"></use><use href="#antidepresseurs-2-vide" x="282" y="165"></use><use href="#antidepresseurs-2-vide" x="301" y="165"></use><use href="#antidepresseurs-2-vide" x="320" y="165"></use><use href="#antidepresseurs-2-vide" x="339" y="165"></use><use href="#antidepresseurs-2-vide" x="358" y="165"></use><use href="#antidepresseurs-2-vide" x="377" y="165"></use><use href="#antidepresseurs-2-vide" x="396" y="165"></use><use href="#antidepresseurs-2-vide" x="415" y="165"></use><use href="#antidepresseurs-2-vide" x="244" y="186"></use><use href="#antidepresseurs-2-vide" x="263" y="186"></use><use href="#antidepresseurs-2-vide" x="282" y="186"></use><use href="#antidepresseurs-2-vide" x="301" y="186"></use><use href="#antidepresseurs-2-vide" x="320" y="186"></use><use href="#antidepresseurs-2-vide" x="339" y="186"></use><use href="#antidepresseurs-2-vide" x="358" y="186"></use><use href="#antidepresseurs-2-vide" x="377" y="186"></use><use href="#antidepresseurs-2-vide" x="396" y="186"></use><use href="#antidepresseurs-2-vide" x="415" y="186"></use><use href="#antidepresseurs-2-vide" x="244" y="207"></use><use href="#antidepresseurs-2-vide" x="263" y="207"></use><use href="#antidepresseurs-2-vide" x="282" y="207"></use><use href="#antidepresseurs-2-vide" x="301" y="207"></use><use href="#antidepresseurs-2-vide" x="320" y="207"></use><use href="#antidepresseurs-2-vide" x="339" y="207"></use><use href="#antidepresseurs-2-vide" x="358" y="207"></use><use href="#antidepresseurs-2-vide" x="377" y="207"></use><use href="#antidepresseurs-2-vide" x="396" y="207"></use><use href="#antidepresseurs-2-vide" x="415" y="207"></use><use href="#antidepresseurs-2-vide" x="244" y="228"></use><use href="#antidepresseurs-2-vide" x="263" y="228"></use><use href="#antidepresseurs-2-vide" x="282" y="228"></use><use href="#antidepresseurs-2-vide" x="301" y="228"></use><use href="#antidepresseurs-2-vide" x="320" y="228"></use><use href="#antidepresseurs-2-vide" x="339" y="228"></use><use href="#antidepresseurs-2-vide" x="358" y="228"></use><use href="#antidepresseurs-2-vide" x="377" y="228"></use><use href="#antidepresseurs-2-vide" x="396" y="228"></use><use href="#antidepresseurs-2-vide" x="415" y="228"></use><use href="#antidepresseurs-2-vide" x="244" y="249"></use><use href="#antidepresseurs-2-vide" x="263" y="249"></use><use href="#antidepresseurs-2-vide" x="282" y="249"></use><use href="#antidepresseurs-2-vide" x="301" y="249"></use><use href="#antidepresseurs-2-vide" x="320" y="249"></use><use href="#antidepresseurs-2-vide" x="339" y="249"></use><use href="#antidepresseurs-2-vide" x="358" y="249"></use><use href="#antidepresseurs-2-vide" x="377" y="249"></use><use href="#antidepresseurs-2-vide" x="396" y="249"></use><use href="#antidepresseurs-2-vide" x="415" y="249"></use>
+
+  <text x="244" y="296" font-size="18" font-weight="700">12 sur 100</text>
+
+  <use href="#antidepresseurs-2-plein" x="16" y="316"></use><text x="40" y="332">symptômes à l'arrêt</text>
+
+  <use href="#antidepresseurs-2-vide" x="236" y="316"></use><text x="260" y="332">pas de symptômes</text>
+
+</svg>
+
+
+<figcaption>Personnes ayant eu des symptômes à l'arrêt, dans une étude sur la sertraline.</figcaption>
+</figure>
+</section>
+<section id="signaler-un-effet-indésirable" class="level3">
+<h3 class="anchored" data-anchor-id="signaler-un-effet-indésirable">Signaler un effet indésirable</h3>
+<p>Vous pouvez déclarer vous-même un effet indésirable sur <a href="https://signalement.social-sante.gouv.fr">signalement.social-sante.gouv.fr</a>.</p>
+</section>
+</section>
+<section id="pour-les-professionnels" class="level2 partie partie-pros">
+<h2 class="anchored" data-anchor-id="pour-les-professionnels">Pour les professionnels</h2>
+<section id="points-clés-de-sécurité" class="level3">
+<h3 class="anchored" data-anchor-id="points-clés-de-sécurité">Points clés de sécurité</h3>
+<ul>
+<li><strong>Délai d’action</strong> : 2 à 4 semaines ; poursuite au moins 6 mois après la disparition des symptômes (RCP escitalopram ; « généralement jusqu’à 6 mois après la rémission » pour l’amitriptyline).</li>
+<li><strong>Risque suicidaire</strong> : surveillance étroite jusqu’à l’amélioration, le risque pouvant augmenter en début de rétablissement ; vigilance accrue chez l’enfant et l’adolescent.</li>
+<li><strong>Symptômes d’arrêt</strong> : fréquents, surtout après arrêt brutal (sertraline : 23 % à l’arrêt contre 12 % en poursuite). Vertiges, paresthésies, troubles du sommeil, anxiété, nausées, tremblements, céphalées ; en général dans les premiers jours, résolutifs en 2 semaines, parfois 2 à 3 mois ou plus. Décroissance sur au moins 1 à 2 semaines, voire plusieurs semaines ou mois selon le patient.</li>
+<li><strong>Syndrome sérotoninergique</strong> : signes digestifs, neuropsychiques, moteurs (myoclonies, hyperréflexie) et végétatifs (hyperthermie, tachycardie) ; arrêt immédiat.</li>
+<li><strong>Hyponatrémie</strong> par SIADH (ISRS, IRSN, plus rarement mirtazapine) : sujet âgé, diurétiques, déplétion volémique ; natrémies &lt; 110 mmol/L rapportées.</li>
+<li><strong>Saignements</strong> (ISRS, IRSN), y compris hémorragie du post-partum.</li>
+<li><strong>QT</strong> : escitalopram contre-indiqué en cas d’allongement du QT congénital ou acquis.</li>
+<li><strong>Autres</strong> : dysfonction sexuelle (des cas persistant après l’arrêt d’un ISRS ont été rapportés) ; glaucome aigu par fermeture de l’angle ; hausse dose-dépendante de la pression artérielle sous venlafaxine.</li>
+<li><strong>Tricycliques</strong> : contre-indiqués après un infarctus récent, en cas de trouble de conduction ou de rythme, d’insuffisance coronarienne. Effets atropiniques (rétention urinaire, glaucome, constipation), hypotension orthostatique du sujet âgé. Toxicité grave en surdosage (élargissement du QRS, arythmies) dès 750 mg chez l’adulte ; enfants très sensibles.</li>
+<li><strong>Grossesse et allaitement</strong> (HAS 2017) : un antidépresseur pendant la grossesse seulement s’il est strictement nécessaire ; poursuivre celui qui était efficace avant la grossesse ; informer l’équipe obstétricale ; surveiller le nouveau-né dans les jours qui suivent l’accouchement (syndrome d’arrêt, effets anticholinergiques des imipraminiques à fortes doses). Molécules utilisables quel que soit le terme, et pendant l’allaitement : liste de la recommandation et CRAT.</li>
+<li><strong>Mirtazapine</strong> : agranulocytose très rare, parfois fatale (décès surtout après 65 ans) ; arrêter et faire une NFS devant fièvre, angine ou stomatite.</li>
+</ul>
+</section>
+<section id="surveillance" class="level3">
+<h3 class="anchored" data-anchor-id="surveillance">Surveillance</h3>
+<p>Idées suicidaires et comportement en début de traitement et à chaque changement de dose. Natrémie devant céphalées, confusion, troubles mnésiques ou chutes chez le sujet âgé. Pression artérielle sous venlafaxine. ECG si facteurs de risque d’allongement du QT. Chez le sujet âgé sous ISRS, la HAS (2017) recommande une natrémie une semaine après le début du traitement et après chaque modification de dose, surtout sous diurétique ou en cas d’insuffisance rénale ; adapter la dose avec soin (RCP Zoloft).</p>
+</section>
+<section id="interactions-majeures" class="level3">
+<h3 class="anchored" data-anchor-id="interactions-majeures">Interactions majeures</h3>
+<ul>
+<li>ISRS + IMAO irréversibles : <strong>contre-indication</strong> (2 semaines après l’IMAO ; 1 semaine après l’ISRS, 5 semaines pour la fluoxétine). ISRS + IMAO-A réversibles, linézolide, bleu de méthylène : <strong>association déconseillée</strong>.</li>
+<li>Citalopram, escitalopram + autres torsadogènes ou substances susceptibles de donner des torsades de pointes : <strong>contre-indication</strong>. Escitalopram + oméprazole ou ésoméprazole : <strong>précaution d’emploi</strong>.</li>
+<li>ISRS + lithium, millepertuis : <strong>précaution d’emploi</strong>. ISRS + tramadol, triptans, IMAO-B : <strong>à prendre en compte</strong>.</li>
+<li>ISRS + AINS, antiagrégants, anticoagulants oraux : <strong>à prendre en compte</strong> (hémorragie).</li>
+<li>ISRS + imipraminiques : <strong>précaution d’emploi</strong> (concentrations et convulsions).</li>
+<li>ISRS + autres hyponatrémiants (diurétiques, carbamazépine, oxcarbazépine, desmopressine) : <strong>à prendre en compte</strong>.</li>
+<li>Fluoxétine + tamoxifène, tramadol ou codéine : <strong>association déconseillée</strong> (inhibition du CYP2D6) ; + métoprolol : <strong>précaution d’emploi</strong>.</li>
+<li>Imipraminiques + antihypertenseurs centraux, sympathomimétiques alpha et bêta IV ou IM : <strong>association déconseillée</strong> ; + adrénaline locale : <strong>précaution d’emploi</strong>.</li>
+</ul>
+</section>
+<section id="adaptation-des-doses" class="level3">
+<h3 class="anchored" data-anchor-id="adaptation-des-doses">Adaptation des doses</h3>
+<ul>
+<li>Escitalopram : après 65 ans, 5 mg/j puis 10 mg/j au maximum ; 5 mg/j les 2 premières semaines en cas d’insuffisance hépatique légère à modérée ou de métaboliseur lent du CYP2C19.</li>
+<li>Sertraline : adaptation prudente chez le sujet âgé (hyponatrémie).</li>
+<li>Amitriptyline : après 65 ans ou en cas de cardiopathie, 10 à 25 mg/j au départ, prudence au-delà de 100 mg/j.</li>
+</ul>
+</section>
+<section id="pièges-fréquents" class="level3">
+<h3 class="anchored" data-anchor-id="pièges-fréquents">Pièges fréquents</h3>
+<p><span class="a-completer" title="Élément à compléter avant publication">[À compléter par le CRPV à partir de cas anonymisés.]</span></p>
+</section>
+<section id="mesures-de-réduction-du-risque" class="level3">
+<h3 class="anchored" data-anchor-id="mesures-de-réduction-du-risque">Mesures de réduction du risque</h3>
+<p>Risque suicidaire : tenir compte de la toxicité d’un surdosage volontaire et, si besoin, limiter la quantité de médicament disponible ; choisir l’antidépresseur le moins toxique en cas de surdosage, les imipraminiques venant en deuxième intention en raison de leur toxicité cardiovasculaire (HAS 2017). Informer le patient et l’entourage du délai d’action, des symptômes d’arrêt et des signes du syndrome sérotoninergique.</p>
+</section>
+</section>
+
+
+<section id="notices-et-rcp-officiels" class="level2 notices-officielles">
+<h2 class="anchored" data-anchor-id="notices-et-rcp-officiels">Notices et RCP officiels</h2>
+<p>Chaque médicament a sa notice : celle de votre boîte est la bonne. Voici un exemple par substance, sur la base de données publique des médicaments. Chaque page donne la notice, pour les patients, et le résumé des caractéristiques du produit (RCP), pour les professionnels.</p>
+<ul>
+<li><strong>Sertraline</strong> : <a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/60683198/extrait">ZOLOFT 50 mg, gélule</a></li>
+<li><strong>Escitalopram</strong> : <a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/67219535/extrait">SEROPLEX 10 mg, comprimé pelliculé sécable</a></li>
+<li><strong>Fluoxétine</strong> : <a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/63686057/extrait">FLUOXETINE ACCORD 20 mg, gélule</a></li>
+<li><strong>Venlafaxine</strong> : <a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/61403425/extrait">EFFEXOR L.P. 75 mg, gélule à libération prolongée</a></li>
+<li><strong>Amitriptyline</strong> : <a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/65892928/extrait">LAROXYL 25 mg, comprimé pelliculé</a></li>
+<li><strong>Mirtazapine</strong> : <a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/65124914/extrait">NORSET 15 mg, comprimé pelliculé</a></li>
+</ul>
+<p>Votre médicament n’est pas dans cette liste ? <a href="../../medicaments/chercher.html">Cherchez-le par son nom</a>.</p>
+<p><span class="notices-source">Base de données publique des médicaments (ANSM), fichiers du 20/11/2026 ; exemples choisis parmi les médicaments commercialisés : celui que la page cite dans ses sources, sinon la substance seule, une forme orale, puis le médicament de référence.</span></p>
+</section>
+<section id="pour-aller-plus-loin" class="level2 plus-loin">
+<h2 class="anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li><a href="https://pharmacomedicale.org/medicaments/par-specialites/item/antidepresseurs-les-points-essentiels">Antidépresseurs : les points essentiels</a> — Collège national de pharmacologie médicale (pour les professionnels et les étudiants)</li>
+<li><a href="https://www.rfcrpv.fr/antidepresseurs-et-risque-de-saignement/">Antidépresseurs et risque de saignement</a> — Réseau français des centres régionaux de pharmacovigilance</li>
+</ul>
+</section>
+<section id="sources-et-relecture" class="level2 sources-relecture">
+<h2 class="anchored" data-anchor-id="sources-et-relecture">Sources et relecture</h2>
+<ul>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/60683198/extrait">Base de données publique des médicaments, RCP et notice de ZOLOFT 50 mg, gélule (sertraline, CIS 60683198)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/67219535/extrait">Base de données publique des médicaments, RCP et notice de SEROPLEX 10 mg, comprimé pelliculé sécable (escitalopram, CIS 67219535)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/61403425/extrait">Base de données publique des médicaments, RCP et notice d’EFFEXOR L.P. 75 mg, gélule à libération prolongée (venlafaxine, CIS 61403425)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/65892928/extrait">Base de données publique des médicaments, RCP et notice de LAROXYL 25 mg, comprimé pelliculé (amitriptyline, CIS 65892928)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://base-donnees-publique.medicaments.gouv.fr/medicament/65124914/extrait">Base de données publique des médicaments, RCP et notice de NORSET 15 mg, comprimé pelliculé (mirtazapine, CIS 65124914)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1">ANSM, Thésaurus des interactions médicamenteuses (version du 15 septembre 2023)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://3114.fr/">Numéro national de prévention du suicide, site 3114.fr</a> (consulté le 25/11/2026)</li>
+<li><a href="https://www.has-sante.fr/upload/docs/application/pdf/2017-10/depression_adulte_fiche_de_synthese_pec.pdf">HAS, Épisode dépressif caractérisé de l’adulte : prise en charge en soins de premier recours, synthèse (octobre 2017)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.has-sante.fr/upload/docs/application/pdf/2017-10/depression_adulte_recommandations_version_mel.pdf">HAS, Épisode dépressif caractérisé de l’adulte : prise en charge en soins de premier recours, recommandations (octobre 2017)</a> (consulté le 28/11/2026)</li>
+</ul>
+<p>Pas encore relu.</p>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/basilechretien\.github\.io\/pharmacovigilance-normandie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><strong>Pharmacovigilance Normandie</strong>, de la Hague au pays de Bray.<br>
+<strong>Urgence vitale</strong> : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. <strong>Intoxication</strong> : centre antipoison d’Angers, <a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><br>
+<strong>CRPV de Caen</strong> (Calvados, Manche, Orne) : <a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a><br>
+<strong>CRPV de Rouen</strong> (Eure, Seine-Maritime) : <a href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a><br>
+Prototype non officiel.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="../../assets/img/logos/crpv-caen.png" class="logo-partenaire img-fluid" alt="Logo du CRPV Normandie Caen"> <img src="../../assets/img/logos/chu-caen-normandie.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Caen Normandie"> <img src="../../assets/img/logos/chu-rouen.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Rouen Normandie"></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../a-propos/politique-editoriale.html">
+<p>Politique éditoriale</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../a-propos/mentions-legales.html">
+<p>Mentions légales</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../a-propos/accessibilite.html">
+<p>Accessibilité : non conforme</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../normandie/en/index.html">
+<p>In English (visitors)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+
+// The mascot in the empty state of the site search (docs/mascotte/README.md; tests:
+
+// tests/js/mascotte-recherche.test.mjs). When a search finds nothing, the mascot stands above
+
+// Quarto's "no results" text, on every page (its variant is a gentle one, tests/test_mascotte.py).
+
+// Decorative: alt="" and aria-hidden.
+
+(function () {
+
+  "use strict";
+
+  var VIDE = ".quarto-search-no-results:not(.no-query)";
+
+
+
+  // Quarto's offset from the page to the site root ("../", or an absolute path on the 404 page).
+
+  function source(doc) {
+
+    var meta = doc.querySelector('meta[name="quarto:offset"]');
+
+    return (meta ? meta.getAttribute("content") : "./") + "assets/img/mascotte/mascotte-recherche.svg";
+
+  }
+
+
+
+  function orner(doc) {
+
+    doc.querySelectorAll(VIDE).forEach(function (vide) {
+
+      if (vide.querySelector(".mascotte")) { return; }
+
+      var img = doc.createElement("img");
+
+      img.className = "mascotte";
+
+      img.setAttribute("src", source(doc));
+
+      img.setAttribute("alt", "");
+
+      img.setAttribute("aria-hidden", "true");
+
+      img.setAttribute("width", "60");
+
+      img.setAttribute("height", "70");
+
+      vide.insertBefore(img, vide.firstChild);
+
+    });
+
+  }
+
+
+
+  // The search panel is drawn and redrawn as the reader types.
+
+  new window.MutationObserver(function () { orner(document); })
+
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+
+</script>
+
+<script>
+// The navbar toggle opens a disclosure, not an ARIA menu (user panel, round 2).
+document.querySelectorAll(".navbar-toggler[role='menu']").forEach(function (b) { b.removeAttribute("role"); });
+// "In English" is English text in a French page (RGAA 8.7).
+document.querySelectorAll("a[href*='normandie/en/']").forEach(function (a) {
+  if (/^In English/.test(a.textContent.trim())) { a.setAttribute("lang", "en"); }
+});
+// The correction email carries the address of the page being read.
+document.querySelectorAll("a.signaler-correction").forEach(function (a) {
+  a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
+});
+</script>
+<script>
+(function () {
+  if (!document.querySelector(".tableau-defile")) { return; }
+  var offset = document.querySelector('meta[name="quarto:offset"]');
+  var script = document.createElement("script");
+  script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+  document.body.appendChild(script);
+})();
+</script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

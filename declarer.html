@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Qui peut déclarer, quoi déclarer, comment, et ce qui se passe ensuite.">
+
+<title>Déclarer un effet indésirable – Pharmacovigilance Normandie</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-665dba2ce09483bc6b3c1ab7f93afd17.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bb8a94d89b1b8434bb86db6e68496681.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-922c333637ba89195b2fa107fb2aad79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-3e177b00a2e1cdfb2e05287714aa213d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [],
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Dark theme and Dark Reader (docs/mode-sombre.md; tests: tests/js/theme-sombre.test.mjs).
+
+// Quarto layers the dark stylesheet (assets/theme-sombre.scss) on the light one when the
+
+// reader chose it with the switch of the navigation bar, or else when the system is dark.
+
+// 1. While the dark theme is on, a <meta name="darkreader-lock"> asks Dark Reader to leave
+
+//    the page alone: the site's own dark theme, checked for contrast, shows instead of
+
+//    Dark Reader's rewrite of it. With the light theme, Dark Reader works as usual.
+
+//    This script runs in <head>, before Quarto picks the theme at the top of <body>, so it
+
+//    applies Quarto's rule itself; then it follows the class Quarto sets on <body>.
+
+// 2. A page always prints in the light theme: the dark stylesheet is set aside for printing.
+
+// 3. The switch is a link: it gets the role and the state of a toggle button.
+
+(function () {
+
+  "use strict";
+
+  var KEY = "quarto-color-scheme"; // Quarto's storage: "alternate" = dark, "default" = light
+
+  var LOCK = "darkreader-lock";
+
+
+
+  // Quarto's rule: the reader's last choice on the switch, otherwise the system setting.
+
+  function sombreChoisi(choix, systemeSombre) {
+
+    if (choix === "alternate") { return true; }
+
+    if (choix === "default") { return false; }
+
+    return systemeSombre;
+
+  }
+
+
+
+  function choixEnregistre(win) {
+
+    if (win.location && win.location.protocol === "file:") { return null; } // Quarto keeps no choice there
+
+    try { return win.localStorage.getItem(KEY); } catch (e) { return null; }
+
+  }
+
+
+
+  function systemeSombre(win) {
+
+    return !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  }
+
+
+
+  function verrou(doc, actif) {
+
+    var meta = doc.head.querySelector('meta[name="' + LOCK + '"]');
+
+    if (actif && !meta) {
+
+      meta = doc.createElement("meta");
+
+      meta.setAttribute("name", LOCK);
+
+      doc.head.appendChild(meta);
+
+    } else if (!actif && meta) {
+
+      meta.parentNode.removeChild(meta);
+
+    }
+
+  }
+
+
+
+  function feuillesSombres(doc) {
+
+    return Array.prototype.slice.call(doc.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate"));
+
+  }
+
+
+
+  function bouton(doc, sombre) {
+
+    var liens = doc.querySelectorAll(".quarto-color-scheme-toggle");
+
+    for (var i = 0; i < liens.length; i++) {
+
+      liens[i].setAttribute("role", "button");
+
+      liens[i].setAttribute("aria-label", "Thème sombre");
+
+      liens[i].setAttribute("aria-pressed", sombre ? "true" : "false");
+
+    }
+
+  }
+
+
+
+  function installer(win, doc) {
+
+    verrou(doc, sombreChoisi(choixEnregistre(win), systemeSombre(win)));
+
+
+
+    var misDeCote = [];
+
+    win.addEventListener("beforeprint", function () {
+
+      misDeCote = feuillesSombres(doc).filter(function (l) { return l.rel === "stylesheet"; });
+
+      misDeCote.forEach(function (l) { l.rel = "disabled-stylesheet"; });
+
+    });
+
+    win.addEventListener("afterprint", function () {
+
+      misDeCote.forEach(function (l) { l.rel = "stylesheet"; });
+
+      misDeCote = [];
+
+    });
+
+
+
+    function suivre() {
+
+      var sombre = doc.body.classList.contains("quarto-dark");
+
+      verrou(doc, sombre);
+
+      bouton(doc, sombre);
+
+    }
+
+    function demarrer() {
+
+      suivre();
+
+      new win.MutationObserver(suivre).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+
+    }
+
+    if (doc.readyState === "loading") {
+
+      doc.addEventListener("DOMContentLoaded", demarrer);
+
+    } else {
+
+      demarrer();
+
+    }
+
+  }
+
+
+
+  window.pvThemeSombre = { sombreChoisi: sombreChoisi, installer: installer }; // for the tests
+
+  installer(window, document);
+
+})();
+
+</script>
+
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/img/logo-mark.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo light-content">
+    <img src="./assets/img/logo-mark-sombre.svg" alt="Accueil Pharmacovigilance Normandie" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Pharmacovigilance Normandie</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./medicaments/index.html"> 
+<span class="menu-text">Médicaments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./bon-usage/index.html"> 
+<span class="menu-text">Bon usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./comprendre/index.html"> 
+<span class="menu-text">Comprendre</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./vigiking/index.html"> 
+<span class="menu-text">Vigiking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./actualites/index.html"> 
+<span class="menu-text">Actualités</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./normandie/index.html"> 
+<span class="menu-text">En Normandie</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./outils/index.html"> 
+<span class="menu-text">Outils (essai)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./crpv/index.html"> 
+<span class="menu-text">Les CRPV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./declarer.html" aria-current="page"> 
+<span class="menu-text">Déclarer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./poser-une-question.html"> 
+<span class="menu-text">Poser une question</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./normandie/en/index.html"> 
+<span class="menu-text">In English</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="310808e0ee3e49134682b636136114bf" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p><strong>Prototype non officiel</strong> : brouillons en cours de relecture, à ne pas utiliser pour une décision de soin. <a href="mailto:pharmacovigilance@chu-caen.fr?subject=Prototype%20Pharmacovigilance%20Normandie%20%3A%20correction" class="signaler-correction">Signaler une correction</a></p>
+</div></div>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <img class="mascotte mascotte-titre" src="assets/img/mascotte/mascotte-accueil.svg" alt="" aria-hidden="true" width="82" height="96">
+      <h1 class="title">Déclarer un effet indésirable</h1>
+                  <div>
+        <div class="description">
+          Qui peut déclarer, quoi déclarer, comment, et ce qui se passe ensuite.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#vous-êtes-un-patient-ou-un-proche" id="toc-vous-êtes-un-patient-ou-un-proche" class="nav-link active" data-scroll-target="#vous-êtes-un-patient-ou-un-proche">Vous êtes un patient ou un proche</a>
+  <ul class="collapse">
+  <li><a href="#qui-peut-déclarer" id="toc-qui-peut-déclarer" class="nav-link" data-scroll-target="#qui-peut-déclarer">Qui peut déclarer ?</a></li>
+  <li><a href="#que-faut-il-déclarer" id="toc-que-faut-il-déclarer" class="nav-link" data-scroll-target="#que-faut-il-déclarer">Que faut-il déclarer ?</a></li>
+  <li><a href="#comment-déclarer" id="toc-comment-déclarer" class="nav-link" data-scroll-target="#comment-déclarer">Comment déclarer ?</a></li>
+  <li><a href="#que-se-passe-t-il-ensuite" id="toc-que-se-passe-t-il-ensuite" class="nav-link" data-scroll-target="#que-se-passe-t-il-ensuite">Que se passe-t-il ensuite ?</a></li>
+  <li><a href="#en-cas-durgence" id="toc-en-cas-durgence" class="nav-link" data-scroll-target="#en-cas-durgence">En cas d’urgence</a></li>
+  <li><a href="#tri-patients" id="toc-tri-patients" class="nav-link" data-scroll-target="#tri-patients">Un défaut du médicament ou une erreur : que signaler ?</a></li>
+  </ul></li>
+  <li><a href="#professionnels" id="toc-professionnels" class="nav-link" data-scroll-target="#professionnels">Vous êtes un professionnel de santé ou un soignant</a>
+  <ul class="collapse">
+  <li><a href="#tri" id="toc-tri" class="nav-link" data-scroll-target="#tri">Défaut qualité ou erreur médicamenteuse : quel signalement ?</a></li>
+  <li><a href="#centres" id="toc-centres" class="nav-link" data-scroll-target="#centres">Les deux centres de Normandie</a></li>
+  </ul></li>
+  <li><a href="#pour-aller-plus-loin" id="toc-pour-aller-plus-loin" class="nav-link" data-scroll-target="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+  <li><a href="#sources-et-relecture" id="toc-sources-et-relecture" class="nav-link" data-scroll-target="#sources-et-relecture">Sources et relecture</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+<a class="lien-evitement" href="#quarto-document-content">Aller au contenu</a>
+
+
+
+
+
+<div class="statut-brouillon" role="note">
+<p>Brouillon à relire : ce contenu n’a pas encore été validé par un pharmacologue.</p>
+</div>
+<div class="ligne-impression" data-texte="Page imprimée depuis https://basilechretien.github.io/pharmacovigilance-normandie/declarer.html. Pas encore relu. Vérifiez en ligne qu’elle est à jour.">
+
+</div>
+<div class="a-retenir encadre" role="note" aria-label="À retenir">
+<div class="encadre-titre">
+À retenir
+</div>
+<ul>
+<li>Tout le monde peut déclarer : patients, proches et professionnels.</li>
+<li>Déclarez même si vous n’êtes pas sûr que le médicament soit en cause.</li>
+<li>La déclaration se fait en ligne sur le portail de signalement.</li>
+</ul>
+</div>
+<p><a class="btn btn-primary btn-lg" href="https://signalement.social-sante.gouv.fr">Déclarer sur signalement.social-sante.gouv.fr</a></p>
+<section id="vous-êtes-un-patient-ou-un-proche" class="level2">
+<h2 class="anchored" data-anchor-id="vous-êtes-un-patient-ou-un-proche">Vous êtes un patient ou un proche</h2>
+<section id="qui-peut-déclarer" class="level3">
+<h3 class="anchored" data-anchor-id="qui-peut-déclarer">Qui peut déclarer ?</h3>
+<p>Vous pouvez déclarer vous-même un effet indésirable, pour vous ou pour un proche. Les professionnels de santé peuvent aussi déclarer. Votre médecin ou votre pharmacien peut vous aider.</p>
+</section>
+<section id="que-faut-il-déclarer" class="level3">
+<h3 class="anchored" data-anchor-id="que-faut-il-déclarer">Que faut-il déclarer ?</h3>
+<p>Un effet qui vous semble lié à un médicament, même si vous avez un doute. Par exemple : une éruption sur la peau, un malaise ou une chute, un effet inattendu. Un effet déjà écrit dans la notice peut aussi être déclaré.</p>
+</section>
+<section id="comment-déclarer" class="level3">
+<h3 class="anchored" data-anchor-id="comment-déclarer">Comment déclarer ?</h3>
+<p>Allez sur le portail <a href="https://signalement.social-sante.gouv.fr">signalement.social-sante.gouv.fr</a>. Préparez si possible :</p>
+<ul>
+<li>le nom du médicament et sa dose ;</li>
+<li>les dates de début et d’arrêt du traitement ;</li>
+<li>la date de l’effet et son évolution ;</li>
+<li>l’âge et le sexe de la personne ;</li>
+<li>les autres médicaments pris en même temps.</li>
+</ul>
+</section>
+<section id="que-se-passe-t-il-ensuite" class="level3">
+<h3 class="anchored" data-anchor-id="que-se-passe-t-il-ensuite">Que se passe-t-il ensuite ?</h3>
+<p>La déclaration arrive au centre régional de pharmacovigilance de votre région. À Caen ou à Rouen, un pharmacologue l’analyse. Il peut vous recontacter pour en savoir plus. Le cas est enregistré, sans votre nom, dans la base nationale. Ces données servent à repérer des risques et à protéger les autres patients.</p>
+</section>
+<section id="en-cas-durgence" class="level3">
+<h3 class="anchored" data-anchor-id="en-cas-durgence">En cas d’urgence</h3>
+<p>En cas de malaise grave ou de gêne pour respirer, appelez le 15 (SAMU) ou le 112. En cas d’intoxication, appelez le centre antipoison d’Angers au 02 41 48 21 21.</p>
+<p>Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien.</p>
+</section>
+<section id="tri-patients" class="level3">
+<h3 class="anchored" data-anchor-id="tri-patients">Un défaut du médicament ou une erreur : que signaler ?</h3>
+<p>Posez-vous deux questions. La réponse à l’une ne change pas la réponse à l’autre.</p>
+<section id="que-sest-il-passé" class="level4">
+<h4 class="anchored" data-anchor-id="que-sest-il-passé">Que s’est-il passé ?</h4>
+<ul>
+<li><strong>Un défaut du médicament.</strong> Le produit n’est pas comme il devrait être. Par exemple, dans une boîte neuve et en bon état : un comprimé effrité, une plaquette fermée où il manque un comprimé, un liquide trouble alors qu’il est clair d’habitude.</li>
+<li><strong>Une erreur.</strong> Quelqu’un s’est trompé, ou aurait pu se tromper : mauvais médicament, mauvaise dose, mauvaise personne ou mauvaise façon de le prendre. Deux boîtes ou deux noms qui se ressemblent peuvent en être la cause. Une erreur arrêtée à temps, avant la prise, reste une erreur.</li>
+</ul>
+</section>
+<section id="la-personne-a-t-elle-eu-un-effet" class="level4">
+<h4 class="anchored" data-anchor-id="la-personne-a-t-elle-eu-un-effet">La personne a-t-elle eu un effet ?</h4>
+<p>Un effet est un signe apparu après la prise, par exemple une éruption sur la peau ou un malaise. Un défaut peut être vu après une prise, avec ou sans effet.</p>
+</section>
+<section id="que-faire" class="level4">
+<h4 class="anchored" data-anchor-id="que-faire">Que faire ?</h4>
+<p>L’Agence nationale de sécurité du médicament et des produits de santé (ANSM) donne un circuit pour la plupart des cas.</p>
+<div class="tableau-defile tableau-cartes">
+<div class="tableau-defile-cadre">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ce qui s’est passé</th>
+<th>La personne n’a pas eu d’effet</th>
+<th>La personne a eu un effet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Ce qui s’est passé">Un défaut du médicament</td>
+<td data-label="La personne n’a pas eu d’effet">Montrez le médicament à votre pharmacien. Il fera le signalement à l’ANSM.</td>
+<td data-label="La personne a eu un effet">Déclarez l’effet sur le portail. Montrez aussi le médicament à votre pharmacien.</td>
+</tr>
+<tr class="even">
+<td data-label="Ce qui s’est passé">Une erreur</td>
+<td data-label="La personne n’a pas eu d’effet">Si l’erreur vient du médicament lui-même, par exemple deux boîtes qui se ressemblent, vous pouvez la signaler au centre régional de pharmacovigilance, même si personne ne s’est encore trompé. Utilisez le formulaire d’erreur de l’ANSM. Pour une autre erreur, parlez-en à votre pharmacien ou à votre médecin.</td>
+<td data-label="La personne a eu un effet">Déclarez l’effet sur le portail, comme tout autre effet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Le formulaire d’erreur se télécharge sur la page de l’ANSM <a href="https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-patient-ou-usager">Comment déclarer si vous êtes patient ou usager ?</a> Pour l’envoyer au centre de Caen ou de Rouen, voyez <a href="./crpv/acces.html">Accès et contacts</a>. Vous hésitez entre deux cas ? Demandez à votre pharmacien.</p>
+</section>
+</section>
+</section>
+<section id="professionnels" class="level2">
+<h2 class="anchored" data-anchor-id="professionnels">Vous êtes un professionnel de santé ou un soignant</h2>
+<ul>
+<li>Les médecins, chirurgiens-dentistes, sages-femmes, pharmaciens et, depuis le décret n° 2023-736 du 8 août 2023, les infirmiers doivent déclarer immédiatement au CRPV tout effet indésirable suspecté d’être dû à un médicament dont ils ont connaissance (article R. 5121-161 du code de la santé publique). Les autres professionnels de santé peuvent le faire.</li>
+<li>Déclarez sur le portail, ou appelez le CRPV de votre département pour un cas grave, inattendu ou complexe : il peut vous aider à documenter le cas.</li>
+<li>En EHPAD ou en établissement : prévenez le médecin traitant ou le médecin coordonnateur et le pharmacien référent, notez l’effet et les médicaments dans le dossier du résident, puis déclarez.</li>
+</ul>
+<section id="tri" class="level3">
+<h3 class="anchored" data-anchor-id="tri">Défaut qualité ou erreur médicamenteuse : quel signalement ?</h3>
+<p>Deux questions, indépendantes l’une de l’autre :</p>
+<ol type="1">
+<li><strong>Défaut du produit ou erreur ?</strong> Un défaut qualité est une non-conformité aux spécifications du dossier d’AMM ou un écart par rapport aux bonnes pratiques de fabrication (ANSM) : il porte sur le produit ou sur son lot. Une erreur médicamenteuse, c’est par exemple confondre deux médicaments, se tromper de voie d’administration ou de dose (ANSM). L’ANSM en distingue deux sortes : l’erreur en lien direct avec le médicament, c’est-à-dire sa présentation (étiquetage, conditionnement), sa dénomination ou son information (notice, RCP), et l’erreur liée à son utilisation ou aux pratiques professionnelles. Une erreur interceptée avant l’administration reste une erreur, et un défaut peut n’être constaté qu’après une prise : « non administré » ne veut pas dire « défaut qualité ».</li>
+<li><strong>Effet indésirable ou non ?</strong></li>
+</ol>
+<div class="tableau-defile tableau-cartes">
+<div class="tableau-defile-cadre">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Sans effet indésirable</th>
+<th>Avec effet indésirable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Situation">Défaut qualité</td>
+<td data-label="Sans effet indésirable">Portail de signalement : « Évènement indésirable associé à des soins », puis « Défaut de qualité d’un médicament ». Le signalement est transmis à l’ANSM.</td>
+<td data-label="Avec effet indésirable">Déclarez l’effet indésirable au CRPV, par le portail ou directement. <span class="a-completer" title="Élément à compléter avant publication">[à confirmer par les centres : faut-il aussi signaler le défaut à part ?]</span></td>
+</tr>
+<tr class="even">
+<td data-label="Situation">Erreur ou risque d’erreur en lien direct avec le médicament</td>
+<td data-label="Sans effet indésirable">Formulaire de recueil spécifique de l’ANSM (erreur médicamenteuse ou risque d’erreur), à transmettre au CRPV. Il vaut pour l’erreur avérée sans effet, l’erreur interceptée et le risque d’erreur (conditionnements ou dénominations qui se ressemblent).</td>
+<td data-label="Avec effet indésirable">Déclarez l’effet indésirable au CRPV, par le portail ou directement : l’obligation de déclarer vaut quel que soit le contexte de survenue, erreur médicamenteuse comprise.</td>
+</tr>
+<tr class="odd">
+<td data-label="Situation">Erreur d’utilisation ou de pratique, sans lien avec le produit</td>
+<td data-label="Sans effet indésirable">Selon l’ANSM, elle n’entre pas dans le champ de ce recueil. L’ANSM écrit aussi que les CRPV « réceptionnent et traitent tous les signalements d’erreurs qui leur sont déclarés ». <span class="a-completer" title="Élément à compléter avant publication">[à confirmer par les centres : reçoivent-ils aussi ces erreurs, et par quel circuit ?]</span></td>
+<td data-label="Avec effet indésirable">Déclarez l’effet indésirable au CRPV, par le portail ou directement : même obligation.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Le formulaire d’erreur se télécharge sur la page de l’ANSM <a href="https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante">Comment déclarer si vous êtes professionnel de santé ?</a>, parmi les documents à télécharger.</li>
+<li>Portail indisponible pour un défaut qualité : l’ANSM demande d’écrire à dvs.defauts-qualite@ansm.sante.fr pour connaître la marche à suivre.</li>
+</ul>
+<p>En cas d’urgence pour la personne, les numéros sont plus haut : <a href="#en-cas-durgence">En cas d’urgence</a>.</p>
+</section>
+<section id="centres" class="level3">
+<h3 class="anchored" data-anchor-id="centres">Les deux centres de Normandie</h3>
+<div class="tableau-defile tableau-cartes">
+<div class="tableau-defile-cadre">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Départements</th>
+<th>Centre</th>
+<th>Téléphone</th>
+<th>Courriel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Départements">Calvados (14), Manche (50), Orne (61)</td>
+<td data-label="Centre">CRPV de Caen</td>
+<td data-label="Téléphone">02 31 06 46 72</td>
+<td data-label="Courriel">pharmacovigilance@chu-caen.fr</td>
+</tr>
+<tr class="even">
+<td data-label="Départements">Eure (27), Seine-Maritime (76)</td>
+<td data-label="Centre">CRPV de Rouen</td>
+<td data-label="Téléphone">02 32 88 90 79</td>
+<td data-label="Courriel">pharmacovigilance@chu-rouen.fr</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Hors Normandie : <a href="./crpv/trouver-mon-crpv.html">trouver le centre de votre lieu d’exercice</a> avec son code postal.</p>
+<p>Pour comprendre à quoi servent les déclarations, lisez <a href="./comprendre/pourquoi-declarer.html">Pourquoi déclarer un effet indésirable ?</a></p>
+
+
+</section>
+</section>
+<section id="pour-aller-plus-loin" class="level2 plus-loin">
+<h2 class="anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li><a href="https://www.rfcrpv.fr/je-declare/">Je déclare</a> — Réseau français des centres régionaux de pharmacovigilance</li>
+<li><a href="https://www.rfcrpv.fr/bien-utiliser-portail-de-signalement/">Bien utiliser le portail de signalement</a> — Réseau français des centres régionaux de pharmacovigilance</li>
+<li><a href="https://www.rfcrpv.fr/obligation-de-declaration-des-effets-indesirables-medicamenteux-etendue-a-la-profession-infirmiere/">Obligation de déclaration des effets indésirables médicamenteux étendue à la profession infirmière</a> — Réseau français des centres régionaux de pharmacovigilance</li>
+</ul>
+</section>
+<section id="sources-et-relecture" class="level2 sources-relecture">
+<h2 class="anchored" data-anchor-id="sources-et-relecture">Sources et relecture</h2>
+<ul>
+<li><a href="https://signalement.social-sante.gouv.fr">Portail de signalement des événements sanitaires indésirables</a> (consulté le 28/11/2026)</li>
+<li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047950830">Code de la santé publique, article R. 5121-161 (qui déclare), version en vigueur depuis le 10/<wbr>08/<wbr>2023 (décret n° 2023-736 du 8 août 2023)</a> (consulté le 29/11/2026)</li>
+<li><a href="https://www.sante.fr/signaler-les-effets-indesirables-dun-medicament">Sante.fr (ministère de la Santé), Signaler les effets indésirables d’un médicament, 16/<wbr>03/<wbr>2022 : le signalement est enregistré dans la base nationale de pharmacovigilance, données personnelles anonymisées</a> (consulté le 28/11/2026)</li>
+<li><a href="https://ansm.sante.fr/page/liste-des-centres-regionaux-de-pharmacovigilance">ANSM, Liste des centres régionaux de pharmacovigilance (coordonnées des CRPV de Caen et de Rouen)</a> (consulté le 28/11/2026)</li>
+<li><a href="https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante">ANSM, Comment déclarer si vous êtes professionnel de santé ? (mise à jour du 23/<wbr>06/<wbr>2026 : effet indésirable quel que soit le contexte, erreur médicamenteuse comprise ; formulaire d’erreur à transmettre au CRPV ; défaut qualité sans effet)</a> (consulté le 02/12/2026)</li>
+<li><a href="https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-patient-ou-usager">ANSM, Comment déclarer si vous êtes patient ou usager ? (mise à jour du 26/<wbr>06/<wbr>2026 : formulaire d’erreur, défaut qualité signalé par le pharmacien)</a> (consulté le 02/12/2026)</li>
+<li><a href="https://ansm.sante.fr/vos-demarches/professionel-de-sante/signaler-un-defaut-qualite-sur-un-medicament">ANSM, Déclarer un défaut qualité sur un médicament (mise à jour du 26/<wbr>08/<wbr>2026 : définition, circuit du patient et du professionnel, rappel sur les effets indésirables)</a> (consulté le 02/12/2026)</li>
+<li><a href="https://ansm.sante.fr/page/la-gestion-des-erreurs-medicamenteuses">ANSM, La gestion des erreurs médicamenteuses (mise à jour du 29/<wbr>05/<wbr>2026 : erreur avérée, erreur interceptée, risque d’erreur ; rôle des CRPV)</a> (consulté le 02/12/2026)</li>
+</ul>
+<p>Pas encore relu.</p>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/basilechretien\.github\.io\/pharmacovigilance-normandie\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><strong>Pharmacovigilance Normandie</strong>, de la Hague au pays de Bray.<br>
+<strong>Urgence vitale</strong> : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. <strong>Intoxication</strong> : centre antipoison d’Angers, <a href="tel:+33241482121">02&nbsp;41&nbsp;48&nbsp;21&nbsp;21</a><br>
+<strong>CRPV de Caen</strong> (Calvados, Manche, Orne) : <a href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a><br>
+<strong>CRPV de Rouen</strong> (Eure, Seine-Maritime) : <a href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a><br>
+Prototype non officiel.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="./assets/img/logos/crpv-caen.png" class="logo-partenaire img-fluid" alt="Logo du CRPV Normandie Caen"> <img src="./assets/img/logos/chu-caen-normandie.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Caen Normandie"> <img src="./assets/img/logos/chu-rouen.png" class="logo-partenaire img-fluid" alt="Logo du CHU de Rouen Normandie"></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./a-propos/politique-editoriale.html">
+<p>Politique éditoriale</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./a-propos/mentions-legales.html">
+<p>Mentions légales</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./a-propos/accessibilite.html">
+<p>Accessibilité : non conforme</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./normandie/en/index.html">
+<p>In English (visitors)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>
+
+// The mascot in the empty state of the site search (docs/mascotte/README.md; tests:
+
+// tests/js/mascotte-recherche.test.mjs). When a search finds nothing, the mascot stands above
+
+// Quarto's "no results" text, on every page (its variant is a gentle one, tests/test_mascotte.py).
+
+// Decorative: alt="" and aria-hidden.
+
+(function () {
+
+  "use strict";
+
+  var VIDE = ".quarto-search-no-results:not(.no-query)";
+
+
+
+  // Quarto's offset from the page to the site root ("../", or an absolute path on the 404 page).
+
+  function source(doc) {
+
+    var meta = doc.querySelector('meta[name="quarto:offset"]');
+
+    return (meta ? meta.getAttribute("content") : "./") + "assets/img/mascotte/mascotte-recherche.svg";
+
+  }
+
+
+
+  function orner(doc) {
+
+    doc.querySelectorAll(VIDE).forEach(function (vide) {
+
+      if (vide.querySelector(".mascotte")) { return; }
+
+      var img = doc.createElement("img");
+
+      img.className = "mascotte";
+
+      img.setAttribute("src", source(doc));
+
+      img.setAttribute("alt", "");
+
+      img.setAttribute("aria-hidden", "true");
+
+      img.setAttribute("width", "60");
+
+      img.setAttribute("height", "70");
+
+      vide.insertBefore(img, vide.firstChild);
+
+    });
+
+  }
+
+
+
+  // The search panel is drawn and redrawn as the reader types.
+
+  new window.MutationObserver(function () { orner(document); })
+
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+
+</script>
+
+<script>
+// The navbar toggle opens a disclosure, not an ARIA menu (user panel, round 2).
+document.querySelectorAll(".navbar-toggler[role='menu']").forEach(function (b) { b.removeAttribute("role"); });
+// "In English" is English text in a French page (RGAA 8.7).
+document.querySelectorAll("a[href*='normandie/en/']").forEach(function (a) {
+  if (/^In English/.test(a.textContent.trim())) { a.setAttribute("lang", "en"); }
+});
+// The correction email carries the address of the page being read.
+document.querySelectorAll("a.signaler-correction").forEach(function (a) {
+  a.href += "&body=" + encodeURIComponent("Page : " + window.location.href + "\n\nCorrection proposée :\n");
+});
+</script>
+<script>
+(function () {
+  if (!document.querySelector(".tableau-defile")) { return; }
+  var offset = document.querySelector('meta[name="quarto:offset"]');
+  var script = document.createElement("script");
+  script.src = (offset ? offset.getAttribute("content") : "./") + "assets/js/tableaux.js";
+  document.body.appendChild(script);
+})();
+</script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
