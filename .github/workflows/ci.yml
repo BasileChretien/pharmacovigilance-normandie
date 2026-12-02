@@ -34,8 +34,10 @@ jobs:
       # "[à compléter]", stops here.
       - name: Communication kit (documents to print)
         run: uv run python tools/build/make_kit.py
+      # With the clinical tools on trial (outils/, docs/outils.md), so that the checks below
+      # cover them too. The published site is the default profile, without them (pages.yml).
       - name: Render the site
-        run: quarto render
+        run: quarto render --profile essai
       - name: Communication kit published and linked
         run: uv run python tools/checks/check_kit.py
       - name: Every section listed in its table of contents

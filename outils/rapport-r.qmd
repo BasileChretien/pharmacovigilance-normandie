@@ -1,0 +1,114 @@
+---
+title: "Rapport R d'une atteinte hépatique médicamenteuse"
+description: "Calculer le rapport R à partir de l'ALAT et des phosphatases alcalines, pour dire si une atteinte hépatique est hépatocellulaire, cholestatique ou mixte, avec le calcul écrit et les seuils de deux textes de référence."
+public: [professionnels]
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+sources:
+  - titre: "Danan G, Teschke R, RUCAM in drug and herb induced liver injury: the update. Int J Mol Sci 2016;17(1):14 (sections 5.2.1 et 5.2.2)"
+    url: "https://doi.org/10.3390/ijms17010014"
+    consulte_le: 2026-12-02
+  - titre: "Fontana RJ et al., AASLD practice guidance on drug, herbal, and dietary supplement-induced liver injury. Hepatology 2023;77(3):1036-1065 (recommandations 13 et 15, tableau 8)"
+    url: "https://doi.org/10.1002/hep.32689"
+    consulte_le: 2026-12-02
+  - titre: "Freitas A, Abreu Rocha C, Possible semaglutide-associated acute hepatocellular liver injury: a case report. Cureus 2026;18(11):e119923 (exemple chiffré qui sert à tester le calcul)"
+    url: "https://doi.org/10.7759/cureus.119923"
+    consulte_le: 2026-12-02
+  - titre: "Al-Ajaj A, Melki W, Drug-induced liver injury associated with the angiotensin II receptor blocker losartan in a 59-year-old woman with hypertension: a case report. Am J Case Rep 2026;27:e949256 (exemple chiffré qui sert à tester le calcul)"
+    url: "https://doi.org/10.12659/AJCR.949256"
+    consulte_le: 2026-12-02
+  - titre: "Taha HM et al., Oxymetholone-associated cholestatic drug-induced liver injury with profound hyperbilirubinaemia: a longitudinal case report. Case Rep Hepatol 2026;2026:2519455 (exemple chiffré qui sert à tester le calcul)"
+    url: "https://doi.org/10.1155/crhe/2519455"
+    consulte_le: 2026-12-02
+---
+
+::: {.texte-pro}
+
+::: {.callout-warning}
+## Un outil en essai, qui calcule et cite
+
+Cet outil calcule un rapport et cite les seuils de ses sources. Il ne dit pas si un médicament est la cause de l'atteinte, et ne dit pas quoi faire du traitement. Vérifiez le calcul, écrit sous le résultat, avant de vous en servir.
+:::
+
+## Calculer
+
+Saisissez l'ALAT et les phosphatases alcalines (PAL) du même bilan, avec la limite supérieure de la normale de votre laboratoire pour chacune.
+
+```{=html}
+<form id="outil-r" class="outil" hidden novalidate>
+  <div class="outil-champ">
+    <label for="r-alat">ALAT</label>
+    <div class="outil-saisie">
+      <input id="r-alat" name="r-alat" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-alat-aide">
+      <span class="outil-unite" id="r-alat-aide">UI/L, entre 1 et 20000</span>
+    </div>
+  </div>
+  <div class="outil-champ">
+    <label for="r-alat-n">Limite supérieure de la normale de l'ALAT</label>
+    <div class="outil-saisie">
+      <input id="r-alat-n" name="r-alat-n" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-alat-n-aide">
+      <span class="outil-unite" id="r-alat-n-aide">UI/L, entre 5 et 500</span>
+    </div>
+  </div>
+  <div class="outil-champ">
+    <label for="r-pal">Phosphatases alcalines (PAL)</label>
+    <div class="outil-saisie">
+      <input id="r-pal" name="r-pal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-pal-aide">
+      <span class="outil-unite" id="r-pal-aide">UI/L, entre 1 et 20000</span>
+    </div>
+  </div>
+  <div class="outil-champ">
+    <label for="r-pal-n">Limite supérieure de la normale des PAL</label>
+    <div class="outil-saisie">
+      <input id="r-pal-n" name="r-pal-n" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-pal-n-aide">
+      <span class="outil-unite" id="r-pal-n-aide">UI/L, entre 5 et 500</span>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Calculer</button>
+  <p class="outil-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+</form>
+<div id="outil-r-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
+<noscript><p>Le calcul demande JavaScript. La formule et les repères ci-dessous restent lisibles sans lui.</p></noscript>
+```
+
+## La formule
+
+Chaque activité est d'abord exprimée en multiple de sa limite supérieure de la normale (N) :
+
+[R = (ALAT / N de l'ALAT) / (PAL / N des PAL)]{.outil-formule}
+
+Les deux valeurs sont celles mesurées quand l'atteinte hépatique est suspectée (Danan et Teschke, 2016). Le rapport se calcule de préférence à la présentation ; le profil peut changer au cours de l'évolution (AASLD, 2023).
+
+## Les repères des sources
+
+Selon la mise à jour de la méthode RUCAM (Danan et Teschke, 2016) :
+
+- une atteinte hépatique se définit par une ALAT d'au moins 5 N, ou des PAL d'au moins 2 N, ou les deux ;
+- R ≥ 5 : atteinte **hépatocellulaire** ;
+- R ≤ 2 : atteinte **cholestatique** ;
+- 2 < R < 5 : atteinte **mixte**.
+
+L'AASLD (2023, recommandation 15) classe les atteintes avec les mêmes bornes. Sous les deux seuils de définition de RUCAM, l'outil calcule R mais ne nomme pas de profil. Il arrondit R et les multiples de N à deux décimales, et c'est la valeur affichée qu'il compare aux seuils.
+
+L'AASLD définit de son côté l'atteinte « cliniquement significative » par d'autres critères, qui comptent aussi l'ASAT, la bilirubine et l'INR (recommandation 13) : l'outil ne les applique pas.
+
+## Les limites
+
+- Les PAL doivent être d'origine hépatique. Quand l'ALAT est normale, une hausse des PAL doit s'accompagner d'une hausse de la gamma-GT ou de la 5'-nucléotidase (Danan et Teschke, 2016).
+- La formule emploie l'ALAT. Aucune des deux sources lues ne dit que l'ASAT peut la remplacer dans le rapport.
+- Le rapport nomme un profil biologique. Il ne mesure ni la gravité ni la probabilité qu'un médicament soit en cause. Pour la gravité, l'AASLD cite la loi de Hy (ALAT au-dessus de 3 N avec une bilirubine élevée), qui ne s'applique pas aux atteintes mixtes ou cholestatiques.
+
+## Un médicament est-il en cause ?
+
+Le profil oriente la recherche des autres causes et le choix de l'échelle RUCAM, qui a une version pour l'atteinte hépatocellulaire et une pour les atteintes cholestatique et mixte.
+
+Une atteinte hépatique sous médicament, plante ou complément alimentaire est un effet indésirable : [déclarez-le](../declarer.qmd). Pour un avis sur un cas, appelez votre centre régional de pharmacovigilance.
+
+:::
+
+```{=html}
+<script src="js/outils-commun.js" defer></script>
+<script src="js/rapport-r.js" defer></script>
+```

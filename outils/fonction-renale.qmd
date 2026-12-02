@@ -1,0 +1,149 @@
+---
+title: "Fonction rénale de l'adulte : CKD-EPI 2009 et Cockcroft-Gault"
+description: "Estimer le débit de filtration glomérulaire par l'équation CKD-EPI 2009 et la clairance de la créatinine par la formule de Cockcroft-Gault, avec le calcul écrit et les catégories du KDIGO et de la HAS."
+public: [professionnels]
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+sources:
+  - titre: "KDIGO 2012 Clinical practice guideline for the evaluation and management of chronic kidney disease. Kidney Int Suppl 2013;3:1-150 (équation CKD-EPI 2009, facteurs de conversion, catégories de DFG, définition de la maladie rénale chronique)"
+    url: "https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf"
+    consulte_le: 2026-12-02
+  - titre: "HAS, Guide du parcours de soins : maladie rénale chronique de l'adulte (validé le 1er juillet 2021, mis à jour en septembre 2023)"
+    url: "https://has-sante.fr/upload/docs/application/pdf/2021-09/guide__mrc.pdf"
+    consulte_le: 2026-12-02
+  - titre: "Delanaye P et al., The new, race-free, CKD-EPI equation to estimate glomerular filtration rate: is it applicable in Europe? A position statement by the EFLM. Clin Chem Lab Med 2023;61(1):44-47"
+    url: "https://doi.org/10.1515/cclm-2022-0928"
+    consulte_le: 2026-12-02
+  - titre: "Stehlé T, Delanaye P, Actualités et perspectives dans l'estimation du débit de filtration glomérulaire. Néphrologie & Thérapeutique 2023"
+    url: "https://doi.org/10.1684/ndt.2023.11"
+    consulte_le: 2026-12-02
+  - titre: "EMA, Guideline on the evaluation of the pharmacokinetics of medicinal products in patients with decreased renal function (EMA/CHMP/83874/2014, 17 décembre 2015)"
+    url: "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-evaluation-pharmacokinetics-medicinal-products-patients-decreased-renal-function_en.pdf"
+    consulte_le: 2026-12-02
+  - titre: "FDA, Pharmacokinetics in patients with impaired renal function: study design, data analysis, and impact on dosing (guidance for industry, mars 2024)"
+    url: "https://www.fda.gov/media/78573/download"
+    consulte_le: 2026-12-02
+  - titre: "Cockcroft DW, Gault MH, Prediction of creatinine clearance from serum creatinine. Nephron 1976;16(1):31-41 (résumé)"
+    url: "https://doi.org/10.1159/000180580"
+    consulte_le: 2026-12-02
+  - titre: "Kumwenda L et al., Medication maths: estimations of kidney function. The Pharmaceutical Journal 2024;313(7990) (formule de Cockcroft-Gault en µmol/L et exemple chiffré qui sert à tester le calcul)"
+    url: "https://pharmaceutical-journal.com/article/ld/medication-maths-estimations-of-kidney-function"
+    consulte_le: 2026-12-02
+  - titre: "NHS Specialist Pharmacy Service, Calculating kidney function (mis à jour le 16 avril 2024 ; exemple chiffré qui sert à tester le calcul)"
+    url: "https://sps.nhs.uk/articles/calculating-kidney-function/"
+    consulte_le: 2026-12-02
+  - titre: "Paquet R kidney.epi, vignette « GFR » du 31 mai 2025 (valeurs de CKD-EPI 2009 qui servent à tester le calcul)"
+    url: "https://cran.r-project.org/web/packages/kidney.epi/vignettes/gfr.html"
+    consulte_le: 2026-12-02
+---
+
+::: {.texte-pro}
+
+::: {.callout-warning}
+## Un outil en essai, qui calcule et cite
+
+Cet outil applique deux formules à une créatininémie et cite les catégories de ses sources. Il ne pose pas de diagnostic et n'adapte aucun traitement. Vérifiez le calcul, écrit sous le résultat, avant de vous en servir.
+:::
+
+## Calculer
+
+Pour un adulte. Le poids ne sert qu'à la formule de Cockcroft-Gault : laissez-le vide si vous n'en avez pas besoin.
+
+```{=html}
+<form id="outil-rein" class="outil" hidden novalidate>
+  <div class="outil-champ">
+    <label for="rein-age">Âge</label>
+    <div class="outil-saisie">
+      <input id="rein-age" name="rein-age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="rein-age-aide">
+      <span class="outil-unite" id="rein-age-aide">ans, entre 18 et 110</span>
+    </div>
+  </div>
+  <fieldset class="outil-choix" id="rein-sexe" role="radiogroup">
+    <legend>Sexe</legend>
+    <label><input type="radio" name="rein-sexe" id="rein-femme" value="femme"> Femme</label>
+    <label><input type="radio" name="rein-sexe" id="rein-homme" value="homme"> Homme</label>
+  </fieldset>
+  <div class="outil-champ">
+    <label for="rein-creatinine">Créatinine dans le sang</label>
+    <div class="outil-saisie">
+      <input id="rein-creatinine" name="rein-creatinine" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rein-creatinine-aide-umol rein-creatinine-aide-mg">
+      <select id="rein-unite" name="rein-unite" aria-label="Unité de la créatinine">
+        <option value="umol" selected>µmol/L</option>
+        <option value="mg">mg/dL</option>
+      </select>
+    </div>
+    <p class="outil-aide"><span id="rein-creatinine-aide-umol">En µmol/L, entre 20 et 2000.</span> <span id="rein-creatinine-aide-mg">En mg/dL, entre 0,2 et 25.</span></p>
+  </div>
+  <div class="outil-champ">
+    <label for="rein-poids">Poids (facultatif)</label>
+    <div class="outil-saisie">
+      <input id="rein-poids" name="rein-poids" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rein-poids-aide">
+      <span class="outil-unite" id="rein-poids-aide">kg, entre 30 et 250</span>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Calculer</button>
+  <p class="outil-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+</form>
+<div id="outil-rein-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
+<noscript><p>Le calcul demande JavaScript. Les formules et les repères ci-dessous restent lisibles sans lui.</p></noscript>
+```
+
+## Les formules
+
+### CKD-EPI 2009
+
+Telle que l'écrit le KDIGO (2012), avec la créatinine (SCr) en mg/dL :
+
+[DFG estimé = 141 × min(SCr/κ ; 1)^α × max(SCr/κ ; 1)^−1,209 × 0,993^âge, × 1,018 chez la femme]{.outil-formule}
+
+- κ vaut 0,7 chez la femme et 0,9 chez l'homme ; α vaut −0,329 chez la femme et −0,411 chez l'homme.
+- Le résultat est en mL/min/1,73 m².
+- Une créatinine en µmol/L est divisée par 88,4 pour l'avoir en mg/dL.
+
+L'équation d'origine multiplie le résultat par 1,159 chez les personnes afro-américaines. **L'outil n'applique pas ce facteur.** En Europe, il n'a jamais été recommandé (Stehlé et Delanaye, 2023), et la fédération européenne de biologie médicale (EFLM, 2023) recommande de garder l'équation de 2009 sans correction ethnique, plutôt que de passer à celle de 2021.
+
+### Cockcroft-Gault
+
+Avec la créatinine en µmol/L :
+
+[Clairance de la créatinine = (140 − âge) × poids × k / créatinine]{.outil-formule}
+
+- k vaut 1,23 chez l'homme et 1,04 chez la femme.
+- Le résultat est en mL/min. Il n'est pas rapporté à la surface corporelle.
+- L'outil prend le poids que vous saisissez. Chez une personne en surpoids ou obèse, un poids idéal ou ajusté donne une estimation plus juste que le poids réel (FDA, 2024).
+
+## Les repères des sources
+
+Catégories de débit de filtration glomérulaire, en mL/min/1,73 m² (KDIGO, 2012), et stades de la HAS :
+
+| DFG estimé | Catégorie du KDIGO | Stade de la HAS |
+|---|---|---|
+| 90 ou plus | G1, normal ou élevé | 1 |
+| 60 à 89 | G2, légèrement diminué | 2 |
+| 45 à 59 | G3a, légèrement à modérément diminué | 3A |
+| 30 à 44 | G3b, modérément à sévèrement diminué | 3B |
+| 15 à 29 | G4, sévèrement diminué | 4 |
+| Moins de 15 | G5, défaillance rénale | 5 |
+
+- Une maladie rénale chronique se définit par une anomalie présente depuis plus de 3 mois (KDIGO, HAS). Une seule valeur ne suffit pas.
+- Sans signe d'atteinte rénale, les catégories G1 et G2 ne répondent pas à la définition de la maladie rénale chronique (KDIGO).
+
+## Quelle formule pour quel usage ?
+
+- **Pour le diagnostic et le suivi**, la HAS estime le débit de filtration glomérulaire avec l'équation CKD-EPI.
+- **Pour un médicament éliminé par le rein**, la HAS écrit que la formule de Cockcroft-Gault « ne devrait plus être utilisée » et demande de partir du débit estimé par CKD-EPI. Quand la surface corporelle est éloignée de 1,73 m², elle recommande de multiplier ce débit par la surface corporelle, puis de diviser par 1,73. L'outil ne fait pas cette conversion.
+- **Les limites de Cockcroft-Gault** : la formule date d'avant la standardisation du dosage de la créatinine et ne peut pas être réécrite pour un dosage standardisé (KDIGO). La clairance de la créatinine peut surestimer le débit de filtration, car la créatinine est aussi sécrétée (EMA, 2015).
+- **Pourquoi la montrer encore** : quand l'étude d'un médicament a mesuré la fonction rénale par la clairance de la créatinine, son résumé des caractéristiques du produit doit le dire en rubrique 4.2 (EMA, 2015). Regardez donc quelle mesure le RCP emploie.
+
+## Un médicament est-il en cause ?
+
+Une créatinine qui monte sous traitement peut être un effet indésirable : [déclarez-le](../declarer.qmd). Pour un avis sur un cas, appelez votre centre régional de pharmacovigilance.
+
+:::
+
+```{=html}
+<script src="js/outils-commun.js" defer></script>
+<script src="js/fonction-renale.js" defer></script>
+```

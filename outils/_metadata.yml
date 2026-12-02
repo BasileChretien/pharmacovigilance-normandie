@@ -1,0 +1,4 @@
+# The mascot in the title banner of this section's pages (assets/filters/mascotte.lua,
+# docs/mascotte/README.md): he scans, head tilted. A gentle variant, as pages about risks
+# take, and one no other section uses (tests/test_mascotte.py).
+mascotte: recherche

@@ -1,0 +1,17 @@
+---
+title: "Outils cliniques, en essai"
+description: "Des outils de calcul pour les professionnels de santé, quand la question suivante est : un médicament est-il en cause ?"
+toc: false
+listing:
+  contents: "*.qmd"
+  type: grid
+  sort: "title"
+  fields: [title, description]
+  grid-columns: 2
+---
+
+Ces outils sont **en essai**. Chacun calcule avec la formule de sa source, écrit le calcul, cite les repères de cette source et donne ses références. Aucun ne propose de dose ni de traitement.
+
+Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.
+
+Un effet indésirable suspecté ? [Déclarez-le](../declarer.qmd), ou appelez votre centre régional de pharmacovigilance.
