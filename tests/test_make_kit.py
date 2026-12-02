@@ -51,9 +51,10 @@ def quarto() -> str:
 
 # ---------- valproate and isotretinoin: the official documents ----------------------------
 
-# Their documents exist already: those of the ANSM, some of which the pharmacist asks for
-# before dispensing. The kit makes no card of its own for them; its page and the two class
-# pages send to the ANSM's page of each medicine, cited as a source.
+# Their documents exist already: those of the ANSM, for patients and for professionals (for
+# valproate, the pharmacist asks for the attestation before dispensing). The kit makes no
+# card of its own for them; its page and the two class pages send to the ANSM's page of
+# each medicine, cited as a source.
 OFFICIELS = {
     "medicaments/classes/valproate-teratogenes.qmd": "https://ansm.sante.fr/tableau-marr/valproate-et-derives",
     "medicaments/classes/isotretinoine.qmd": "https://ansm.sante.fr/tableau-marr/isotretinoine",
