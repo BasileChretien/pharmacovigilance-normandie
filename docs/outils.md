@@ -8,13 +8,16 @@ professionnels, là où la question suivante est « un médicament est-il en cau
 Les outils sont **en ligne sur le prototype** depuis le 02/12/2026 : entrée « Outils » du
 menu, lien de la page d'accueil pour les professionnels, recherche du site. Décision du
 02/12/2026 : tout ce qui est construit se voit sur le prototype, rien ne reste réservé à un
-aperçu local. Chaque page porte la mention « Un outil en essai » et le bandeau « brouillon ».
+aperçu local. Chaque page d'outil porte la mention « Un outil en essai » et le bandeau
+« brouillon » (`tests/test_outils.py`) ; la page de liste dit « en essai » dans son titre.
 
-Deux conditions restent à remplir **avant le lancement du site**, quand il quittera son
+Trois conditions restent à remplir **avant le lancement du site**, quand il quittera son
 adresse de prototype et son `noindex` :
 
 1. un avis écrit sur la question du dispositif médical (règlement (UE) 2017/745) ;
-2. une mesure d'audience en place.
+2. une mesure d'audience en place ;
+3. la comparaison des tables de la méthode d'imputabilité à l'article d'origine, qui n'a
+   pas pu être lu (`docs/relecture.md`).
 
 Les scripts des outils restent dans `outils/js/`, publiés par l'entrée `resources` de
 `_quarto.yml`, à côté de leurs pages.

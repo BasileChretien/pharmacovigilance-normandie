@@ -56,7 +56,7 @@ def _pages_rendues(quarto: str, *options: str) -> list[str]:
 
 def test_one_site_is_built_and_no_profile_hides_a_part_of_it():
     assert "profile" not in _yaml("_quarto.yml")
-    assert not list(ROOT.glob("_quarto-*.yml")), "a profile file would bring back a site that differs from the preview"
+    assert not list(ROOT.glob("_quarto-*.y*ml")), "a profile file would bring back a site that differs from the preview"
     for workflow in (ROOT / ".github" / "workflows").glob("*.yml"):
         texte = workflow.read_text(encoding="utf-8")
         assert "--profile" not in texte and "QUARTO_PROFILE" not in texte, workflow.name
@@ -85,6 +85,19 @@ def test_quarto_renders_every_tool(quarto):
 
 
 # ---------- what each page holds ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_a_tool_says_that_it_is_on_trial(page):
+    # What makes a tool acceptable on the prototype: its notice, in a warning box.
+    texte = page.read_text(encoding="utf-8")
+    assert re.search(r"::: \{\.callout-warning\}\n## Un outil en essai", texte.replace("\r\n", "\n")), page.name
+
+
+def test_the_list_of_the_tools_says_that_they_are_on_trial():
+    index = _front_matter(OUTILS / "index.qmd")
+    assert "en essai" in index["title"]
+    assert "en essai" in (ROOT / "index.qmd").read_text(encoding="utf-8").split('href="outils/index.html">')[1].split("</a>")[0]
 
 
 def test_there_are_tools_and_an_index_that_lists_them():

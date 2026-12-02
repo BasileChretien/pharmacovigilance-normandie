@@ -107,14 +107,15 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
          ce qui est construit se voit sur le prototype). Entrée « Outils » du menu, lien de la
          page d'accueil pour les professionnels.
    - [ ] Avant le lancement du site, et non du prototype : avis écrit sur la question du
-         dispositif médical (règlement (UE) 2017/745) et mesure d'audience. Le prototype reste
-         non indexé (`noindex`).
+         dispositif médical (règlement (UE) 2017/745), mesure d'audience, et comparaison des
+         tables d'imputabilité à l'article d'origine. Le prototype reste non indexé (`noindex`).
    - [x] Quatre outils où la question suivante est « un médicament est-il en cause ? ». Faits le
          02/12/2026 : QT corrigé, fonction rénale (CKD-EPI 2009 sans facteur ethnique,
          Cockcroft-Gault), rapport R des atteintes hépatiques médicamenteuses, méthode française
          d'imputabilité dans sa réactualisation de 2011 (version choisie le 02/12/2026). Ses
          tables sont reprises de deux publications qui les reproduisent : à comparer à l'article
-         d'origine, payant, avant toute publication (`docs/relecture.md`).
+         d'origine, payant, avant le lancement du site (`docs/relecture.md`). L'outil est sur
+         le prototype sans cette comparaison, et sa page le dit.
    - [x] Chaque page montre la formule et le calcul, cite les seuils de sa source, ne donne
          aucune dose et montre toujours le lien pour déclarer. Formules testées sur des exemples
          publiés (`tests/js/`). Points à relire : `docs/relecture.md`.

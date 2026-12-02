@@ -284,7 +284,7 @@ summary:focus-visible,
 }
 
 // From 1200 px the menu is open, on two rows: the site name and the search on the first,
-// the ten links on the second. On one row they need about 1,600 px, so the links were
+// the eleven links on the second. On one row they need about 1,600 px, so the links were
 // hidden behind the menu button on most laptops.
 @media (min-width: 1200px) {
   .navbar > .container-fluid { flex-wrap: wrap; row-gap: 0.2rem; }
