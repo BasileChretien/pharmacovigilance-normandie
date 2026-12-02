@@ -87,6 +87,8 @@ Avec un vaccin contre la grippe, ces réactions apparaissent le plus souvent dan
 
 Chaque vaccin a ses propres réactions. Elles sont écrites dans sa notice. Par exemple, après un vaccin contre la rougeole, les oreillons et la rubéole, la fièvre est très courante : plus d'1 fois sur 10.
 
+{{< figure-svg vaccins-1 alt="Trois cas après un vaccin. Réaction courante : douleur à l'endroit de la piqûre, fièvre, fatigue ou maux de tête, qui passent le plus souvent en quelques jours. Effet qui vous inquiète ou qui n'est pas écrit dans la notice : parlez-en à votre médecin ou à votre pharmacien, et déclarez-le. Urgence : gonflement du visage ou de la gorge, gêne pour respirer ou malaise, appelez le 15 ou le 112." legende="Après un vaccin, la plupart des réactions passent seules. Certains signes demandent un avis, d'autres une aide urgente." >}}
+
 ### Peut-on faire un malaise après la piqûre ?
 
 Oui, cela arrive, surtout chez les adolescents. Ce malaise passe vite. C'est pourquoi on vous surveille 15 minutes après certains vaccins, assis ou allongé. Dites tout de suite si vous ne vous sentez pas bien.
