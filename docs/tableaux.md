@@ -76,6 +76,7 @@ thème clair et sombre. Captures avant et après : `docs/captures/tableaux/`.
 | crpv/enseignement | Caen et Rouen comparés | 3 | Cartes |
 | crpv/partenaires | Structure, rôle | 2 | Passe à la ligne |
 | crpv/trouver-mon-crpv | Liste des centres (`make_crpv_page.py`) | 5 | Cartes |
+| declarer | Tri : défaut ou erreur, effet ou non (patients ; professionnels) | 3 ; 3 | Cartes |
 | declarer | Centres de Caen et Rouen | 4 | Cartes |
 | medicaments/classes (AINS, anticoagulants, benzodiazépines, opioïdes, statines) | Interactions majeures | 2 | Passe à la ligne |
 | medicaments/classes/methotrexate | Interactions selon la dose | 3 | Cartes |

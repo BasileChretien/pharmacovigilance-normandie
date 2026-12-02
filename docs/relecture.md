@@ -423,3 +423,20 @@ Informations cherchées dans des sources publiques, sites ouverts le 29/11/2026 
 | vigiking/inscription | Adresse courriel des deux centres et informations à donner : ce que demande le bulletin (octobre 2025) et, pour Rouen, la page du CHU | Formulaire et outil d'envoi : propositions, marquées comme telles |
 | vigiking/index | Ce que contient Vigiking (CHU de Rouen), dernier numéro trouvé (juin 2026) | Rythme : « mensuel » selon le CHU de Rouen, trois numéros datés de 2025 trouvés |
 | actualites/alertes-officielles | Responsable du fil : reste à compléter | À désigner par les deux CRPV |
+
+## Tri de la page Déclarer : défaut du produit ou erreur, effet ou non (02/12/2026)
+
+Deux questions indépendantes, quatre cas, dans le texte des patients et dans celui des
+professionnels. Sources lues le 02/12/2026 sur ansm.sante.fr : « Comment déclarer si vous êtes
+professionnel de santé ? » (23/06/2026), « Comment déclarer si vous êtes patient ou usager ? »
+(26/06/2026), « Déclarer un défaut qualité sur un médicament » (26/08/2026), « La gestion des
+erreurs médicamenteuses » (29/05/2026).
+
+| Point | Ce que disent les sources | À vérifier |
+|---|---|---|
+| Défaut qualité avec effet indésirable | Aucune page ne décrit ce cas d'un seul tenant. La page « défaut qualité » donne la voie du défaut (portail, « Défaut de qualité d'un médicament ») et rappelle que tout effet indésirable se déclare au CRPV ou par le portail ; la page des professionnels réserve la case « défaut qualité » au défaut « sans effet indésirable associé » | Le site écrit : déclarer l'effet au CRPV et signaler aussi le défaut. Est-ce la pratique des deux centres (deux signalements, ou un seul où le CRPV transmet le défaut) ? |
+| Erreur sans effet | Formulaire de recueil spécifique « d'un signalement d'erreur médicamenteuse ou d'un risque d'erreur », à transmettre au CRPV (professionnels) ou « pouvant être transmis » au CRPV (patients) | Le portail propose-t-il aussi ce signalement ? Les pages de l'ANSM ne le disent pas : le site ne l'écrit pas |
+| Champ du recueil des erreurs | L'ANSM organise le recueil des erreurs « en lien direct avec un médicament » (présentation, dénomination, information) ; les erreurs liées à l'utilisation ou aux pratiques professionnelles « ne rentrent pas dans ce champ ». Les CRPV « réceptionnent et traitent tous les signalements d'erreurs qui leur sont déclarés » | Le texte des professionnels dit les deux. Faut-il nommer le circuit des erreurs de pratique en établissement (déclaration interne, évènement indésirable grave associé aux soins) ? Non écrit, faute de source lue |
+| Exemples de défaut | L'ANSM définit le défaut qualité (non-conformité au dossier d'AMM, écart aux bonnes pratiques de fabrication) sans exemple | Exemples des rédacteurs dans le texte des patients : boîte ou flacon abîmé, comprimé cassé |
+| Exemples d'erreur | ANSM : médicament erroné, dose incorrecte, mauvaise voie, mauvais schéma thérapeutique ; erreur interceptée avant l'administration ; risque d'erreur | « Mauvaise personne » (patients) et « erreur de patient » (professionnels) sont ajoutés par les rédacteurs |
+| Conseils absents | Les pages lues ne demandent ni de garder la boîte, ni de noter le numéro de lot, ni de mentionner l'erreur dans la déclaration de l'effet | À ajouter si les centres le souhaitent, avec leur source |

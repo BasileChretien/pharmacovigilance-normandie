@@ -20,6 +20,18 @@ sources:
   - titre: "ANSM, Liste des centres régionaux de pharmacovigilance (coordonnées des CRPV de Caen et de Rouen)"
     url: "https://ansm.sante.fr/page/liste-des-centres-regionaux-de-pharmacovigilance"
     consulte_le: 2026-11-28
+  - titre: "ANSM, Comment déclarer si vous êtes professionnel de santé ? (mise à jour du 23/06/2026 : effet indésirable quel que soit le contexte, erreur médicamenteuse comprise ; formulaire d'erreur à transmettre au CRPV ; défaut qualité sans effet)"
+    url: "https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Comment déclarer si vous êtes patient ou usager ? (mise à jour du 26/06/2026 : formulaire d'erreur, défaut qualité signalé par le pharmacien)"
+    url: "https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-patient-ou-usager"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Déclarer un défaut qualité sur un médicament (mise à jour du 26/08/2026 : définition, circuit du patient et du professionnel, rappel sur les effets indésirables)"
+    url: "https://ansm.sante.fr/vos-demarches/professionel-de-sante/signaler-un-defaut-qualite-sur-un-medicament"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, La gestion des erreurs médicamenteuses (mise à jour du 29/05/2026 : erreur avérée, erreur interceptée, risque d'erreur ; rôle des CRPV)"
+    url: "https://ansm.sante.fr/page/la-gestion-des-erreurs-medicamenteuses"
+    consulte_le: 2026-12-02
 pour_aller_plus_loin:
   - titre: "Je déclare"
     url: "https://www.rfcrpv.fr/je-declare/"
@@ -68,6 +80,30 @@ Allez sur le portail [signalement.social-sante.gouv.fr](https://signalement.soci
 
 La déclaration arrive au centre régional de pharmacovigilance de votre région. À Caen ou à Rouen, un pharmacologue l'analyse. Il peut vous recontacter pour en savoir plus. Le cas est enregistré, sans votre nom, dans la base nationale. Ces données servent à repérer des risques et à protéger les autres patients.
 
+### Un défaut du médicament ou une erreur : que signaler ? {#tri-patients}
+
+Posez-vous deux questions. La réponse à l'une ne change pas la réponse à l'autre.
+
+#### Que s'est-il passé ?
+
+- **Un défaut du médicament.** Le produit n'est pas comme il devrait être. Par exemple : une boîte ou un flacon abîmé, un comprimé cassé.
+- **Une erreur.** Le produit n'a pas de défaut, mais quelqu'un s'est trompé : mauvais médicament, mauvaise dose, mauvaise personne ou mauvaise façon de le prendre. Une erreur arrêtée à temps, avant la prise, reste une erreur.
+
+#### La personne a-t-elle eu un effet ?
+
+Un effet est un signe apparu après la prise, par exemple une éruption sur la peau ou un malaise. Un défaut peut être vu après une prise, avec ou sans effet.
+
+#### Que faire ?
+
+L'Agence nationale de sécurité du médicament et des produits de santé (ANSM) indique quoi faire dans chaque cas.
+
+| Ce qui s'est passé | La personne n'a pas eu d'effet | La personne a eu un effet |
+|---|---|---|
+| Un défaut du médicament | Montrez le médicament à votre pharmacien. Il fera le signalement à l'ANSM. | Déclarez l'effet sur le portail. Montrez aussi le médicament à votre pharmacien : il signalera le défaut à l'ANSM. |
+| Une erreur | Vous pouvez la signaler au centre régional de pharmacovigilance, avec le formulaire d'erreur de l'ANSM. | Déclarez l'effet sur le portail, comme tout autre effet. |
+
+Le formulaire d'erreur se télécharge sur la page de l'ANSM [Comment déclarer si vous êtes patient ou usager ?](https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-patient-ou-usager) Pour l'envoyer au centre de Caen ou de Rouen, voyez [Accès et contacts](crpv/acces.qmd). Vous hésitez entre deux cas ? Demandez à votre pharmacien.
+
 ### En cas d'urgence
 
 En cas de malaise grave ou de gêne pour respirer, appelez le 15 (SAMU) ou le 112. En cas d'intoxication, appelez le centre antipoison d'Angers au 02 41 48 21 21.
@@ -83,6 +119,26 @@ Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre ph
 - Les médecins, chirurgiens-dentistes, sages-femmes, pharmaciens et, depuis le décret n° 2023-736 du 8 août 2023, les infirmiers doivent déclarer immédiatement au CRPV tout effet indésirable suspecté d'être dû à un médicament dont ils ont connaissance (article R. 5121-161 du code de la santé publique). Les autres professionnels de santé peuvent le faire.
 - Déclarez sur le portail, ou appelez le CRPV de votre département pour un cas grave, inattendu ou complexe : il peut vous aider à documenter le cas.
 - En EHPAD ou en établissement : prévenez le médecin traitant ou le médecin coordonnateur et le pharmacien référent, notez l'effet et les médicaments dans le dossier du résident, puis déclarez.
+
+### Défaut qualité ou erreur médicamenteuse : quel signalement ? {#tri}
+
+Deux questions, indépendantes l'une de l'autre :
+
+1. **Défaut du produit ou erreur d'utilisation ?** Un défaut qualité est une non-conformité aux spécifications du dossier d'AMM ou un écart par rapport aux bonnes pratiques de fabrication (ANSM) : il porte sur le produit ou sur son lot. Une erreur médicamenteuse porte sur l'utilisation : erreur de médicament, de patient, de dose, de voie ou de schéma thérapeutique. Une erreur interceptée avant l'administration reste une erreur, et un défaut peut n'être constaté qu'après une prise : « non administré » ne veut pas dire « défaut qualité ».
+2. **Effet indésirable ou non ?**
+
+| Situation | Sans effet indésirable | Avec effet indésirable |
+|---|---|---|
+| Défaut qualité | Portail de signalement : « Évènement indésirable associé à des soins », puis « Défaut de qualité d'un médicament ». Le signalement est transmis à l'ANSM. | Déclarez l'effet indésirable au CRPV, par le portail ou directement. Signalez aussi le défaut par la voie du portail prévue pour lui, qui mène à l'ANSM. |
+| Erreur médicamenteuse | Formulaire de recueil spécifique de l'ANSM (erreur médicamenteuse ou risque d'erreur), à transmettre au CRPV. Il sert pour l'erreur avérée sans effet, l'erreur interceptée et le risque d'erreur. | Déclarez l'effet indésirable au CRPV, par le portail ou directement : l'obligation de déclarer vaut quel que soit le contexte de survenue, erreur médicamenteuse comprise. |
+
+- Le formulaire d'erreur se télécharge sur la page de l'ANSM [Comment déclarer si vous êtes professionnel de santé ?](https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante), parmi les documents à télécharger.
+- Les CRPV reçoivent et traitent tous les signalements d'erreurs qui leur sont déclarés ; ils portent à la connaissance de l'ANSM ceux qui constituent un signal potentiel. Le recueil que l'ANSM organise avec les CRPV vise les erreurs et les risques d'erreur en lien direct avec le médicament (étiquetage, conditionnement, dénomination, notice, RCP) ; selon l'ANSM, les erreurs liées à son utilisation ou aux pratiques professionnelles n'entrent pas dans ce champ.
+- Portail indisponible pour un défaut qualité : l'ANSM demande d'écrire à dvs.defauts-qualite@ansm.sante.fr pour connaître la marche à suivre.
+
+En cas d'urgence pour la personne, les numéros sont plus haut : [En cas d'urgence](#en-cas-durgence).
+
+### Les deux centres de Normandie {#centres}
 
 | Départements | Centre | Téléphone | Courriel |
 |---|---|---|---|
