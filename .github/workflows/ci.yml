@@ -29,8 +29,15 @@ jobs:
       - name: Figures (SVG files and their placement)
         run: uv run python tools/checks/check_figures.py
 
+      # The documents to print (crpv/kit-communication.qmd): built before the render, which
+      # publishes them. A page whose box no longer fits its card, or holds a mark
+      # "[à compléter]", stops here.
+      - name: Communication kit (documents to print)
+        run: uv run python tools/build/make_kit.py
       - name: Render the site
         run: quarto render
+      - name: Communication kit published and linked
+        run: uv run python tools/checks/check_kit.py
       - name: Every section listed in its table of contents
         run: uv run python tools/checks/check_toc.py
       - name: Clickable phones and emails, new tab for other sites
