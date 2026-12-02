@@ -80,14 +80,20 @@ Allez sur le portail [signalement.social-sante.gouv.fr](https://signalement.soci
 
 La déclaration arrive au centre régional de pharmacovigilance de votre région. À Caen ou à Rouen, un pharmacologue l'analyse. Il peut vous recontacter pour en savoir plus. Le cas est enregistré, sans votre nom, dans la base nationale. Ces données servent à repérer des risques et à protéger les autres patients.
 
+### En cas d'urgence
+
+En cas de malaise grave ou de gêne pour respirer, appelez le 15 (SAMU) ou le 112. En cas d'intoxication, appelez le centre antipoison d'Angers au 02 41 48 21 21.
+
+Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien.
+
 ### Un défaut du médicament ou une erreur : que signaler ? {#tri-patients}
 
 Posez-vous deux questions. La réponse à l'une ne change pas la réponse à l'autre.
 
 #### Que s'est-il passé ?
 
-- **Un défaut du médicament.** Le produit n'est pas comme il devrait être. Par exemple : une boîte ou un flacon abîmé, un comprimé cassé.
-- **Une erreur.** Quelqu'un s'est trompé : mauvais médicament, mauvaise dose, mauvaise personne ou mauvaise façon de le prendre. Deux boîtes ou deux noms qui se ressemblent peuvent en être la cause. Une erreur arrêtée à temps, avant la prise, reste une erreur.
+- **Un défaut du médicament.** Le produit n'est pas comme il devrait être. Par exemple, dans une boîte neuve et en bon état : un comprimé effrité, une plaquette fermée où il manque un comprimé, un liquide trouble alors qu'il est clair d'habitude.
+- **Une erreur.** Quelqu'un s'est trompé, ou aurait pu se tromper : mauvais médicament, mauvaise dose, mauvaise personne ou mauvaise façon de le prendre. Deux boîtes ou deux noms qui se ressemblent peuvent en être la cause. Une erreur arrêtée à temps, avant la prise, reste une erreur.
 
 #### La personne a-t-elle eu un effet ?
 
@@ -99,16 +105,10 @@ L'Agence nationale de sécurité du médicament et des produits de santé (ANSM)
 
 | Ce qui s'est passé | La personne n'a pas eu d'effet | La personne a eu un effet |
 |---|---|---|
-| Un défaut du médicament | Montrez le médicament à votre pharmacien. Il fera le signalement à l'ANSM. | Déclarez l'effet sur le portail. Montrez aussi le médicament à votre pharmacien : il signalera le défaut à l'ANSM. |
-| Une erreur | Si l'erreur vient du médicament lui-même, par exemple deux boîtes qui se ressemblent, vous pouvez la signaler au centre régional de pharmacovigilance. Utilisez le formulaire d'erreur de l'ANSM. Pour une autre erreur, parlez-en à votre pharmacien ou à votre médecin. | Déclarez l'effet sur le portail, comme tout autre effet. |
+| Un défaut du médicament | Montrez le médicament à votre pharmacien. Il fera le signalement à l'ANSM. | Déclarez l'effet sur le portail. Montrez aussi le médicament à votre pharmacien. |
+| Une erreur | Si l'erreur vient du médicament lui-même, par exemple deux boîtes qui se ressemblent, vous pouvez la signaler au centre régional de pharmacovigilance, même si personne ne s'est encore trompé. Utilisez le formulaire d'erreur de l'ANSM. Pour une autre erreur, parlez-en à votre pharmacien ou à votre médecin. | Déclarez l'effet sur le portail, comme tout autre effet. |
 
 Le formulaire d'erreur se télécharge sur la page de l'ANSM [Comment déclarer si vous êtes patient ou usager ?](https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-patient-ou-usager) Pour l'envoyer au centre de Caen ou de Rouen, voyez [Accès et contacts](crpv/acces.qmd). Vous hésitez entre deux cas ? Demandez à votre pharmacien.
-
-### En cas d'urgence
-
-En cas de malaise grave ou de gêne pour respirer, appelez le 15 (SAMU) ou le 112. En cas d'intoxication, appelez le centre antipoison d'Angers au 02 41 48 21 21.
-
-Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien.
 
 :::
 
@@ -131,7 +131,7 @@ Deux questions, indépendantes l'une de l'autre :
 |---|---|---|
 | Défaut qualité | Portail de signalement : « Évènement indésirable associé à des soins », puis « Défaut de qualité d'un médicament ». Le signalement est transmis à l'ANSM. | Déclarez l'effet indésirable au CRPV, par le portail ou directement. [à confirmer par les centres : faut-il aussi signaler le défaut à part ?] |
 | Erreur ou risque d'erreur en lien direct avec le médicament | Formulaire de recueil spécifique de l'ANSM (erreur médicamenteuse ou risque d'erreur), à transmettre au CRPV. Il vaut pour l'erreur avérée sans effet, l'erreur interceptée et le risque d'erreur (conditionnements ou dénominations qui se ressemblent). | Déclarez l'effet indésirable au CRPV, par le portail ou directement : l'obligation de déclarer vaut quel que soit le contexte de survenue, erreur médicamenteuse comprise. |
-| Erreur d'utilisation ou de pratique, sans lien avec le produit | Selon l'ANSM, elle n'entre pas dans le champ de ce recueil. Les pages lues ne donnent pas d'autre circuit : [à compléter par les centres : circuit d'une erreur de pratique sans effet]. | Déclarez l'effet indésirable au CRPV, par le portail ou directement : même obligation. |
+| Erreur d'utilisation ou de pratique, sans lien avec le produit | Selon l'ANSM, elle n'entre pas dans le champ de ce recueil. L'ANSM écrit aussi que les CRPV « réceptionnent et traitent tous les signalements d'erreurs qui leur sont déclarés ». [à confirmer par les centres : reçoivent-ils aussi ces erreurs, et par quel circuit ?] | Déclarez l'effet indésirable au CRPV, par le portail ou directement : même obligation. |
 
 - Le formulaire d'erreur se télécharge sur la page de l'ANSM [Comment déclarer si vous êtes professionnel de santé ?](https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante), parmi les documents à télécharger.
 - Portail indisponible pour un défaut qualité : l'ANSM demande d'écrire à dvs.defauts-qualite@ansm.sante.fr pour connaître la marche à suivre.
