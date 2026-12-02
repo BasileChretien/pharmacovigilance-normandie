@@ -73,7 +73,7 @@ par page (`docs/relecture.md`).
 Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
 
 1. Corrections rapides
-   - [ ] Déclarer : tri en deux questions indépendantes (défaut du produit ou erreur d'utilisation ;
+   - [x] Déclarer : tri en deux questions indépendantes (défaut du produit ou erreur d'utilisation ;
          effet ou non), avec les circuits que donne l'ANSM.
    - [x] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
    - [x] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
