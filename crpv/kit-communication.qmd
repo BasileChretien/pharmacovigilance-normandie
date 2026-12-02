@@ -7,6 +7,13 @@ statut: brouillon
 relu_par: null
 relu_le: null
 prochaine_relecture: null
+sources:
+  - titre: "ANSM, mesures additionnelles de réduction du risque, « Valproate et dérivés » (mise à jour le 27/11/2026)"
+    url: "https://ansm.sante.fr/tableau-marr/valproate-et-derives"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, mesures additionnelles de réduction du risque, « Isotrétinoïne » (mise à jour le 01/07/2024)"
+    url: "https://ansm.sante.fr/tableau-marr/isotretinoine"
+    consulte_le: 2026-12-02
 ---
 
 Ces documents sont faits pour être imprimés, puis affichés ou remis aux patients. Chacun porte un code QR qui mène à la page du site, et les numéros des deux centres.
@@ -26,6 +33,17 @@ Tant que le site est un prototype, chaque document porte la mention « épreuve 
   - [méthotrexate par voie orale](../assets/kit/fiche-methotrexate.pdf) ;
   - [anti-inflammatoires (AINS)](../assets/kit/fiche-ains.pdf) ;
   - [antalgiques opioïdes](../assets/kit/fiche-opioides.pdf).
+
+## Valproate et isotrétinoïne : les documents officiels
+
+Pour ces deux médicaments, nous ne faisons pas de fiche comptoir. Les documents existent déjà : ce sont ceux de l'ANSM (Agence nationale de sécurité du médicament), pour les patients et pour les professionnels. Pour le valproate, le pharmacien demande l'attestation avant de délivrer le médicament. Une fiche de plus ferait double emploi.
+
+- **Valproate et dérivés** : brochure d'information et attestation d'information partagée, pour les filles et les femmes d'une part, pour les adolescents et les hommes d'autre part ; carte patient ; guide pour les professionnels de santé et feuillet pour les pharmaciens. Ils sont sur la page de l'ANSM [Valproate et dérivés](https://ansm.sante.fr/tableau-marr/valproate-et-derives).
+- **Isotrétinoïne par voie orale** : brochure pour les patients et les patientes ; formulaire d'accord de soins pour les patientes en âge de procréer et carte patiente ; guide du médecin, guide du pharmacien et courriers de liaison du dermatologue. Ils sont sur la page de l'ANSM [Isotrétinoïne](https://ansm.sante.fr/tableau-marr/isotretinoine).
+
+Téléchargez-les sur ces pages au moment de les imprimer : l'ANSM les met à jour, et une copie gardée peut ne plus être la bonne.
+
+Nos fiches expliquent ces règles : [le valproate et les autres médicaments tératogènes](../medicaments/classes/valproate-teratogenes.qmd) et [l'isotrétinoïne par voie orale](../medicaments/classes/isotretinoine.qmd).
 
 ## Comment imprimer
 
