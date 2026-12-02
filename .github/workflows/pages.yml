@@ -62,6 +62,9 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0
       - name: Build the communication kit
         run: uv run --no-dev python tools/build/make_kit.py
+      # The QR code each page prints beside its address, from the same address.
+      - name: Build the QR codes of the printed pages
+        run: uv run --no-dev python tools/build/make_qr_fiches.py
       # The post-render script (tools/build/search_postprocess.py) uses the runner's python3.
       - name: Render the site
         run: quarto render

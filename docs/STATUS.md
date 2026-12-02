@@ -100,8 +100,10 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
          du risque, 02/12/2026) ; `data/kit.yml` ne peut pas en faire une fiche
          (`tests/test_make_kit.py`).
    - [ ] Fiches comptoir lithium et anticancéreux oraux : après leur fiche sur le site.
-   - [ ] Code QR sur les fiches pratiques imprimées depuis le site (même générateur), avec la
-         ligne d'impression des corrections rapides.
+   - [x] Code QR sur les pages imprimées depuis le site (même générateur), à côté de la ligne
+         d'impression : chaque page qui a un `statut` porte le code de sa propre adresse
+         (`tools/build/make_qr_fiches.py`, 02/12/2026). Il est construit avant chaque rendu ;
+         `tools/checks/check_qr_fiches.py` le tient à l'adresse imprimée à côté.
    - [ ] À faire approuver avec les logos et la mascotte : l'affiche montre la mascotte et la
          marque du site, sans logo des CHU.
 3. Vaccination

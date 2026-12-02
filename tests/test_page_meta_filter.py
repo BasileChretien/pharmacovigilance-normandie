@@ -8,11 +8,13 @@ the job installs Quarto before running pytest: a skip there would hide the tests
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+from kit_qr import code_qr
 
 ROOT = Path(__file__).resolve().parents[1]
 FILTER = ROOT / "assets" / "filters" / "page-meta.lua"
@@ -320,3 +322,106 @@ def test_a_page_whose_name_ends_in_index_keeps_its_own_address(tmp_path):
     assert _ligne(html).startswith(
         "Page imprimée depuis https://exemple.test/site/bon-usage/glossaire-index.html. "
     )
+
+
+# ---------- the QR code of the printed address ---------------------------------------------
+
+QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9" class="segno"><path class="qrline" stroke="#10283a" d="M4 4.5h1"/></svg>'
+
+
+def _avec_qr(tmp_path: Path, page: str = "medicaments/fiche.qmd") -> None:
+    """The code tools/build/make_qr_fiches.py would have made for `page`."""
+    fichier = (tmp_path / "data" / "qr" / page).with_suffix(".svg")
+    fichier.parent.mkdir(parents=True)
+    fichier.write_text(QR, encoding="utf-8")
+
+
+def test_a_page_carries_the_qr_code_of_its_address_before_its_printed_line(tmp_path):
+    _avec_qr(tmp_path)
+    html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
+    assert html.count('<div class="qr-impression" aria-hidden="true">') == 1
+    bloc = html.split('<div class="qr-impression" aria-hidden="true">')[1].split("</div>")[0]
+    assert 'd="M4 4.5h1"' in bloc and "<svg" in bloc
+    # The code and its line are the two children of one block, the code first: floated at
+    # the right of the line, wherever the block comes in the page.
+    ensemble = re.search(r'<div class="bloc-impression">\s*(.*?)\s*</div>\s*</div>', html, re.DOTALL).group(1)
+    assert ensemble.startswith('<div class="qr-impression" aria-hidden="true">')
+    assert ensemble.count(LIGNE) == 1 and ensemble.rstrip().endswith('">'), "the line closes the block"
+    assert html.count(LIGNE) == 1 and html.count('class="bloc-impression"') == 1
+
+
+def test_the_code_the_generator_writes_is_the_one_the_filter_places(tmp_path):
+    # The file as tools/build/make_qr_fiches.py writes it (two paths, the paper and the
+    # modules), not the short code of these tests: a guard that grew too strict would drop
+    # every code of the site, and only the check after a full render would say so.
+    code = code_qr("https://exemple.test/site/medicaments/fiche.html", "#10283a", "#ffffff", sans_taille=True)
+    fichier = tmp_path / "data" / "qr" / "medicaments" / "fiche.svg"
+    fichier.parent.mkdir(parents=True)
+    fichier.write_text(code, encoding="utf-8", newline="\n")
+    html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
+    dessin = re.search(r'<path class="qrline"[^>]* d="([^"]+)"', code).group(1)
+    assert code.count("<path") == 2 and f'd="{dessin}"' in html
+    assert html.count('<div class="qr-impression" aria-hidden="true">') == 1
+
+
+def test_the_qr_code_of_a_page_in_a_folder_is_found_from_the_root(tmp_path):
+    _avec_qr(tmp_path, "bon-usage/index.qmd")
+    html, _ = _render_project(tmp_path, None, page="bon-usage/index.qmd", texte=BROUILLON, config=SITE)
+    assert 'class="qr-impression"' in html
+
+
+def test_without_its_code_a_page_still_prints_its_address(tmp_path):
+    # The codes are built before the render; a preview without them shows the line alone.
+    html, _ = _render_project(tmp_path, DONNEES, texte=BROUILLON, config=SITE)
+    assert "qr-impression" not in html and "bloc-impression" not in html
+    assert _ligne(html).startswith("Page imprimée depuis https://exemple.test/site/medicaments/fiche.html. ")
+
+
+def test_a_page_that_prints_no_address_carries_no_code(tmp_path):
+    # Without a statut there is no line; without a site-url the line has no address.
+    _avec_qr(tmp_path)
+    sans_statut, _ = _render_project(tmp_path, None, config=SITE)
+    assert "qr-impression" not in sans_statut
+    autre = tmp_path / "autre"
+    autre.mkdir()
+    _avec_qr(autre)
+    sans_adresse, _ = _render_project(autre, None, texte=BROUILLON)
+    assert "qr-impression" not in sans_adresse
+
+
+@pytest.mark.parametrize(
+    "contenu",
+    [
+        "<script>alert(1)</script>",
+        # An svg at the start is not enough: the file is one svg of paths, and nothing else.
+        "<svg/><script>alert(1)</script>",
+        QR + "<script>alert(1)</script>",
+        QR.replace("</svg>", "<script>alert(1)</script></svg>"),
+        QR.replace('class="segno"', 'class="segno" onload="alert(1)"'),
+        QR.replace('class="qrline"', 'class="qrline" onclick="alert(1)"'),
+        # An HTML parser takes a slash for a separator between attributes, and a value
+        # without quotes: the attributes are read one by one, name="value" and nothing else.
+        QR.replace('d="M4 4.5h1"', 'd="M4 4.5h1"/onclick="alert(1)"'),
+        QR.replace('class="segno"', "class=segno onload=alert(1)"),
+        QR.replace('class="qrline"', "class='qrline' onclick='alert(1)'"),
+    ],
+    ids=[
+        "not-svg",
+        "svg-then-script",
+        "code-then-script",
+        "script-inside",
+        "onload",
+        "onclick",
+        "slash-separator",
+        "no-quotes",
+        "single-quotes",
+    ],
+)
+def test_a_file_that_is_not_a_code_is_not_placed_in_the_page(tmp_path, contenu):
+    fichier = tmp_path / "data" / "qr" / "medicaments" / "fiche.svg"
+    fichier.parent.mkdir(parents=True)
+    fichier.write_text(contenu, encoding="utf-8")
+    html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
+    assert "qr-impression" not in html and "alert(1)" not in html
+    assert LIGNE in html, "the page still prints its line"
+

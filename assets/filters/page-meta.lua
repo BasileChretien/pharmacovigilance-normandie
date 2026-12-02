@@ -10,7 +10,8 @@
 -- 5. Turns bracketed placeholders ("[à compléter : source]", "[Prénom Nom]") into badges.
 -- 6. For paper: a print button on the pages whose front matter (or section _metadata.yml)
 --    says imprimer: true, and on every page with a statut a line that only prints, with
---    the page's address (site-url of _quarto.yml) and its review state.
+--    the page's address (site-url of _quarto.yml) and its review state, and the QR code of
+--    that address when tools/build/make_qr_fiches.py has made it (data/qr/).
 
 local stringify = pandoc.utils.stringify
 
@@ -256,6 +257,59 @@ local function adresse_page()
   -- A file named index is the address of its folder; "glossaire-index" is not.
   local chemin = ("/" .. page):gsub("%.[^./]+$", ".html"):gsub("/index%.html$", "/")
   return (site:gsub("/+$", "")) .. chemin
+end
+
+-- True when the inside of a tag is attributes written name="value" and nothing else, none
+-- of them an event handler (onload, onclick…). Read attribute by attribute rather than
+-- searched for « on…= »: an HTML parser also takes a slash for a separator.
+local function attributs_surs(texte)
+  local reste = texte
+  while true do
+    local nom, suite = reste:match('^%s+([%a:%-]+)="[^"<>]*"(.*)$')
+    if nom == nil then
+      break
+    end
+    if pandoc.text.lower(nom):match("^on") then
+      return false
+    end
+    reste = suite
+  end
+  return reste:match("^%s*$") ~= nil
+end
+
+-- True for a file shaped as the generator writes a code (tools/build/kit_qr.py): one svg
+-- element that holds paths and nothing else, with no attribute that runs a script. The file
+-- goes into the page as it is, so anything else is left out.
+local function est_un_code(svg)
+  local attributs, corps = svg:match("^%s*<svg(%s[^<>]*)>(.-)</svg>%s*$")
+  if attributs == nil or not attributs_surs(attributs) then
+    return false
+  end
+  local surs = true
+  local reste = corps:gsub("<path(%s[^<>]*)/>", function(du_trace)
+    surs = surs and attributs_surs(du_trace)
+    return ""
+  end)
+  return surs and not reste:match("%S")
+end
+
+-- The QR code of that address, made before the render by tools/build/make_qr_fiches.py
+-- (data/qr/<page>.svg), or nil when it was not built: the page then prints its address
+-- without a code. tools/checks/check_qr_fiches.py holds the rendered site to having it.
+local function qr_page()
+  local page = page_relative()
+  local input, offset = page_and_offset()
+  if page == nil then
+    return nil
+  end
+  local chemin = pandoc.path.join({ pandoc.path.directory(input), offset, "data", "qr", (page:gsub("%.[^./]+$", ".svg")) })
+  local ouvert, fichier = pcall(io.open, chemin, "r")
+  if not ouvert or not fichier then
+    return nil
+  end
+  local svg = fichier:read("a")
+  fichier:close()
+  return est_un_code(svg) and svg or nil
 end
 
 -- Whether and when the page was reviewed, as "Sources et relecture" says it.
@@ -791,7 +845,23 @@ function Pandoc(doc)
     local adresse = adresse_page()
     local texte = (adresse and string.format(libelles.imprime_depuis, adresse) or "")
       .. texte_relecture(meta, libelles) .. libelles.imprime_a_jour
-    entete:insert(pandoc.Div({}, pandoc.Attr("", { "ligne-impression" }, { { "data-texte", texte } })))
+    -- The QR code of the address, for paper only like the line: hidden on screen by
+    -- theme.scss, and from assistive technologies (the address is written in the line).
+    -- Inlined, so that it is there when the page is printed: an image that is not shown
+    -- may not be loaded yet.
+    local qr = adresse and qr_page()
+    local ligne = pandoc.Div({}, pandoc.Attr("", { "ligne-impression" }, { { "data-texte", texte } }))
+    if qr then
+      -- One block for the code and its line: the code is at the right of the line on every
+      -- page, whatever comes before (the draft banner is an inline box, which a bare
+      -- float would sit beside) and without running over what follows.
+      entete:insert(pandoc.Div({
+        pandoc.RawBlock("html", '<div class="qr-impression" aria-hidden="true">' .. qr .. "</div>"),
+        ligne,
+      }, pandoc.Attr("", { "bloc-impression" })))
+    else
+      entete:insert(ligne)
+    end
   end
   entete:extend(doc.blocks)
   doc.blocks = entete

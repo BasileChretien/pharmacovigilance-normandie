@@ -37,13 +37,16 @@ def est_provisoire(site: str) -> bool:
     return hote.endswith(HOTES_PROVISOIRES)
 
 
-def code_qr(adresse: str, encre: str, papier: str) -> str:
+def code_qr(adresse: str, encre: str, papier: str, sans_taille: bool = False) -> str:
     """The QR code of an address, as SVG: ink on paper, with its quiet zone.
 
     Error correction Q (a quarter of the code may be damaged): a sheet pinned to a wall
-    gets creased and marked.
+    gets creased and marked. With `sans_taille` the SVG carries a viewBox and no size of
+    its own: a style sheet gives it one (the code a page of the site prints).
     """
     code = segno.make(adresse, error="q", micro=False)
     sortie = io.BytesIO()
-    code.save(sortie, kind="svg", border=4, dark=encre, light=papier, xmldecl=False, svgns=True, nl=False)
+    code.save(
+        sortie, kind="svg", border=4, dark=encre, light=papier, xmldecl=False, svgns=True, nl=False, omitsize=sans_taille
+    )
     return sortie.getvalue().decode("utf-8")

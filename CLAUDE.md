@@ -14,6 +14,7 @@ reviews it.
 - `npm run check:html` — validate rendered HTML (after `quarto render`).
 - `uv run python tools/checks/check_toc.py` — every section heading is in its page's table of contents (after `quarto render`).
 - `uv run python tools/checks/check_liens.py` — phones and emails clickable, other sites in a new tab (after `quarto render`).
+- `uv run python tools/build/make_qr_fiches.py` (before `quarto render`) — the QR code each page prints beside its address (`data/qr/`, gitignored; the filter inlines it, on paper only); `uv run python tools/checks/check_qr_fiches.py` (after the render) holds each code to the address printed beside it.
 - `npm run check:mobile` — phone layout of every page, WebKit 320/390 px and Chromium 412 px, light and dark (after `quarto render`; needs playwright; docs/mobile.md).
 - `uv run python tools/checks/check_sources.py` — by hand, about 40 minutes (`--dates`: no network; `--pages`, `--sites`): dead or moved source links, sources and data files past their age (limits: `tools/checks/sources_limites.yml`); report in `_controle-sources/` (gitignored); never edits a page, never gets round a refusal (docs/controle-sources.md).
 
