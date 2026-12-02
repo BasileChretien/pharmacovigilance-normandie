@@ -2014,6 +2014,11 @@ a[href^="tel:"]::after {
   font-family: $font-family-monospace;
   font-size: 1.1rem;
 }
+// The imputability form (outils/imputabilite.qmd) is made of lists whose answers are
+// words: each takes the width of its longest answer, and no more than the form, in the
+// font of the page. Its groups of criteria are set apart.
+#outil-imputabilite select { flex: 0 1 auto; font-family: inherit; font-size: 1rem; }
+#outil-imputabilite fieldset + fieldset { margin-top: 1.4rem; }
 .outil-choix label { display: inline-block; font-weight: 400; margin: 0 1.2rem 0.3rem 0; }
 .outil-unite,
 .outil-aide { color: $pv-ink-quiet; }

@@ -105,11 +105,12 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [x] Hors du site publié tant que l'avis écrit et la mesure d'audience manquent : le profil
          Quarto par défaut, « public », retire `outils/` du rendu ; `quarto preview --profile
          essai` les montre (02/12/2026, `tests/test_outils.py`).
-   - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? ». Faits le
+   - [x] Quatre outils où la question suivante est « un médicament est-il en cause ? ». Faits le
          02/12/2026 : QT corrigé, fonction rénale (CKD-EPI 2009 sans facteur ethnique,
-         Cockcroft-Gault), rapport R des atteintes hépatiques médicamenteuses. Reste la méthode
-         française d'imputabilité : ses articles d'origine sont payants, les tables sont à
-         fournir par un centre avec la version à suivre (1985 ou 2011).
+         Cockcroft-Gault), rapport R des atteintes hépatiques médicamenteuses, méthode française
+         d'imputabilité dans sa réactualisation de 2011 (version choisie le 02/12/2026). Ses
+         tables sont reprises de deux publications qui les reproduisent : à comparer à l'article
+         d'origine, payant, avant toute publication (`docs/relecture.md`).
    - [x] Chaque page montre la formule et le calcul, cite les seuils de sa source, ne donne
          aucune dose et montre toujours le lien pour déclarer. Formules testées sur des exemples
          publiés (`tests/js/`). Points à relire : `docs/relecture.md`.

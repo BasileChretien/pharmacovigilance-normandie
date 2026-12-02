@@ -75,6 +75,15 @@
     return { valeur: valeur };
   }
 
+  // The answer chosen in the list `champ` ({id, nom, valeurs}): one of its values, or a
+  // request to choose. An empty list and a value the tool does not know are refused alike.
+  function lireChoix(doc, champ) {
+    var liste = doc.getElementById(champ.id);
+    var valeur = liste ? String(liste.value) : "";
+    if (champ.valeurs.indexOf(valeur) === -1) return { erreur: champ.nom + " : choisissez une réponse." };
+    return { valeur: valeur };
+  }
+
   // Several fields at once: their values by id, every refusal in the order of the form,
   // and the ids of the fields refused.
   function lireTout(doc, champs) {
@@ -146,6 +155,7 @@
     formater: formater,
     ecrit: ecrit,
     lire: lire,
+    lireChoix: lireChoix,
     lireTout: lireTout,
     marquer: marquer,
     element: element,
