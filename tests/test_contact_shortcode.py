@@ -147,8 +147,8 @@ def _pages() -> list[Path]:
 
 
 # What may stand between two digits of a number someone types: spaces of every kind, written
-# or as an entity, a dot, a hyphen.
-_ENTRE_CHIFFRES = re.compile(r"(?<=\d)(?:&nbsp;|&#160;|&#xa0;|[ \u00a0\u202f.\-])+(?=\d)", re.IGNORECASE)
+# or as an entity, a line break in a wrapped paragraph, a dot, a hyphen.
+_ENTRE_CHIFFRES = re.compile(r"(?<=\d)(?:&nbsp;|&#160;|&#xa0;|&#8239;|&#x202f;|[\s\u00a0\u202f.\-])+(?=\d)", re.IGNORECASE)
 # The list of the French centres is copied from the ANSM (tools/build/make_crpv_page.py):
 # it holds every centre's contacts, and tests/test_contacts.py holds data/contacts.yml to it.
 GENERES = {"_includes/crpv-france.md"}
@@ -183,6 +183,9 @@ def ecrits_a_la_main(texte: str) -> list[str]:
         "02.31.06.46.72",
         "02-31-06-46-72",
         "0231064672",
+        "Appelez le 02 31 06
+46 72.",
+        "02&#8239;31&#8239;06&#8239;46&#8239;72",
         "[appeler](tel:+33231064672)",
         "+33 2 31 06 46 72",
         "Écrire à Pharmacovigilance@CHU-Caen.fr",

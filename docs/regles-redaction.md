@@ -268,10 +268,10 @@ Un exemple ou un manque ne doit jamais passer pour une information.
 vérifie les pages construites.
 
 - **Téléphone et courriel des deux centres** : jamais à la main. `{{< contact caen telephone >}}`,
-  `{{< contact rouen courriel >}}` : ils viennent de `data/contacts.yml`, où les pages les
-  prennent toutes (`assets/filters/contact.lua`). Le pied de page et le bandeau de
-  `_quarto.yml`, où un shortcode ne passe pas, les recopient : `tests/test_contacts.py` les y
-  tient. Dans du HTML écrit à la main, qui pose son propre
+  `{{< contact rouen courriel >}}` : ils viennent de `data/contacts.yml`
+  (`assets/filters/contact.lua`). Deux endroits les montrent sans lui, et `tests/test_contacts.py`
+  les y tient : le pied de page et le bandeau de `_quarto.yml`, où un shortcode ne passe pas, et
+  la liste de tous les centres recopiée de l'ANSM (`_includes/crpv-france.md`). Dans du HTML écrit à la main, qui pose son propre
   lien : `{{< contact caen tel >}}` pour l'adresse `tel:` et `{{< contact caen telephone insecable >}}`
   pour le texte. `tests/test_contact_shortcode.py` refuse un numéro ou une adresse recopiés.
 - **Téléphone** : écrire le numéro en clair, par groupes (« 02 41 48 21 21 »,

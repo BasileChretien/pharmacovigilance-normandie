@@ -1,6 +1,8 @@
 -- contact shortcode: a phone number or an email of one of the two centres, read from
--- data/contacts.yml, the one file that holds them (tests/test_contacts.py holds it to the
--- ANSM list; the communication kit prints from it too).
+-- data/contacts.yml, where the pages and the communication kit take them from. Two other
+-- places show them without it and are held to it by tests/test_contacts.py: the footer
+-- and the notice of _quarto.yml, where a shortcode does not pass, and the list of all the
+-- French centres copied from the ANSM (_includes/crpv-france.md).
 --
 --   {{< contact caen telephone >}}             02 31 06 46 72
 --   {{< contact rouen courriel >}}             pharmacovigilance@chu-rouen.fr
