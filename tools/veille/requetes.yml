@@ -255,7 +255,9 @@ pages:
       (vaccin*[ti] OR immunization[ti] OR immunisation[ti])
       AND ("adverse event*"[ti] OR "adverse reaction*"[ti] OR "adverse effect*"[ti] OR pharmacovigilance[ti]
       OR "vaccine safety"[ti] OR "safety surveillance"[ti] OR "safety signal*"[ti] OR "post-marketing"[ti]
-      OR postmarketing[ti] OR immunocompromised[ti] OR immunosuppress*[ti])
+      OR postmarketing[ti]
+      OR ((immunocompromised[ti] OR immunosuppress*[ti])
+      AND (safety[ti] OR safe[ti] OR live[ti] OR contraindicat*[ti])))
     mots: ["vaccin*", "immunization", "immunisation"]
 
   # --- bon usage
