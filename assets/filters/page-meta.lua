@@ -259,15 +259,38 @@ local function adresse_page()
   return (site:gsub("/+$", "")) .. chemin
 end
 
+-- True when the inside of a tag is attributes written name="value" and nothing else, none
+-- of them an event handler (onload, onclick…). Read attribute by attribute rather than
+-- searched for « on…= »: an HTML parser also takes a slash for a separator.
+local function attributs_surs(texte)
+  local reste = texte
+  while true do
+    local nom, suite = reste:match('^%s+([%a:%-]+)="[^"<>]*"(.*)$')
+    if nom == nil then
+      break
+    end
+    if pandoc.text.lower(nom):match("^on") then
+      return false
+    end
+    reste = suite
+  end
+  return reste:match("^%s*$") ~= nil
+end
+
 -- True for a file shaped as the generator writes a code (tools/build/kit_qr.py): one svg
 -- element that holds paths and nothing else, with no attribute that runs a script. The file
 -- goes into the page as it is, so anything else is left out.
 local function est_un_code(svg)
-  local corps = svg:match("^%s*<svg%s[^<>]*>(.-)</svg>%s*$")
-  if corps == nil or corps:gsub("<path%s[^<>]*/>", ""):match("%S") then
+  local attributs, corps = svg:match("^%s*<svg(%s[^<>]*)>(.-)</svg>%s*$")
+  if attributs == nil or not attributs_surs(attributs) then
     return false
   end
-  return not pandoc.text.lower(svg):match("[%s\"']on%a+%s*=")
+  local surs = true
+  local reste = corps:gsub("<path(%s[^<>]*)/>", function(du_trace)
+    surs = surs and attributs_surs(du_trace)
+    return ""
+  end)
+  return surs and not reste:match("%S")
 end
 
 -- The QR code of that address, made before the render by tools/build/make_qr_fiches.py

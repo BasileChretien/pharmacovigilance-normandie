@@ -12,7 +12,11 @@ tests/test_page_meta_filter.py; the rendered site is held by tools/checks/check_
 """
 
 import io
+import json
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -20,7 +24,7 @@ import segno
 from check_contrast import parse_scss_tokens
 from kit_qr import code_qr
 from liens_postprocess import site_url
-from make_qr_fiches import ROOT, a_un_statut, adresse_imprimee, dans_le_site, fabriquer, pages
+from make_qr_fiches import ROOT, a_un_statut, adresse_imprimee, dans_le_site, dossiers_exclus, fabriquer, pages
 from PIL import Image
 from test_kit_qr import lire_codes
 
@@ -33,7 +37,11 @@ def _site(racine: Path, adresse: str = SITE) -> Path:
     """A site of four pages: two sheets, a section index, and a page without statut."""
     (racine / "assets").mkdir(parents=True)
     (racine / "assets" / "theme.scss").write_text(THEME, encoding="utf-8")
-    (racine / "_quarto.yml").write_text(f'website:\n  title: "Site"\n  site-url: "{adresse}"\n', encoding="utf-8")
+    (racine / "_quarto.yml").write_text(
+        'project:\n  type: website\n  render:\n    - "*.qmd"\n    - "!docs/"\n    - "!README.md"\n'
+        f'website:\n  title: "Site"\n  site-url: "{adresse}"\n',
+        encoding="utf-8",
+    )
     for page, texte in {
         "medicaments/classes/ains.qmd": BROUILLON,
         "bon-usage/index.qmd": BROUILLON,
@@ -85,26 +93,45 @@ def test_the_front_matter_is_read_as_quarto_reads_it(tmp_path):
     assert not a_un_statut(page("vide.qmd", "Texte sans en-tête.\n"))
 
 
+def test_the_folders_left_out_are_read_in_the_render_list(tmp_path):
+    assert dossiers_exclus(ROOT / "_quarto.yml") == {"_templates", "docs", "bulletin"}
+    # A file left out (« !README.md ») is not a folder; a site without a list leaves nothing out.
+    assert dossiers_exclus(_site(tmp_path / "site") / "_quarto.yml") == {"docs"}
+    sans = tmp_path / "_quarto.yml"
+    sans.write_text('website:\n  title: "Site"\n', encoding="utf-8")
+    assert dossiers_exclus(sans) == set()
+
+
 @pytest.mark.parametrize(
     ("page", "rendue"),
     [
         ("declarer.qmd", True),
-        ("crpv/docs/guide.qmd", True),  # only the root's docs/ is left out of the render
+        ("medicaments/classes/ains.qmd", True),
         ("docs/note.qmd", False),
+        ("crpv/docs/guide.qmd", False),  # as a .gitignore: a folder of that name at any depth
         ("bulletin/numero.qmd", False),
         ("_templates/fiche.qmd", False),
         ("medicaments/_brouillons/essai.qmd", False),
         (".quarto/x.qmd", False),
+        ("node_modules/paquet/x.qmd", False),
     ],
 )
 def test_a_page_is_in_the_site_as_the_render_list_says(page, rendue):
-    assert dans_le_site(page) is rendue
+    assert dans_le_site(page, {"_templates", "docs", "bulletin"}) is rendue
 
 
-def test_the_folders_left_out_are_those_of_the_render_list():
-    config = (ROOT / "_quarto.yml").read_text(encoding="utf-8")
-    exclus = set(re.findall(r'^\s*- "!([\w-]+)/"\s*$', config, re.MULTILINE))
-    assert exclus and all(not dans_le_site(f"{dossier}/x.qmd") for dossier in exclus)
+def test_quarto_renders_the_pages_the_codes_are_made_for():
+    # Quarto's own list of the pages it renders: every page that gets a code is in it, and
+    # every page of that list that has a statut gets a code.
+    quarto = shutil.which("quarto")
+    if quarto is None:
+        if os.environ.get("CI"):
+            pytest.fail("Quarto is not installed: in CI, run pytest after quarto-actions/setup")
+        pytest.skip("Quarto is not installed")
+    sortie = subprocess.run([quarto, "inspect"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
+    rendues = {Path(f).resolve().relative_to(ROOT).as_posix() for f in json.loads(sortie.stdout)["files"]["input"]}
+    assert len(rendues) > 60
+    assert set(pages(ROOT)) == {page for page in rendues if page.endswith(".qmd") and a_un_statut(ROOT / page)}
 
 
 def test_each_page_gets_the_code_of_its_address_and_the_folder_holds_nothing_else(tmp_path):

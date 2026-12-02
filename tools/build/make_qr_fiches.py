@@ -33,10 +33,8 @@ from liens_postprocess import site_url
 
 ROOT = Path(__file__).resolve().parents[2]
 SORTIE = Path("data") / "qr"
-# Folders at the root that hold no page of the site: those `render:` of _quarto.yml leaves
-# out, and those of the tooling. A folder of that name deeper in the site is a folder of
-# pages like any other. Quarto never renders a folder whose name begins with _ or a dot.
-HORS_SITE = {"bulletin", "docs", "node_modules", "tests", "tools"}
+# Never pages, whatever _quarto.yml says: the packages of the JavaScript tooling.
+HORS_SITE = {"node_modules"}
 # The front matter, closed by --- or by ... as Pandoc allows.
 _EN_TETE = re.compile(r"\A---\r?\n(.*?)\r?\n(?:---|\.\.\.)\r?\n", re.DOTALL)
 SANS_STATUT = (None, "", "null", "~")
@@ -63,17 +61,29 @@ def a_un_statut(page: Path) -> bool:
     return isinstance(donnees, dict) and donnees.get("statut") not in SANS_STATUT
 
 
-def dans_le_site(page: str) -> bool:
-    """True for a path Quarto renders: `render:` of _quarto.yml takes every .qmd but those
-    of a few folders of the root, and Quarto skips names that begin with _ or a dot."""
-    parties = page.split("/")
-    return parties[0] not in HORS_SITE and not any(p.startswith(("_", ".")) for p in parties)
+def dossiers_exclus(config: Path) -> set[str]:
+    """The folders `render:` of _quarto.yml leaves out, written « !docs/ ».
+
+    Quarto reads these patterns as a .gitignore does: a folder of that name is left out at
+    any depth (seen with `quarto inspect`, Quarto 1.10; tests/test_make_qr_fiches.py asks
+    Quarto again for the real site).
+    """
+    projet = (yaml.safe_load(config.read_text(encoding="utf-8")) or {}).get("project") or {}
+    motifs = [m for m in projet.get("render") or [] if isinstance(m, str)]
+    return {m[1:-1] for m in motifs if m.startswith("!") and m.endswith("/") and "/" not in m[1:-1]}
 
 
-def pages(racine: Path) -> list[str]:
+def dans_le_site(page: str, exclus: set[str]) -> bool:
+    """True for a path Quarto renders: not in a folder the render list leaves out, and no
+    name that begins with _ or a dot, which Quarto always skips."""
+    return not any(p in exclus or p in HORS_SITE or p.startswith(("_", ".")) for p in page.split("/"))
+
+
+def pages(racine: Path, config: Path | None = None) -> list[str]:
     """The pages that print their address, as paths from the site's root."""
+    exclus = dossiers_exclus(config or racine / "_quarto.yml")
     chemins = (page.relative_to(racine).as_posix() for page in sorted(racine.rglob("*.qmd")))
-    return [page for page in chemins if dans_le_site(page) and a_un_statut(racine / page)]
+    return [page for page in chemins if dans_le_site(page, exclus) and a_un_statut(racine / page)]
 
 
 def fabriquer(racine: Path = ROOT, config: Path | None = None, sortie: Path | None = None) -> dict[str, Path]:
@@ -87,7 +97,7 @@ def fabriquer(racine: Path = ROOT, config: Path | None = None, sortie: Path | No
     site = site_url(config)
     couleurs = parse_scss_tokens((racine / "assets" / "theme.scss").read_text(encoding="utf-8"))
     faits: dict[str, Path] = {}
-    for page in pages(racine):
+    for page in pages(racine, config):
         fichier = (sortie / page).with_suffix(".svg")
         fichier.parent.mkdir(parents=True, exist_ok=True)
         code = kit_qr.code_qr(adresse_imprimee(site, page), couleurs["pv-ink"], couleurs["pv-paper"], sans_taille=True)

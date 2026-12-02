@@ -14,6 +14,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from kit_qr import code_qr
 
 ROOT = Path(__file__).resolve().parents[1]
 FILTER = ROOT / "assets" / "filters" / "page-meta.lua"
@@ -349,6 +350,20 @@ def test_a_page_carries_the_qr_code_of_its_address_before_its_printed_line(tmp_p
     assert html.count(LIGNE) == 1 and html.count('class="bloc-impression"') == 1
 
 
+def test_the_code_the_generator_writes_is_the_one_the_filter_places(tmp_path):
+    # The file as tools/build/make_qr_fiches.py writes it (two paths, the paper and the
+    # modules), not the short code of these tests: a guard that grew too strict would drop
+    # every code of the site, and only the check after a full render would say so.
+    code = code_qr("https://exemple.test/site/medicaments/fiche.html", "#10283a", "#ffffff", sans_taille=True)
+    fichier = tmp_path / "data" / "qr" / "medicaments" / "fiche.svg"
+    fichier.parent.mkdir(parents=True)
+    fichier.write_text(code, encoding="utf-8", newline="\n")
+    html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
+    dessin = re.search(r'<path class="qrline"[^>]* d="([^"]+)"', code).group(1)
+    assert code.count("<path") == 2 and f'd="{dessin}"' in html
+    assert html.count('<div class="qr-impression" aria-hidden="true">') == 1
+
+
 def test_the_qr_code_of_a_page_in_a_folder_is_found_from_the_root(tmp_path):
     _avec_qr(tmp_path, "bon-usage/index.qmd")
     html, _ = _render_project(tmp_path, None, page="bon-usage/index.qmd", texte=BROUILLON, config=SITE)
@@ -384,8 +399,23 @@ def test_a_page_that_prints_no_address_carries_no_code(tmp_path):
         QR.replace("</svg>", "<script>alert(1)</script></svg>"),
         QR.replace('class="segno"', 'class="segno" onload="alert(1)"'),
         QR.replace('class="qrline"', 'class="qrline" onclick="alert(1)"'),
+        # An HTML parser takes a slash for a separator between attributes, and a value
+        # without quotes: the attributes are read one by one, name="value" and nothing else.
+        QR.replace('d="M4 4.5h1"', 'd="M4 4.5h1"/onclick="alert(1)"'),
+        QR.replace('class="segno"', "class=segno onload=alert(1)"),
+        QR.replace('class="qrline"', "class='qrline' onclick='alert(1)'"),
     ],
-    ids=["not-svg", "svg-then-script", "code-then-script", "script-inside", "onload", "onclick"],
+    ids=[
+        "not-svg",
+        "svg-then-script",
+        "code-then-script",
+        "script-inside",
+        "onload",
+        "onclick",
+        "slash-separator",
+        "no-quotes",
+        "single-quotes",
+    ],
 )
 def test_a_file_that_is_not_a_code_is_not_placed_in_the_page(tmp_path, contenu):
     fichier = tmp_path / "data" / "qr" / "medicaments" / "fiche.svg"
