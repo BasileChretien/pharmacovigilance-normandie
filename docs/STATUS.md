@@ -76,7 +76,7 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [ ] Déclarer : tri en deux questions indépendantes (défaut du produit ou erreur d'utilisation ;
          effet ou non), avec les circuits que donne l'ANSM.
    - [x] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
-   - [ ] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
+   - [x] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
          imprimée avec l'adresse de la page et la date de relecture (dans `assets/theme.scss`).
    - [ ] Coordonnées des deux centres dans un seul fichier de données.
 2. Codes QR et kit de communication

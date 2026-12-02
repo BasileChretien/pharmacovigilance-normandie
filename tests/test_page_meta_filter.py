@@ -89,19 +89,25 @@ def _render(tmp_path: Path, donnees: dict) -> tuple[str, str]:
 
 
 def _render_project(
-    tmp_path: Path, donnees: dict | None, page: str = "medicaments/fiche.qmd"
+    tmp_path: Path,
+    donnees: dict | None,
+    page: str = "medicaments/fiche.qmd",
+    texte: str = PAGE,
+    config: str = "",
 ) -> tuple[str, str]:
     """A page (medicaments/fiche.qmd) in a minimal Quarto project, with the data file
-    unless donnees is None: its HTML and what was printed."""
+    unless donnees is None: its HTML and what was printed. config is added to
+    _quarto.yml."""
     if donnees is not None:
         _data(tmp_path, donnees)
     shutil.copy(FILTER, tmp_path / "page-meta.lua")
     (tmp_path / "_quarto.yml").write_text(
-        "project:\n  type: default\nformat: html\nfilters:\n  - page-meta.lua\n",
+        "project:\n  type: default\nformat: html\nfilters:\n  - page-meta.lua\n"
+        + config,
         encoding="utf-8",
     )
     (tmp_path / page).parent.mkdir(parents=True)
-    (tmp_path / page).write_text(PAGE, encoding="utf-8")
+    (tmp_path / page).write_text(texte, encoding="utf-8")
     printed = _run(["render"], tmp_path)
     html = (tmp_path / page).with_suffix(".html").read_text(encoding="utf-8")
     return html, printed
@@ -211,3 +217,97 @@ def test_a_reference_ending_in_an_identifier_can_wrap_inside_it(tmp_path):
     # « et al. » comes from its smart typography, not from this filter).
     sans_coupures = html.replace("<wbr>", "")
     assert "0.5 mg. Note: voir. doi:10.1001/archinternmed.2010.436</a>" in sans_coupures
+
+
+# --- Paper: the print button and the line that only prints ------------------------------
+
+SITE = 'website:\n  title: "Site"\n  site-url: "https://exemple.test/site/"  # the address\n'
+# lang: fr as the site's _quarto.yml sets it (a bare Quarto project is in English).
+BROUILLON = (
+    "---\ntitle: Fiche\nlang: fr\nstatut: brouillon\nrelu_par: null\nrelu_le: null\n"
+    "---\n\nTexte.\n"
+)
+LIGNE = '<div class="ligne-impression" data-texte="'
+
+
+def _ligne(html: str) -> str:
+    """The text of the line that only prints (theme.scss writes it in @media print)."""
+    assert html.count(LIGNE) == 1, html
+    return html.split(LIGNE)[1].split('"')[0]
+
+
+def test_a_page_that_asks_for_it_gets_a_print_button(tmp_path):
+    texte = BROUILLON.replace("statut:", "imprimer: true\nstatut:")
+    html, _ = _render_project(tmp_path, DONNEES, texte=texte)
+    assert html.count('<p class="imprimer"><button type="button"') == 1
+    assert 'onclick="window.print()">Imprimer cette fiche</button>' in html
+
+
+def test_a_page_that_does_not_ask_has_no_print_button(tmp_path):
+    html, _ = _render_project(tmp_path, DONNEES, texte=BROUILLON)
+    assert 'class="imprimer"' not in html
+
+
+def test_the_printed_line_gives_the_address_of_the_page_and_its_review_state(tmp_path):
+    html, _ = _render_project(
+        tmp_path, DONNEES, page="bon-usage/fiche.qmd", texte=BROUILLON, config=SITE
+    )
+    assert _ligne(html) == (
+        "Page imprimée depuis https://exemple.test/site/bon-usage/fiche.html. "
+        "Pas encore relu. Vérifiez en ligne qu’elle est à jour."
+    )
+    # The box is empty: nothing to read on screen, for a screen reader or for the search
+    # index (Pandoc puts a line break in an empty div).
+    assert html.split(LIGNE + _ligne(html) + '">')[1].lstrip().startswith("</div>")
+
+
+def test_the_printed_line_gives_the_date_of_a_reviewed_page(tmp_path):
+    texte = BROUILLON.replace("statut: brouillon", "statut: relu").replace(
+        "relu_par: null\nrelu_le: null",
+        'relu_par: "Camille Martin"\nrelu_le: 2026-12-03\nprochaine_relecture: 2027-12-03',
+    )
+    html, _ = _render_project(tmp_path, DONNEES, texte=texte, config=SITE)
+    assert _ligne(html) == (
+        "Page imprimée depuis https://exemple.test/site/medicaments/fiche.html. "
+        "Relu par Camille Martin le 03/12/2026. Prochaine relecture : 03/12/2027. "
+        "Vérifiez en ligne qu’elle est à jour."
+    )
+    # The same sentence as in « Sources et relecture ».
+    assert (
+        "<p>Relu par Camille Martin le 03/12/2026. Prochaine relecture : 03/12/2027.</p>"
+        in html
+    )
+
+
+def test_the_index_of_a_folder_prints_the_address_of_the_folder(tmp_path):
+    html, _ = _render_project(
+        tmp_path, DONNEES, page="bon-usage/index.qmd", texte=BROUILLON, config=SITE
+    )
+    assert _ligne(html).startswith(
+        "Page imprimée depuis https://exemple.test/site/bon-usage/. "
+    )
+
+
+def test_without_a_site_address_the_printed_line_keeps_the_review_state(tmp_path):
+    html, _ = _render_project(tmp_path, DONNEES, texte=BROUILLON)
+    assert _ligne(html) == "Pas encore relu. Vérifiez en ligne qu’elle est à jour."
+
+
+def test_a_page_without_a_status_has_no_printed_line(tmp_path):
+    html, _ = _render_project(tmp_path, DONNEES, config=SITE)
+    assert "ligne-impression" not in html
+
+
+def test_a_page_whose_name_ends_in_index_keeps_its_own_address(tmp_path):
+    # Only a file named index gives the address of its folder: « glossaire-index » is a
+    # page like any other (its address was cut to « …/bon-usage/glossaire- »).
+    html, _ = _render_project(
+        tmp_path,
+        DONNEES,
+        page="bon-usage/glossaire-index.qmd",
+        texte=BROUILLON,
+        config=SITE,
+    )
+    assert _ligne(html).startswith(
+        "Page imprimée depuis https://exemple.test/site/bon-usage/glossaire-index.html. "
+    )

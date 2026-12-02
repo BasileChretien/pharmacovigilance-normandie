@@ -2,6 +2,7 @@
 title: "Vous pensez avoir un effet indésirable ?"
 description: "Un médicament semble vous rendre malade : les bons réflexes, qui appeler et comment le signaler."
 mascotte: sobre
+imprimer: true
 public: [patients]
 statut: brouillon
 relu_par: null

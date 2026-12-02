@@ -1,5 +1,6 @@
 ---
 title: "Bon usage"
+imprimer: false
 description: "Quand prendre ses médicaments, écraser ou couper un comprimé, les interactions à connaître."
 toc: false
 listing:
