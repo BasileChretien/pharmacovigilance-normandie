@@ -49,6 +49,9 @@ sources:
   - titre: "ANSM, Vaccination contre le HPV : le bilan 2024-2025 confirme de nouveau la sécurité du vaccin Gardasil 9 (15/01/2026)"
     url: "https://ansm.sante.fr/actualites/vaccination-contre-le-hpv-le-bilan-2024-2025-confirme-de-nouveau-la-securite-du-vaccin-gardasil-9"
     consulte_le: 2026-12-02
+  - titre: "HAS, Prise en charge de la fièvre chez l'enfant (recommandation validée le 5 octobre 2016) : signes de gravité, réévaluation médicale"
+    url: "https://www.has-sante.fr/jcms/c_2674284/fr/prise-en-charge-de-la-fievre-chez-l-enfant"
+    consulte_le: 2026-12-02
   - titre: "Santé publique France, Comprendre la vaccination : enfants, adolescents, adultes (brochure, mars 2026)"
     url: "https://www.santepubliquefrance.fr/sites/default/files/cadic_files/documents/spf00006591.pdf"
     consulte_le: 2026-12-02
@@ -68,9 +71,10 @@ sources:
 
 ::: {.quand-consulter}
 - Gonflement du visage, des lèvres ou de la gorge, gêne pour respirer, malaise : appelez le 15 (SAMU) ou le 112.
-- Convulsions avec de la fièvre, ou forte fièvre chez une personne qui a déjà eu des convulsions : consultez un médecin sans attendre.
+- Convulsions, ou fièvre d'un bébé de moins de 3 mois : consultez un médecin sans attendre.
+- Fièvre forte, qui dure ou mal supportée : consultez un médecin, sans attendre s'il y a déjà eu des convulsions.
 - Douleur dans la poitrine, essoufflement ou palpitations après un vaccin contre le Covid-19 : consultez rapidement un médecin.
-- Un effet qui vous inquiète, ou qui n'est pas écrit dans la notice : parlez-en à votre médecin ou à votre pharmacien.
+- Un effet qui vous inquiète, ou absent de la notice : parlez-en à votre médecin ou à votre pharmacien.
 :::
 
 ### Quelles réactions sont attendues après un vaccin ?
