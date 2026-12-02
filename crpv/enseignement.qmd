@@ -53,7 +53,7 @@ Aucune page publique trouvée ne décrit ces stages (recherche du 29/11/2026 : s
 | Durée et périodes | [à compléter par le CRPV de Caen] | [à compléter par le CRPV de Rouen] |
 | Ce que vous ferez | [à compléter par le CRPV de Caen] | [à compléter par le CRPV de Rouen] |
 | Comment candidater | Proposition : lettre et CV par courriel, avec la période souhaitée. [à valider par le CRPV de Caen] | Proposition : lettre et CV par courriel, avec la période souhaitée. [à valider par le CRPV de Rouen] |
-| Contact | [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr) | [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr) |
+| Contact | {{< contact caen courriel >}} | {{< contact rouen courriel >}} |
 
 ## Nous rejoindre
 

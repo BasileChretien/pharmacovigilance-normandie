@@ -154,13 +154,13 @@ listing:
       <div class="centre">
         <h3>CRPV de Caen</h3>
         <p class="centre-departements">Calvados, Manche, Orne</p>
-        <a class="centre-telephone" href="tel:+33231064672">02&nbsp;31&nbsp;06&nbsp;46&nbsp;72</a>
+        <a class="centre-telephone" href="tel:{{< contact caen tel >}}">{{< contact caen telephone insecable >}}</a>
         <p><a href="crpv/acces.html">Accès et contacts&nbsp;→</a></p>
       </div>
       <div class="centre">
         <h3>CRPV de Rouen</h3>
         <p class="centre-departements">Eure, Seine-Maritime</p>
-        <a class="centre-telephone" href="tel:+33232889079">02&nbsp;32&nbsp;88&nbsp;90&nbsp;79</a>
+        <a class="centre-telephone" href="tel:{{< contact rouen tel >}}">{{< contact rouen telephone insecable >}}</a>
         <p><a href="crpv/acces.html">Accès et contacts&nbsp;→</a></p>
       </div>
     </div>

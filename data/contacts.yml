@@ -1,7 +1,11 @@
-# Contact details printed by the communication kit (tools/build/make_kit.py).
-# The pages still type these numbers by hand (docs/STATUS.md, plan of 02/12/2026):
-# tests/test_contacts.py holds this file to the ANSM list (data/crpv-france.json) and to
-# the site's footer, so a number that changes in one place fails the tests in the other.
+# The contacts of the two centres and the emergency numbers: where the pages and the kit
+# take them from. The pages show a centre's number or email through the shortcode
+# {{< contact caen telephone >}} (assets/filters/contact.lua) and the communication kit
+# prints from this file (tools/build/make_kit.py). tests/test_contacts.py holds it to the
+# ANSM list (data/crpv-france.json) and to the three places that show a contact without
+# the shortcode: the footer and the notice of _quarto.yml, and the list of all the French
+# centres (_includes/crpv-france.md, remade by tools/build/make_crpv_page.py). A number
+# that changes here and not there fails the tests.
 crpv:
   - id: caen
     nom: "CRPV de Caen"
