@@ -285,7 +285,10 @@ summary:focus-visible,
 
 // From 1200 px the menu is open, on two rows: the site name and the search on the first,
 // the eleven links on the second. On one row they need about 1,600 px, so the links were
-// hidden behind the menu button on most laptops.
+// hidden behind the menu button on most laptops. The eleven links take about 1,110 px with
+// the tight spacing below, which a 1200 px window holds (measured on 02/12/2026; with the
+// roomier spacing kept from 1400 px they took 1,240 px and the last one left the window).
+// A twelfth link, or a longer label, has to be measured again at 1200 px.
 @media (min-width: 1200px) {
   .navbar > .container-fluid { flex-wrap: wrap; row-gap: 0.2rem; }
   .navbar .navbar-brand-container {
@@ -301,6 +304,9 @@ summary:focus-visible,
     border-top: 1px solid $pv-rule;
     padding-top: 0.35rem;
   }
+  .navbar .nav-link { padding: 0.3rem 0.45rem !important; font-size: 0.92rem; }
+}
+@media (min-width: 1400px) {
   .navbar .nav-link { padding: 0.3rem 0.6rem !important; font-size: 0.95rem; }
 }
 
