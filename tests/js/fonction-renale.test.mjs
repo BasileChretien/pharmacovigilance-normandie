@@ -156,6 +156,25 @@ test("a missing sex choice is marked on its group, and its first button takes th
   assert.equal(doc.getElementById("rein-sexe").getAttribute("aria-invalid"), null);
 });
 
+test("refusals come in the order of the form: age, sex, creatinine, weight", () => {
+  const { doc, form, remplir, sortie } = page();
+  const focus = [];
+  doc.getElementById("rein-femme").focus = () => focus.push("rein-femme");
+  doc.getElementById("rein-creatinine").focus = () => focus.push("rein-creatinine");
+  remplir({ "rein-age": "60", "rein-creatinine": "", "rein-unite": "umol", "rein-poids": "5" });
+  form.fire("submit");
+  const messages = sortie.children.map((c) => c.textContent.split(" :")[0]);
+  assert.deepEqual(messages.slice(0, 3), ["Sexe", "Créatinine", "Poids"]);
+  assert.deepEqual(focus, ["rein-femme"], "the sex choice comes before creatinine on the page");
+});
+
+test("the page lays out its fields in the order the script reads them", () => {
+  const page = readFileSync(new URL("../../outils/fonction-renale.qmd", import.meta.url), "utf8");
+  const places = ["rein-age", "rein-sexe", "rein-creatinine", "rein-poids"].map((id) => page.indexOf(`id="${id}"`));
+  assert.ok(places.every((p) => p > 0));
+  assert.deepEqual(places, [...places].sort((a, b) => a - b));
+});
+
 test("the bounds of creatinine follow its unit", () => {
   const { doc, form, remplir, sortie } = page();
   remplir({ "rein-age": "60", "rein-creatinine": "103", "rein-unite": "mg" });

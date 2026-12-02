@@ -62,6 +62,19 @@ test("a field is read with its bounds, and says what it expects when it is refus
   assert.equal(oc.lire(doc, champ).valeur, undefined);
 });
 
+test("an ambiguous number is refused with a message of its own, not with the bounds", () => {
+  const doc = fakeDocument();
+  const champ = { id: "creat", nom: "Créatinine", min: 0.2, max: 25, unite: "mg/dL" };
+  add(doc, "input", "creat").value = "1,125";
+  // 1,125 is within the bounds: saying « entre 0,2 et 25 » would explain nothing.
+  assert.deepEqual(oc.lire(doc, champ), {
+    erreur: "Créatinine : « 1,125 » peut se lire de deux façons. Écrivez « 1125 » pour le nombre entier, ou gardez une ou deux décimales.",
+  });
+  assert.equal(oc.ambigu("1.200"), true);
+  assert.equal(oc.ambigu("0,125"), false);
+  assert.equal(oc.ambigu("1,13"), false);
+});
+
 test("several fields are read together: every refusal is listed", () => {
   const doc = fakeDocument();
   add(doc, "input", "a").value = "10";

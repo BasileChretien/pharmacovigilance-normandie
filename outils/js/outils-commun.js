@@ -25,12 +25,21 @@
   // so that a thousand is never read as a unit. « 0,125 » can only be a decimal.
   var AMBIGU = /^[1-9]\d{0,2}[.,]\d{3}$/;
 
+  function net(texte) {
+    return String(texte === null || texte === undefined ? "" : texte).replace(ESPACES_INSECABLES, " ").trim();
+  }
+
+  // True for what may be read two ways (« 1,444 »): refused, with a message of its own.
+  function ambigu(texte) {
+    return AMBIGU.test(net(texte));
+  }
+
   // One plain positive number. Anything else (a sign, an exponent, two separators, letters,
-  // a space that is not between thousands) is refused: null.
+  // a space that is not between thousands, an ambiguous number) is refused: null.
   function nombre(texte) {
-    var net = String(texte === null || texte === undefined ? "" : texte).replace(ESPACES_INSECABLES, " ").trim();
-    if (!NOMBRE.test(net) || AMBIGU.test(net)) return null;
-    var valeur = Number(net.replace(/ /g, "").replace(",", "."));
+    var propre = net(texte);
+    if (!NOMBRE.test(propre) || AMBIGU.test(propre)) return null;
+    var valeur = Number(propre.replace(/ /g, "").replace(",", "."));
     return isFinite(valeur) ? valeur : null;
   }
 
@@ -52,7 +61,13 @@
   // The value of the field `champ` ({id, nom, min, max, unite}), or what it expects.
   function lire(doc, champ) {
     var saisie = doc.getElementById(champ.id);
-    var valeur = nombre(saisie ? saisie.value : "");
+    var texte = saisie ? saisie.value : "";
+    if (ambigu(texte)) {
+      // The bounds would mislead here: the value may well be within them.
+      var sansSigne = net(texte).replace(/[.,]/, "");
+      return { erreur: champ.nom + " : « " + net(texte) + " » peut se lire de deux façons. Écrivez « " + sansSigne + " » pour le nombre entier, ou gardez une ou deux décimales." };
+    }
+    var valeur = nombre(texte);
     if (valeur === null || valeur < champ.min || valeur > champ.max) {
       var attendu = "saisissez un nombre entre " + ecrit(champ.min) + " et " + ecrit(champ.max);
       return { erreur: champ.nom + " : " + attendu + (champ.unite ? " " + champ.unite : "") + "." };
@@ -126,6 +141,7 @@
 
   return {
     nombre: nombre,
+    ambigu: ambigu,
     arrondir: arrondir,
     formater: formater,
     ecrit: ecrit,

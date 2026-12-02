@@ -113,18 +113,21 @@
     return Boolean(bouton && bouton.checked);
   }
 
-  // What the form holds: the values, or every refusal in the order of the fields, with the
-  // ids of the fields refused.
+  // What the form holds: the values, or every refusal in the order of the form (age, sex,
+  // creatinine, weight), with the ids of the fields refused.
   function lire(doc) {
     var unite = (doc.getElementById("rein-unite") || {}).value === "mg" ? "mg" : "umol";
-    var lu = commun.lireTout(doc, [AGE, CREATININE[unite]]);
-    var erreurs = lu.erreurs.slice();
-    var refuses = lu.refuses.slice();
+    var age = commun.lireTout(doc, [AGE]);
+    var creatinine = commun.lireTout(doc, [CREATININE[unite]]);
+    var erreurs = age.erreurs.slice();
+    var refuses = age.refuses.slice();
     var sexe = coche(doc, "rein-femme") ? "femme" : coche(doc, "rein-homme") ? "homme" : null;
     if (!sexe) {
       erreurs.push("Sexe : choisissez femme ou homme.");
       refuses.push("rein-sexe");
     }
+    erreurs = erreurs.concat(creatinine.erreurs);
+    refuses = refuses.concat(creatinine.refuses);
     var poids = null;
     var champPoids = doc.getElementById("rein-poids");
     if (champPoids && String(champPoids.value).trim() !== "") {
@@ -137,7 +140,7 @@
       }
     }
     if (erreurs.length) return { erreurs: erreurs, refuses: refuses };
-    return { age: lu.valeurs["rein-age"], creatinine: lu.valeurs["rein-creatinine"], unite: unite, sexe: sexe, poids: poids, refuses: [] };
+    return { age: age.valeurs["rein-age"], creatinine: creatinine.valeurs["rein-creatinine"], unite: unite, sexe: sexe, poids: poids, refuses: [] };
   }
 
   function init(doc) {
@@ -151,9 +154,9 @@
       var contenu = saisie.erreurs ? { erreurs: saisie.erreurs } : resultat(saisie);
       contenu.declarer = "../declarer.html";
       commun.ecrire(doc, sortie, contenu);
-      // In the order of the form and of the messages. The group of the sex choice cannot
-      // take the focus: its first button does.
-      commun.marquer(doc, [AGE.id, CREATININE.umol.id, "rein-sexe", POIDS.id], saisie.refuses, { "rein-sexe": "rein-femme" });
+      // In the order of the form, which is the order of the messages. The group of the sex
+      // choice cannot take the focus: its first button does.
+      commun.marquer(doc, [AGE.id, "rein-sexe", CREATININE.umol.id, POIDS.id], saisie.refuses, { "rein-sexe": "rein-femme" });
     });
   }
 
