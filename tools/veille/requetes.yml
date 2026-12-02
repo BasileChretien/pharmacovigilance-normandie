@@ -250,6 +250,13 @@ pages:
       OR psychotropic*[ti] OR zolpidem[ti] OR zopiclone[ti] OR antiseizure[ti])
       NOT (message*[ti] OR policy[ti])
     mots: ["driving", "driver*", "road traffic", "motor vehicle", "crash*"]
+  medicaments/situations/vaccins.qmd:
+    requete: >-
+      (vaccin*[ti] OR immunization[ti] OR immunisation[ti])
+      AND ("adverse event*"[ti] OR "adverse reaction*"[ti] OR "adverse effect*"[ti] OR pharmacovigilance[ti]
+      OR "vaccine safety"[ti] OR "safety surveillance"[ti] OR "safety signal*"[ti] OR "post-marketing"[ti]
+      OR postmarketing[ti] OR immunocompromised[ti] OR immunosuppress*[ti])
+    mots: ["vaccin*", "immunization", "immunisation"]
 
   # --- bon usage
   bon-usage/interactions.qmd:

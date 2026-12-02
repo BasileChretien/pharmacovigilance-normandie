@@ -91,7 +91,8 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [ ] Mention « épreuve, ne pas diffuser » sur chaque PDF tant que l'adresse est celle de
          github.io ou que la page source est un brouillon ; elle part d'elle-même ensuite.
 3. Vaccination
-   - [ ] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer.
+   - [x] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer
+         (medicaments/situations/vaccins, 02/12/2026 ; points à relire : `docs/relecture.md`).
 4. Outils cliniques, en essai
    - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? » : QT
          corrigé, fonction rénale (Cockcroft-Gault, CKD-EPI 2009), rapport R des atteintes

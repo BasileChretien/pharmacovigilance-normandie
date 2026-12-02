@@ -747,6 +747,10 @@
    "nom": "EFFEXOR L.P. 75 mg, gélule à libération prolongée",
    "etat": "Commercialisée"
   },
+  "61896473": {
+   "nom": "PRIORIX, poudre et solvant pour solution injectable en seringue préremplie. Vaccin rougeoleux, des oreillons et rubéoleux vivant",
+   "etat": "Commercialisée"
+  },
   "61902232": {
    "nom": "ADVILMED ENFANTS ET NOURRISSONS 20 mg/1 ml, suspension buvable en flacon",
    "etat": "Commercialisée"
@@ -761,6 +765,10 @@
   },
   "62044256": {
    "nom": "MOPRALPRO 20 mg, comprimé gastro-résistant",
+   "etat": "Commercialisée"
+  },
+  "62102962": {
+   "nom": "STAMARIL, poudre et solvant pour suspension injectable en seringue préremplie. Vaccin de la fièvre jaune (Vivant)",
    "etat": "Commercialisée"
   },
   "62148714": {
@@ -797,6 +805,10 @@
   },
   "63029111": {
    "nom": "LOPERAMIDE BIOGARAN 2 mg, gélule",
+   "etat": "Commercialisée"
+  },
+  "63156183": {
+   "nom": "INFLUVAC, suspension injectable en seringue préremplie. Vaccin grippal inactivé à antigènes de surface",
    "etat": "Commercialisée"
   },
   "63179285": {

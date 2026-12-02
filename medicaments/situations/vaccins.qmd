@@ -1,0 +1,207 @@
+---
+title: "Vaccins et effets indésirables"
+description: "Après un vaccin : les réactions attendues qui passent seules, les signes qui doivent faire consulter, les vaccins vivants interdits dans certaines situations, et comment déclarer un effet."
+public: [patients, professionnels]
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+sources:
+  - titre: "ANSM, Les vaccins (types de vaccins, surveillance après la mise sur le marché, « À retenir »)"
+    url: "https://ansm.sante.fr/qui-sommes-nous/notre-perimetre/les-vaccins/p/les-vaccins-2"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Surveillance des vaccins (dossier thématique, mis à jour le 15/07/2026)"
+    url: "https://ansm.sante.fr/dossiers-thematiques/surveillance-des-vaccins"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Thésaurus des interactions médicamenteuses (version du 15 septembre 2023), « Vaccins vivants atténués », page 252"
+    url: "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1"
+    consulte_le: 2026-12-02
+  - titre: "RCP et notice de PRIORIX, vaccin rougeoleux, des oreillons et rubéoleux vivant, rubriques 4.3, 4.4, 4.6 et 4.8 (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/61896473/extrait"
+    consulte_le: 2026-12-02
+  - titre: "RCP de STAMARIL, vaccin de la fièvre jaune (vivant), rubriques 4.3 et 4.6 (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/62102962/extrait"
+    consulte_le: 2026-12-02
+  - titre: "RCP et notice d'INFLUVAC, vaccin grippal inactivé, rubrique 4.8 (base de données publique des médicaments)"
+    url: "https://base-donnees-publique.medicaments.gouv.fr/medicament/63156183/extrait"
+    consulte_le: 2026-12-02
+  - titre: "Ministère chargé de la santé, Le calendrier des vaccinations (page mise à jour le 26/08/2026) et Calendrier des vaccinations et recommandations vaccinales 2026 (juillet 2026) : avant-propos, points-clés, chikungunya"
+    url: "https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/vaccination/calendrier-vaccinal"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Vaccins contre la grippe saisonnière (dossier thématique, mis à jour le 12/10/2026)"
+    url: "https://ansm.sante.fr/dossiers-thematiques/vaccins-contre-la-grippe-saisonniere"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Vaccins contre le Covid-19 (dossier thématique, mis à jour le 08/10/2026)"
+    url: "https://ansm.sante.fr/dossiers-thematiques/covid-19/covid-19-vaccins"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Protéger les nourrissons contre le VRS (dossier thématique, mis à jour le 16/09/2026)"
+    url: "https://ansm.sante.fr/dossiers-thematiques/le-virus-respiratoire-syncytial-vrs/proteger-les-nourrissons-contre-le-vrs"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Protéger les plus âgés contre le VRS (dossier thématique, mis à jour le 16/09/2026)"
+    url: "https://ansm.sante.fr/dossiers-thematiques/le-virus-respiratoire-syncytial-vrs/proteger-les-plus-ages-contre-le-vrs"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Vaccins contre le VRS : rapports d'enquête de pharmacovigilance (centre responsable : CRPV de Rouen)"
+    url: "https://ansm.sante.fr/page/vaccins-contre-le-vrs"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Vaccins contre les infections à papillomavirus humains (HPV) : campagne de vaccination au collège (mis à jour le 20/06/2025)"
+    url: "https://ansm.sante.fr/dossiers-thematiques/vaccins-contre-les-infections-a-papillomavirus-humains-hpv/campagne-de-vaccination-au-college"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Vaccination contre le HPV : le bilan 2024-2025 confirme de nouveau la sécurité du vaccin Gardasil 9 (15/01/2026)"
+    url: "https://ansm.sante.fr/actualites/vaccination-contre-le-hpv-le-bilan-2024-2025-confirme-de-nouveau-la-securite-du-vaccin-gardasil-9"
+    consulte_le: 2026-12-02
+  - titre: "Santé publique France, Comprendre la vaccination : enfants, adolescents, adultes (brochure, mars 2026)"
+    url: "https://www.santepubliquefrance.fr/sites/default/files/cadic_files/documents/spf00006591.pdf"
+    consulte_le: 2026-12-02
+---
+
+::: {.deux-versions}
+
+## Pour les patients
+
+::: {.texte-patient}
+
+::: {.a-retenir}
+- Douleur à l'endroit de la piqûre, fièvre ou fatigue : ces réactions sont courantes et passent le plus souvent en quelques jours.
+- Enceinte, ou traité par un médicament qui affaiblit vos défenses : dites-le avant tout vaccin. Certains vaccins, dits vivants, vous sont alors interdits.
+- Un effet grave ou inattendu après un vaccin se déclare, même si vous avez un doute.
+:::
+
+::: {.quand-consulter}
+- Gonflement du visage, des lèvres ou de la gorge, gêne pour respirer, malaise : appelez le 15 (SAMU) ou le 112.
+- Forte fièvre, ou convulsions avec de la fièvre : consultez un médecin sans attendre.
+- Douleur dans la poitrine, essoufflement ou palpitations après un vaccin contre le Covid-19 : consultez rapidement un médecin.
+- Un effet qui vous inquiète, ou qui n'est pas écrit dans la notice : parlez-en à votre médecin ou à votre pharmacien.
+:::
+
+### Quelles réactions sont attendues après un vaccin ?
+
+Un vaccin est un médicament. Comme tout médicament, il peut provoquer des effets indésirables. La plupart sont légers et passent seuls. Les effets graves sont très rares.
+
+Les réactions les plus courantes sont :
+
+- une douleur, une rougeur ou un gonflement à l'endroit de la piqûre ;
+- de la fièvre ;
+- de la fatigue ou des maux de tête.
+
+Avec un vaccin contre la grippe, ces réactions apparaissent le plus souvent dans les 3 jours. Elles disparaissent d'elles-mêmes en 1 à 3 jours.
+
+Chaque vaccin a ses propres réactions. Elles sont écrites dans sa notice. Par exemple, après un vaccin contre la rougeole, les oreillons et la rubéole, la fièvre est très courante : plus d'1 fois sur 10.
+
+### Peut-on faire un malaise après la piqûre ?
+
+Oui, cela arrive, surtout chez les adolescents. Ce malaise passe vite. C'est pourquoi on vous surveille 15 minutes après certains vaccins, assis ou allongé. Dites tout de suite si vous ne vous sentez pas bien.
+
+### Qu'est-ce qu'un vaccin vivant ?
+
+Certains vaccins contiennent un microbe vivant. Ce microbe a été affaibli pour ne plus rendre malade une personne en bonne santé. On parle de vaccins vivants atténués. Ce sont par exemple les vaccins contre :
+
+- la rougeole, les oreillons et la rubéole ;
+- la varicelle ;
+- la fièvre jaune ;
+- la tuberculose : le BCG (bacille de Calmette et Guérin) ;
+- les rotavirus.
+
+Les autres vaccins ne contiennent pas de microbe vivant. C'est le cas des vaccins contre la grippe faits en piqûre.
+
+### Qui ne doit pas recevoir un vaccin vivant ?
+
+Quand les défenses du corps sont affaiblies, le microbe du vaccin peut provoquer une infection grave. Les vaccins vivants sont donc interdits, sauf décision particulière du médecin :
+
+- pendant la grossesse ;
+- si une maladie affaiblit vos défenses ;
+- si vous prenez un médicament qui les affaiblit.
+
+Parmi ces médicaments : les [corticoïdes pris par la bouche](../classes/corticoides-oraux.qmd), selon la dose et la durée, et le [méthotrexate](../classes/methotrexate.qmd). C'est aussi le cas des chimiothérapies et des traitements donnés après une greffe. Les corticoïdes en crème ou à inhaler ne sont pas concernés.
+
+L'interdiction continue plusieurs mois après l'arrêt de ces traitements. Dites toujours que vous êtes enceinte, malade ou sous traitement avant un vaccin.
+
+### Et si je suis enceinte ou si je veux un enfant ?
+
+Évitez une grossesse pendant le mois qui suit un vaccin vivant. Vous avez reçu un vaccin vivant sans savoir que vous étiez enceinte ? Parlez-en à votre médecin ou à votre sage-femme.
+
+D'autres vaccins sont au contraire conseillés pendant la grossesse, comme celui contre la grippe. Votre médecin, votre sage-femme ou votre pharmacien vous dira lesquels.
+
+N'arrêtez pas un traitement de vous-même pour vous faire vacciner. Ne modifiez pas votre traitement sans en parler à votre médecin ou à votre pharmacien.
+
+### Faut-il déclarer un effet après un vaccin ?
+
+Oui, surtout s'il est grave ou s'il n'est pas écrit dans la notice. Vous pouvez aussi déclarer un effet connu qui vous inquiète. Déclarez même si vous n'êtes pas sûr que le vaccin soit en cause.
+
+Une déclaration ne prouve pas que le vaccin est responsable. Des spécialistes étudient chaque cas. Ces déclarations servent à repérer des effets rares, que les études faites avant la mise en vente n'ont pas pu voir.
+
+### Comment déclarer ?
+
+Déclarez en ligne sur [signalement.social-sante.gouv.fr](https://signalement.social-sante.gouv.fr). Votre déclaration arrive au centre régional de pharmacovigilance (CRPV) de votre région. Préparez si possible :
+
+- le nom du vaccin et son numéro de lot : demandez-les à la personne qui vous a vacciné, ou regardez votre carnet de vaccination ;
+- la date du vaccin ;
+- ce que vous avez ressenti, la date du début et la suite.
+
+La page [Déclarer un effet indésirable](../../declarer.qmd) explique toute la marche à suivre. Votre médecin ou votre pharmacien peut vous aider.
+
+### Et pendant une campagne de vaccination ?
+
+À l'automne, une campagne propose les vaccins contre la grippe et le Covid-19. D'autres vaccins protègent contre le virus respiratoire syncytial (VRS), qui cause la bronchiolite des bébés. Au collège, une campagne propose le vaccin contre les papillomavirus humains (HPV).
+
+Pendant ces campagnes, l'Agence nationale de sécurité du médicament (ANSM) suit de près les effets déclarés, avec les centres de pharmacovigilance. Vous déclarez de la même façon, quel que soit l'endroit où le vaccin a été fait.
+
+Votre enfant a fait un malaise ou a eu un effet inattendu après un vaccin au collège ? Parlez-en à son médecin, et déclarez-le.
+
+:::
+
+## Pour les professionnels
+
+::: {.texte-pro}
+
+### Réactions attendues
+
+- La plupart des réactions vaccinales sont mineures et passagères ; les effets indésirables graves sont très rares et font l'objet d'un suivi (ANSM).
+- Vaccin grippal inactivé (RCP d'Influvac, rubrique 4.8) : la douleur au site d'injection est l'effet local le plus fréquent, la fatigue et les céphalées les effets généraux les plus fréquents chez l'adulte et l'enfant de 6 à 17 ans. La plupart des effets surviennent dans les 3 jours et se résolvent spontanément en 1 à 3 jours ; ils sont en général d'intensité légère.
+- Vaccin rougeole-oreillons-rubéole (RCP de Priorix, rubrique 4.8) : érythème au site d'injection et fièvre ≥ 38 °C (rectale) très fréquents (≥ 1/10) ; douleur et gonflement au site d'injection, fièvre > 39,5 °C (rectale) et éruption cutanée fréquents ; convulsions fébriles et réactions allergiques rares.
+- Malaise et syncope : après Gardasil 9, surveiller la personne vaccinée pendant 15 minutes, allongée ou assise par terre adossée à un mur, dans un espace dégagé. Le malaise, parfois sans prodromes, peut s'accompagner de tremblements ou de raideurs ; il est peu fréquent et rapidement résolutif (ANSM).
+- Réaction anaphylactique : rare, possible avec tout vaccin injectable ; disposer d'un traitement médical approprié (RCP de Priorix, rubrique 4.4 ; ANSM). Après un vaccin contre le Covid-19, l'ANSM demande une surveillance d'au moins 15 minutes.
+
+### Effets à déclarer
+
+- La surveillance après la mise sur le marché cherche les effets qui n'ont pas été observés pendant les essais cliniques, en particulier les effets rares (moins d'une personne sur 1 000) ou ceux qui surviennent longtemps après la vaccination (ANSM).
+- L'ANSM porte une vigilance particulière aux effets graves et aux effets inattendus, c'est-à-dire non listés dans le RCP ou la notice. En pharmacovigilance, « grave » est une notion distincte de la sévérité clinique : le malaise post-vaccinal est le cas grave le plus souvent signalé avec Gardasil 9 (ANSM, bilan 2024-2025).
+- Un cas déclaré n'est pas un cas imputé au vaccin : chaque cas fait l'objet d'une expertise médicale, qui tient compte de la chronologie, du mécanisme d'action, des effets connus et de la littérature (ANSM).
+- À fournir : le nom du vaccin et son numéro de lot (traçabilité des médicaments biologiques, rubrique 4.4 des RCP), la date de vaccination, les effets observés, leur date d'apparition et les circonstances de leur survenue (ANSM).
+- Obligation de déclaration, portail et coordonnées des CRPV de Caen et de Rouen : page [Déclarer](../../declarer.qmd#professionnels).
+
+### Vaccins vivants atténués : qui ne doit pas en recevoir
+
+Le Thésaurus de l'ANSM range sous « vaccins vivants atténués » : BCG, rotavirus, fièvre jaune, rougeole, oreillons, rubéole, varicelle-zona et vaccin grippal vivant atténué. Le vaccin Ixchiq contre le chikungunya est aussi un vaccin vivant atténué (calendrier des vaccinations 2026). Le risque est celui d'une maladie vaccinale généralisée, éventuellement mortelle.
+
+| Situation ou traitement | Niveau | Précisions | Source |
+|---|---|---|---|
+| Grossesse, vaccin rougeole-oreillons-rubéole | Contre-indication | Éviter une grossesse dans le mois qui suit la vaccination | RCP de Priorix, 4.3 et 4.6 |
+| Grossesse, vaccin de la fièvre jaune | À ne pas utiliser, sauf réel besoin | Après examen approfondi des bénéfices et des risques ; éviter une grossesse dans le mois qui suit. Allaitement : pas d'administration sauf réel besoin, puis interruption de l'allaitement au moins 2 semaines | RCP de Stamaril, 4.6 |
+| Glucocorticoïdes (sauf hydrocortisone), hors voies inhalée et locale | Contre-indication | Posologies > 10 mg/j d'équivalent prednisone (> 2 mg/kg/j chez l'enfant, ou > 20 mg/j chez l'enfant de plus de 10 kg) pendant plus de 2 semaines, et bolus ; jusqu'à 3 mois après l'arrêt | Thésaurus, p. 252 |
+| Cytotoxiques, dont le méthotrexate | Contre-indication | Jusqu'à 6 mois après l'arrêt de la chimiothérapie ; cas à part : hydroxycarbamide chez le patient drépanocytaire | Thésaurus, p. 252 |
+| Immunosuppresseurs (ciclosporine, évérolimus, sirolimus, tacrolimus, temsirolimus), mycophénolate | Contre-indication | Jusqu'à 3 mois après l'arrêt | Thésaurus, p. 252 |
+| Déficit immunitaire, congénital ou acquis | Contre-indication | Priorix : déficit sévère de l'immunité humorale ou cellulaire. Stamaril : toute immunodépression, infection symptomatique par le VIH, thymectomie, antécédent de dysfonctionnement du thymus | RCP de Priorix et de Stamaril, 4.3 |
+
+- Le Thésaurus a d'autres lignes pour les anti-TNF alpha, les autres anticorps monoclonaux, l'abatacept, le bélatacept et le tériflunomide : s'y reporter.
+- Les seuils diffèrent selon les sources. Le RCP de Stamaril cite, pour les corticoïdes, 20 mg/j ou 2 mg/kg/j de prednisone ou équivalent pendant 2 semaines ou plus, ou 40 mg/j ou plus pendant plus d'une semaine. Le RCP de Priorix ne contre-indique pas le vaccin sous corticoïdes par voie locale ou à faible dose par voie parentérale. Lire le RCP du vaccin envisagé.
+- Fiches du site : [corticoïdes par voie orale](../classes/corticoides-oraux.qmd) et [méthotrexate à faible dose](../classes/methotrexate.qmd).
+- Vaccination par inadvertance en début de grossesse : dans une revue de plus de 3 500 femmes vaccinées contre la rubéole sans se savoir enceintes, aucun syndrome de rubéole congénitale n'a été signalé ; la surveillance après commercialisation en a identifié un cas (RCP de Priorix, rubrique 4.6).
+- Ixchiq : contre-indiqué chez les personnes immunodéficientes ou immunodéprimées, non recommandé chez les femmes enceintes ou allaitantes, suspendu chez les personnes de 65 ans et plus (calendrier des vaccinations 2026). L'ANSM a reçu des déclarations d'administration à des personnes immunodéprimées.
+- Vaccins recommandés pendant la grossesse : grippe saisonnière (ANSM) ; Abrysvo contre le VRS entre 32 et 36 semaines d'aménorrhée pendant la campagne (recommandation de la HAS, citée par l'ANSM) ; pour le Covid-19, vaccins à ARNm (calendrier des vaccinations 2026).
+
+### Déclarer pendant les campagnes
+
+La déclaration suit le circuit habituel : portail de signalement ou CRPV. L'ANSM a prévu, sur le portail, une aide à la saisie propre aux vaccins pour les vaccins obligatoires de l'enfant.
+
+| Campagne | Ce que dit l'ANSM | À retenir pour la pratique |
+|---|---|---|
+| Grippe saisonnière | Campagne 2026-2027 commencée le 13 octobre 2026 en France hexagonale, en même temps que la vaccination contre le Covid-19. Tous les vaccins font l'objet d'une surveillance renforcée par une enquête de pharmacovigilance | Déclarer comme pour tout médicament |
+| Covid-19 | Surveillance continue, nationale et européenne. Effets graves ou inattendus à déclarer sur le portail ; un guide d'aide à la déclaration existe (19/07/2022) | Essoufflement, douleur thoracique, palpitations ou rythme irrégulier : consultation rapide (myocardite, péricardite) |
+| VRS | Enquête de pharmacovigilance depuis la mise à disposition d'Abrysvo, d'Arexvy et de mResvia, confiée au CRPV de Rouen. Rapports 2024-2025 et 2025-2026 : cas en majorité non graves, surtout des erreurs médicamenteuses, sans remise en cause de la sécurité | Ne pas confondre les vaccins de l'adulte (Abrysvo, Arexvy) et l'anticorps monoclonal du nourrisson (Beyfortus). Abrysvo n'est pas indiqué chez le nouveau-né ni chez le nourrisson |
+| HPV au collège | Surveillance renforcée depuis l'automne 2023, maintenue pour la campagne couplée HPV et méningocoques ; enquête menée par le CRPV de Bordeaux. Du 1er juillet 2024 au 30 juin 2025 : 217 déclarations, dont 79 dans la campagne au collège ; plus des trois quarts non graves ; aucun événement inattendu | Surveillance de 15 minutes et prévention des chutes |
+
+Une question sur un vaccin chez un patient traité, ou un cas à documenter : le CRPV de Caen ou de Rouen peut vous aider ([coordonnées](../../declarer.qmd#professionnels)).
+
+:::
+
+:::
