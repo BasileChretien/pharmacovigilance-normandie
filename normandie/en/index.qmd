@@ -68,8 +68,8 @@ Your report goes to the regional pharmacovigilance centre: Caen for Calvados, Ma
 
 | Area | Centre | Phone | Email |
 |---|---|---|---|
-| Calvados, Manche, Orne | CRPV de Caen | [02 31 06 46 72](tel:+33231064672) | pharmacovigilance@chu-caen.fr |
-| Eure, Seine-Maritime | CRPV de Rouen | [02 32 88 90 79](tel:+33232889079) | pharmacovigilance@chu-rouen.fr |
+| Calvados, Manche, Orne | CRPV de Caen | {{< contact caen telephone >}} | {{< contact caen courriel >}} |
+| Eure, Seine-Maritime | CRPV de Rouen | {{< contact rouen telephone >}} | {{< contact rouen courriel >}} |
 
 Whether the centres can answer in English is [to confirm with each centre].
 

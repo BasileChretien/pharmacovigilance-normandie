@@ -17,8 +17,8 @@ sources:
 
 Pour recevoir Vigiking par courriel, écrivez à l'un des deux centres, avec votre profession et votre adresse professionnelle :
 
-- CRPV de Caen (Calvados, Manche, Orne) : [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr)
-- CRPV de Rouen (Eure, Seine-Maritime) : [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr)
+- CRPV de Caen (Calvados, Manche, Orne) : {{< contact caen courriel >}}
+- CRPV de Rouen (Eure, Seine-Maritime) : {{< contact rouen courriel >}}
 
 C'est ce que demande le bulletin lui-même. Il précise que vos coordonnées restent confidentielles et que vous pouvez les modifier à tout moment.
 

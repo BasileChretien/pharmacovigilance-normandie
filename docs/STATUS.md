@@ -79,7 +79,9 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [x] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
    - [x] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
          imprimée avec l'adresse de la page et la date de relecture (dans `assets/theme.scss`).
-   - [ ] Coordonnées des deux centres dans un seul fichier de données.
+   - [x] Coordonnées des deux centres dans un seul fichier de données : `data/contacts.yml`. Les
+         pages les affichent par `{{< contact caen telephone >}}` (02/12/2026), le kit les
+         imprime ; le pied de page et le bandeau de `_quarto.yml` y sont tenus par un test.
 2. Codes QR et kit de communication
    - [x] Codes QR produits à la construction depuis `site-url` (`_quarto.yml`) : changer
          d'adresse, c'est changer cette ligne (`tools/build/kit_qr.py`). Tests : chaque code mène
