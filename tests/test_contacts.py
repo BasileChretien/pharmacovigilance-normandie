@@ -38,7 +38,11 @@ def test_a_crpv_is_as_on_the_ansm_list(centre):
 def test_a_crpv_number_is_the_one_the_footer_shows(centre):
     # The pages take the number from this file through the shortcode `contact`
     # (tests/test_contact_shortcode.py). The footer, in _quarto.yml, cannot: it is held here.
-    assert centre["telephone"] in _texte("_quarto.yml")
+    pied = _texte("_quarto.yml")
+    assert centre["telephone"] in pied
+    # Its link dials the same number: +33 and the nine digits after the 0.
+    lien = "tel:+33" + centre["telephone"].replace(" ", "")[1:]
+    assert f"[{centre['telephone']}]({lien})" in pied
 
 
 def test_the_address_of_the_notice_is_one_of_the_centres():

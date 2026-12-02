@@ -44,14 +44,26 @@ local function centres()
   end
   local texte = file:read("a")
   file:close()
-  -- Pandoc reads YAML as the metadata of a document: the file between two rules.
-  local meta = pandoc.read("---\n" .. texte .. "\n---\n", "markdown").meta
+  -- Pandoc reads YAML as the metadata of a document: the file between two rules. Without
+  -- `smart`, so that a value is shown as it is written (no dash made of two hyphens).
+  local meta = pandoc.read("---\n" .. texte .. "\n---\n", "markdown-smart").meta
   local par_id = {}
   for _, centre in ipairs(meta.crpv or {}) do
-    par_id[stringify(centre.id)] = {
-      telephone = stringify(centre.telephone),
-      courriel = stringify(centre.courriel),
-    }
+    local id = centre.id and stringify(centre.id) or ""
+    if id == "" or par_id[id] then
+      echec(FICHIER .. " : centre sans `id`, ou `id` en double (« " .. id .. " »)")
+    end
+    par_id[id] = {}
+    for _, champ in ipairs({ "telephone", "courriel" }) do
+      local valeur = centre[champ] and stringify(centre[champ]) or ""
+      if valeur == "" then
+        echec(FICHIER .. " : « " .. champ .. " » manque pour « " .. id .. " »")
+      end
+      par_id[id][champ] = valeur
+    end
+  end
+  if next(par_id) == nil then
+    echec(FICHIER .. " : aucun centre sous `crpv:`")
   end
   return par_id
 end

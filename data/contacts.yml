@@ -1,5 +1,5 @@
-# The contacts of the two centres and the emergency numbers: the one place where they are
-# written. The pages show a centre's number or email through the shortcode
+# The contacts of the two centres and the emergency numbers: where the pages and the kit
+# take them from. The pages show a centre's number or email through the shortcode
 # {{< contact caen telephone >}} (assets/filters/contact.lua) and the communication kit
 # prints from this file (tools/build/make_kit.py). tests/test_contacts.py holds it to the
 # ANSM list (data/crpv-france.json) and to the footer and the notice of _quarto.yml, which

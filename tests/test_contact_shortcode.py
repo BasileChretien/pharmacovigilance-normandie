@@ -101,6 +101,33 @@ def test_a_number_that_is_not_ten_french_digits_has_no_tel_form(tmp_path):
     assert "n'est pas un numéro français à dix chiffres" in _refuse(root)
 
 
+@pytest.mark.parametrize(
+    ("ancien", "nouveau", "message"),
+    [
+        ('courriel: "pharmacovigilance@chu-caen.fr"', 'courriel: ""', "« courriel » manque pour « caen »"),
+        ('    telephone: "02 31 06 46 72"\n', "", "« telephone » manque pour « caen »"),
+        ("  - id: rouen", "  - id: caen", "`id` en double (« caen »)"),
+        ("crpv:", "centres:", "aucun centre sous `crpv:`"),
+    ],
+)
+def test_a_data_file_that_misses_a_value_stops_the_render(tmp_path, ancien, nouveau, message):
+    root = _projet(tmp_path / "site", "---\ntitle: Contacts\n---\n\n{{< contact caen telephone >}}\n")
+    donnees = root / "data" / "contacts.yml"
+    texte = donnees.read_text(encoding="utf-8")
+    assert ancien in texte
+    donnees.write_text(texte.replace(ancien, nouveau, 1), encoding="utf-8")
+    assert message in _refuse(root)
+
+
+def test_a_value_is_shown_as_it_is_written(tmp_path):
+    # Read as Markdown with `smart`, two hyphens would become a dash in an address.
+    root = _projet(tmp_path / "site", "---\ntitle: Contacts\n---\n\nÉcrire à {{< contact caen courriel >}}.\n")
+    donnees = root / "data" / "contacts.yml"
+    donnees.write_text(donnees.read_text(encoding="utf-8").replace("pharmacovigilance@chu-caen.fr", "pharmaco--vigilance@chu-caen.fr"), encoding="utf-8")
+    _run(["render"], root)
+    assert "pharmaco--vigilance@chu-caen.fr" in (root / "page.html").read_text(encoding="utf-8")
+
+
 def test_a_missing_data_file_stops_the_render_and_names_it(tmp_path):
     root = _projet(tmp_path / "site")
     (root / "data" / "contacts.yml").unlink()
@@ -119,26 +146,73 @@ def _pages() -> list[Path]:
     return [p for p in sorted(ROOT.rglob("*.qmd")) if not SKIPPED & set(p.relative_to(ROOT).parts)]
 
 
-def _lisible(texte: str) -> str:
-    """A text with its numbers as a reader sees them: plain spaces, plain digits."""
-    return texte.replace("&nbsp;", " ").replace(" ", " ").replace(" ", " ")
+# What may stand between two digits of a number someone types: spaces of every kind, written
+# or as an entity, a dot, a hyphen.
+_ENTRE_CHIFFRES = re.compile(r"(?<=\d)(?:&nbsp;|&#160;|&#xa0;|[ \u00a0\u202f.\-])+(?=\d)", re.IGNORECASE)
+# The list of the French centres is copied from the ANSM (tools/build/make_crpv_page.py):
+# it holds every centre's contacts, and tests/test_contacts.py holds data/contacts.yml to it.
+GENERES = {"_includes/crpv-france.md"}
+
+
+def _sources() -> list[Path]:
+    """What a page is made of: the pages, the texts they include, the sections' metadata."""
+    fichiers = [*_pages(), *sorted((ROOT / "_includes").glob("*.md")), *sorted(ROOT.glob("*/_metadata.yml"))]
+    return [f for f in fichiers if f.relative_to(ROOT).as_posix() not in GENERES]
+
+
+def ecrits_a_la_main(texte: str) -> list[str]:
+    """The contacts of the centres found in a text, however they are typed."""
+    sans_espaces = _ENTRE_CHIFFRES.sub("", texte)
+    trouves = []
+    for centre in CENTRES.values():
+        national = centre["telephone"].replace(" ", "")
+        if national in sans_espaces or "33" + national[1:] in sans_espaces:
+            trouves.append(centre["telephone"])
+        if centre["courriel"].lower() in texte.lower():
+            trouves.append(centre["courriel"])
+    return trouves
+
+
+@pytest.mark.parametrize(
+    "texte",
+    [
+        "Appelez le 02 31 06 46 72.",
+        "Appelez le 02\u00a031\u00a006\u00a046\u00a072.",
+        "02&nbsp;31&nbsp;06&nbsp;46&nbsp;72",
+        "02&#160;31&#160;06&#160;46&#160;72",
+        "02.31.06.46.72",
+        "02-31-06-46-72",
+        "0231064672",
+        "[appeler](tel:+33231064672)",
+        "+33 2 31 06 46 72",
+        "Écrire à Pharmacovigilance@CHU-Caen.fr",
+    ],
+)
+def test_a_contact_is_found_however_it_is_typed(texte):
+    assert ecrits_a_la_main(texte), texte
+
+
+@pytest.mark.parametrize(
+    "texte",
+    ["{{< contact caen telephone >}}", "Le 02 41 48 21 21 répond jour et nuit.", "pharmacovigilance@chu-angers.fr"],
+)
+def test_the_shortcode_and_other_numbers_are_not_taken_for_a_typed_contact(texte):
+    assert ecrits_a_la_main(texte) == []
 
 
 def test_no_page_types_a_centre_s_number_or_address():
-    ecrites = []
-    for page in _pages():
-        texte = _lisible(page.read_text(encoding="utf-8"))
-        for centre in CENTRES.values():
-            chiffres = "+33" + centre["telephone"].replace(" ", "")[1:]
-            for valeur in (centre["telephone"], centre["courriel"], chiffres):
-                if valeur in texte:
-                    ecrites.append(f"{page.relative_to(ROOT).as_posix()} : {valeur}")
+    ecrites = [
+        f"{source.relative_to(ROOT).as_posix()} : {valeur}"
+        for source in _sources()
+        for valeur in ecrits_a_la_main(source.read_text(encoding="utf-8"))
+    ]
     assert ecrites == [], "use {{< contact caen telephone >}} (assets/filters/contact.lua)"
 
 
 def test_the_pages_that_give_the_centres_contacts_use_the_shortcode():
-    # Where a reader looks for them: the home page, Déclarer, the access page.
-    for page in ("index.qmd", "declarer.qmd", "crpv/acces.qmd", "poser-une-question.qmd"):
+    # Where a reader looks for them: the home page, Déclarer, the access page, the page to
+    # ask a question, and « Qui contacter ».
+    for page in ("index.qmd", "declarer.qmd", "crpv/acces.qmd", "poser-une-question.qmd", "normandie/qui-contacter.qmd"):
         texte = (ROOT / page).read_text(encoding="utf-8")
         for centre in CENTRES:
             assert f"{{{{< contact {centre} telephone" in texte, f"{page} : {centre}"
