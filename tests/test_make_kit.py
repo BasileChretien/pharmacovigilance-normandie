@@ -49,6 +49,28 @@ def quarto() -> str:
     return chemin
 
 
+# ---------- valproate and isotretinoin: the official documents ----------------------------
+
+# Their documents exist already: those of the ANSM, some of which the pharmacist asks for
+# before dispensing. The kit makes no card of its own for them; its page and the two class
+# pages send to the ANSM's page of each medicine, cited as a source.
+OFFICIELS = {
+    "medicaments/classes/valproate-teratogenes.qmd": "https://ansm.sante.fr/tableau-marr/valproate-et-derives",
+    "medicaments/classes/isotretinoine.qmd": "https://ansm.sante.fr/tableau-marr/isotretinoine",
+}
+
+
+@pytest.mark.parametrize(("fiche", "officiel"), OFFICIELS.items(), ids=lambda v: v.split("/")[-1])
+def test_the_kit_sends_to_the_official_documents_and_makes_no_card_of_its_own(fiche, officiel):
+    assert fiche not in {d["cible"] for d in DOCUMENTS}, "no counter card: the official documents are the ones to hand out"
+    assert all(fiche not in bloc.get("page", "") for d in DOCUMENTS for bloc in d["blocs"])
+    kit = (ROOT / "crpv" / "kit-communication.qmd").read_text(encoding="utf-8")
+    for page in (kit, (ROOT / fiche).read_text(encoding="utf-8")):
+        assert f"]({officiel})" in page, "the link to the ANSM's page"
+        assert f'url: "{officiel}"' in page, "and the same page among the sources"
+    assert f"](../{fiche})" in kit, "the kit page names the class page that explains the rules"
+
+
 # ---------- data/kit.yml ---------------------------------------------------------------
 
 
