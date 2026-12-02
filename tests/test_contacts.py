@@ -3,8 +3,10 @@
 This file is where the contacts of the two centres are written: the kit prints them, and
 the pages show them through the shortcode `contact` (tests/test_contact_shortcode.py). It
 is held here to the list of the CRPV read on the ANSM site (data/crpv-france.json,
-refreshed by tools/build/fetch_crpv.py) and to the two places of _quarto.yml that cannot
-use a shortcode: the footer and the notice.
+refreshed by tools/build/fetch_crpv.py) and to the three places that show the contacts
+without the shortcode: the footer and the notice of _quarto.yml, where a shortcode does
+not pass, and the list of all the French centres the site shows, made from the ANSM's
+(_includes/crpv-france.md, tools/build/make_crpv_page.py).
 """
 
 import json
@@ -32,6 +34,22 @@ def test_a_crpv_is_as_on_the_ansm_list(centre):
     assert centre["telephone"] == officiel["telephone"]
     assert centre["courriel"] == officiel["courriel"]
     assert centre["departements"] == [d["nom"] for d in officiel["departements"]]
+
+
+@pytest.mark.parametrize("centre", CONTACTS["crpv"], ids=lambda c: c["id"])
+def test_a_crpv_is_as_in_the_list_of_the_french_centres_the_site_shows(centre):
+    # _includes/crpv-france.md types the contacts of every centre, with no shortcode: it is
+    # made from data/crpv-france.json. A list left as it was after the data changed, or
+    # edited by hand, is found here: its row, and the data its search reads.
+    liste = _texte("_includes/crpv-france.md")
+    nom = centre["nom"].replace("CRPV", "Centre")
+    (ligne,) = re.findall(rf"<tr><td>{re.escape(nom)}</td>.*?</tr>", liste)
+    international = "+33" + centre["telephone"].replace(" ", "")[1:]
+    assert re.findall(r'href="tel:([^"]+)">([^<]+)</a>', ligne) == [(international, centre["telephone"])]
+    assert re.findall(r'href="mailto:([^"]+)">([^<]+)</a>', ligne) == [(centre["courriel"], centre["courriel"])]
+    donnees = re.search(r'<script type="application/json" id="crpv-donnees">(.*?)</script>', liste, re.DOTALL)
+    (cherche,) = [c for c in json.loads(donnees.group(1))["centres"] if c["nom"] == nom]
+    assert (cherche["telephone"], cherche["courriel"]) == (centre["telephone"], centre["courriel"])
 
 
 @pytest.mark.parametrize("centre", CONTACTS["crpv"], ids=lambda c: c["id"])

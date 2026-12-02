@@ -1,9 +1,11 @@
 """The contact shortcode (assets/filters/contact.lua), and the pages that must use it.
 
 The phone number and the email of the two centres are written in one file,
-data/contacts.yml. A page shows them through the shortcode; none types them. The site's
-footer and its notice, in _quarto.yml, cannot use a shortcode: tests/test_contacts.py
-holds them to the same file.
+data/contacts.yml. A page shows them through the shortcode; none types them. Three places
+show them without it, and tests/test_contacts.py holds each to the same file: the site's
+footer and its notice, in _quarto.yml, where a shortcode does not pass, and the list of
+all the French centres made from the ANSM's (_includes/crpv-france.md), left out of the
+guard below.
 
 The shortcode is run through Quarto in a minimal project. Skipped where Quarto is not
 installed, except in CI (tests/test_page_meta_filter.py).
