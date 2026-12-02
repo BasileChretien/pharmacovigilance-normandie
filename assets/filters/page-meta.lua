@@ -816,10 +816,18 @@ function Pandoc(doc)
     -- Inlined, so that it is there when the page is printed: an image that is not shown
     -- may not be loaded yet.
     local qr = adresse and qr_page()
+    local ligne = pandoc.Div({}, pandoc.Attr("", { "ligne-impression" }, { { "data-texte", texte } }))
     if qr then
-      entete:insert(pandoc.RawBlock("html", '<div class="qr-impression" aria-hidden="true">' .. qr .. "</div>"))
+      -- One block for the code and its line: the code is at the right of the line on every
+      -- page, whatever comes before (the draft banner is an inline box, which a bare
+      -- float would sit beside) and without running over what follows.
+      entete:insert(pandoc.Div({
+        pandoc.RawBlock("html", '<div class="qr-impression" aria-hidden="true">' .. qr .. "</div>"),
+        ligne,
+      }, pandoc.Attr("", { "bloc-impression" })))
+    else
+      entete:insert(ligne)
     end
-    entete:insert(pandoc.Div({}, pandoc.Attr("", { "ligne-impression" }, { { "data-texte", texte } })))
   end
   entete:extend(doc.blocks)
   doc.blocks = entete

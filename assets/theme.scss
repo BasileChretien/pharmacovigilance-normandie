@@ -1954,15 +1954,25 @@ a[href^="tel:"]::after {
 // for a screen reader and for the search index alike.
 .ligne-impression { display: none; }
 // The QR code of that address (page-meta.lua, tools/build/make_qr_fiches.py): on paper
-// only, at the right of the line and of what follows.
+// only, at the right of the line. The two are in one block (class bloc-impression), which holds
+// its float: the code is beside the line and above the rule on every page, whatever comes
+// before, and never over what follows.
 .qr-impression { display: none; }
 
 @media print {
+  .bloc-impression {
+    display: flow-root;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $pv-rule;
+    break-inside: avoid;
+  }
+  .bloc-impression .ligne-impression { margin: 0; padding: 0; border: 0; }
   .qr-impression {
     display: block;
     float: right;
     width: 24mm;
-    margin: 0 0 3mm 5mm;
+    margin: 0 0 0 5mm;
   }
   .qr-impression svg { display: block; width: 100%; height: auto; }
   .ligne-impression {

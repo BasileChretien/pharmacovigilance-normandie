@@ -8,6 +8,7 @@ the job installs Quarto before running pytest: a skip there would hide the tests
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -340,7 +341,12 @@ def test_a_page_carries_the_qr_code_of_its_address_before_its_printed_line(tmp_p
     assert html.count('<div class="qr-impression" aria-hidden="true">') == 1
     bloc = html.split('<div class="qr-impression" aria-hidden="true">')[1].split("</div>")[0]
     assert 'd="M4 4.5h1"' in bloc and "<svg" in bloc
-    assert html.index('class="qr-impression"') < html.index(LIGNE), "floated at the right of the line and of what follows"
+    # The code and its line are the two children of one block, the code first: floated at
+    # the right of the line, wherever the block comes in the page.
+    ensemble = re.search(r'<div class="bloc-impression">\s*(.*?)\s*</div>\s*</div>', html, re.DOTALL).group(1)
+    assert ensemble.startswith('<div class="qr-impression" aria-hidden="true">')
+    assert ensemble.count(LIGNE) == 1 and ensemble.rstrip().endswith('">'), "the line closes the block"
+    assert html.count(LIGNE) == 1 and html.count('class="bloc-impression"') == 1
 
 
 def test_the_qr_code_of_a_page_in_a_folder_is_found_from_the_root(tmp_path):
@@ -352,7 +358,7 @@ def test_the_qr_code_of_a_page_in_a_folder_is_found_from_the_root(tmp_path):
 def test_without_its_code_a_page_still_prints_its_address(tmp_path):
     # The codes are built before the render; a preview without them shows the line alone.
     html, _ = _render_project(tmp_path, DONNEES, texte=BROUILLON, config=SITE)
-    assert "qr-impression" not in html
+    assert "qr-impression" not in html and "bloc-impression" not in html
     assert _ligne(html).startswith("Page imprimée depuis https://exemple.test/site/medicaments/fiche.html. ")
 
 

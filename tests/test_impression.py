@@ -106,6 +106,12 @@ def test_the_qr_code_shows_on_paper_only():
     # A size on paper, in millimetres: a code too small is not read by a phone.
     largeur = float(re.search(r"width:\s*([\d.]+)mm;", bloc).group(1))
     assert 20 <= largeur <= 35
+    # The block of the code and its line holds the float (flow-root): the code stays above
+    # the block's rule and never runs over the heading that follows. On screen the block
+    # has no rule of its own: its two children are hidden, it takes no room.
+    ensemble = re.search(r"\.bloc-impression\s*\{([^}]*)\}", PRINT).group(1)
+    assert re.search(r"display:\s*flow-root;", ensemble) and "border-bottom" in ensemble
+    assert not re.search(r"\.bloc-impression[^{;]*\{", SCREEN)
 
 
 def test_the_printed_line_shows_on_paper_only():
