@@ -1,3 +1,6 @@
 # The mascot in the title banner of this section's pages (assets/filters/mascotte.lua,
 # docs/mascotte/README.md): a check mark draws itself and he nods.
 mascotte: bon-usage
+# A print button on every sheet of this section (assets/filters/page-meta.lua); its index
+# says imprimer: false.
+imprimer: true

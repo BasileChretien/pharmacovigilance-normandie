@@ -16,10 +16,6 @@ sources:
     consulte_le: 2026-11-28
 ---
 
-```{=html}
-<p class="imprimer"><button type="button" class="btn btn-primary" onclick="window.print()">Imprimer cette fiche</button></p>
-```
-
 ::: {.texte-pro}
 
 Cette fiche résume la page [Écraser ou couper un comprimé ?](ecraser-couper.qmd). Elle ne remplace ni la liste de référence, ni l'avis du pharmacien.
@@ -45,9 +41,5 @@ Un médicament qui ne doit pas être écrasé ne doit pas non plus être croqué
 ## En cas de doute
 
 Demandez au pharmacien de l'établissement ou à l'officine. Pour un effet indésirable, prévenez le médecin et déclarez-le : [pharmacovigilance-normandie, page « Déclarer »](../declarer.qmd).
-
-::: {.mention-impression}
-Fiche du site Pharmacovigilance Normandie, version brouillon du 28/11/2026. Avant de l'afficher, vérifiez qu'elle est à jour en ligne.
-:::
 
 :::

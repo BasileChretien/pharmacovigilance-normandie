@@ -8,6 +8,9 @@
 -- 4. Adds "Notices et RCP officiels" on pages that list substances (front matter
 --    substances: [...]), from data/bdpm-liens.json (tools/build/make_bdpm_liens.py).
 -- 5. Turns bracketed placeholders ("[à compléter : source]", "[Prénom Nom]") into badges.
+-- 6. For paper: a print button on the pages whose front matter (or section _metadata.yml)
+--    says imprimer: true, and on every page a line that only prints, with the page's
+--    address (site-url of _quarto.yml) and its review state.
 
 local stringify = pandoc.utils.stringify
 
@@ -32,6 +35,9 @@ local LIBELLES = {
     relu = "Relu par %s le %s.",
     pas_relu = "Pas encore relu.",
     prochaine = " Prochaine relecture : %s.",
+    imprimer = "Imprimer cette fiche",
+    imprime_depuis = "Page imprimée depuis %s. ",
+    imprime_a_jour = " Vérifiez en ligne qu’elle est à jour.",
   },
   en = {
     brouillon = "Draft to be reviewed: a pharmacologist has not yet checked this content.",
@@ -47,6 +53,9 @@ local LIBELLES = {
     relu = "Reviewed by %s on %s.",
     pas_relu = "Not reviewed yet.",
     prochaine = " Next review: %s.",
+    imprimer = "Print this page",
+    imprime_depuis = "Printed from %s. ",
+    imprime_a_jour = " Check online that it is up to date.",
   },
 }
 
@@ -220,6 +229,49 @@ local function page_relative()
     return nil
   end
   return table.concat(parts, "/", #parts - depth, #parts)
+end
+
+-- The page's public address: site-url of _quarto.yml (the one line to change when the site
+-- moves) and the page's path, or nil outside a project or without a site-url. Read from
+-- the file itself, found from the page's own path like the data file below.
+local function adresse_page()
+  local page = page_relative()
+  local input, offset = page_and_offset()
+  if page == nil then
+    return nil
+  end
+  local config = pandoc.path.join({ pandoc.path.directory(input), offset, "_quarto.yml" })
+  local ouvert, fichier = pcall(io.open, config, "r")
+  if not ouvert or not fichier then
+    return nil
+  end
+  local site
+  for ligne in fichier:lines() do
+    site = site or ligne:match("^%s+site%-url:%s*[\"']?([^\"'%s#]+)")
+  end
+  fichier:close()
+  if site == nil then
+    return nil
+  end
+  local chemin = page:gsub("%.[^./]+$", ".html"):gsub("index%.html$", "")
+  return (site:gsub("/+$", "")) .. "/" .. chemin
+end
+
+-- Whether and when the page was reviewed, as "Sources et relecture" says it.
+local function texte_relecture(meta, libelles)
+  local relu_par = meta_str(meta, "relu_par")
+  local relu_le = meta_str(meta, "relu_le")
+  local prochaine = meta_str(meta, "prochaine_relecture")
+  local txt
+  if relu_par and relu_le then
+    txt = string.format(libelles.relu, relu_par, date_fr(relu_le))
+  else
+    txt = libelles.pas_relu
+  end
+  if prochaine then
+    txt = txt .. string.format(libelles.prochaine, date_fr(prochaine))
+  end
+  return txt
 end
 
 -- data/bdpm-liens.json (outside Quarto, from the working folder), or nil and why not.
@@ -723,6 +775,23 @@ function Pandoc(doc)
       pandoc.Span(pandoc.Inlines(string.format(libelles.maj, date_fr(maj))), pandoc.Attr("", { "mise-a-jour" })),
     }))
   end
+
+  -- Paper. The button is plain HTML with the one line of script it needs; the line that
+  -- only prints is an empty box whose text is an attribute, written by theme.scss in
+  -- @media print: on screen it is nothing, for a screen reader and for the search index
+  -- alike. A page without statut is not a content page (home, listings): no line.
+  if meta_str(meta, "imprimer") == "true" then
+    entete:insert(pandoc.RawBlock("html", string.format(
+      '<p class="imprimer"><button type="button" class="btn btn-outline-primary" onclick="window.print()">%s</button></p>',
+      libelles.imprimer
+    )))
+  end
+  if statut ~= nil then
+    local adresse = adresse_page()
+    local texte = (adresse and string.format(libelles.imprime_depuis, adresse) or "")
+      .. texte_relecture(meta, libelles) .. libelles.imprime_a_jour
+    entete:insert(pandoc.Div({}, pandoc.Attr("", { "ligne-impression" }, { { "data-texte", texte } })))
+  end
   entete:extend(doc.blocks)
   doc.blocks = entete
 
@@ -746,19 +815,7 @@ function Pandoc(doc)
     if #items > 0 then
       bloc:insert(pandoc.BulletList(items))
     end
-    local relu_par = meta_str(meta, "relu_par")
-    local relu_le = meta_str(meta, "relu_le")
-    local prochaine = meta_str(meta, "prochaine_relecture")
-    local txt
-    if relu_par and relu_le then
-      txt = string.format(libelles.relu, relu_par, date_fr(relu_le))
-    else
-      txt = libelles.pas_relu
-    end
-    if prochaine then
-      txt = txt .. string.format(libelles.prochaine, date_fr(prochaine))
-    end
-    bloc:insert(pandoc.Para(pandoc.Inlines(txt)))
+    bloc:insert(pandoc.Para(pandoc.Inlines(texte_relecture(meta, libelles))))
     doc.blocks:insert(pandoc.Div(bloc, pandoc.Attr("", { "sources-relecture" })))
   end
 
