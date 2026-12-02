@@ -101,13 +101,18 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
 3. Vaccination
    - [x] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer
          (medicaments/situations/vaccins, 02/12/2026 ; points à relire : `docs/relecture.md`).
-4. Outils cliniques, en essai
-   - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? » : QT
-         corrigé, fonction rénale (Cockcroft-Gault, CKD-EPI 2009), rapport R des atteintes
-         hépatiques médicamenteuses, méthode française d'imputabilité.
-   - [ ] Chaque page montre la formule et le calcul, cite les seuils de sa source, ne donne
+4. Outils cliniques, en essai (`docs/outils.md`)
+   - [x] Hors du site publié tant que l'avis écrit et la mesure d'audience manquent : le profil
+         Quarto par défaut, « public », retire `outils/` du rendu ; `quarto preview --profile
+         essai` les montre (02/12/2026, `tests/test_outils.py`).
+   - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? ». Faits le
+         02/12/2026 : QT corrigé, fonction rénale (CKD-EPI 2009 sans facteur ethnique,
+         Cockcroft-Gault), rapport R des atteintes hépatiques médicamenteuses. Reste la méthode
+         française d'imputabilité : ses articles d'origine sont payants, les tables sont à
+         fournir par un centre avec la version à suivre (1985 ou 2011).
+   - [x] Chaque page montre la formule et le calcul, cite les seuils de sa source, ne donne
          aucune dose et montre toujours le lien pour déclarer. Formules testées sur des exemples
-         publiés.
+         publiés (`tests/js/`). Points à relire : `docs/relecture.md`.
    - [ ] Plus tard, après l'avis écrit : Rumack-Matthew, Parkland, équivalents morphine (ils
          donnent un traitement ou une dose) ; échelles sous licence après lecture de leurs
          conditions.

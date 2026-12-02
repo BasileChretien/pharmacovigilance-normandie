@@ -1,0 +1,9 @@
+# The site as it is published: the default profile (`profile: default` in _quarto.yml), the
+# one `quarto render` and the Pages build use.
+#
+# The clinical tools on trial (outils/) are left out of it: they are not public before the
+# written opinion on the medical device question (docs/outils.md, docs/STATUS.md).
+# To see them: `quarto preview --profile essai`.
+project:
+  render:
+    - "!outils/"

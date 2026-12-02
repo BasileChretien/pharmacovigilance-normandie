@@ -1,0 +1,99 @@
+---
+title: "QT corrigé : formules de Bazett et de Fridericia"
+description: "Corriger un intervalle QT selon la fréquence cardiaque par les formules de Bazett et de Fridericia, avec le calcul écrit et les repères de deux textes de référence."
+public: [professionnels]
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+sources:
+  - titre: "Drew BJ et al., Prevention of torsade de pointes in hospital settings: a scientific statement from the American Heart Association and the American College of Cardiology Foundation. Circulation 2010;121(8):1047-60"
+    url: "https://doi.org/10.1161/CIRCULATIONAHA.109.192704"
+    consulte_le: 2026-12-02
+  - titre: "ICH, ligne directrice E14, The clinical evaluation of QT/QTc interval prolongation and proarrhythmic potential for non-antiarrhythmic drugs (étape 4, 12 mai 2005), sections 2.1, 3.1.1 et 3.2.2"
+    url: "https://database.ich.org/sites/default/files/E14_Guideline.pdf"
+    consulte_le: 2026-12-02
+  - titre: "Vandenberk B et al., Which QT correction formulae to use for QT monitoring? J Am Heart Assoc 2016;5(6):e003264"
+    url: "https://doi.org/10.1161/JAHA.116.003264"
+    consulte_le: 2026-12-02
+  - titre: "Andršová I et al., Influence of heart rate correction formulas on QTc interval stability. Sci Rep 2021;11:14269 (figure 1 : exemples chiffrés qui servent à tester le calcul)"
+    url: "https://doi.org/10.1038/s41598-021-93774-9"
+    consulte_le: 2026-12-02
+  - titre: "Andršová I et al., Problems with Bazett QTc correction in paediatric screening of prolonged QTc interval. BMC Pediatr 2020;20:558 (figure 4 : exemple chiffré qui sert à tester le calcul)"
+    url: "https://doi.org/10.1186/s12887-020-02460-8"
+    consulte_le: 2026-12-02
+---
+
+::: {.texte-pro}
+
+::: {.callout-warning}
+## Un outil en essai, qui calcule et cite
+
+Cet outil applique deux formules et cite les repères de ses sources. Il ne mesure pas l'intervalle QT, ne pose pas de diagnostic et ne dit pas quoi prescrire. Vérifiez le calcul, écrit sous le résultat, avant de vous en servir.
+:::
+
+## Calculer
+
+Saisissez l'intervalle QT mesuré sur l'électrocardiogramme et la fréquence cardiaque du même tracé.
+
+```{=html}
+<form id="outil-qt" class="outil" hidden novalidate>
+  <div class="outil-champ">
+    <label for="qt-mesure">Intervalle QT mesuré</label>
+    <div class="outil-saisie">
+      <input id="qt-mesure" name="qt-mesure" type="text" inputmode="decimal" autocomplete="off" aria-describedby="qt-aide">
+      <span class="outil-unite">ms</span>
+    </div>
+  </div>
+  <div class="outil-champ">
+    <label for="qt-frequence">Fréquence cardiaque</label>
+    <div class="outil-saisie">
+      <input id="qt-frequence" name="qt-frequence" type="text" inputmode="decimal" autocomplete="off" aria-describedby="qt-aide">
+      <span class="outil-unite">battements par minute</span>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Calculer</button>
+  <p class="outil-aide" id="qt-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+</form>
+<div id="outil-qt-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
+<noscript><p>Le calcul demande JavaScript. Les formules et les repères ci-dessous restent lisibles sans lui.</p></noscript>
+```
+
+## Les formules
+
+L'intervalle RR, en secondes, vaut 60 divisé par la fréquence cardiaque en battements par minute.
+
+- Bazett : [QTc = QT / √RR]{.outil-formule}
+- Fridericia : [QTc = QT / ∛RR]{.outil-formule}
+
+Le QT et le QTc sont dans la même unité, ici la milliseconde. Quand un texte écrit « QTc » sans autre précision, il s'agit en général de la correction de Bazett (AHA/ACCF, 2010).
+
+## Les repères des sources
+
+Selon la déclaration scientifique de l'AHA et de l'ACCF (2010) :
+
+- un QTc au-dessus du 99^e^ percentile est anormalement long : environ 470 ms chez l'homme et 480 ms chez la femme après la puberté ;
+- au-dessus de 500 ms, le QTc est « très anormal » chez l'homme comme chez la femme ;
+- sous un médicament, un QTc qui dépasse 500 ms, ou qui s'allonge d'au moins 60 ms par rapport à sa valeur avant le traitement, demande une action rapide ;
+- aucun seuil ne garantit qu'une torsade de pointes surviendra, ni qu'elle ne surviendra pas.
+
+La ligne directrice E14 de l'ICH (2005), écrite pour les essais cliniques, classe les valeurs en trois paliers, au-dessus de 450, 480 et 500 ms, et les allongements en deux, au-dessus de 30 et de 60 ms. Elle précise qu'il n'y a pas de consensus sur ces limites.
+
+## Les limites des formules
+
+- La formule de Bazett sur-corrige quand le cœur est rapide et sous-corrige sous 60 battements par minute : « elle n'est donc pas une correction idéale » (ICH E14). Elle donne des valeurs trop longues surtout au-dessus de 85 battements par minute (AHA/ACCF, 2010).
+- La formule de Fridericia est plus juste que celle de Bazett à ces fréquences (ICH E14). Dans une étude de 6 609 patients, elle corrigeait mieux la fréquence que celle de Bazett, qui était la moins bonne des cinq formules comparées (Vandenberk, 2016).
+- L'outil ne juge pas la mesure : la qualité du tracé, la dérivation choisie et la fin de l'onde T restent l'affaire de celui qui lit l'électrocardiogramme.
+
+## Un médicament est-il en cause ?
+
+Devant un QTc allongé sous traitement, l'AHA et l'ACCF citent parmi les actions à envisager : un autre médicament, la recherche d'une interaction, d'une bradycardie ou d'un trouble électrolytique. La décision revient au prescripteur.
+
+Un allongement du QT ou une torsade de pointes sous médicament est un effet indésirable : [déclarez-le](../declarer.qmd). Pour un avis sur un cas, appelez votre centre régional de pharmacovigilance.
+
+:::
+
+```{=html}
+<script src="js/outils-commun.js" defer></script>
+<script src="js/qt-corrige.js" defer></script>
+```

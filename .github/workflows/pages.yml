@@ -65,6 +65,10 @@ jobs:
       # The post-render script (tools/build/search_postprocess.py) uses the runner's python3.
       - name: Render the site
         run: quarto render
+      # The clinical tools on trial are not public (docs/outils.md): the default profile
+      # leaves them out, and nothing of them may reach the published site.
+      - name: No clinical tool in the published site
+        run: test ! -e _site/outils
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

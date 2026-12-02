@@ -15,6 +15,7 @@ reviews it.
 - `uv run python tools/checks/check_toc.py` — every section heading is in its page's table of contents (after `quarto render`).
 - `uv run python tools/checks/check_liens.py` — phones and emails clickable, other sites in a new tab (after `quarto render`).
 - `npm run check:mobile` — phone layout of every page, WebKit 320/390 px and Chromium 412 px, light and dark (after `quarto render`; needs playwright; docs/mobile.md).
+- `quarto preview --profile essai` (or `quarto render --profile essai`, what ci.yml renders) — the site with the clinical tools on trial (`outils/`); plain `quarto render` is the published site, without them (docs/outils.md).
 - `uv run python tools/checks/check_sources.py` — by hand, about 40 minutes (`--dates`: no network; `--pages`, `--sites`): dead or moved source links, sources and data files past their age (limits: `tools/checks/sources_limites.yml`); report in `_controle-sources/` (gitignored); never edits a page, never gets round a refusal (docs/controle-sources.md).
 
 - `uv run python tools/design/make_carte_departements.py` — regenerate the department map of normandie/carte.qmd (`assets/img/figures/carte-1.svg`, data `data/normandie-carte.json`).
@@ -59,4 +60,5 @@ Status and open tasks: `docs/STATUS.md`. Points for medical reviewers: `docs/rel
 - No real person's name or photo without written consent; keep `noindex` until launch.
 - Logos in `assets/img/logos/` come from the CHU websites; communication departments must approve them before release.
 - Medical terms to explain for patients: `data/jargon.yml`.
+- The clinical tools (`outils/`, scripts in `outils/js/`) are not published before the written opinion on the medical device question: never link to them from another page, never move their scripts to `assets/js/` (tests/test_outils.py; how to publish them: docs/outils.md). A tool shows its formula and calculation, quotes its source's thresholds, gives no dose, and is tested on published examples.
 - Every page shows the mascot in its title banner: `mascotte:` in the section's `_metadata.yml` (a new section needs one) or in a page's front matter; pages about risks take a gentle variant (docs/mascotte/README.md).

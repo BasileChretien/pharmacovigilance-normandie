@@ -165,3 +165,8 @@ format:
       - assets/filters/mascotte.lua
       # Every table in its own box: cards or sideways scrolling on phones (docs/tableaux.md).
       - assets/filters/tableaux.lua
+
+# The published site is the profile « public » (_quarto-public.yml), which leaves out the
+# clinical tools on trial; « essai » (_quarto-essai.yml) shows them (docs/outils.md).
+profile:
+  default: public

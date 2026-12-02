@@ -1985,6 +1985,54 @@ a[href^="tel:"]::after {
   color: $pv-ink-quiet;
 }
 
+// Clinical tools on trial (outils/*.qmd, outils/js/): a form, then its result with the
+// calculation. Not published yet (docs/outils.md); the rules ship with the theme.
+.outil {
+  max-width: 38rem;
+  margin: 1.5rem 0 1rem;
+  padding: 1.25rem 1.4rem 0.9rem;
+  background: $pv-mist;
+  border: 1px solid $pv-rule;
+  border-radius: $border-radius-lg;
+}
+.outil fieldset { border: 0; margin: 0 0 0.9rem; padding: 0; min-width: 0; }
+.outil-champ { margin-bottom: 0.9rem; }
+.outil-champ label,
+.outil legend { display: block; float: none; width: auto; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.outil-saisie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+// min-width: 0 lets the field shrink on a 320 px screen (see .trouver-crpv input).
+.outil-champ input[type="text"],
+.outil-champ select {
+  flex: 0 1 9rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid $pv-ink-quiet;
+  border-radius: $border-radius;
+  background: $pv-paper;
+  color: $pv-ink;
+  font-family: $font-family-monospace;
+  font-size: 1.1rem;
+}
+.outil-choix label { display: inline-block; font-weight: 400; margin: 0 1.2rem 0.3rem 0; }
+.outil-unite,
+.outil-aide { color: $pv-ink-quiet; }
+.outil-aide { font-size: 0.9rem; margin: 0.25rem 0 0; }
+.outil-sortie:empty { display: none; }
+.outil-sortie {
+  max-width: 38rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.2rem 0.4rem;
+  background: $pv-paper;
+  border: 1px solid $pv-rule;
+  border-left: 4px solid $pv-signal;
+  border-radius: $border-radius;
+}
+.outil-resultat { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.outil-calcul { font-family: $font-family-monospace; font-size: 0.95rem; overflow-wrap: anywhere; margin-bottom: 0.4rem; }
+.outil-erreur { color: $pv-alert; font-weight: 600; }
+.outil-formule { font-family: $font-family-monospace; font-size: 0.95rem; overflow-wrap: anywhere; }
+
 // "Trouver votre centre" (crpv/trouver-mon-crpv.qmd, assets/js/trouver-crpv.js).
 .trouver-crpv {
   max-width: 34rem;
