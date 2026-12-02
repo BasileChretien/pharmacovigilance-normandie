@@ -16,14 +16,17 @@ import yaml
 NBSP = " "
 _EN_TETE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 _PUCE = re.compile(r"^[-*] +(.*)$")
+# An indented line that opens a list of its own, whatever its sign: a sub-item.
+_SOUS_PUCE = re.compile(r"^(?:[-*+]|\d+[.)]) +")
 _TITRE = re.compile(r"^#{2,6} +(.*?)(?: *\{[^}]*\})? *$")
 _LIEN = re.compile(r"\[([^\]\[]+)\]\([^)]*\)")
 _CROCHETS = re.compile(r"\[\[([^\]]+)\]\]\{\.crochets\}")
 _GRAS = re.compile(r"\*\*(.+?)\*\*")
 _EXPOSANT = re.compile(r"\^([^\s^]+)\^")
 # What is left of Markdown once links, bold and superscripts are read: a sign of markup, an
-# HTML tag, an entity, or a word between underscores. "< 30", "A & B" and "mon_nom" are prose.
-_BALISAGE = re.compile(r"[*`^~\\{}]|<[A-Za-z/!]|&#?\w+;|(?<!\w)_[^_\s](?:[^_]*[^_\s])?_(?!\w)")
+# HTML tag, an entity, or words between underscores (one for italics, two for bold). "< 30",
+# "A & B" and "mon_nom" are prose.
+_BALISAGE = re.compile(r"[*`^~\\{}]|<[A-Za-z/!]|&#?\w+;|__|(?<!\w)_[^_\s](?:[^_]*[^_\s])?_(?!\w)")
 # French spacing: the sign stays on the line of its word, a number in one piece.
 _AVANT_SIGNE = re.compile(r" ([?!;:»%])")
 _DANS_NOMBRE = re.compile(r"(?<=\d) (?=\d)")
@@ -62,7 +65,7 @@ def _puces(lignes: list[str], entier: bool) -> list[str]:
             continue
         indente = ligne[0] in " \t"
         puce = _PUCE.match(nu)
-        if puce and indente and puces:
+        if indente and puces and _SOUS_PUCE.match(nu):
             raise SourceKit(f"sous-puce, que le document imprimé ne sait pas rendre : {nu!r}")
         if puce:
             puces.append(puce.group(1).strip())

@@ -9,8 +9,9 @@ then compiles the Typst template of kit/ into assets/kit/ (gitignored, published
 site). A document is a proof ("épreuve"), and says so across the page, while the site is
 at its prototype address or while a page it reads is not reviewed: the mark goes by
 itself at the build that follows. Each document ends with its date, the day it was built,
-and a reference that changes only when what it says changes: a reader compares the
-reference of a printed copy with the one on line, since the date moves at every build.
+and a reference computed on what it is built from, its data and its templates: a reader
+compares the reference of a printed copy with the one on line, since the date moves at
+every build.
 
 Usage: uv run python tools/build/make_kit.py [--sortie DOSSIER] [--format pdf|png] [id ...]
 Needs Quarto (its Typst). Run by the Pages build and by the checks before `quarto render`.
@@ -46,8 +47,6 @@ IMAGES = (Path("assets") / "img" / "logo-mark-sombre.svg", Path("assets") / "img
 STATUTS_RELUS = ("relu", "publie")
 MOTIF_ADRESSE = "adresse provisoire du site"
 MOTIF_PAGE = "page en cours de relecture"
-# What a document says: a change in one of these changes its reference.
-CE_QUI_EST_DIT = ("titre", "invite", "adresse", "blocs", "centres", "urgences", "epreuve")
 
 
 class ErreurKit(RuntimeError):
@@ -78,10 +77,19 @@ def motifs_epreuve(site: str, statuts: dict[str, str]) -> list[str]:
     return motifs
 
 
-def reference(contenu: dict) -> str:
-    """Six signs that change when what the document says changes, and only then."""
-    dit = json.dumps({cle: contenu[cle] for cle in CE_QUI_EST_DIT}, ensure_ascii=False, sort_keys=True)
-    return hashlib.sha256(dit.encode("utf-8")).hexdigest()[:6].upper()
+def reference(contenu: dict, gabarits: list[Path]) -> str:
+    """Six signs for what a document is built from: all its data but the day, and its templates.
+
+    A change in what is printed always changes them. So may a change that does not show
+    (a field of data/contacts.yml no template prints): a needless reprint, never a copy
+    wrongly taken for the current one. The files are read as text, so that a checkout
+    with other line endings gives the same reference.
+    """
+    donnees_du_jour = {cle: valeur for cle, valeur in contenu.items() if cle != "edition"}
+    empreinte = hashlib.sha256(json.dumps(donnees_du_jour, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    for gabarit in gabarits:
+        empreinte.update(gabarit.read_text(encoding="utf-8").encode("utf-8"))
+    return empreinte.hexdigest()[:6].upper()
 
 
 def _blocs(racine: Path, document: dict) -> tuple[list[dict], set[str]]:
@@ -116,7 +124,8 @@ def donnees(racine: Path, document: dict, config: Path, jour: date) -> dict:
         "edition": jour.strftime("%d/%m/%Y"),
         "couleurs": couleurs,
     }
-    return {**contenu, "reference": reference(contenu)}
+    gabarits = [racine / GABARITS / "commun.typ", racine / GABARITS / f"{document['gabarit']}.typ"]
+    return {**contenu, "reference": reference(contenu, [*gabarits, *(racine / image for image in IMAGES)])}
 
 
 def _quarto() -> str:

@@ -159,6 +159,22 @@ def test_the_reference_changes_with_a_sentence_of_the_page(tmp_path):
     assert apres["reference"] != avant["reference"]
 
 
+def test_the_reference_changes_with_the_title_of_the_site_and_with_a_template(tmp_path):
+    (affiche,) = [d for d in DOCUMENTS if d["id"] == "affiche"]
+    racine = _site(tmp_path, affiche["cible"], "title:", "title:")
+    avant = donnees(racine, affiche, racine / "_quarto.yml", JOUR)["reference"]
+    assert avant == donnees(ROOT, affiche, ROOT / "_quarto.yml", JOUR)["reference"], "a copy says the same"
+    gabarit = racine / "kit" / "affiche.typ"
+    gabarit.write_text(gabarit.read_text(encoding="utf-8") + "\n// Une phrase de plus.\n", encoding="utf-8")
+    apres_gabarit = donnees(racine, affiche, racine / "_quarto.yml", JOUR)["reference"]
+    assert apres_gabarit != avant
+    config = racine / "_quarto.yml"
+    texte = config.read_text(encoding="utf-8")
+    titre = yaml.safe_load(texte)["website"]["title"]
+    config.write_text(texte.replace(titre, titre + " (essai)"), encoding="utf-8")
+    assert donnees(racine, affiche, config, JOUR)["reference"] != apres_gabarit
+
+
 def test_documents_do_not_share_a_reference():
     references = [donnees(ROOT, d, ROOT / "_quarto.yml", JOUR)["reference"] for d in DOCUMENTS]
     assert len(set(references)) == len(DOCUMENTS)

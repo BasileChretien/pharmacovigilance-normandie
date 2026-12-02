@@ -87,6 +87,9 @@ def test_a_box_whose_items_are_spaced_out_is_read_whole():
     ("corps", "motif"),
     [
         ("- Un point.\n  - Un sous-point.\n", "sous-puce"),
+        ("- Un point.\n  + Un sous-point.\n", "sous-puce"),
+        ("- Un point.\n  1. Un sous-point.\n", "sous-puce"),
+        ("- Un point.\n\n    2) Un sous-point.\n", "sous-puce"),
         ("Une phrase avant.\n\n- Un point.\n", "hors de sa liste"),
         ("- Un point.\n\nUne phrase après.\n", "hors de sa liste"),
         ("1. Un point numéroté.\n", "hors de sa liste"),
@@ -145,6 +148,7 @@ def test_a_superscript_is_kept_as_such():
         "Un `code`.",
         "Un *mot* penché.",
         "Un _mot_ penché.",
+        "Un __mot__ fort.",
         "Un espace&nbsp;insécable.",
         "Une étoile \\* échappée.",
         "Un saut<br>de ligne.",
