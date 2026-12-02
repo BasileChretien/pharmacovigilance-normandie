@@ -129,7 +129,7 @@ Deux questions, indépendantes l'une de l'autre :
 
 | Situation | Sans effet indésirable | Avec effet indésirable |
 |---|---|---|
-| Défaut qualité | Portail de signalement : « Évènement indésirable associé à des soins », puis « Défaut de qualité d'un médicament ». Le signalement est transmis à l'ANSM. | Déclarez l'effet indésirable au CRPV, par le portail ou directement. Signalez aussi le défaut par la voie du portail prévue pour lui, qui mène à l'ANSM. |
+| Défaut qualité | Portail de signalement : « Évènement indésirable associé à des soins », puis « Défaut de qualité d'un médicament ». Le signalement est transmis à l'ANSM. | Déclarez l'effet indésirable au CRPV, par le portail ou directement. [à confirmer par les centres : faut-il aussi signaler le défaut à part ?] |
 | Erreur médicamenteuse | Formulaire de recueil spécifique de l'ANSM (erreur médicamenteuse ou risque d'erreur), à transmettre au CRPV. Il sert pour l'erreur avérée sans effet, l'erreur interceptée et le risque d'erreur. | Déclarez l'effet indésirable au CRPV, par le portail ou directement : l'obligation de déclarer vaut quel que soit le contexte de survenue, erreur médicamenteuse comprise. |
 
 - Le formulaire d'erreur se télécharge sur la page de l'ANSM [Comment déclarer si vous êtes professionnel de santé ?](https://ansm.sante.fr/documents/reference/declarer-un-effet-indesirable/comment-declarer-si-vous-etes-professionnel-de-sante), parmi les documents à télécharger.
