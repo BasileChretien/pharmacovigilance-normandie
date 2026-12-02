@@ -1,12 +1,12 @@
-"""The clinical tools on trial (outils/): not published, and what each page must hold.
+"""The clinical tools on trial (outils/): on the prototype, and what each page must hold.
 
-Step 4 of the plan of 02/12/2026 (docs/STATUS.md): the tools are built and tested, but they
-are not public before the written opinion on the medical device question. What keeps them
-out is a Quarto profile: the default one, « public », leaves outils/ out of the render; the
-profile « essai » shows them, for a preview and for the checks (docs/outils.md).
+Step 4 of the plan of 02/12/2026 (docs/STATUS.md). The tools are on the prototype since
+02/12/2026, each marked « en essai »: nothing that is built stays in a local preview only
+(docs/outils.md). The written opinion on the medical device question is wanted before the
+launch of the site, not before the prototype.
 
-These tests hold that, and what the plan asks of each page: its formula and sources, no
-dose, and the link to report an adverse effect always there.
+These tests hold that the tools are reachable, and what the plan asks of each page: its
+formula and sources, no dose, and the link to report an adverse effect always there.
 """
 
 import json
@@ -22,11 +22,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUTILS = ROOT / "outils"
 PAGES = sorted(p for p in OUTILS.glob("*.qmd") if p.name != "index.qmd")
-SKIPPED = {"_site", "_templates", "docs", "node_modules", "bulletin", ".venv", ".quarto", "outils"}
 # A dose: a number and a unit of mass or of activity. « mg/dL » and « µmol/L » are units of a
 # laboratory result, not a dose.
-# A link to a page of outils/, inline, by reference or in HTML, from the root or a folder.
-LIEN_VERS_UN_OUTIL = re.compile(r"""(?:\]\(\s*<?|href=["']|^ {0,3}\[[^\]\n]+\]:[ \t]*<?)(?:\.{0,2}/)*outils/""", re.MULTILINE)
 DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|g|µg|UI)\b(?!\s*/\s*d?[Ll])|\bposologie\b|\bmg/kg\b", re.IGNORECASE)
 
 
@@ -54,52 +51,53 @@ def _pages_rendues(quarto: str, *options: str) -> list[str]:
     return [Path(e).resolve().relative_to(ROOT).as_posix() for e in entrees]
 
 
-# ---------- not published ---------------------------------------------------------------
+# ---------- on the prototype ---------------------------------------------------------------
 
 
-def test_the_published_site_is_the_profile_that_leaves_the_tools_out():
-    assert _yaml("_quarto.yml")["profile"]["default"] == "public"
-    assert "!outils/" in _yaml("_quarto-public.yml")["project"]["render"]
-
-
-def test_the_pages_build_renders_the_default_profile():
+def test_one_site_is_built_and_no_profile_hides_a_part_of_it():
+    assert "profile" not in _yaml("_quarto.yml")
+    assert not list(ROOT.glob("_quarto-*.y*ml")), "a profile file would bring back a site that differs from the preview"
     for workflow in (ROOT / ".github" / "workflows").glob("*.yml"):
         texte = workflow.read_text(encoding="utf-8")
-        if "deploy-pages" in texte:
-            assert "--profile" not in texte and "QUARTO_PROFILE" not in texte, workflow.name
-            assert "test ! -e _site/outils" in texte, "the build stops if a tool reaches the published site"
+        assert "--profile" not in texte and "QUARTO_PROFILE" not in texte, workflow.name
 
 
-def test_the_site_configuration_does_not_ship_the_tools():
-    config = _yaml("_quarto.yml")
-    assert not [r for r in config["project"]["resources"] if "outils" in r]
-    assert "outils/" not in (ROOT / "_quarto.yml").read_text(encoding="utf-8").split("\nprofile:")[0]
-    assert not list((ROOT / "assets" / "js").glob("outil*")), "the tools' scripts stay in outils/js/"
+def test_the_site_ships_the_scripts_of_the_tools():
+    assert "outils/js/" in _yaml("_quarto.yml")["project"]["resources"]
+    for page in PAGES:
+        for script in re.findall(r'<script src="(js/[\w-]+\.js)"', page.read_text(encoding="utf-8")):
+            assert (OUTILS / script).is_file(), f"{page.name} : {script}"
 
 
-def test_no_published_page_links_to_a_tool():
-    liens = [
-        page.relative_to(ROOT).as_posix()
-        for page in ROOT.rglob("*.qmd")
-        if not SKIPPED & set(page.relative_to(ROOT).parts) and LIEN_VERS_UN_OUTIL.search(page.read_text(encoding="utf-8"))
-    ]
-    assert liens == []
+def test_the_tools_are_in_the_menu_and_on_the_home_page():
+    menu = _yaml("_quarto.yml")["website"]["navbar"]
+    entrees = [e.get("href") for e in menu["left"] + menu["right"]]
+    assert "outils/index.qmd" in entrees
+    accueil = (ROOT / "index.qmd").read_text(encoding="utf-8")
+    assert 'href="outils/index.html"' in accueil, "professionals find the tools from the home page"
 
 
-def test_quarto_renders_no_tool_by_default_and_all_of_them_on_trial(quarto):
-    publiees = _pages_rendues(quarto)
-    en_essai = _pages_rendues(quarto, "--profile", "essai")
-    outils = sorted(p.relative_to(ROOT).as_posix() for p in OUTILS.glob("*.qmd"))
-    assert not [p for p in publiees if p.startswith("outils/")]
-    assert sorted(p for p in en_essai if p.startswith("outils/")) == outils
-    # The default profile still renders the site: everything but the tools, the home page
-    # included. A profile that emptied the render would otherwise pass every check of a
-    # pull request, which renders the trial profile, and fail only on the Pages build.
-    assert "index.qmd" in publiees and "declarer.qmd" in publiees
-    assert sorted(publiees) == sorted(p for p in en_essai if p not in outils)
+def test_quarto_renders_every_tool(quarto):
+    rendues = _pages_rendues(quarto)
+    for page in OUTILS.glob("*.qmd"):
+        assert page.relative_to(ROOT).as_posix() in rendues, page.name
+    assert "index.qmd" in rendues and "declarer.qmd" in rendues
 
 
 # ---------- what each page holds ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_a_tool_says_that_it_is_on_trial(page):
+    # What makes a tool acceptable on the prototype: its notice, in a warning box.
+    texte = page.read_text(encoding="utf-8")
+    assert re.search(r"::: \{\.callout-warning\}\n## Un outil en essai", texte.replace("\r\n", "\n")), page.name
+
+
+def test_the_list_of_the_tools_says_that_they_are_on_trial():
+    index = _front_matter(OUTILS / "index.qmd")
+    assert "en essai" in index["title"]
+    assert "en essai" in (ROOT / "index.qmd").read_text(encoding="utf-8").split('href="outils/index.html">')[1].split("</a>")[0]
 
 
 def test_there_are_tools_and_an_index_that_lists_them():
@@ -137,24 +135,6 @@ def test_a_tool_loads_the_shared_script_then_its_own_and_starts_hidden(page):
     assert (OUTILS / scripts[1]).is_file()
     assert re.search(r'<form id="[\w-]+" class="outil" hidden novalidate>', texte), "shown by its script: without JavaScript, the formula remains"
     assert 'role="status" aria-live="polite"' in texte
-
-
-def test_the_link_pattern_knows_a_link_to_a_tool():
-    liens = [
-        "[QT](outils/qt-corrige.qmd)",
-        "[QT](../outils/qt-corrige.qmd)",
-        "[QT](./outils/qt-corrige.qmd)",
-        "[QT](/outils/qt-corrige.qmd)",
-        '<a href="../../outils/index.html">',
-        "Voir [le QT][qt].\n\n[qt]: ../outils/qt-corrige.qmd",
-        "[QT](<../outils/qt-corrige.qmd>)",
-        "[QT]( ../outils/qt-corrige.qmd)",
-        "Voir [le QT][qt].\n\n  [qt]: <../outils/qt-corrige.qmd>",
-    ]
-    for texte in liens:
-        assert LIEN_VERS_UN_OUTIL.search(texte), texte
-    for texte in ("des outils/calculs en ligne", "[GPR](https://www.vidal.fr/gpr.html) (outils sur connexion)", "tools/outils/"):
-        assert not LIEN_VERS_UN_OUTIL.search(texte), texte
 
 
 def test_the_dose_pattern_knows_a_dose_from_a_laboratory_unit():

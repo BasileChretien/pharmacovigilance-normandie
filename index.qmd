@@ -76,6 +76,7 @@ listing:
       <ul>
         <li><a href="bon-usage/interactions-ville.html">Interactions fréquentes en ville</a></li>
         <li><a href="bon-usage/cytochromes.html">Tableau des cytochromes</a></li>
+        <li><a href="outils/index.html">Outils de calcul, en essai</a></li>
         <li><a href="medicaments/situations/grossesse-allaitement.html#pour-les-professionnels">Grossesse et allaitement</a></li>
         <li><a href="declarer.html#professionnels">Déclarer quand on est professionnel</a></li>
         <li><a href="poser-une-question.html">Poser une question au CRPV</a></li>

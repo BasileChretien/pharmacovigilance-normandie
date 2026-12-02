@@ -8,6 +8,8 @@ project:
     - assets/data/
     # The documents to print of the communication kit, built by tools/build/make_kit.py.
     - assets/kit/
+    # The scripts of the clinical tools on trial (outils/*.qmd, docs/outils.md).
+    - outils/js/
   post-render:
     - tools/build/search_postprocess.py
     # Valid HTML for the light/dark switch (duplicate ids, unnamed button).
@@ -63,6 +65,9 @@ website:
         href: bon-usage/index.qmd
       - text: "Comprendre"
         href: comprendre/index.qmd
+      # Clinical tools for professionals, on trial (docs/outils.md).
+      - text: "Outils"
+        href: outils/index.qmd
       - text: "Vigiking"
         href: vigiking/index.qmd
       - text: "Actualités"
@@ -165,8 +170,3 @@ format:
       - assets/filters/mascotte.lua
       # Every table in its own box: cards or sideways scrolling on phones (docs/tableaux.md).
       - assets/filters/tableaux.lua
-
-# The published site is the profile « public » (_quarto-public.yml), which leaves out the
-# clinical tools on trial; « essai » (_quarto-essai.yml) shows them (docs/outils.md).
-profile:
-  default: public
