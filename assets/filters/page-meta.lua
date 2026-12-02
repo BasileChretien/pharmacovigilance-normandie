@@ -253,8 +253,9 @@ local function adresse_page()
   if site == nil then
     return nil
   end
-  local chemin = page:gsub("%.[^./]+$", ".html"):gsub("index%.html$", "")
-  return (site:gsub("/+$", "")) .. "/" .. chemin
+  -- A file named index is the address of its folder; "glossaire-index" is not.
+  local chemin = ("/" .. page):gsub("%.[^./]+$", ".html"):gsub("/index%.html$", "/")
+  return (site:gsub("/+$", "")) .. chemin
 end
 
 -- Whether and when the page was reviewed, as "Sources et relecture" says it.

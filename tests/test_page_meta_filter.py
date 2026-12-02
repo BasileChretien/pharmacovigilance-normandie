@@ -296,3 +296,18 @@ def test_without_a_site_address_the_printed_line_keeps_the_review_state(tmp_path
 def test_a_page_without_a_status_has_no_printed_line(tmp_path):
     html, _ = _render_project(tmp_path, DONNEES, config=SITE)
     assert "ligne-impression" not in html
+
+
+def test_a_page_whose_name_ends_in_index_keeps_its_own_address(tmp_path):
+    # Only a file named index gives the address of its folder: « glossaire-index » is a
+    # page like any other (its address was cut to « …/bon-usage/glossaire- »).
+    html, _ = _render_project(
+        tmp_path,
+        DONNEES,
+        page="bon-usage/glossaire-index.qmd",
+        texte=BROUILLON,
+        config=SITE,
+    )
+    assert _ligne(html).startswith(
+        "Page imprimée depuis https://exemple.test/site/bon-usage/glossaire-index.html. "
+    )
