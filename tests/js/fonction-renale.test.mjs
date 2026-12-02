@@ -72,6 +72,7 @@ function page() {
   const form = add(doc, "form", "outil-rein");
   form.hidden = true;
   for (const id of ["rein-age", "rein-creatinine", "rein-unite", "rein-poids", "rein-femme", "rein-homme"]) add(doc, "input", id);
+  add(doc, "fieldset", "rein-sexe");
   add(doc, "div", "outil-rein-sortie");
   rein.init(doc);
   const remplir = (valeurs) => Object.entries(valeurs).forEach(([id, v]) => { doc.getElementById(id).value = v; });
@@ -87,7 +88,7 @@ test("the form writes the estimated GFR with its calculation and its category", 
   const texte = sortie.textContent;
   assert.match(texte, /DFG estimé \(CKD-EPI 2009\) : 68 mL\/min\/1,73 m²/);
   assert.match(texte, /103 µmol\/L \/ 88,4 ≈ 1,17 mg\/dL/);
-  assert.match(texte, /SCr\/κ : 1,17 \/ 0,9 ≈ 1,29/);
+  assert.match(texte, /SCr\/κ : \(103 \/ 88,4\) \/ 0,9 ≈ 1,29/);
   assert.match(texte, /141 × min\(SCr\/κ ; 1\)\^−0,411 × max\(SCr\/κ ; 1\)\^−1,209 × 0,993\^60 ≈ 67,7/);
   assert.match(texte, /catégorie G2 du KDIGO/);
   assert.match(texte, /stade 2 de la HAS/);
@@ -120,7 +121,7 @@ test("the calculation is written from what was typed: its arithmetic holds", () 
   // Creatinine in mg/dL: Cockcroft-Gault shows the conversion, not a rounded 124 µmol/L.
   const mg = rein.resultat({ age: 60, creatinine: 1.4, unite: "mg", sexe: "homme", poids: 70 }).calcul.join(" | ");
   assert.match(mg, /\(140 − 60\) × 70 × 1,23 \/ \(1,4 × 88,4\) ≈ 55,7 mL\/min/);
-  assert.match(mg, /SCr\/κ : 1,40 \/ 0,9 ≈ 1,56/);
+  assert.match(mg, /SCr\/κ : 1,4 \/ 0,9 ≈ 1,56/);
   // A creatinine and an age with decimals are written as typed, not rounded.
   const fin = rein.resultat({ age: 65.5, creatinine: 103.5, unite: "umol", sexe: "femme", poids: null }).calcul.join(" | ");
   assert.match(fin, /103,5 µmol\/L \/ 88,4 ≈ 1,17 mg\/dL/);
@@ -137,7 +138,22 @@ test("what is missing is asked for, sex included, and nothing is computed", () =
   assert.match(texte, /Sexe : choisissez femme ou homme\./);
   assert.match(texte, /Poids : saisissez un nombre entre 30 et 250 kg, ou laissez le champ vide\./);
   assert.doesNotMatch(texte, /DFG estimé/);
-  for (const id of ["rein-age", "rein-creatinine", "rein-poids"]) assert.equal(doc.getElementById(id).getAttribute("aria-invalid"), "true", id);
+  for (const id of ["rein-age", "rein-creatinine", "rein-sexe", "rein-poids"]) assert.equal(doc.getElementById(id).getAttribute("aria-invalid"), "true", id);
+});
+
+test("a missing sex choice is marked on its group, and its first button takes the focus", () => {
+  const { doc, form, remplir } = page();
+  const focus = [];
+  doc.getElementById("rein-femme").focus = () => focus.push("rein-femme");
+  doc.getElementById("rein-poids").focus = () => focus.push("rein-poids");
+  remplir({ "rein-age": "60", "rein-creatinine": "103", "rein-unite": "umol", "rein-poids": "5" });
+  form.fire("submit");
+  assert.equal(doc.getElementById("rein-sexe").getAttribute("aria-invalid"), "true");
+  assert.deepEqual(focus, ["rein-femme"], "the first message is the one about sex");
+  doc.getElementById("rein-homme").checked = true;
+  doc.getElementById("rein-poids").value = "";
+  form.fire("submit");
+  assert.equal(doc.getElementById("rein-sexe").getAttribute("aria-invalid"), null);
 });
 
 test("the bounds of creatinine follow its unit", () => {
@@ -153,8 +169,13 @@ test("the bounds of creatinine follow its unit", () => {
 test("the page shows the bounds of each field, tied to the field", () => {
   const page = readFileSync(new URL("../../outils/fonction-renale.qmd", import.meta.url), "utf8");
   for (const champ of rein.CHAMPS) {
-    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${String(champ.min).replace(".", ",")} et ${champ.max}\\b`);
+    const borne = (valeur) => String(valeur).replace(".", ",").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${borne(champ.min)} et ${borne(champ.max)}(?![\\d,])`);
     assert.match(page, aide, `${champ.id} : ${champ.min} à ${champ.max}`);
-    assert.match(page, new RegExp(`id="${champ.id}"[^>]*aria-describedby="${champ.id}-aide`), champ.id);
+    const decrit = new RegExp(`id="${champ.id}"[^>]*aria-describedby="([^"]+)"`).exec(page);
+    assert.ok(decrit, champ.id);
+    for (const id of decrit[1].split(" ")) {
+      assert.ok(id.startsWith(`${champ.id}-aide`) && page.includes(`id="${id}"`), `${champ.id} : « ${id} » n'existe pas`);
+    }
   }
 });

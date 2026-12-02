@@ -81,7 +81,8 @@
     if (saisie.unite !== "mg") {
       calcul.push("Créatinine : " + e(saisie.creatinine) + " µmol/L / 88,4 ≈ " + f(scr, 2) + " mg/dL");
     }
-    calcul.push("SCr/κ : " + f(scr, 2) + " / " + e(p.kappa) + " ≈ " + f(scr / p.kappa, 2));
+    var typee = saisie.unite === "mg" ? e(saisie.creatinine) : "(" + e(saisie.creatinine) + " / 88,4)";
+    calcul.push("SCr/κ : " + typee + " / " + e(p.kappa) + " ≈ " + f(scr / p.kappa, 2));
     calcul.push(
       "CKD-EPI 2009 : 141 × min(SCr/κ ; 1)^" + moins(p.alpha, 3) + " × max(SCr/κ ; 1)^−1,209 × 0,993^" + e(saisie.age) +
       (saisie.sexe === "femme" ? " × 1,018" : "") + " ≈ " + f(dfg, 1)
@@ -120,7 +121,10 @@
     var erreurs = lu.erreurs.slice();
     var refuses = lu.refuses.slice();
     var sexe = coche(doc, "rein-femme") ? "femme" : coche(doc, "rein-homme") ? "homme" : null;
-    if (!sexe) erreurs.push("Sexe : choisissez femme ou homme.");
+    if (!sexe) {
+      erreurs.push("Sexe : choisissez femme ou homme.");
+      refuses.push("rein-sexe");
+    }
     var poids = null;
     var champPoids = doc.getElementById("rein-poids");
     if (champPoids && String(champPoids.value).trim() !== "") {
@@ -147,7 +151,9 @@
       var contenu = saisie.erreurs ? { erreurs: saisie.erreurs } : resultat(saisie);
       contenu.declarer = "../declarer.html";
       commun.ecrire(doc, sortie, contenu);
-      commun.marquer(doc, [AGE.id, CREATININE.umol.id, POIDS.id], saisie.refuses);
+      // In the order of the form and of the messages. The group of the sex choice cannot
+      // take the focus: its first button does.
+      commun.marquer(doc, [AGE.id, CREATININE.umol.id, "rein-sexe", POIDS.id], saisie.refuses, { "rein-sexe": "rein-femme" });
     });
   }
 

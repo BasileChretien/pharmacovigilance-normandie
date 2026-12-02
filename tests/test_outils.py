@@ -26,7 +26,7 @@ SKIPPED = {"_site", "_templates", "docs", "node_modules", "bulletin", ".venv", "
 # A dose: a number and a unit of mass or of activity. « mg/dL » and « µmol/L » are units of a
 # laboratory result, not a dose.
 # A link to a page of outils/, inline, by reference or in HTML, from the root or a folder.
-LIEN_VERS_UN_OUTIL = re.compile(r"""(?:\]\(|href=["']|^\[[^\]\n]+\]:[ \t]*)(?:\.{0,2}/)*outils/""", re.MULTILINE)
+LIEN_VERS_UN_OUTIL = re.compile(r"""(?:\]\(\s*<?|href=["']|^ {0,3}\[[^\]\n]+\]:[ \t]*<?)(?:\.{0,2}/)*outils/""", re.MULTILINE)
 DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|g|µg|UI)\b(?!\s*/\s*d?[Ll])|\bposologie\b|\bmg/kg\b", re.IGNORECASE)
 
 
@@ -147,6 +147,9 @@ def test_the_link_pattern_knows_a_link_to_a_tool():
         "[QT](/outils/qt-corrige.qmd)",
         '<a href="../../outils/index.html">',
         "Voir [le QT][qt].\n\n[qt]: ../outils/qt-corrige.qmd",
+        "[QT](<../outils/qt-corrige.qmd>)",
+        "[QT]( ../outils/qt-corrige.qmd)",
+        "Voir [le QT][qt].\n\n  [qt]: <../outils/qt-corrige.qmd>",
     ]
     for texte in liens:
         assert LIEN_VERS_UN_OUTIL.search(texte), texte

@@ -14,7 +14,10 @@ test("a number typed the French way is read", () => {
   assert.equal(oc.nombre("0.85"), 0.85);
   assert.equal(oc.nombre(" 1 200 "), 1200);
   assert.equal(oc.nombre("12 500,5"), 12500.5);
-  assert.equal(oc.nombre("1,444"), 1.444); // a decimal comma, even before three digits
+  assert.equal(oc.nombre("0.125"), 0.125); // a leading zero is never a group of thousands
+  assert.equal(oc.nombre("0,875"), 0.875);
+  assert.equal(oc.nombre("1,44"), 1.44);
+  assert.equal(oc.nombre("1,4445"), 1.4445);
   assert.equal(oc.nombre("1444"), 1444);
   assert.equal(oc.nombre("1 200,5"), 1200.5); // no-break space as thousands separator
 });
@@ -23,8 +26,9 @@ test("what is not one plain positive number is refused", () => {
   const refuses = ["", "   ", "abc", "12a", "1,2,3", "1.2.3", "-5", "+5", "1e3", "Infinity", "0x10", ",", null, undefined];
   // A space is a thousands separator or nothing: « 1 2 » is not 12.
   refuses.push("1 2", "12 34", "1 2345", "1  200");
-  // « 1.444 » may be 1,444 or 1 444: the reader is asked to type it another way.
-  refuses.push("1.444", "12.500");
+  // « 1.444 » and « 1,444 » may be 1,444 or 1 444: the reader is asked to type it another
+  // way. A PAL of 1200 typed « 1,200 » would otherwise be read as 1,2.
+  refuses.push("1.444", "12.500", "1,444", "1,200", "120,000");
   for (const texte of refuses) {
     assert.equal(oc.nombre(texte), null, String(texte));
   }
@@ -90,6 +94,19 @@ test("refused fields are marked, the others cleared, and the first refused one t
   assert.equal(b.getAttribute("aria-invalid"), "true");
   assert.equal(c.getAttribute("aria-invalid"), "true");
   assert.deepEqual(focus, ["b"]);
+});
+
+test("a group that cannot take the focus hands it to the element named for it", () => {
+  const doc = fakeDocument();
+  const groupe = add(doc, "fieldset", "sexe");
+  const bouton = add(doc, "input", "femme");
+  const poids = add(doc, "input", "poids");
+  const focus = [];
+  bouton.focus = () => focus.push("femme");
+  poids.focus = () => focus.push("poids");
+  oc.marquer(doc, ["sexe", "poids"], ["sexe", "poids"], { sexe: "femme" });
+  assert.equal(groupe.getAttribute("aria-invalid"), "true");
+  assert.deepEqual(focus, ["femme"]);
 });
 
 test("a result is written with its calculation, its landmark and the link to report", () => {

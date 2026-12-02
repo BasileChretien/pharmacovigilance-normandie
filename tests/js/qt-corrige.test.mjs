@@ -125,8 +125,13 @@ test("without its form on the page the script does nothing", () => {
 test("the page shows the bounds of each field, tied to the field", () => {
   const page = readFileSync(new URL("../../outils/qt-corrige.qmd", import.meta.url), "utf8");
   for (const champ of qt.CHAMPS) {
-    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${String(champ.min).replace(".", ",")} et ${champ.max}\\b`);
+    const borne = (valeur) => String(valeur).replace(".", ",").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${borne(champ.min)} et ${borne(champ.max)}(?![\\d,])`);
     assert.match(page, aide, `${champ.id} : ${champ.min} à ${champ.max}`);
-    assert.match(page, new RegExp(`id="${champ.id}"[^>]*aria-describedby="${champ.id}-aide`), champ.id);
+    const decrit = new RegExp(`id="${champ.id}"[^>]*aria-describedby="([^"]+)"`).exec(page);
+    assert.ok(decrit, champ.id);
+    for (const id of decrit[1].split(" ")) {
+      assert.ok(id.startsWith(`${champ.id}-aide`) && page.includes(`id="${id}"`), `${champ.id} : « ${id} » n'existe pas`);
+    }
   }
 });

@@ -21,8 +21,9 @@
   // Digits, or groups of three separated by one space (1 200), then decimals after a comma
   // or a point.
   var NOMBRE = /^(?:\d+|\d{1,3}(?: \d{3})+)(?:[.,]\d+)?$/;
-  // « 1.444 » may be 1,444 or 1 444: refused, so that a thousand is never read as a unit.
-  var AMBIGU = /^\d{1,3}\.\d{3}$/;
+  // « 1.444 » and « 1,444 » may be one and a bit or one thousand and more: both are refused,
+  // so that a thousand is never read as a unit. « 0,125 » can only be a decimal.
+  var AMBIGU = /^[1-9]\d{0,2}[.,]\d{3}$/;
 
   // One plain positive number. Anything else (a sign, an exponent, two separators, letters,
   // a space that is not between thousands) is refused: null.
@@ -77,9 +78,11 @@
     return { valeurs: valeurs, erreurs: erreurs, refuses: refuses };
   }
 
-  // Marks the fields refused (aria-invalid) and clears the others; the first refused field
-  // takes the focus, so that the correction starts where the refusal is.
-  function marquer(doc, ids, refuses) {
+  // Marks the fields refused (aria-invalid) and clears the others; the first refused one,
+  // in the order of `ids`, takes the focus, so that the correction starts where the first
+  // message is. `cibles` names, for a group that cannot take the focus itself, the
+  // element that takes it (a group of radio buttons: its first button).
+  function marquer(doc, ids, refuses, cibles) {
     var premier = null;
     ids.forEach(function (id) {
       var saisie = doc.getElementById(id);
@@ -88,7 +91,7 @@
         saisie.removeAttribute("aria-invalid");
       } else {
         saisie.setAttribute("aria-invalid", "true");
-        premier = premier || saisie;
+        premier = premier || ((cibles || {})[id] ? doc.getElementById(cibles[id]) : saisie);
       }
     });
     if (premier && typeof premier.focus === "function") premier.focus();
