@@ -86,4 +86,9 @@ Vous n'habitez pas en Normandie : votre code postal donne le centre de votre dé
 ### [Liens d'intérêts](liens-interets.qmd)
 :::
 
+::: {.carte}
+### [Kit de communication](kit-communication.qmd)
+Une affiche, un mémo et des fiches à imprimer.
+:::
+
 :::

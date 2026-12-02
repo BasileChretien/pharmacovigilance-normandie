@@ -3,10 +3,17 @@ name = "pv-normandie-checks"
 version = "0.1.0"
 description = "Automatic writing, structure and contrast checks for the Pharmacovigilance Normandie website."
 requires-python = ">=3.10"
-dependencies = ["pyyaml>=6"]
+dependencies = [
+    "pyyaml>=6",
+    "segno>=1.6.6",
+]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pillow>=12.3.0",
+    "pytest>=8",
+    "zxing-cpp>=3.2.0.post1",
+]
 
 [tool.uv]
 package = false
