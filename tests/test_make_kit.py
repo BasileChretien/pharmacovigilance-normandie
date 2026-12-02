@@ -120,8 +120,48 @@ def test_moving_the_site_changes_every_address_and_nothing_else(tmp_path):
         assert apres["adresse"] == adresse_page(NOUVELLE_ADRESSE, document["cible"])
         assert apres["qr"] != avant["qr"]
         assert MOTIF_ADRESSE not in apres["epreuve"]
-        memes = set(avant) - {"adresse", "adresse_lisible", "qr", "epreuve"}
+        assert apres["reference"] != avant["reference"]
+        memes = set(avant) - {"adresse", "adresse_lisible", "qr", "epreuve", "reference"}
         assert all(avant[cle] == apres[cle] for cle in memes)
+
+
+# ---------- the reference of what a document says -----------------------------------------
+
+
+def _site(dossier: Path, page: str, ancien: str, nouveau: str) -> Path:
+    """A copy of what the kit reads, with one sentence of one page changed."""
+    racine = dossier / "site"
+    for sous_dossier in ("data", "kit", "assets/img", "bulletin/_extensions/vigiking"):
+        shutil.copytree(ROOT / sous_dossier, racine / sous_dossier, ignore=shutil.ignore_patterns("kit", "figures", "logos"))
+    shutil.copy(ROOT / "assets" / "theme.scss", racine / "assets" / "theme.scss")
+    shutil.copy(ROOT / "_quarto.yml", racine / "_quarto.yml")
+    texte = (ROOT / page).read_text(encoding="utf-8")
+    assert ancien in texte, page
+    (racine / page).parent.mkdir(parents=True, exist_ok=True)
+    (racine / page).write_text(texte.replace(ancien, nouveau, 1), encoding="utf-8")
+    return racine
+
+
+@pytest.mark.parametrize("document", DOCUMENTS, ids=lambda d: d["id"])
+def test_the_reference_is_the_same_whatever_the_day_of_the_build(document):
+    un_jour = donnees(ROOT, document, ROOT / "_quarto.yml", JOUR)
+    un_autre = donnees(ROOT, document, ROOT / "_quarto.yml", date(2027, 3, 1))
+    assert un_jour["edition"] != un_autre["edition"]
+    assert un_jour["reference"] == un_autre["reference"]
+    assert re.fullmatch(r"[0-9A-F]{6}", un_jour["reference"])
+
+
+def test_the_reference_changes_with_a_sentence_of_the_page(tmp_path):
+    (fiche,) = [d for d in DOCUMENTS if d["id"] == "fiche-methotrexate"]
+    racine = _site(tmp_path, fiche["cible"], "::: {.a-retenir}\n- ", "::: {.a-retenir}\n- Attention : ")
+    avant = donnees(ROOT, fiche, ROOT / "_quarto.yml", JOUR)
+    apres = donnees(racine, fiche, racine / "_quarto.yml", JOUR)
+    assert apres["reference"] != avant["reference"]
+
+
+def test_documents_do_not_share_a_reference():
+    references = [donnees(ROOT, d, ROOT / "_quarto.yml", JOUR)["reference"] for d in DOCUMENTS]
+    assert len(set(references)) == len(DOCUMENTS)
 
 
 # ---------- the compiled pages ----------------------------------------------------------
@@ -142,18 +182,29 @@ def test_a_sheet_of_cards_holds_four_cards_with_the_same_code(quarto, tmp_path):
     assert lire_codes(Image.open(pages[0])) == [attendu] * 4
 
 
+def test_the_last_line_of_a_document_holds_its_reference():
+    commun = (ROOT / "kit" / "commun.typ").read_text(encoding="utf-8")
+    lignes = [ligne for ligne in commun.splitlines() if "d.edition" in ligne]
+    assert len(lignes) == 2 and all("d.reference" in ligne for ligne in lignes), "proof and final edition"
+
+
+def test_a_superscript_of_the_page_is_printed(quarto, tmp_path):
+    # Same length as the sentence it replaces: the poster has no line to spare.
+    racine = _site(tmp_path, "declarer.qmd", "- Tout le monde peut déclarer :", "- Dès le 1^er^ jour, déclarez :")
+    (affiche,) = [d for d in DOCUMENTS if d["id"] == "affiche"]
+    premiere = donnees(racine, affiche, racine / "_quarto.yml", JOUR)["blocs"][0]["puces"][0]
+    assert {"texte": "er", "gras": False, "exposant": True} in premiere
+    fabriquer(racine=racine, sortie=tmp_path / "sortie", extension="png", seulement=("affiche",))
+    assert len(list((tmp_path / "sortie").glob("affiche-declarer-*.png"))) == 1
+
+
 def test_a_content_that_no_longer_fits_stops_the_build(quarto, tmp_path):
-    racine = tmp_path / "site"
-    for dossier in ("data", "kit", "assets/img", "bulletin/_extensions/vigiking"):
-        shutil.copytree(ROOT / dossier, racine / dossier, ignore=shutil.ignore_patterns("kit", "figures", "logos"))
-    shutil.copy(ROOT / "assets" / "theme.scss", racine / "assets" / "theme.scss")
-    shutil.copy(ROOT / "_quarto.yml", racine / "_quarto.yml")
-    page = "medicaments/classes/methotrexate.qmd"
-    (racine / page).parent.mkdir(parents=True)
-    longue = (ROOT / page).read_text(encoding="utf-8").replace(
-        "::: {.a-retenir}\n", "::: {.a-retenir}\n" + "- Une phrase de plus, assez longue pour tenir sur deux lignes de la fiche.\n" * 6
+    racine = _site(
+        tmp_path,
+        "medicaments/classes/methotrexate.qmd",
+        "::: {.a-retenir}\n",
+        "::: {.a-retenir}\n" + "- Une phrase de plus, assez longue pour tenir sur deux lignes de la fiche.\n" * 6,
     )
-    (racine / page).write_text(longue, encoding="utf-8")
     with pytest.raises(ErreurKit, match="fiche-methotrexate : Typst a refusé(.|\n)*le contenu dépasse de"):
         fabriquer(racine=racine, sortie=tmp_path / "sortie", seulement=("fiche-methotrexate",))
 

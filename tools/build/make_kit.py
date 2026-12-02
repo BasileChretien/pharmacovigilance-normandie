@@ -8,7 +8,9 @@ gathers what it prints and nothing is typed twice:
 then compiles the Typst template of kit/ into assets/kit/ (gitignored, published with the
 site). A document is a proof ("épreuve"), and says so across the page, while the site is
 at its prototype address or while a page it reads is not reviewed: the mark goes by
-itself at the build that follows.
+itself at the build that follows. Each document ends with its date, the day it was built,
+and a reference that changes only when what it says changes: a reader compares the
+reference of a printed copy with the one on line, since the date moves at every build.
 
 Usage: uv run python tools/build/make_kit.py [--sortie DOSSIER] [--format pdf|png] [id ...]
 Needs Quarto (its Typst). Run by the Pages build and by the checks before `quarto render`.
@@ -17,6 +19,7 @@ Needs Quarto (its Typst). Run by the Pages build and by the checks before `quart
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -43,6 +46,8 @@ IMAGES = (Path("assets") / "img" / "logo-mark-sombre.svg", Path("assets") / "img
 STATUTS_RELUS = ("relu", "publie")
 MOTIF_ADRESSE = "adresse provisoire du site"
 MOTIF_PAGE = "page en cours de relecture"
+# What a document says: a change in one of these changes its reference.
+CE_QUI_EST_DIT = ("titre", "invite", "adresse", "blocs", "centres", "urgences", "epreuve")
 
 
 class ErreurKit(RuntimeError):
@@ -73,6 +78,12 @@ def motifs_epreuve(site: str, statuts: dict[str, str]) -> list[str]:
     return motifs
 
 
+def reference(contenu: dict) -> str:
+    """Six signs that change when what the document says changes, and only then."""
+    dit = json.dumps({cle: contenu[cle] for cle in CE_QUI_EST_DIT}, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(dit.encode("utf-8")).hexdigest()[:6].upper()
+
+
 def _blocs(racine: Path, document: dict) -> tuple[list[dict], set[str]]:
     """The blocks of a document with their sentences, and the pages they were read from."""
     blocs, pages = [], {document["cible"]}
@@ -91,7 +102,7 @@ def donnees(racine: Path, document: dict, config: Path, jour: date) -> dict:
     en_tetes = {page: kit_sources.lire(racine / page)[0] for page in sorted(pages)}
     adresse = kit_qr.adresse_page(site, document["cible"])
     titre_site = yaml.safe_load(config.read_text(encoding="utf-8"))["website"]["title"]
-    return {
+    contenu = {
         "id": document["id"],
         "site": titre_site,
         "titre": kit_sources.typographie(document.get("titre") or en_tetes[document["cible"]]["title"]),
@@ -105,6 +116,7 @@ def donnees(racine: Path, document: dict, config: Path, jour: date) -> dict:
         "edition": jour.strftime("%d/%m/%Y"),
         "couleurs": couleurs,
     }
+    return {**contenu, "reference": reference(contenu)}
 
 
 def _quarto() -> str:

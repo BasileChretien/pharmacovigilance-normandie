@@ -20,6 +20,10 @@ _TITRE = re.compile(r"^#{2,6} +(.*?)(?: *\{[^}]*\})? *$")
 _LIEN = re.compile(r"\[([^\]\[]+)\]\([^)]*\)")
 _CROCHETS = re.compile(r"\[\[([^\]]+)\]\]\{\.crochets\}")
 _GRAS = re.compile(r"\*\*(.+?)\*\*")
+_EXPOSANT = re.compile(r"\^([^\s^]+)\^")
+# What is left of Markdown once links, bold and superscripts are read: a sign of markup, an
+# HTML tag, an entity, or a word between underscores. "< 30", "A & B" and "mon_nom" are prose.
+_BALISAGE = re.compile(r"[*`^~\\{}]|<[A-Za-z/!]|&#?\w+;|(?<!\w)_[^_\s](?:[^_]*[^_\s])?_(?!\w)")
 # French spacing: the sign stays on the line of its word, a number in one piece.
 _AVANT_SIGNE = re.compile(r" ([?!;:»%])")
 _DANS_NOMBRE = re.compile(r"(?<=\d) (?=\d)")
@@ -40,17 +44,35 @@ def lire(page: Path) -> tuple[dict, str]:
     return yaml.safe_load(en_tete.group(1)) or {}, texte[en_tete.end() :]
 
 
-def _puces(lignes: list[str]) -> list[str]:
-    """The items of the first list in these lines; a line that follows an item continues it."""
+def _puces(lignes: list[str], entier: bool) -> list[str]:
+    """The items of the first list in these lines, spaced out or not.
+
+    A line that follows an item continues it; after a blank line it must be indented to do
+    so. The list ends at the first other paragraph. With `entier` the lines are a box,
+    which must hold that list and nothing else: a sentence before or after it would be
+    lost on paper without a word, so it is refused. A sub-item is refused everywhere: the
+    printed documents have one level of items.
+    """
     puces: list[str] = []
+    apres_vide = False
     for ligne in lignes:
-        puce = _PUCE.match(ligne.strip())
+        nu = ligne.strip()
+        if not nu:
+            apres_vide = True
+            continue
+        indente = ligne[0] in " \t"
+        puce = _PUCE.match(nu)
+        if puce and indente and puces:
+            raise SourceKit(f"sous-puce, que le document imprimé ne sait pas rendre : {nu!r}")
         if puce:
             puces.append(puce.group(1).strip())
-        elif ligne.strip() and puces:
-            puces[-1] += " " + ligne.strip()
+        elif puces and (indente or not apres_vide) and not nu.startswith(":::"):
+            puces[-1] += " " + nu
+        elif entier:
+            raise SourceKit(f"texte hors de sa liste, que le document imprimé perdrait : {nu!r}")
         elif puces:
             break
+        apres_vide = False
     return puces
 
 
@@ -64,7 +86,7 @@ def puces_du_bloc(corps: str, classe: str) -> list[str]:
                 (i for i in range(numero + 1, len(lignes)) if lignes[i].startswith(":::")),
                 len(lignes),
             )
-            return _puces(lignes[numero + 1 : fin])
+            return _puces(lignes[numero + 1 : fin], entier=True)
     return []
 
 
@@ -78,7 +100,7 @@ def puces_de_la_section(corps: str, titre: str) -> list[str]:
                 (i for i in range(numero + 1, len(lignes)) if _TITRE.match(lignes[i])),
                 len(lignes),
             )
-            return _puces(lignes[numero + 1 : fin])
+            return _puces(lignes[numero + 1 : fin], entier=False)
     return []
 
 
@@ -88,12 +110,26 @@ def typographie(texte: str) -> str:
     return _DANS_NOMBRE.sub(NBSP, texte)
 
 
+def _exposants(texte: str, gras: bool) -> list[dict]:
+    """A run of text as pieces, those written `^so^` marked as superscripts."""
+    morceaux: list[dict] = []
+    position = 0
+    for exposant in _EXPOSANT.finditer(texte):
+        morceaux.append({"texte": texte[position : exposant.start()], "gras": gras})
+        morceaux.append({"texte": exposant.group(1), "gras": gras, "exposant": True})
+        position = exposant.end()
+    morceaux.append({"texte": texte[position:], "gras": gras})
+    return morceaux
+
+
 def en_clair(markdown: str) -> list[dict]:
-    """A sentence of a page as pieces of plain text, each bold or not.
+    """A sentence of a page as pieces of plain text, each bold or not, superscript or not.
 
     Links keep their words. A mark "[à compléter…]", or any other bracket, is refused:
     an unfinished sentence is not printed. So is a sentence that sends the reader "plus
-    bas" or "ci-dessous": the page must say it in words that also hold on paper.
+    bas" or "ci-dessous": the page must say it in words that also hold on paper. So is
+    any other markup (italics, code, an entity, an escape, an attribute, HTML): it would
+    be printed as its signs.
     """
     renvoi = _RENVOI.search(markdown)
     if renvoi:
@@ -106,11 +142,11 @@ def en_clair(markdown: str) -> list[dict]:
     morceaux: list[dict] = []
     position = 0
     for gras in _GRAS.finditer(texte):
-        morceaux.append({"texte": texte[position : gras.start()], "gras": False})
-        morceaux.append({"texte": gras.group(1), "gras": True})
+        morceaux += _exposants(texte[position : gras.start()], gras=False)
+        morceaux += _exposants(gras.group(1), gras=True)
         position = gras.end()
-    morceaux.append({"texte": texte[position:], "gras": False})
-    if any("*" in m["texte"] or "`" in m["texte"] for m in morceaux):
+    morceaux += _exposants(texte[position:], gras=False)
+    if any(_BALISAGE.search(m["texte"]) for m in morceaux):
         raise SourceKit(f"mise en forme non prise en charge : {markdown!r}")
     return [{**m, "texte": typographie(m["texte"])} for m in morceaux if m["texte"]]
 
@@ -120,17 +156,20 @@ def puces(racine: Path, demande: dict, page_par_defaut: str) -> tuple[str, list[
     page = demande.get("page", page_par_defaut)
     _, corps = lire(racine / page)
     if "bloc" in demande:
-        ou, brutes = f"encadré .{demande['bloc']}", puces_du_bloc(corps, demande["bloc"])
+        ou, lire_puces, nom = f"encadré .{demande['bloc']}", puces_du_bloc, demande["bloc"]
     elif "section" in demande:
-        ou, brutes = f"titre « {demande['section']} »", puces_de_la_section(corps, demande["section"])
+        ou, lire_puces, nom = f"titre « {demande['section']} »", puces_de_la_section, demande["section"]
     else:
         raise SourceKit(f"{page} : ni `bloc` ni `section` dans data/kit.yml")
     debut = demande.get("commence_par")
-    if debut:
-        brutes = [p for p in brutes if p.lstrip("*").startswith(debut)]
-    if not brutes:
-        raise SourceKit(f"{page} : aucune puce sous {ou}" + (f" qui commence par « {debut} »" if debut else ""))
     try:
+        brutes = lire_puces(corps, nom)
+        if debut:
+            brutes = [p for p in brutes if p.lstrip("*").startswith(debut)]
+        if not brutes:
+            raise SourceKit(f"{page} : aucune puce sous {ou}" + (f" qui commence par « {debut} »" if debut else ""))
         return page, [en_clair(p) for p in brutes]
     except SourceKit as erreur:
+        if str(erreur).startswith(f"{page} : "):
+            raise
         raise SourceKit(f"{page}, {ou} : {erreur}") from erreur

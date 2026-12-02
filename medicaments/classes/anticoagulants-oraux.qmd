@@ -65,7 +65,7 @@ pour_aller_plus_loin:
 
 ::: {.a-retenir}
 - Ce médicament ralentit la coagulation du sang : il protège des caillots, mais augmente le risque de saignement.
-- Prenez-le chaque jour à la même heure. En cas d'oubli, suivez la règle de votre médicament, donnée dans la fiche.
+- Prenez-le chaque jour à la même heure. En cas d'oubli, suivez la règle de votre médicament : elle est écrite dans sa notice.
 - Avant tout autre médicament, même sans ordonnance, demandez l'avis de votre pharmacien.
 :::
 

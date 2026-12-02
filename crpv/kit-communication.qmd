@@ -34,6 +34,6 @@ Tant que le site est un prototype, chaque document porte la mention « épreuve 
 
 ## D'où vient le texte
 
-Aucune phrase sur un médicament n'est écrite pour ces documents. Chaque fiche reprend les encadrés « À retenir » et « Quand consulter » de sa page sur le site. Le mémo reprend la fiche [Médicaments et personnes âgées](../medicaments/situations/sujet-age.qmd). L'affiche reprend la page [Déclarer un effet indésirable](../declarer.qmd).
+Aucune phrase sur un médicament n'est écrite pour ces documents. Chaque fiche reprend les encadrés « À retenir » et « Quand consulter » de sa page sur le site. Le mémo reprend la fiche [Médicaments et personnes âgées](../medicaments/situations/sujet-age.qmd) pour « Repérer », et la page [Déclarer un effet indésirable](../declarer.qmd) pour « Que faire ». L'affiche reprend cette même page.
 
-Les documents sont refaits à chaque mise à jour du site. Une page corrigée corrige donc sa fiche. La date d'édition est écrite au bas de chaque document : comparez-la à celle du document que vous avez imprimé.
+Les documents sont refaits à chaque mise à jour du site. Une page corrigée corrige donc sa fiche. Au bas de chaque document, une référence de six signes change dès que son texte, ses numéros ou son adresse changent : si celle de votre exemplaire imprimé est celle du document en ligne, il est à jour. La date écrite à côté est celle de la fabrication du fichier. Elle change à chaque mise à jour du site, même quand le document n'a pas changé.
