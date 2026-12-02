@@ -75,6 +75,41 @@ def test_the_items_of_a_box_are_read_with_their_continuation_lines():
     assert puces_du_bloc(PAGE, "absent") == []
 
 
+def test_a_box_whose_items_are_spaced_out_is_read_whole():
+    boite = "::: {.quand-consulter}\n- Saignement : prévenez votre médecin.\n\n- Sang dans les selles : appelez le 15.\n:::\n"
+    assert puces_du_bloc(boite, "quand-consulter") == [
+        "Saignement : prévenez votre médecin.",
+        "Sang dans les selles : appelez le 15.",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("corps", "motif"),
+    [
+        ("- Un point.\n  - Un sous-point.\n", "sous-puce"),
+        ("- Un point.\n  + Un sous-point.\n", "sous-puce"),
+        ("- Un point.\n  1. Un sous-point.\n", "sous-puce"),
+        ("- Un point.\n\n    2) Un sous-point.\n", "sous-puce"),
+        ("Une phrase avant.\n\n- Un point.\n", "hors de sa liste"),
+        ("- Un point.\n\nUne phrase après.\n", "hors de sa liste"),
+        ("1. Un point numéroté.\n", "hors de sa liste"),
+    ],
+)
+def test_a_box_that_holds_more_than_a_plain_list_is_refused(corps, motif):
+    with pytest.raises(SourceKit, match=motif):
+        puces_du_bloc("::: {.a-retenir}\n" + corps + ":::\n", "a-retenir")
+
+
+def test_a_spaced_out_list_under_a_heading_is_read_up_to_the_next_paragraph():
+    page = "## Repérer\n\nUne phrase avant.\n\n- Un.\n\n- Deux,\n  qui continue.\n\n- Trois.\n\nUne phrase après.\n\n- Une autre liste.\n"
+    assert puces_de_la_section(page, "Repérer") == ["Un.", "Deux, qui continue.", "Trois."]
+
+
+def test_a_sub_item_under_a_heading_is_refused():
+    with pytest.raises(SourceKit, match="sous-puce"):
+        puces_de_la_section("## Repérer\n\n- Un.\n  - Un sous-point.\n", "Repérer")
+
+
 def test_only_the_first_list_under_a_heading_is_read():
     assert puces_de_la_section(PAGE, "Repérer") == ["**Réflexe** : y penser.", "Lire [la fiche](autre.qmd) en entier."]
     assert puces_de_la_section(PAGE, "Titre absent") == []
@@ -92,10 +127,44 @@ def test_brackets_kept_on_purpose_are_printed():
     assert en_clair("Le code [[ATC]]{.crochets} du médicament.")[0]["texte"] == "Le code [ATC] du médicament."
 
 
-@pytest.mark.parametrize("phrase", ["Durée [à compléter : source].", "Un `code`.", "Un *mot* penché."])
+def test_a_superscript_is_kept_as_such():
+    assert en_clair("Contre-indiqué aux 2^e^ et 3^e^ trimestres.") == [
+        {"texte": "Contre-indiqué aux 2", "gras": False},
+        {"texte": "e", "gras": False, "exposant": True},
+        {"texte": " et 3", "gras": False},
+        {"texte": "e", "gras": False, "exposant": True},
+        {"texte": " trimestres.", "gras": False},
+    ]
+    assert en_clair("**Le 1^er^ jour** seulement.")[:2] == [
+        {"texte": "Le 1", "gras": True},
+        {"texte": "er", "gras": True, "exposant": True},
+    ]
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "Durée [à compléter : source].",
+        "Un `code`.",
+        "Un *mot* penché.",
+        "Un _mot_ penché.",
+        "Un __mot__ fort.",
+        "Un espace&nbsp;insécable.",
+        "Une étoile \\* échappée.",
+        "Un saut<br>de ligne.",
+        "De l'eau, H~2~O.",
+        "Un exposant ^ouvert.",
+        "Un mot {.classe} attribué.",
+    ],
+)
 def test_an_unfinished_or_unsupported_sentence_is_refused(phrase):
     with pytest.raises(SourceKit):
         en_clair(phrase)
+
+
+def test_signs_of_plain_prose_are_not_taken_for_markup():
+    phrase = "Si le débit est < 30 mL/min, ou pour un nom comme mon_fichier, demandez un avis & attendez."
+    assert "".join(m["texte"] for m in en_clair(phrase)).replace(NBSP, " ") == phrase
 
 
 @pytest.mark.parametrize("phrase", ["Suivez la règle donnée plus bas.", "Voir le tableau ci-dessous."])

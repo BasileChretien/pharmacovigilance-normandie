@@ -8,7 +8,10 @@ gathers what it prints and nothing is typed twice:
 then compiles the Typst template of kit/ into assets/kit/ (gitignored, published with the
 site). A document is a proof ("épreuve"), and says so across the page, while the site is
 at its prototype address or while a page it reads is not reviewed: the mark goes by
-itself at the build that follows.
+itself at the build that follows. Each document ends with its date, the day it was built,
+and a reference computed on what it is built from, its data and its templates: a reader
+compares the reference of a printed copy with the one on line, since the date moves at
+every build.
 
 Usage: uv run python tools/build/make_kit.py [--sortie DOSSIER] [--format pdf|png] [id ...]
 Needs Quarto (its Typst). Run by the Pages build and by the checks before `quarto render`.
@@ -17,6 +20,7 @@ Needs Quarto (its Typst). Run by the Pages build and by the checks before `quart
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -73,6 +77,21 @@ def motifs_epreuve(site: str, statuts: dict[str, str]) -> list[str]:
     return motifs
 
 
+def reference(contenu: dict, gabarits: list[Path]) -> str:
+    """Six signs for what a document is built from: all its data but the day, and its templates.
+
+    A change in what is printed always changes them. So may a change that does not show
+    (a field of data/contacts.yml no template prints): a needless reprint, never a copy
+    wrongly taken for the current one. The files are read as text, so that a checkout
+    with other line endings gives the same reference.
+    """
+    donnees_du_jour = {cle: valeur for cle, valeur in contenu.items() if cle != "edition"}
+    empreinte = hashlib.sha256(json.dumps(donnees_du_jour, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    for gabarit in gabarits:
+        empreinte.update(gabarit.read_text(encoding="utf-8").encode("utf-8"))
+    return empreinte.hexdigest()[:6].upper()
+
+
 def _blocs(racine: Path, document: dict) -> tuple[list[dict], set[str]]:
     """The blocks of a document with their sentences, and the pages they were read from."""
     blocs, pages = [], {document["cible"]}
@@ -91,7 +110,7 @@ def donnees(racine: Path, document: dict, config: Path, jour: date) -> dict:
     en_tetes = {page: kit_sources.lire(racine / page)[0] for page in sorted(pages)}
     adresse = kit_qr.adresse_page(site, document["cible"])
     titre_site = yaml.safe_load(config.read_text(encoding="utf-8"))["website"]["title"]
-    return {
+    contenu = {
         "id": document["id"],
         "site": titre_site,
         "titre": kit_sources.typographie(document.get("titre") or en_tetes[document["cible"]]["title"]),
@@ -105,6 +124,8 @@ def donnees(racine: Path, document: dict, config: Path, jour: date) -> dict:
         "edition": jour.strftime("%d/%m/%Y"),
         "couleurs": couleurs,
     }
+    gabarits = [racine / GABARITS / "commun.typ", racine / GABARITS / f"{document['gabarit']}.typ"]
+    return {**contenu, "reference": reference(contenu, [*gabarits, *(racine / image for image in IMAGES)])}
 
 
 def _quarto() -> str:

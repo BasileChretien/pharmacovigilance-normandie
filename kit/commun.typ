@@ -37,8 +37,12 @@
 
 #let titre(taille, corps) = text(font: police-titres, weight: 800, size: taille, corps)
 
-// A sentence of a page: pieces of plain text, some bold. Never evaluated as markup.
-#let riche(morceaux) = morceaux.map(m => if m.gras { strong(m.texte) } else { m.texte }).join()
+// A sentence of a page: pieces of plain text, some bold, some superscript (2e). Never
+// evaluated as markup.
+#let riche(morceaux) = morceaux.map(m => {
+  let mot = if m.at("exposant", default: false) { super(m.texte) } else { m.texte }
+  if m.gras { strong(mot) } else { mot }
+}).join()
 
 #let puces(liste, pastille: encre, espace: 0.75em) = list(
   marker: box(move(dy: -0.22em, circle(radius: 0.17em, fill: pastille))),
@@ -63,6 +67,7 @@
 #let adresse(taille) = text(size: taille, fill: encre-douce, d.adresse_lisible.replace("/", "/\u{200B}"))
 
 // A proof: said across the page and in its last line, with the reasons (make_kit.py).
+// That line also holds the day of the build and the reference of what the document says.
 #let est-epreuve = d.epreuve.len() > 0
 #let filigrane(taille: 118pt) = if est-epreuve {
   place(center + horizon, rotate(-32deg, text(
@@ -71,9 +76,9 @@
 }
 #let mention(taille: 8pt, motifs: true) = if est-epreuve {
   let pourquoi = if motifs { "\u{00A0}: " + d.epreuve.join(", ") } else { "" }
-  text(size: taille, fill: ambre, weight: 600, "Épreuve du " + d.edition + ", à ne pas diffuser" + pourquoi + ".")
+  text(size: taille, fill: ambre, weight: 600, "Épreuve du " + d.edition + " (réf.\u{00A0}" + d.reference + "), à ne pas diffuser" + pourquoi + ".")
 } else {
-  text(size: taille, fill: encre-douce, "Édition du " + d.edition + ".")
+  text(size: taille, fill: encre-douce, "Édition du " + d.edition + ", référence " + d.reference + ".")
 }
 
 #let bandeau(marge, logo: 13mm, grand: 19pt, petit: 11pt) = block(
