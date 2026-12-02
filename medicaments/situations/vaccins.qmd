@@ -68,7 +68,7 @@ sources:
 
 ::: {.quand-consulter}
 - Gonflement du visage, des lèvres ou de la gorge, gêne pour respirer, malaise : appelez le 15 (SAMU) ou le 112.
-- Forte fièvre, ou convulsions avec de la fièvre : consultez un médecin sans attendre.
+- Convulsions avec de la fièvre, ou forte fièvre chez une personne qui a déjà eu des convulsions : consultez un médecin sans attendre.
 - Douleur dans la poitrine, essoufflement ou palpitations après un vaccin contre le Covid-19 : consultez rapidement un médecin.
 - Un effet qui vous inquiète, ou qui n'est pas écrit dans la notice : parlez-en à votre médecin ou à votre pharmacien.
 :::
@@ -119,7 +119,7 @@ L'interdiction continue plusieurs mois après l'arrêt de ces traitements. Dites
 
 ### Et si je suis enceinte ou si je veux un enfant ?
 
-Évitez une grossesse pendant le mois qui suit un vaccin vivant. Vous avez reçu un vaccin vivant sans savoir que vous étiez enceinte ? Parlez-en à votre médecin ou à votre sage-femme.
+Évitez une grossesse pendant le mois qui suit un vaccin contre la rougeole, les oreillons et la rubéole, ou contre la fièvre jaune. Pour un autre vaccin vivant, demandez le délai à votre médecin ou à votre sage-femme. Vous avez reçu un vaccin vivant sans savoir que vous étiez enceinte ? Parlez-en à votre médecin ou à votre sage-femme.
 
 D'autres vaccins sont au contraire conseillés pendant la grossesse, comme celui contre la grippe. Votre médecin, votre sage-femme ou votre pharmacien vous dira lesquels.
 
