@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 import { fakeDocument, add } from "./fake-dom.mjs";
 
 const require = createRequire(import.meta.url);
@@ -85,8 +86,9 @@ test("the form writes the estimated GFR with its calculation and its category", 
   form.fire("submit");
   const texte = sortie.textContent;
   assert.match(texte, /DFG estimé \(CKD-EPI 2009\) : 68 mL\/min\/1,73 m²/);
-  assert.match(texte, /103 µmol\/L \/ 88,4 = 1,17 mg\/dL/);
-  assert.match(texte, /141 × min\(1,29 ; 1\)\^−0,411 × max\(1,29 ; 1\)\^−1,209 × 0,993\^60 = 67,7/);
+  assert.match(texte, /103 µmol\/L \/ 88,4 ≈ 1,17 mg\/dL/);
+  assert.match(texte, /SCr\/κ : 1,17 \/ 0,9 ≈ 1,29/);
+  assert.match(texte, /141 × min\(SCr\/κ ; 1\)\^−0,411 × max\(SCr\/κ ; 1\)\^−1,209 × 0,993\^60 ≈ 67,7/);
   assert.match(texte, /catégorie G2 du KDIGO/);
   assert.match(texte, /stade 2 de la HAS/);
   assert.match(texte, /Poids non saisi/);
@@ -101,7 +103,7 @@ test("with a weight, the creatinine clearance of Cockcroft-Gault is added", () =
   form.fire("submit");
   const texte = sortie.textContent;
   assert.match(texte, /Clairance de la créatinine \(Cockcroft-Gault\) : 45 mL\/min/);
-  assert.match(texte, /\(140 − 75\) × 69,8 × 1,04 \/ 105 = 44,9 mL\/min/);
+  assert.match(texte, /\(140 − 75\) × 69,8 × 1,04 \/ 105 ≈ 44,9 mL\/min/);
   assert.match(texte, /× 1,018/); // the factor for women in CKD-EPI
 });
 
@@ -111,11 +113,22 @@ test("creatinine may be typed in mg/dL", () => {
   doc.getElementById("rein-homme").checked = true;
   form.fire("submit");
   assert.match(sortie.textContent, /DFG estimé \(CKD-EPI 2009\) : 54 mL\/min\/1,73 m²/);
-  assert.doesNotMatch(sortie.textContent, /88,4 =/);
+  assert.doesNotMatch(sortie.textContent, /88,4 ≈/);
+});
+
+test("the calculation is written from what was typed: its arithmetic holds", () => {
+  // Creatinine in mg/dL: Cockcroft-Gault shows the conversion, not a rounded 124 µmol/L.
+  const mg = rein.resultat({ age: 60, creatinine: 1.4, unite: "mg", sexe: "homme", poids: 70 }).calcul.join(" | ");
+  assert.match(mg, /\(140 − 60\) × 70 × 1,23 \/ \(1,4 × 88,4\) ≈ 55,7 mL\/min/);
+  assert.match(mg, /SCr\/κ : 1,40 \/ 0,9 ≈ 1,56/);
+  // A creatinine and an age with decimals are written as typed, not rounded.
+  const fin = rein.resultat({ age: 65.5, creatinine: 103.5, unite: "umol", sexe: "femme", poids: null }).calcul.join(" | ");
+  assert.match(fin, /103,5 µmol\/L \/ 88,4 ≈ 1,17 mg\/dL/);
+  assert.match(fin, /0,993\^65,5 × 1,018/);
 });
 
 test("what is missing is asked for, sex included, and nothing is computed", () => {
-  const { form, remplir, sortie } = page();
+  const { doc, form, remplir, sortie } = page();
   remplir({ "rein-age": "12", "rein-creatinine": "", "rein-unite": "umol", "rein-poids": "5" });
   form.fire("submit");
   const texte = sortie.textContent;
@@ -124,6 +137,7 @@ test("what is missing is asked for, sex included, and nothing is computed", () =
   assert.match(texte, /Sexe : choisissez femme ou homme\./);
   assert.match(texte, /Poids : saisissez un nombre entre 30 et 250 kg, ou laissez le champ vide\./);
   assert.doesNotMatch(texte, /DFG estimé/);
+  for (const id of ["rein-age", "rein-creatinine", "rein-poids"]) assert.equal(doc.getElementById(id).getAttribute("aria-invalid"), "true", id);
 });
 
 test("the bounds of creatinine follow its unit", () => {
@@ -132,4 +146,15 @@ test("the bounds of creatinine follow its unit", () => {
   doc.getElementById("rein-homme").checked = true;
   form.fire("submit");
   assert.match(sortie.textContent, /Créatinine : saisissez un nombre entre 0,2 et 25 mg\/dL\./);
+});
+
+// The bounds a field accepts are written beside it, before anything is refused: the page
+// and the script must say the same.
+test("the page shows the bounds of each field, tied to the field", () => {
+  const page = readFileSync(new URL("../../outils/fonction-renale.qmd", import.meta.url), "utf8");
+  for (const champ of rein.CHAMPS) {
+    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${String(champ.min).replace(".", ",")} et ${champ.max}\\b`);
+    assert.match(page, aide, `${champ.id} : ${champ.min} à ${champ.max}`);
+    assert.match(page, new RegExp(`id="${champ.id}"[^>]*aria-describedby="${champ.id}-aide`), champ.id);
+  }
 });

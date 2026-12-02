@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 import { fakeDocument, add } from "./fake-dom.mjs";
 
 const require = createRequire(import.meta.url);
@@ -79,11 +80,22 @@ test("the form is shown by the script, and writes both corrections with their ca
   const texte = sortie.textContent;
   assert.match(texte, /Bazett : 473 ms/);
   assert.match(texte, /Fridericia : 445 ms/);
-  assert.match(texte, /RR = 60 \/ 85,9 = 0,698 s/);
-  assert.match(texte, /395 \/ √0,698 = 473 ms/);
-  assert.match(texte, /395 \/ ∛0,698 = 445 ms/);
+  assert.match(texte, /RR = 60 \/ 85,9 ≈ 0,698 s/);
+  assert.match(texte, /395 \/ √\(60 \/ 85,9\) ≈ 473 ms/);
+  assert.match(texte, /395 \/ ∛\(60 \/ 85,9\) ≈ 445 ms/);
   assert.match(texte, /sur-corrige/); // above 85 beats per minute
   assert.match(texte, /Déclarer un effet indésirable/);
+});
+
+test("a value is placed against the landmarks as it is shown, not as it was computed", () => {
+  // 500,3 ms is shown « 500 ms »: it is not said to be above 500 ms.
+  const juste = qt.resultat(500.3, 60);
+  assert.match(juste.resultat, /Bazett : 500 ms/);
+  assert.match(juste.repere, /Bazett : au-dessus de 480 ms/);
+  assert.doesNotMatch(juste.repere, /au-dessus de 500 ms/);
+  // 500,6 ms is shown « 501 ms », and is above 500 ms.
+  assert.match(qt.resultat(500.6, 60).repere, /Bazett : au-dessus de 500 ms/);
+  assert.doesNotMatch(qt.resultat(470.2, 60).repere, /au-dessus de 470 ms/);
 });
 
 test("a missing or absurd value is refused, field by field, and nothing is computed", () => {
@@ -96,8 +108,25 @@ test("a missing or absurd value is refused, field by field, and nothing is compu
   assert.match(texte, /Fréquence cardiaque : saisissez un nombre entre 20 et 250 battements par minute\./);
   assert.doesNotMatch(texte, /Bazett/);
   assert.match(texte, /Déclarer un effet indésirable/);
+  assert.equal(doc.getElementById("qt-mesure").getAttribute("aria-invalid"), "true");
+  assert.equal(doc.getElementById("qt-frequence").getAttribute("aria-invalid"), "true");
+  doc.getElementById("qt-mesure").value = "400";
+  doc.getElementById("qt-frequence").value = "60";
+  form.fire("submit");
+  assert.equal(doc.getElementById("qt-mesure").getAttribute("aria-invalid"), null);
 });
 
 test("without its form on the page the script does nothing", () => {
   assert.doesNotThrow(() => qt.init(fakeDocument()));
+});
+
+// The bounds a field accepts are written beside it, before anything is refused: the page
+// and the script must say the same.
+test("the page shows the bounds of each field, tied to the field", () => {
+  const page = readFileSync(new URL("../../outils/qt-corrige.qmd", import.meta.url), "utf8");
+  for (const champ of qt.CHAMPS) {
+    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${String(champ.min).replace(".", ",")} et ${champ.max}\\b`);
+    assert.match(page, aide, `${champ.id} : ${champ.min} à ${champ.max}`);
+    assert.match(page, new RegExp(`id="${champ.id}"[^>]*aria-describedby="${champ.id}-aide`), champ.id);
+  }
 });

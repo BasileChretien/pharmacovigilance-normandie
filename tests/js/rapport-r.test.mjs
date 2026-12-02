@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 import { fakeDocument, add } from "./fake-dom.mjs";
 
 const require = createRequire(import.meta.url);
@@ -75,19 +76,38 @@ test("the form writes the ratio, its calculation and the pattern with its source
   remplir({ "r-alat": "640", "r-alat-n": "78", "r-pal": "247", "r-pal-n": "117" });
   form.fire("submit");
   const texte = sortie.textContent;
-  assert.match(texte, /R = 3,9/);
-  assert.match(texte, /ALAT : 640 \/ 78 = 8,2 N/);
-  assert.match(texte, /PAL : 247 \/ 117 = 2,1 N/);
-  assert.match(texte, /R = 8,2 \/ 2,1 = 3,9/);
+  assert.match(texte, /R = 3,89/);
+  assert.match(texte, /ALAT : 640 \/ 78 ≈ 8,21 N/);
+  assert.match(texte, /PAL : 247 \/ 117 ≈ 2,11 N/);
+  assert.match(texte, /R = \(640 \/ 78\) \/ \(247 \/ 117\) ≈ 3,89/);
   assert.match(texte, /atteinte mixte/);
   assert.match(texte, /2 < R < 5/);
   assert.match(texte, /Déclarer un effet indésirable/);
 });
 
-test("the calculation is written from the multiples as they are shown", () => {
-  // 8.205 / 2.111 = 3.887: the line shows 8,2 / 2,1 and the exact result, 3,9 (not 8,2 / 2,1 = 3,905).
-  const ecrit = rr.resultat({ alat: 640, nAlat: 78, pal: 247, nPal: 117 });
-  assert.match(ecrit.calcul.join(" "), /= 3,9$/);
+test("near a cut-off, the value shown and the pattern named never disagree", () => {
+  // R = 4.97: shown 4,97 and mixed (one decimal would have shown « 5,0 » beside « mixte »).
+  const sous = rr.resultat({ alat: 497, nAlat: 50, pal: 100, nPal: 50 });
+  assert.equal(sous.resultat, "R = 4,97");
+  assert.match(sous.repere, /2 < R < 5 : atteinte mixte/);
+  // R = 4.996: shown 5,00, and named from that shown value.
+  const arrondi = rr.resultat({ alat: 999.2, nAlat: 100, pal: 200, nPal: 100 });
+  assert.equal(arrondi.resultat, "R = 5,00");
+  assert.match(arrondi.repere, /R ≥ 5 : atteinte hépatocellulaire/);
+  // ALT at 4.98 N with ALP under 2 N: shown 4,98 N, and below the threshold of 5 N.
+  const seuil = rr.resultat({ alat: 249, nAlat: 50, pal: 60, nPal: 50 });
+  assert.match(seuil.calcul.join(" | "), /ALAT : 249 \/ 50 ≈ 4,98 N/);
+  assert.match(seuil.repere, /ni l'ALAT \(au moins 5 N\)/);
+  // ALT at 4.996 N: shown 5,00 N, so the threshold of 5 N is reached.
+  const atteint = rr.resultat({ alat: 499.6, nAlat: 100, pal: 100, nPal: 100 });
+  assert.match(atteint.calcul.join(" | "), /≈ 5,00 N/);
+  assert.doesNotMatch(atteint.repere, /ne classe pas/);
+});
+
+test("the thresholds that define a liver injury are given to RUCAM alone", () => {
+  const sousSeuil = rr.resultat({ alat: 55, nAlat: 40, pal: 63, nPal: 120 }).repere;
+  assert.match(sousSeuil, /^Selon la mise à jour de RUCAM \(2016\) : ni l'ALAT/);
+  assert.doesNotMatch(sousSeuil, /AASLD/);
 });
 
 test("a bilan below both thresholds says so instead of naming a pattern", () => {
@@ -95,7 +115,7 @@ test("a bilan below both thresholds says so instead of naming a pattern", () => 
   remplir({ "r-alat": "55", "r-alat-n": "40", "r-pal": "63", "r-pal-n": "120" });
   form.fire("submit");
   const texte = sortie.textContent;
-  assert.match(texte, /R = 2,6/);
+  assert.match(texte, /R = 2,62/);
   assert.match(texte, /ni l'ALAT \(au moins 5 N\) ni les PAL \(au moins 2 N\)/);
   assert.doesNotMatch(texte, /atteinte (mixte|hépatocellulaire|cholestatique)/);
 });
@@ -108,4 +128,15 @@ test("the four values are needed, each within its bounds", () => {
   assert.match(texte, /Limite supérieure de la normale de l'ALAT : saisissez un nombre entre 5 et 500 UI\/L\./);
   assert.match(texte, /PAL : saisissez un nombre entre 1 et 20000 UI\/L\./);
   assert.doesNotMatch(texte, /R = /);
+});
+
+// The bounds a field accepts are written beside it, before anything is refused: the page
+// and the script must say the same.
+test("the page shows the bounds of each field, tied to the field", () => {
+  const page = readFileSync(new URL("../../outils/rapport-r.qmd", import.meta.url), "utf8");
+  for (const champ of rr.CHAMPS) {
+    const aide = new RegExp(`id="${champ.id}-aide(-\\w+)?"[^>]*>[^<]*entre ${String(champ.min).replace(".", ",")} et ${champ.max}\\b`);
+    assert.match(page, aide, `${champ.id} : ${champ.min} à ${champ.max}`);
+    assert.match(page, new RegExp(`id="${champ.id}"[^>]*aria-describedby="${champ.id}-aide`), champ.id);
+  }
 });

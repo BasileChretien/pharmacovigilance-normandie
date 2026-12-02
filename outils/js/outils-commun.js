@@ -2,6 +2,10 @@
 // typed the French way, with its bounds, and writing a result with its calculation.
 // Everything runs in the browser: what is typed is sent nowhere and kept nowhere.
 // Loaded before the script of a tool, which finds it as OutilsCommun.
+//
+// One rule for every tool: a value is rounded once, to the decimals it is shown with, and
+// it is that shown value which is compared with a threshold. What the reader sees and what
+// the tool concludes cannot then disagree. A rounded value is written after « ≈ ».
 (function (root, factory) {
   "use strict";
   var api = factory();
@@ -13,16 +17,25 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var ESPACES = /[\s  ]/g;
-  var NOMBRE = /^\d+([.,]\d+)?$/;
+  var ESPACES_INSECABLES = /[  ]/g;
+  // Digits, or groups of three separated by one space (1 200), then decimals after a comma
+  // or a point.
+  var NOMBRE = /^(?:\d+|\d{1,3}(?: \d{3})+)(?:[.,]\d+)?$/;
+  // « 1.444 » may be 1,444 or 1 444: refused, so that a thousand is never read as a unit.
+  var AMBIGU = /^\d{1,3}\.\d{3}$/;
 
-  // One plain positive number, with a comma or a point, spaces allowed between thousands.
-  // Anything else (a sign, an exponent, two separators, letters) is refused: null.
+  // One plain positive number. Anything else (a sign, an exponent, two separators, letters,
+  // a space that is not between thousands) is refused: null.
   function nombre(texte) {
-    var net = String(texte === null || texte === undefined ? "" : texte).replace(ESPACES, "");
-    if (!NOMBRE.test(net)) return null;
-    var valeur = Number(net.replace(",", "."));
+    var net = String(texte === null || texte === undefined ? "" : texte).replace(ESPACES_INSECABLES, " ").trim();
+    if (!NOMBRE.test(net) || AMBIGU.test(net)) return null;
+    var valeur = Number(net.replace(/ /g, "").replace(",", "."));
     return isFinite(valeur) ? valeur : null;
+  }
+
+  // A value rounded to the decimals it is shown with.
+  function arrondir(valeur, decimales) {
+    return Number(valeur.toFixed(decimales));
   }
 
   // A value with a decimal comma and a fixed number of decimals.
@@ -30,7 +43,8 @@
     return valeur.toFixed(decimales).replace(".", ",");
   }
 
-  function borne(valeur) {
+  // A value as it was typed, with a decimal comma: an operand of a calculation line.
+  function ecrit(valeur) {
     return String(valeur).replace(".", ",");
   }
 
@@ -39,22 +53,45 @@
     var saisie = doc.getElementById(champ.id);
     var valeur = nombre(saisie ? saisie.value : "");
     if (valeur === null || valeur < champ.min || valeur > champ.max) {
-      var attendu = "saisissez un nombre entre " + borne(champ.min) + " et " + borne(champ.max);
+      var attendu = "saisissez un nombre entre " + ecrit(champ.min) + " et " + ecrit(champ.max);
       return { erreur: champ.nom + " : " + attendu + (champ.unite ? " " + champ.unite : "") + "." };
     }
     return { valeur: valeur };
   }
 
-  // Several fields at once: their values by id, and every refusal, in the order of the form.
+  // Several fields at once: their values by id, every refusal in the order of the form,
+  // and the ids of the fields refused.
   function lireTout(doc, champs) {
     var valeurs = {};
     var erreurs = [];
+    var refuses = [];
     champs.forEach(function (champ) {
       var lu = lire(doc, champ);
-      if (lu.erreur) erreurs.push(lu.erreur);
-      else valeurs[champ.id] = lu.valeur;
+      if (lu.erreur) {
+        erreurs.push(lu.erreur);
+        refuses.push(champ.id);
+      } else {
+        valeurs[champ.id] = lu.valeur;
+      }
     });
-    return { valeurs: valeurs, erreurs: erreurs };
+    return { valeurs: valeurs, erreurs: erreurs, refuses: refuses };
+  }
+
+  // Marks the fields refused (aria-invalid) and clears the others; the first refused field
+  // takes the focus, so that the correction starts where the refusal is.
+  function marquer(doc, ids, refuses) {
+    var premier = null;
+    ids.forEach(function (id) {
+      var saisie = doc.getElementById(id);
+      if (!saisie) return;
+      if (refuses.indexOf(id) === -1) {
+        saisie.removeAttribute("aria-invalid");
+      } else {
+        saisie.setAttribute("aria-invalid", "true");
+        premier = premier || saisie;
+      }
+    });
+    if (premier && typeof premier.focus === "function") premier.focus();
   }
 
   function element(doc, tag, texte, attributs) {
@@ -84,5 +121,15 @@
     sortie.appendChild(declarer);
   }
 
-  return { nombre: nombre, formater: formater, lire: lire, lireTout: lireTout, element: element, ecrire: ecrire };
+  return {
+    nombre: nombre,
+    arrondir: arrondir,
+    formater: formater,
+    ecrit: ecrit,
+    lire: lire,
+    lireTout: lireTout,
+    marquer: marquer,
+    element: element,
+    ecrire: ecrire,
+  };
 });

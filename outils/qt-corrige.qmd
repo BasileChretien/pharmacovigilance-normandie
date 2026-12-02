@@ -41,19 +41,19 @@ Saisissez l'intervalle QT mesuré sur l'électrocardiogramme et la fréquence ca
   <div class="outil-champ">
     <label for="qt-mesure">Intervalle QT mesuré</label>
     <div class="outil-saisie">
-      <input id="qt-mesure" name="qt-mesure" type="text" inputmode="decimal" autocomplete="off" aria-describedby="qt-aide">
-      <span class="outil-unite">ms</span>
+      <input id="qt-mesure" name="qt-mesure" type="text" inputmode="decimal" autocomplete="off" aria-describedby="qt-mesure-aide">
+      <span class="outil-unite" id="qt-mesure-aide">ms, entre 200 et 800</span>
     </div>
   </div>
   <div class="outil-champ">
     <label for="qt-frequence">Fréquence cardiaque</label>
     <div class="outil-saisie">
-      <input id="qt-frequence" name="qt-frequence" type="text" inputmode="decimal" autocomplete="off" aria-describedby="qt-aide">
-      <span class="outil-unite">battements par minute</span>
+      <input id="qt-frequence" name="qt-frequence" type="text" inputmode="decimal" autocomplete="off" aria-describedby="qt-frequence-aide">
+      <span class="outil-unite" id="qt-frequence-aide">battements par minute, entre 20 et 250</span>
     </div>
   </div>
   <button type="submit" class="btn btn-primary">Calculer</button>
-  <p class="outil-aide" id="qt-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+  <p class="outil-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
 </form>
 <div id="outil-qt-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
 <noscript><p>Le calcul demande JavaScript. Les formules et les repères ci-dessous restent lisibles sans lui.</p></noscript>
@@ -87,7 +87,7 @@ La ligne directrice E14 de l'ICH (2005), écrite pour les essais cliniques, clas
 
 ## Un médicament est-il en cause ?
 
-Devant un QTc allongé sous traitement, l'AHA et l'ACCF citent parmi les actions à envisager : un autre médicament, la recherche d'une interaction, d'une bradycardie ou d'un trouble électrolytique. La décision revient au prescripteur.
+Devant un QTc allongé sous traitement, l'AHA et l'ACCF demandent de rechercher une interaction médicamenteuse, une bradycardie ou un trouble électrolytique. L'outil ne dit pas quoi faire du traitement : la décision revient au prescripteur.
 
 Un allongement du QT ou une torsade de pointes sous médicament est un effet indésirable : [déclarez-le](../declarer.qmd). Pour un avis sur un cas, appelez votre centre régional de pharmacovigilance.
 

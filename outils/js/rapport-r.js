@@ -23,13 +23,16 @@
     { id: "r-pal", nom: "PAL", min: 1, max: 20000, unite: "UI/L" },
     { id: "r-pal-n", nom: "Limite supérieure de la normale des PAL", min: 5, max: 500, unite: "UI/L" },
   ];
+  var DECIMALES = 2; // of the multiples of N and of R, as they are shown and compared
+  var DEUX_SOURCES = "Selon la mise à jour de RUCAM (2016) et l'AASLD (2023) : ";
   var PROFILS = {
-    hepatocellulaire: { cle: "hepatocellulaire", texte: "R ≥ 5 : atteinte hépatocellulaire" },
-    cholestatique: { cle: "cholestatique", texte: "R ≤ 2 : atteinte cholestatique" },
-    mixte: { cle: "mixte", texte: "2 < R < 5 : atteinte mixte" },
+    hepatocellulaire: { cle: "hepatocellulaire", texte: DEUX_SOURCES + "R ≥ 5 : atteinte hépatocellulaire." },
+    cholestatique: { cle: "cholestatique", texte: DEUX_SOURCES + "R ≤ 2 : atteinte cholestatique." },
+    mixte: { cle: "mixte", texte: DEUX_SOURCES + "2 < R < 5 : atteinte mixte." },
+    // The thresholds that define a liver injury are those of the update of RUCAM alone.
     "sous-seuil": {
       cle: "sous-seuil",
-      texte: "ni l'ALAT (au moins 5 N) ni les PAL (au moins 2 N) n'atteignent le seuil qui définit une atteinte hépatique : le rapport ne classe pas ce bilan",
+      texte: "Selon la mise à jour de RUCAM (2016) : ni l'ALAT (au moins 5 N) ni les PAL (au moins 2 N) n'atteignent le seuil qui définit une atteinte hépatique. Le rapport ne classe pas ce bilan.",
     },
   };
 
@@ -37,29 +40,34 @@
     return (alat / nAlat) / (pal / nPal);
   }
 
-  // The pattern, from ALT and ALP as multiples of their upper limits of normal (N).
-  function profil(alatN, palN) {
+  // The pattern, from ALT and ALP as multiples of their upper limits of normal (N), and
+  // from R (their quotient, unless the caller gives the value it shows).
+  function profil(alatN, palN, r) {
     if (alatN < 5 && palN < 2) return PROFILS["sous-seuil"];
-    var r = alatN / palN;
-    if (r >= 5) return PROFILS.hepatocellulaire;
-    if (r <= 2) return PROFILS.cholestatique;
+    var valeur = r === undefined ? alatN / palN : r;
+    if (valeur >= 5) return PROFILS.hepatocellulaire;
+    if (valeur <= 2) return PROFILS.cholestatique;
     return PROFILS.mixte;
   }
 
+  // The multiples and R are rounded once, to the two decimals they are shown with, and the
+  // pattern is named from those shown values. The calculation is written from what was typed.
   function resultat(v) {
     var f = commun.formater;
-    var alatN = v.alat / v.nAlat;
-    var palN = v.pal / v.nPal;
-    var r = alatN / palN;
-    var ecrit = function (valeur) { return String(valeur).replace(".", ","); };
+    var e = commun.ecrit;
+    var alatN = commun.arrondir(v.alat / v.nAlat, DECIMALES);
+    var palN = commun.arrondir(v.pal / v.nPal, DECIMALES);
+    var r = commun.arrondir(rapport(v.alat, v.nAlat, v.pal, v.nPal), DECIMALES);
+    var alat = e(v.alat) + " / " + e(v.nAlat);
+    var pal = e(v.pal) + " / " + e(v.nPal);
     return {
-      resultat: "R = " + f(r, 1),
+      resultat: "R = " + f(r, DECIMALES),
       calcul: [
-        "ALAT : " + ecrit(v.alat) + " / " + ecrit(v.nAlat) + " = " + f(alatN, 1) + " N",
-        "PAL : " + ecrit(v.pal) + " / " + ecrit(v.nPal) + " = " + f(palN, 1) + " N",
-        "R = " + f(alatN, 1) + " / " + f(palN, 1) + " = " + f(r, 1),
+        "ALAT : " + alat + " ≈ " + f(alatN, DECIMALES) + " N",
+        "PAL : " + pal + " ≈ " + f(palN, DECIMALES) + " N",
+        "R = (" + alat + ") / (" + pal + ") ≈ " + f(r, DECIMALES),
       ],
-      repere: "Selon la mise à jour de RUCAM (2016) et l'AASLD (2023) : " + profil(alatN, palN).texte + ".",
+      repere: profil(alatN, palN, r).texte,
     };
   }
 
@@ -76,8 +84,9 @@
         : resultat({ alat: lu.valeurs["r-alat"], nAlat: lu.valeurs["r-alat-n"], pal: lu.valeurs["r-pal"], nPal: lu.valeurs["r-pal-n"] });
       contenu.declarer = "../declarer.html";
       commun.ecrire(doc, sortie, contenu);
+      commun.marquer(doc, CHAMPS.map(function (c) { return c.id; }), lu.refuses);
     });
   }
 
-  return { rapport: rapport, profil: profil, resultat: resultat, init: init };
+  return { CHAMPS: CHAMPS, rapport: rapport, profil: profil, resultat: resultat, init: init };
 });

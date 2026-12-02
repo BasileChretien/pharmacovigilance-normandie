@@ -56,8 +56,8 @@ Pour un adulte. Le poids ne sert qu'à la formule de Cockcroft-Gault : laissez-l
   <div class="outil-champ">
     <label for="rein-age">Âge</label>
     <div class="outil-saisie">
-      <input id="rein-age" name="rein-age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="rein-aide">
-      <span class="outil-unite">ans</span>
+      <input id="rein-age" name="rein-age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="rein-age-aide">
+      <span class="outil-unite" id="rein-age-aide">ans, entre 18 et 110</span>
     </div>
   </div>
   <fieldset class="outil-choix">
@@ -68,22 +68,23 @@ Pour un adulte. Le poids ne sert qu'à la formule de Cockcroft-Gault : laissez-l
   <div class="outil-champ">
     <label for="rein-creatinine">Créatinine dans le sang</label>
     <div class="outil-saisie">
-      <input id="rein-creatinine" name="rein-creatinine" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rein-aide">
+      <input id="rein-creatinine" name="rein-creatinine" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rein-creatinine-aide-umol rein-creatinine-aide-mg">
       <select id="rein-unite" name="rein-unite" aria-label="Unité de la créatinine">
         <option value="umol" selected>µmol/L</option>
         <option value="mg">mg/dL</option>
       </select>
     </div>
+    <p class="outil-aide"><span id="rein-creatinine-aide-umol">En µmol/L, entre 20 et 2000.</span> <span id="rein-creatinine-aide-mg">En mg/dL, entre 0,2 et 25.</span></p>
   </div>
   <div class="outil-champ">
     <label for="rein-poids">Poids (facultatif)</label>
     <div class="outil-saisie">
-      <input id="rein-poids" name="rein-poids" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rein-aide">
-      <span class="outil-unite">kg</span>
+      <input id="rein-poids" name="rein-poids" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rein-poids-aide">
+      <span class="outil-unite" id="rein-poids-aide">kg, entre 30 et 250</span>
     </div>
   </div>
   <button type="submit" class="btn btn-primary">Calculer</button>
-  <p class="outil-aide" id="rein-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+  <p class="outil-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
 </form>
 <div id="outil-rein-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
 <noscript><p>Le calcul demande JavaScript. Les formules et les repères ci-dessous restent lisibles sans lui.</p></noscript>

@@ -41,33 +41,33 @@ Saisissez l'ALAT et les phosphatases alcalines (PAL) du même bilan, avec la lim
   <div class="outil-champ">
     <label for="r-alat">ALAT</label>
     <div class="outil-saisie">
-      <input id="r-alat" name="r-alat" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-aide">
-      <span class="outil-unite">UI/L</span>
+      <input id="r-alat" name="r-alat" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-alat-aide">
+      <span class="outil-unite" id="r-alat-aide">UI/L, entre 1 et 20000</span>
     </div>
   </div>
   <div class="outil-champ">
     <label for="r-alat-n">Limite supérieure de la normale de l'ALAT</label>
     <div class="outil-saisie">
-      <input id="r-alat-n" name="r-alat-n" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-aide">
-      <span class="outil-unite">UI/L</span>
+      <input id="r-alat-n" name="r-alat-n" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-alat-n-aide">
+      <span class="outil-unite" id="r-alat-n-aide">UI/L, entre 5 et 500</span>
     </div>
   </div>
   <div class="outil-champ">
     <label for="r-pal">Phosphatases alcalines (PAL)</label>
     <div class="outil-saisie">
-      <input id="r-pal" name="r-pal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-aide">
-      <span class="outil-unite">UI/L</span>
+      <input id="r-pal" name="r-pal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-pal-aide">
+      <span class="outil-unite" id="r-pal-aide">UI/L, entre 1 et 20000</span>
     </div>
   </div>
   <div class="outil-champ">
     <label for="r-pal-n">Limite supérieure de la normale des PAL</label>
     <div class="outil-saisie">
-      <input id="r-pal-n" name="r-pal-n" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-aide">
-      <span class="outil-unite">UI/L</span>
+      <input id="r-pal-n" name="r-pal-n" type="text" inputmode="decimal" autocomplete="off" aria-describedby="r-pal-n-aide">
+      <span class="outil-unite" id="r-pal-n-aide">UI/L, entre 5 et 500</span>
     </div>
   </div>
   <button type="submit" class="btn btn-primary">Calculer</button>
-  <p class="outil-aide" id="r-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+  <p class="outil-aide">Ce que vous saisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
 </form>
 <div id="outil-r-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
 <noscript><p>Le calcul demande JavaScript. La formule et les repères ci-dessous restent lisibles sans lui.</p></noscript>
@@ -90,7 +90,9 @@ Selon la mise à jour de la méthode RUCAM (Danan et Teschke, 2016) :
 - R ≤ 2 : atteinte **cholestatique** ;
 - 2 < R < 5 : atteinte **mixte**.
 
-L'AASLD (2023, recommandation 15) classe les atteintes avec les mêmes bornes. Sous les deux seuils de définition, l'outil calcule R mais ne nomme pas de profil.
+L'AASLD (2023, recommandation 15) classe les atteintes avec les mêmes bornes. Sous les deux seuils de définition de RUCAM, l'outil calcule R mais ne nomme pas de profil. Il arrondit R et les multiples de N à deux décimales, et c'est la valeur affichée qu'il compare aux seuils.
+
+L'AASLD définit de son côté l'atteinte « cliniquement significative » par d'autres critères, qui comptent aussi l'ASAT, la bilirubine et l'INR (recommandation 13) : l'outil ne les applique pas.
 
 ## Les limites
 

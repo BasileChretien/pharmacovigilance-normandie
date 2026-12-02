@@ -24,6 +24,7 @@
     mg: { id: "rein-creatinine", nom: "Créatinine", min: 0.2, max: 25, unite: "mg/dL" },
   };
   var POIDS = { id: "rein-poids", nom: "Poids", min: 30, max: 250, unite: "kg" };
+  var CHAMPS = [AGE, CREATININE.umol, CREATININE.mg, POIDS];
   // CKD-EPI 2009: κ and α by sex, and the factor for women.
   var CKD_EPI = { femme: { kappa: 0.7, alpha: -0.329, facteur: 1.018 }, homme: { kappa: 0.9, alpha: -0.411, facteur: 1 } };
   // Cockcroft-Gault with creatinine in µmol/L: the constant by sex.
@@ -58,9 +59,9 @@
     return ((140 - age) * poids * COCKCROFT[sexe]) / creatinineUmol;
   }
 
-  // The category of an estimated GFR, placed as it is written: rounded to the unit.
+  // The category of an estimated GFR, placed as it is shown: rounded to the unit.
   function categorie(dfg) {
-    var arrondi = Math.round(dfg);
+    var arrondi = commun.arrondir(dfg, 0);
     return CATEGORIES.filter(function (c) { return arrondi >= c.min; })[0];
   }
 
@@ -68,30 +69,33 @@
     return commun.formater(valeur, decimales).replace("-", "−");
   }
 
+  // The operands of a calculation line are what was typed; what the tool computed on the
+  // way (creatinine in mg/dL, SCr/κ) is rounded and written after « ≈ ».
   function resultat(saisie) {
     var f = commun.formater;
+    var e = commun.ecrit;
     var scr = enMgDl(saisie.creatinine, saisie.unite);
     var p = CKD_EPI[saisie.sexe];
     var dfg = ckdEpi2009(scr, saisie.age, saisie.sexe);
-    var rapport = f(scr / p.kappa, 2);
     var calcul = [];
     if (saisie.unite !== "mg") {
-      calcul.push("Créatinine : " + f(saisie.creatinine, 0) + " µmol/L / 88,4 = " + f(scr, 2) + " mg/dL");
+      calcul.push("Créatinine : " + e(saisie.creatinine) + " µmol/L / 88,4 ≈ " + f(scr, 2) + " mg/dL");
     }
+    calcul.push("SCr/κ : " + f(scr, 2) + " / " + e(p.kappa) + " ≈ " + f(scr / p.kappa, 2));
     calcul.push(
-      "CKD-EPI 2009 : 141 × min(" + rapport + " ; 1)^" + moins(p.alpha, 3) + " × max(" + rapport + " ; 1)^−1,209 × 0,993^" + f(saisie.age, 0) +
-      (saisie.sexe === "femme" ? " × 1,018" : "") + " = " + f(dfg, 1)
+      "CKD-EPI 2009 : 141 × min(SCr/κ ; 1)^" + moins(p.alpha, 3) + " × max(SCr/κ ; 1)^−1,209 × 0,993^" + e(saisie.age) +
+      (saisie.sexe === "femme" ? " × 1,018" : "") + " ≈ " + f(dfg, 1)
     );
     var texte = "DFG estimé (CKD-EPI 2009) : " + f(dfg, 0) + " mL/min/1,73 m².";
     if (saisie.poids === null) {
       calcul.push("Poids non saisi : la clairance de Cockcroft-Gault n'est pas calculée.");
     } else {
-      var umol = enUmol(saisie.creatinine, saisie.unite);
-      var clairance = cockcroft(saisie.age, saisie.poids, umol, saisie.sexe);
+      var clairance = cockcroft(saisie.age, saisie.poids, enUmol(saisie.creatinine, saisie.unite), saisie.sexe);
+      var creatinine = saisie.unite === "mg" ? "(" + e(saisie.creatinine) + " × 88,4)" : e(saisie.creatinine);
       texte += " Clairance de la créatinine (Cockcroft-Gault) : " + f(clairance, 0) + " mL/min.";
       calcul.push(
-        "Cockcroft-Gault : (140 − " + f(saisie.age, 0) + ") × " + String(saisie.poids).replace(".", ",") + " × " + f(COCKCROFT[saisie.sexe], 2) +
-        " / " + f(umol, 0) + " = " + f(clairance, 1) + " mL/min"
+        "Cockcroft-Gault : (140 − " + e(saisie.age) + ") × " + e(saisie.poids) + " × " + f(COCKCROFT[saisie.sexe], 2) +
+        " / " + creatinine + " ≈ " + f(clairance, 1) + " mL/min"
       );
     }
     var c = categorie(dfg);
@@ -108,22 +112,28 @@
     return Boolean(bouton && bouton.checked);
   }
 
-  // What the form holds: the values, or every refusal in the order of the fields.
+  // What the form holds: the values, or every refusal in the order of the fields, with the
+  // ids of the fields refused.
   function lire(doc) {
     var unite = (doc.getElementById("rein-unite") || {}).value === "mg" ? "mg" : "umol";
     var lu = commun.lireTout(doc, [AGE, CREATININE[unite]]);
     var erreurs = lu.erreurs.slice();
+    var refuses = lu.refuses.slice();
     var sexe = coche(doc, "rein-femme") ? "femme" : coche(doc, "rein-homme") ? "homme" : null;
     if (!sexe) erreurs.push("Sexe : choisissez femme ou homme.");
     var poids = null;
     var champPoids = doc.getElementById("rein-poids");
     if (champPoids && String(champPoids.value).trim() !== "") {
       var luPoids = commun.lire(doc, POIDS);
-      if (luPoids.erreur) erreurs.push(luPoids.erreur.replace(/\.$/, ", ou laissez le champ vide."));
-      else poids = luPoids.valeur;
+      if (luPoids.erreur) {
+        erreurs.push(luPoids.erreur.replace(/\.$/, ", ou laissez le champ vide."));
+        refuses.push(POIDS.id);
+      } else {
+        poids = luPoids.valeur;
+      }
     }
-    if (erreurs.length) return { erreurs: erreurs };
-    return { age: lu.valeurs["rein-age"], creatinine: lu.valeurs["rein-creatinine"], unite: unite, sexe: sexe, poids: poids };
+    if (erreurs.length) return { erreurs: erreurs, refuses: refuses };
+    return { age: lu.valeurs["rein-age"], creatinine: lu.valeurs["rein-creatinine"], unite: unite, sexe: sexe, poids: poids, refuses: [] };
   }
 
   function init(doc) {
@@ -137,8 +147,18 @@
       var contenu = saisie.erreurs ? { erreurs: saisie.erreurs } : resultat(saisie);
       contenu.declarer = "../declarer.html";
       commun.ecrire(doc, sortie, contenu);
+      commun.marquer(doc, [AGE.id, CREATININE.umol.id, POIDS.id], saisie.refuses);
     });
   }
 
-  return { enMgDl: enMgDl, enUmol: enUmol, ckdEpi2009: ckdEpi2009, cockcroft: cockcroft, categorie: categorie, resultat: resultat, init: init };
+  return {
+    CHAMPS: CHAMPS,
+    enMgDl: enMgDl,
+    enUmol: enUmol,
+    ckdEpi2009: ckdEpi2009,
+    cockcroft: cockcroft,
+    categorie: categorie,
+    resultat: resultat,
+    init: init,
+  };
 });

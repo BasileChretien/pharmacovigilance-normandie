@@ -61,17 +61,20 @@
     return nom + " : " + (seuil ? REPERES[seuil] : SOUS_LES_REPERES) + ".";
   }
 
+  // Both corrections in whole milliseconds, as they are shown: it is the shown value that
+  // is placed against the landmarks. The calculation is written from what was typed.
   function resultat(qt, frequence) {
     var f = commun.formater;
-    var intervalle = rr(frequence);
-    var b = bazett(qt, frequence);
-    var fri = fridericia(qt, frequence);
+    var e = commun.ecrit;
+    var b = commun.arrondir(bazett(qt, frequence), 0);
+    var fri = commun.arrondir(fridericia(qt, frequence), 0);
+    var rapport = "(60 / " + e(frequence) + ")";
     return {
       resultat: "Bazett : " + f(b, 0) + " ms. Fridericia : " + f(fri, 0) + " ms.",
       calcul: [
-        "RR = 60 / " + String(frequence).replace(".", ",") + " = " + f(intervalle, 3) + " s",
-        "Bazett : " + f(qt, 0) + " / √" + f(intervalle, 3) + " = " + f(b, 0) + " ms",
-        "Fridericia : " + f(qt, 0) + " / ∛" + f(intervalle, 3) + " = " + f(fri, 0) + " ms",
+        "RR = 60 / " + e(frequence) + " ≈ " + f(rr(frequence), 3) + " s",
+        "Bazett : " + e(qt) + " / √" + rapport + " ≈ " + f(b, 0) + " ms",
+        "Fridericia : " + e(qt) + " / ∛" + rapport + " ≈ " + f(fri, 0) + " ms",
       ],
       repere: ["Repères de l'AHA/ACCF (2010). " + repere("Bazett", b), repere("Fridericia", fri), limiteBazett(frequence)]
         .filter(Boolean)
@@ -90,8 +93,18 @@
       var contenu = lu.erreurs.length ? { erreurs: lu.erreurs } : resultat(lu.valeurs["qt-mesure"], lu.valeurs["qt-frequence"]);
       contenu.declarer = "../declarer.html";
       commun.ecrire(doc, sortie, contenu);
+      commun.marquer(doc, CHAMPS.map(function (c) { return c.id; }), lu.refuses);
     });
   }
 
-  return { rr: rr, bazett: bazett, fridericia: fridericia, situer: situer, limiteBazett: limiteBazett, resultat: resultat, init: init };
+  return {
+    CHAMPS: CHAMPS,
+    rr: rr,
+    bazett: bazett,
+    fridericia: fridericia,
+    situer: situer,
+    limiteBazett: limiteBazett,
+    resultat: resultat,
+    init: init,
+  };
 });

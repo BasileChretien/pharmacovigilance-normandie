@@ -13,11 +13,19 @@ test("a number typed the French way is read", () => {
   assert.equal(oc.nombre("0,85"), 0.85);
   assert.equal(oc.nombre("0.85"), 0.85);
   assert.equal(oc.nombre(" 1 200 "), 1200);
+  assert.equal(oc.nombre("12 500,5"), 12500.5);
+  assert.equal(oc.nombre("1,444"), 1.444); // a decimal comma, even before three digits
+  assert.equal(oc.nombre("1444"), 1444);
   assert.equal(oc.nombre("1 200,5"), 1200.5); // no-break space as thousands separator
 });
 
 test("what is not one plain positive number is refused", () => {
-  for (const texte of ["", "   ", "abc", "12a", "1,2,3", "1.2.3", "-5", "+5", "1e3", "Infinity", "0x10", ",", null, undefined]) {
+  const refuses = ["", "   ", "abc", "12a", "1,2,3", "1.2.3", "-5", "+5", "1e3", "Infinity", "0x10", ",", null, undefined];
+  // A space is a thousands separator or nothing: « 1 2 » is not 12.
+  refuses.push("1 2", "12 34", "1 2345", "1  200");
+  // « 1.444 » may be 1,444 or 1 444: the reader is asked to type it another way.
+  refuses.push("1.444", "12.500");
+  for (const texte of refuses) {
     assert.equal(oc.nombre(texte), null, String(texte));
   }
 });
@@ -27,6 +35,14 @@ test("a result is written with a decimal comma and the decimals asked for", () =
   assert.equal(oc.formater(445.94, 0), "446");
   assert.equal(oc.formater(0.846, 2), "0,85");
   assert.equal(oc.formater(100, 1), "100,0");
+});
+
+test("a value is rounded once, to the decimals it is shown with", () => {
+  assert.equal(oc.arrondir(4.996, 2), 5);
+  assert.equal(oc.arrondir(4.994, 2), 4.99);
+  assert.equal(oc.arrondir(500.3, 0), 500);
+  assert.equal(oc.ecrit(69.8), "69,8");
+  assert.equal(oc.ecrit(105), "105");
 });
 
 test("a field is read with its bounds, and says what it expects when it is refused", () => {
@@ -54,10 +70,26 @@ test("several fields are read together: every refusal is listed", () => {
   ];
   const lu = oc.lireTout(doc, champs);
   assert.deepEqual(lu.valeurs, { a: 10 });
+  assert.deepEqual(lu.refuses, ["b", "c"]);
   assert.deepEqual(lu.erreurs, [
     "B : saisissez un nombre entre 1 et 100 ms.",
     "C : saisissez un nombre entre 0,5 et 2.",
   ]);
+});
+
+test("refused fields are marked, the others cleared, and the first refused one takes the focus", () => {
+  const doc = fakeDocument();
+  const a = add(doc, "input", "a", { "aria-invalid": "true" });
+  const b = add(doc, "input", "b");
+  const c = add(doc, "input", "c");
+  const focus = [];
+  b.focus = () => focus.push("b");
+  c.focus = () => focus.push("c");
+  oc.marquer(doc, ["a", "b", "c", "absent"], ["b", "c"]);
+  assert.equal(a.getAttribute("aria-invalid"), null);
+  assert.equal(b.getAttribute("aria-invalid"), "true");
+  assert.equal(c.getAttribute("aria-invalid"), "true");
+  assert.deepEqual(focus, ["b"]);
 });
 
 test("a result is written with its calculation, its landmark and the link to report", () => {

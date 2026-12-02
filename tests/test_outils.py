@@ -25,8 +25,8 @@ PAGES = sorted(p for p in OUTILS.glob("*.qmd") if p.name != "index.qmd")
 SKIPPED = {"_site", "_templates", "docs", "node_modules", "bulletin", ".venv", ".quarto", "outils"}
 # A dose: a number and a unit of mass or of activity. « mg/dL » and « µmol/L » are units of a
 # laboratory result, not a dose.
-# A link to a page of outils/, in Markdown or in HTML, from the root or from a folder.
-LIEN_VERS_UN_OUTIL = re.compile(r"""(?:\]\(|href=["'])(?:\.\./)*outils/""")
+# A link to a page of outils/, inline, by reference or in HTML, from the root or a folder.
+LIEN_VERS_UN_OUTIL = re.compile(r"""(?:\]\(|href=["']|^\[[^\]\n]+\]:[ \t]*)(?:\.{0,2}/)*outils/""", re.MULTILINE)
 DOSE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:mg|g|µg|UI)\b(?!\s*/\s*d?[Ll])|\bposologie\b|\bmg/kg\b", re.IGNORECASE)
 
 
@@ -87,9 +87,16 @@ def test_no_published_page_links_to_a_tool():
 
 
 def test_quarto_renders_no_tool_by_default_and_all_of_them_on_trial(quarto):
-    assert not [p for p in _pages_rendues(quarto) if p.startswith("outils/")]
-    en_essai = [p for p in _pages_rendues(quarto, "--profile", "essai") if p.startswith("outils/")]
-    assert sorted(en_essai) == sorted(p.relative_to(ROOT).as_posix() for p in OUTILS.glob("*.qmd"))
+    publiees = _pages_rendues(quarto)
+    en_essai = _pages_rendues(quarto, "--profile", "essai")
+    outils = sorted(p.relative_to(ROOT).as_posix() for p in OUTILS.glob("*.qmd"))
+    assert not [p for p in publiees if p.startswith("outils/")]
+    assert sorted(p for p in en_essai if p.startswith("outils/")) == outils
+    # The default profile still renders the site: everything but the tools, the home page
+    # included. A profile that emptied the render would otherwise pass every check of a
+    # pull request, which renders the trial profile, and fail only on the Pages build.
+    assert "index.qmd" in publiees and "declarer.qmd" in publiees
+    assert sorted(publiees) == sorted(p for p in en_essai if p not in outils)
 
 
 # ---------- what each page holds ----------------------------------------------------------
@@ -133,7 +140,15 @@ def test_a_tool_loads_the_shared_script_then_its_own_and_starts_hidden(page):
 
 
 def test_the_link_pattern_knows_a_link_to_a_tool():
-    for texte in ("[QT](outils/qt-corrige.qmd)", "[QT](../outils/qt-corrige.qmd)", '<a href="../../outils/index.html">'):
+    liens = [
+        "[QT](outils/qt-corrige.qmd)",
+        "[QT](../outils/qt-corrige.qmd)",
+        "[QT](./outils/qt-corrige.qmd)",
+        "[QT](/outils/qt-corrige.qmd)",
+        '<a href="../../outils/index.html">',
+        "Voir [le QT][qt].\n\n[qt]: ../outils/qt-corrige.qmd",
+    ]
+    for texte in liens:
         assert LIEN_VERS_UN_OUTIL.search(texte), texte
     for texte in ("des outils/calculs en ligne", "[GPR](https://www.vidal.fr/gpr.html) (outils sur connexion)", "tools/outils/"):
         assert not LIEN_VERS_UN_OUTIL.search(texte), texte
