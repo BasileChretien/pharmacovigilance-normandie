@@ -1,0 +1,129 @@
+"""The QR code a page prints beside its address (tools/build/make_qr_fiches.py).
+
+What these tests hold:
+- the code holds the address the printed line gives, by the same rule as the filter
+  (assets/filters/page-meta.lua): `site-url` and the page's path, an index page being the
+  address of its folder;
+- one code per page that has a `statut`, and no other file in the folder;
+- the day `site-url` changes, every code changes with it;
+- a scanner reads the address back.
+The filter's side (the code placed in the page, for paper only) is in
+tests/test_page_meta_filter.py; the rendered site is held by tools/checks/check_qr_fiches.py.
+"""
+
+import io
+import re
+from pathlib import Path
+
+import pytest
+import segno
+from check_contrast import parse_scss_tokens
+from kit_qr import code_qr
+from liens_postprocess import site_url
+from make_qr_fiches import ROOT, a_un_statut, adresse_imprimee, fabriquer, pages
+from PIL import Image
+from test_kit_qr import lire_codes
+
+SITE = "https://exemple.test/site/"
+THEME = "$pv-ink: #10283a !default;\n$pv-paper: #ffffff !default;\n"
+BROUILLON = "---\ntitle: Fiche\nstatut: brouillon\n---\n\nTexte.\n"
+
+
+def _site(racine: Path, adresse: str = SITE) -> Path:
+    """A site of four pages: two sheets, a section index, and a page without statut."""
+    (racine / "assets").mkdir(parents=True)
+    (racine / "assets" / "theme.scss").write_text(THEME, encoding="utf-8")
+    (racine / "_quarto.yml").write_text(f'website:\n  title: "Site"\n  site-url: "{adresse}"\n', encoding="utf-8")
+    for page, texte in {
+        "medicaments/classes/ains.qmd": BROUILLON,
+        "bon-usage/index.qmd": BROUILLON,
+        "bon-usage/glossaire-index.qmd": BROUILLON.replace("brouillon", "relu"),
+        "index.qmd": "---\ntitle: Accueil\n---\n\nTexte.\n",
+        "comprendre/sans.qmd": "---\ntitle: Sans\nstatut: null\n---\n\nTexte.\n",
+        "docs/note.qmd": BROUILLON,
+    }.items():
+        (racine / page).parent.mkdir(parents=True, exist_ok=True)
+        (racine / page).write_text(texte, encoding="utf-8")
+    return racine
+
+
+# The addresses tests/test_page_meta_filter.py expects of the filter for the same pages.
+@pytest.mark.parametrize(
+    ("page", "adresse"),
+    [
+        ("medicaments/fiche.qmd", SITE + "medicaments/fiche.html"),
+        ("bon-usage/index.qmd", SITE + "bon-usage/"),
+        ("index.qmd", SITE),
+        ("bon-usage/glossaire-index.qmd", SITE + "bon-usage/glossaire-index.html"),
+    ],
+)
+def test_the_address_is_the_one_the_printed_line_gives(page, adresse):
+    assert adresse_imprimee(SITE, page) == adresse
+    assert adresse_imprimee(SITE.rstrip("/"), page) == adresse
+
+
+def test_only_a_page_with_a_statut_prints_its_address(tmp_path):
+    racine = _site(tmp_path / "site")
+    assert a_un_statut(racine / "medicaments/classes/ains.qmd")
+    assert not a_un_statut(racine / "index.qmd")
+    assert not a_un_statut(racine / "comprendre/sans.qmd")
+    assert pages(racine) == ["bon-usage/glossaire-index.qmd", "bon-usage/index.qmd", "medicaments/classes/ains.qmd"]
+
+
+def test_each_page_gets_the_code_of_its_address_and_the_folder_holds_nothing_else(tmp_path):
+    racine = _site(tmp_path / "site")
+    ancien = racine / "data" / "qr" / "medicaments" / "disparue.svg"
+    ancien.parent.mkdir(parents=True)
+    ancien.write_text("<svg/>", encoding="utf-8")
+    faits = fabriquer(racine)
+    assert sorted(faits) == pages(racine)
+    assert faits["medicaments/classes/ains.qmd"] == racine / "data" / "qr" / "medicaments" / "classes" / "ains.svg"
+    for page, fichier in faits.items():
+        assert fichier.read_text(encoding="utf-8") == code_qr(adresse_imprimee(SITE, page), "#10283a", "#ffffff", sans_taille=True)
+    assert not ancien.exists(), "a code left by a page that is gone is removed"
+    assert sorted(racine.joinpath("data", "qr").rglob("*.svg")) == sorted(faits.values())
+
+
+def test_the_code_has_no_size_of_its_own_and_draws_what_the_sized_one_draws():
+    adresse = SITE + "medicaments/classes/ains.html"
+    libre = code_qr(adresse, "#10283a", "#ffffff", sans_taille=True)
+    fixe = code_qr(adresse, "#10283a", "#ffffff")
+    assert re.search(r'<svg[^>]* viewBox="0 0 (\d+) \1"', libre) and " width=" not in libre.split(">")[0]
+    dessin = re.compile(r'<path class="qrline"[^>]* d="([^"]+)"')
+    assert dessin.search(libre).group(1) == dessin.search(fixe).group(1)
+
+
+def test_a_scanner_reads_the_printed_address_back():
+    adresse = adresse_imprimee(SITE, "bon-usage/index.qmd")
+    # The same code as the file holds (same content, same error correction), as pixels.
+    pixels = io.BytesIO()
+    segno.make(adresse, error="q", micro=False).save(pixels, kind="png", border=4, scale=4, dark="#10283a", light="#ffffff")
+    assert lire_codes(Image.open(pixels)) == [SITE + "bon-usage/"]
+
+
+def test_moving_the_site_changes_every_code(tmp_path):
+    avant = {p: f.read_text(encoding="utf-8") for p, f in fabriquer(_site(tmp_path / "avant")).items()}
+    apres = {p: f.read_text(encoding="utf-8") for p, f in fabriquer(_site(tmp_path / "apres", "https://autre.example/")).items()}
+    assert avant.keys() == apres.keys()
+    assert all(avant[page] != apres[page] for page in avant)
+    assert apres["bon-usage/index.qmd"] == code_qr("https://autre.example/bon-usage/", "#10283a", "#ffffff", sans_taille=True)
+
+
+# ---------- the site ----------------------------------------------------------------------
+
+
+def test_the_site_s_codes_are_those_of_its_pages_at_its_address(tmp_path):
+    faits = fabriquer(sortie=tmp_path / "qr")
+    assert sorted(faits) == pages(ROOT) and len(faits) > 60
+    couleurs = parse_scss_tokens((ROOT / "assets" / "theme.scss").read_text(encoding="utf-8"))
+    for page in ("declarer.qmd", "medicaments/classes/ains.qmd", "crpv/index.qmd"):
+        attendu = code_qr(adresse_imprimee(site_url(), page), couleurs["pv-ink"], couleurs["pv-paper"], sans_taille=True)
+        assert faits[page].read_text(encoding="utf-8") == attendu, page
+
+
+def test_the_codes_are_built_not_committed_and_built_before_each_render():
+    assert "data/qr/" in (ROOT / ".gitignore").read_text(encoding="utf-8").split()
+    for workflow in ("ci.yml", "pages.yml"):
+        texte = (ROOT / ".github" / "workflows" / workflow).read_text(encoding="utf-8")
+        assert texte.index("tools/build/make_qr_fiches.py") < texte.index("run: quarto render"), workflow
+    assert "tools/checks/check_qr_fiches.py" in (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")

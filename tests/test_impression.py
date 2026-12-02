@@ -99,6 +99,15 @@ def test_the_print_key_of_a_section_is_written_true_or_false():
         assert cc.imprimer_rules(texte) == [], fichier.relative_to(ROOT).as_posix()
 
 
+def test_the_qr_code_shows_on_paper_only():
+    assert re.search(r"\.qr-impression\s*\{\s*display:\s*none;\s*\}", SCREEN)
+    bloc = re.search(r"\.qr-impression\s*\{([^}]*)\}", PRINT).group(1)
+    assert re.search(r"display:\s*block;", bloc) and re.search(r"float:\s*right;", bloc)
+    # A size on paper, in millimetres: a code too small is not read by a phone.
+    largeur = float(re.search(r"width:\s*([\d.]+)mm;", bloc).group(1))
+    assert 20 <= largeur <= 35
+
+
 def test_the_printed_line_shows_on_paper_only():
     assert re.search(r"\.ligne-impression\s*\{\s*display:\s*none;\s*\}", SCREEN)
     assert re.search(r"\.ligne-impression\s*\{[^}]*display:\s*block;", PRINT)

@@ -34,10 +34,16 @@ jobs:
       # "[à compléter]", stops here.
       - name: Communication kit (documents to print)
         run: uv run python tools/build/make_kit.py
+      # The QR code each page prints beside its address: built before the render, which
+      # places it in the page (assets/filters/page-meta.lua).
+      - name: QR codes of the printed pages
+        run: uv run python tools/build/make_qr_fiches.py
       - name: Render the site
         run: quarto render
       - name: Communication kit published and linked
         run: uv run python tools/checks/check_kit.py
+      - name: Each printed page holds the QR code of its address
+        run: uv run python tools/checks/check_qr_fiches.py
       - name: Every section listed in its table of contents
         run: uv run python tools/checks/check_toc.py
       - name: Clickable phones and emails, new tab for other sites

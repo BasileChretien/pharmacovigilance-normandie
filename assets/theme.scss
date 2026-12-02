@@ -1953,8 +1953,18 @@ a[href^="tel:"]::after {
 // the data-texte attribute that page-meta.lua writes, so that on screen it is nothing,
 // for a screen reader and for the search index alike.
 .ligne-impression { display: none; }
+// The QR code of that address (page-meta.lua, tools/build/make_qr_fiches.py): on paper
+// only, at the right of the line and of what follows.
+.qr-impression { display: none; }
 
 @media print {
+  .qr-impression {
+    display: block;
+    float: right;
+    width: 24mm;
+    margin: 0 0 3mm 5mm;
+  }
+  .qr-impression svg { display: block; width: 100%; height: auto; }
   .ligne-impression {
     display: block;
     margin: 0 0 1rem;

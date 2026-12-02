@@ -10,7 +10,8 @@
 -- 5. Turns bracketed placeholders ("[à compléter : source]", "[Prénom Nom]") into badges.
 -- 6. For paper: a print button on the pages whose front matter (or section _metadata.yml)
 --    says imprimer: true, and on every page with a statut a line that only prints, with
---    the page's address (site-url of _quarto.yml) and its review state.
+--    the page's address (site-url of _quarto.yml) and its review state, and the QR code of
+--    that address when tools/build/make_qr_fiches.py has made it (data/qr/).
 
 local stringify = pandoc.utils.stringify
 
@@ -256,6 +257,25 @@ local function adresse_page()
   -- A file named index is the address of its folder; "glossaire-index" is not.
   local chemin = ("/" .. page):gsub("%.[^./]+$", ".html"):gsub("/index%.html$", "/")
   return (site:gsub("/+$", "")) .. chemin
+end
+
+-- The QR code of that address, made before the render by tools/build/make_qr_fiches.py
+-- (data/qr/<page>.svg), or nil when it was not built: the page then prints its address
+-- without a code. tools/checks/check_qr_fiches.py holds the rendered site to having it.
+local function qr_page()
+  local page = page_relative()
+  local input, offset = page_and_offset()
+  if page == nil then
+    return nil
+  end
+  local chemin = pandoc.path.join({ pandoc.path.directory(input), offset, "data", "qr", (page:gsub("%.[^./]+$", ".svg")) })
+  local ouvert, fichier = pcall(io.open, chemin, "r")
+  if not ouvert or not fichier then
+    return nil
+  end
+  local svg = fichier:read("a")
+  fichier:close()
+  return svg:match("^%s*<svg") and svg or nil
 end
 
 -- Whether and when the page was reviewed, as "Sources et relecture" says it.
@@ -791,6 +811,14 @@ function Pandoc(doc)
     local adresse = adresse_page()
     local texte = (adresse and string.format(libelles.imprime_depuis, adresse) or "")
       .. texte_relecture(meta, libelles) .. libelles.imprime_a_jour
+    -- The QR code of the address, for paper only like the line: hidden on screen by
+    -- theme.scss, and from assistive technologies (the address is written in the line).
+    -- Inlined, so that it is there when the page is printed: an image that is not shown
+    -- may not be loaded yet.
+    local qr = adresse and qr_page()
+    if qr then
+      entete:insert(pandoc.RawBlock("html", '<div class="qr-impression" aria-hidden="true">' .. qr .. "</div>"))
+    end
     entete:insert(pandoc.Div({}, pandoc.Attr("", { "ligne-impression" }, { { "data-texte", texte } })))
   end
   entete:extend(doc.blocks)

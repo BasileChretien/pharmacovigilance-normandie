@@ -320,3 +320,58 @@ def test_a_page_whose_name_ends_in_index_keeps_its_own_address(tmp_path):
     assert _ligne(html).startswith(
         "Page imprimée depuis https://exemple.test/site/bon-usage/glossaire-index.html. "
     )
+
+
+# ---------- the QR code of the printed address ---------------------------------------------
+
+QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9" class="segno"><path class="qrline" stroke="#10283a" d="M4 4.5h1"/></svg>'
+
+
+def _avec_qr(tmp_path: Path, page: str = "medicaments/fiche.qmd") -> None:
+    """The code tools/build/make_qr_fiches.py would have made for `page`."""
+    fichier = (tmp_path / "data" / "qr" / page).with_suffix(".svg")
+    fichier.parent.mkdir(parents=True)
+    fichier.write_text(QR, encoding="utf-8")
+
+
+def test_a_page_carries_the_qr_code_of_its_address_before_its_printed_line(tmp_path):
+    _avec_qr(tmp_path)
+    html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
+    assert html.count('<div class="qr-impression" aria-hidden="true">') == 1
+    bloc = html.split('<div class="qr-impression" aria-hidden="true">')[1].split("</div>")[0]
+    assert 'd="M4 4.5h1"' in bloc and "<svg" in bloc
+    assert html.index('class="qr-impression"') < html.index(LIGNE), "floated at the right of the line and of what follows"
+
+
+def test_the_qr_code_of_a_page_in_a_folder_is_found_from_the_root(tmp_path):
+    _avec_qr(tmp_path, "bon-usage/index.qmd")
+    html, _ = _render_project(tmp_path, None, page="bon-usage/index.qmd", texte=BROUILLON, config=SITE)
+    assert 'class="qr-impression"' in html
+
+
+def test_without_its_code_a_page_still_prints_its_address(tmp_path):
+    # The codes are built before the render; a preview without them shows the line alone.
+    html, _ = _render_project(tmp_path, DONNEES, texte=BROUILLON, config=SITE)
+    assert "qr-impression" not in html
+    assert _ligne(html).startswith("Page imprimée depuis https://exemple.test/site/medicaments/fiche.html. ")
+
+
+def test_a_page_that_prints_no_address_carries_no_code(tmp_path):
+    # Without a statut there is no line; without a site-url the line has no address.
+    _avec_qr(tmp_path)
+    sans_statut, _ = _render_project(tmp_path, None, config=SITE)
+    assert "qr-impression" not in sans_statut
+    autre = tmp_path / "autre"
+    autre.mkdir()
+    _avec_qr(autre)
+    sans_adresse, _ = _render_project(autre, None, texte=BROUILLON)
+    assert "qr-impression" not in sans_adresse
+
+
+def test_a_file_that_is_not_an_svg_is_not_placed_in_the_page(tmp_path):
+    fichier = tmp_path / "data" / "qr" / "medicaments" / "fiche.svg"
+    fichier.parent.mkdir(parents=True)
+    fichier.write_text("<script>alert(1)</script>", encoding="utf-8")
+    html, _ = _render_project(tmp_path, None, texte=BROUILLON, config=SITE)
+    assert "qr-impression" not in html and "alert(1)" not in html
+
