@@ -65,8 +65,9 @@ par page (`docs/relecture.md`).
       déclarations par département et par année (rapports d'activité, normandie/chiffres) ;
       plan d'accès de chaque centre (image libre de droits ou plan du CHU autorisé, crpv/acces).
 - [ ] Outils cliniques (plan du 02/12/2026) : avis écrit sur la question du dispositif médical
-      (règlement (UE) 2017/745) avant toute mise en ligne publique, et mesure d'audience en place
-      (proposition Matomo, a-propos/mentions-legales).
+      (règlement (UE) 2017/745) et mesure d'audience en place (proposition Matomo,
+      a-propos/mentions-legales), avant le lancement du site. Les outils sont visibles sur le
+      prototype, non indexé, depuis le 02/12/2026.
 
 ## Plan du 02/12/2026
 
@@ -104,15 +105,19 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [x] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer
          (medicaments/situations/vaccins, 02/12/2026 ; points à relire : `docs/relecture.md`).
 4. Outils cliniques, en essai (`docs/outils.md`)
-   - [x] Hors du site publié tant que l'avis écrit et la mesure d'audience manquent : le profil
-         Quarto par défaut, « public », retire `outils/` du rendu ; `quarto preview --profile
-         essai` les montre (02/12/2026, `tests/test_outils.py`).
+   - [x] En ligne sur le prototype, avec la mention « en essai » (décision du 02/12/2026 : tout
+         ce qui est construit se voit sur le prototype). Entrée « Outils » du menu, lien de la
+         page d'accueil pour les professionnels.
+   - [ ] Avant le lancement du site, et non du prototype : avis écrit sur la question du
+         dispositif médical (règlement (UE) 2017/745), mesure d'audience, et comparaison des
+         tables d'imputabilité à l'article d'origine. Le prototype reste non indexé (`noindex`).
    - [x] Quatre outils où la question suivante est « un médicament est-il en cause ? ». Faits le
          02/12/2026 : QT corrigé, fonction rénale (CKD-EPI 2009 sans facteur ethnique,
          Cockcroft-Gault), rapport R des atteintes hépatiques médicamenteuses, méthode française
          d'imputabilité dans sa réactualisation de 2011 (version choisie le 02/12/2026). Ses
          tables sont reprises de deux publications qui les reproduisent : à comparer à l'article
-         d'origine, payant, avant toute publication (`docs/relecture.md`).
+         d'origine, payant, avant le lancement du site (`docs/relecture.md`). L'outil est sur
+         le prototype sans cette comparaison, et sa page le dit.
    - [x] Chaque page montre la formule et le calcul, cite les seuils de sa source, ne donne
          aucune dose et montre toujours le lien pour déclarer. Formules testées sur des exemples
          publiés (`tests/js/`). Points à relire : `docs/relecture.md`.
