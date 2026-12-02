@@ -103,7 +103,7 @@ Certains vaccins contiennent un microbe vivant. Ce microbe a été affaibli pour
 - la tuberculose : le BCG (bacille de Calmette et Guérin) ;
 - les rotavirus.
 
-Les autres vaccins ne contiennent pas de microbe vivant. C'est le cas des vaccins contre la grippe faits en piqûre.
+Cette liste n'est pas complète. D'autres vaccins ne contiennent pas de microbe vivant. C'est le cas des vaccins contre la grippe faits en piqûre.
 
 ### Qui ne doit pas recevoir un vaccin vivant ?
 
