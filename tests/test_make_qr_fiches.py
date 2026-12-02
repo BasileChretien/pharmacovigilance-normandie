@@ -102,6 +102,15 @@ def test_the_folders_left_out_are_read_in_the_render_list(tmp_path):
     assert dossiers_exclus(sans) == set()
 
 
+@pytest.mark.parametrize("motif", ["!crpv/brouillons/", "!/docs/", "!docs", "!medicaments/essai.qmd", "!essai.qmd", "!brouillon-*/"])
+def test_an_exclusion_the_builder_does_not_read_stops_it(tmp_path, motif):
+    # Ignored, it would give a code to a page Quarto does not render.
+    config = tmp_path / "_quarto.yml"
+    config.write_text(f'project:\n  render:\n    - "*.qmd"\n    - "{motif}"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="n'est pas comprise"):
+        dossiers_exclus(config)
+
+
 @pytest.mark.parametrize(
     ("page", "rendue"),
     [

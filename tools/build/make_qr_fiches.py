@@ -67,10 +67,26 @@ def dossiers_exclus(config: Path) -> set[str]:
     Quarto reads these patterns as a .gitignore does: a folder of that name is left out at
     any depth (seen with `quarto inspect`, Quarto 1.10; tests/test_make_qr_fiches.py asks
     Quarto again for the real site).
+
+    Two forms are read: a folder by its name (« !docs/ ») and a file that is not a page
+    (« !README.md »), which changes nothing here. Any other exclusion (a path, a page, a
+    name without its slash) stops the build: ignored, it would give a code to a page
+    Quarto does not render.
     """
     projet = (yaml.safe_load(config.read_text(encoding="utf-8")) or {}).get("project") or {}
-    motifs = [m for m in projet.get("render") or [] if isinstance(m, str)]
-    return {m[1:-1] for m in motifs if m.startswith("!") and m.endswith("/") and "/" not in m[1:-1]}
+    exclus: set[str] = set()
+    for motif in projet.get("render") or []:
+        if not isinstance(motif, str) or not motif.startswith("!"):
+            continue
+        nom = motif[1:]
+        if nom.endswith("/") and nom[:-1] and not set(nom[:-1]) & set("/*?["):
+            exclus.add(nom[:-1])
+        elif set(nom) & set("/*?[") or nom.endswith(".qmd") or "." not in nom:
+            raise ValueError(
+                f"{config.name} : l'exclusion « {motif} » de `render:` n'est pas comprise par make_qr_fiches.py "
+                "(il lit « !dossier/ » et « !fichier.md »)"
+            )
+    return exclus
 
 
 def dans_le_site(page: str, exclus: set[str]) -> bool:
