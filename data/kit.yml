@@ -1,0 +1,80 @@
+# The communication kit: documents to print, built by tools/build/make_kit.py.
+#
+# This file holds titles and labels only. Every sentence about a medicine is read from a
+# page of the site (`blocs`), so a printed document never says what its page does not:
+#   bloc: a-retenir | quand-consulter   the box of that class on the page
+#   section: "Repérer"                  the list under that heading
+#   commence_par: "En EHPAD"            only the items that begin so
+# No address and no phone number here: the QR code is made from `site-url` (_quarto.yml)
+# and `cible`, the contacts come from data/contacts.yml (tests/test_make_kit.py).
+documents:
+  - id: affiche
+    gabarit: affiche
+    fichier: affiche-declarer.pdf
+    nom: "Affiche pour la salle d'attente ou l'officine"
+    format: "A4"
+    titre: "Un effet inattendu après un médicament ?"
+    cible: declarer.qmd
+    invite: "Déclarer en ligne"
+    blocs:
+      - page: declarer.qmd
+        bloc: a-retenir
+
+  - id: memo-ehpad
+    gabarit: memo
+    fichier: memo-ehpad.pdf
+    nom: "Mémo pour l'EHPAD et les soins à domicile"
+    format: "A4"
+    titre: "Personne âgée : repérer un effet indésirable"
+    cible: medicaments/situations/sujet-age.qmd
+    invite: "La fiche complète"
+    blocs:
+      - titre: "Repérer"
+        page: medicaments/situations/sujet-age.qmd
+        section: "Repérer"
+      - titre: "Que faire"
+        page: declarer.qmd
+        section: "Vous êtes un professionnel de santé ou un soignant"
+        commence_par: "En EHPAD"
+
+  - id: fiche-anticoagulants
+    gabarit: fiches
+    fichier: fiche-anticoagulants-oraux.pdf
+    nom: "Fiche comptoir : anticoagulants oraux"
+    format: "4 fiches A6 sur une page A4"
+    cible: medicaments/classes/anticoagulants-oraux.qmd
+    invite: "La fiche complète"
+    blocs: &fiche
+      - titre: "À retenir"
+        bloc: a-retenir
+        ton: retenir
+      - titre: "Quand consulter"
+        bloc: quand-consulter
+        ton: consulter
+
+  - id: fiche-methotrexate
+    gabarit: fiches
+    fichier: fiche-methotrexate.pdf
+    nom: "Fiche comptoir : méthotrexate par voie orale"
+    format: "4 fiches A6 sur une page A4"
+    cible: medicaments/classes/methotrexate.qmd
+    invite: "La fiche complète"
+    blocs: *fiche
+
+  - id: fiche-ains
+    gabarit: fiches
+    fichier: fiche-ains.pdf
+    nom: "Fiche comptoir : anti-inflammatoires (AINS)"
+    format: "4 fiches A6 sur une page A4"
+    cible: medicaments/classes/ains.qmd
+    invite: "La fiche complète"
+    blocs: *fiche
+
+  - id: fiche-opioides
+    gabarit: fiches
+    fichier: fiche-opioides.pdf
+    nom: "Fiche comptoir : antalgiques opioïdes"
+    format: "4 fiches A6 sur une page A4"
+    cible: medicaments/classes/opioides.qmd
+    invite: "La fiche complète"
+    blocs: *fiche
