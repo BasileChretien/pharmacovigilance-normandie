@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 384" width="440" height="384" font-family="'Atkinson Hyperlegible Next Variable', system-ui, sans-serif" font-size="16" fill="currentColor">
+  <!-- Common reaction: dashed border, passes on its own -->
+  <rect x="9" y="9" width="422" height="114" rx="8" fill="#ffffff" stroke="#0b6b45" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="24" y="36" font-size="18" font-weight="700" fill="#10283a">Réaction courante</text>
+  <text x="24" y="60" fill="#10283a">Douleur à l'endroit de la piqûre,</text>
+  <text x="24" y="82" fill="#10283a">fièvre, fatigue ou maux de tête.</text>
+  <text x="24" y="108" font-size="17" font-weight="700" fill="#10283a">Passe le plus souvent en quelques jours.</text>
+
+  <!-- Worrying or unexpected effect: light fill, solid border -->
+  <rect x="9" y="135" width="422" height="114" rx="8" fill="#fdf1d8" stroke="#7a4f00" stroke-width="2"/>
+  <text x="24" y="162" font-size="18" font-weight="700" fill="#7a4f00">Effet qui vous inquiète</text>
+  <text x="24" y="186" fill="#10283a">ou qui n'est pas écrit dans la notice.</text>
+  <text x="24" y="212" font-size="17" font-weight="700" fill="#10283a">Parlez-en à votre médecin ou à votre</text>
+  <text x="24" y="234" font-size="17" font-weight="700" fill="#10283a">pharmacien, et déclarez-le.</text>
+
+  <!-- Emergency: dark solid fill -->
+  <rect x="8" y="260" width="424" height="116" rx="8" fill="#b3261e"/>
+  <text x="24" y="288" font-size="18" font-weight="700" fill="#ffffff">Urgence</text>
+  <text x="24" y="312" fill="#ffffff">Gonflement du visage ou de la gorge,</text>
+  <text x="24" y="334" fill="#ffffff">gêne pour respirer, malaise.</text>
+  <text x="24" y="360" font-size="17" font-weight="700" fill="#ffffff">Appelez le 15 ou le 112.</text>
+</svg>

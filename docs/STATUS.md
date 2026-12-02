@@ -99,7 +99,8 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [ ] À faire approuver avec les logos et la mascotte : l'affiche montre la mascotte et la
          marque du site, sans logo des CHU.
 3. Vaccination
-   - [ ] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer.
+   - [x] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer
+         (medicaments/situations/vaccins, 02/12/2026 ; points à relire : `docs/relecture.md`).
 4. Outils cliniques, en essai
    - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? » : QT
          corrigé, fonction rénale (Cockcroft-Gault, CKD-EPI 2009), rapport R des atteintes
