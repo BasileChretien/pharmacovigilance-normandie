@@ -1,0 +1,26 @@
+# Contact details printed by the communication kit (tools/build/make_kit.py).
+# The pages still type these numbers by hand (docs/STATUS.md, plan of 02/12/2026):
+# tests/test_contacts.py holds this file to the ANSM list (data/crpv-france.json) and to
+# the site's footer, so a number that changes in one place fails the tests in the other.
+crpv:
+  - id: caen
+    nom: "CRPV de Caen"
+    departements: [Calvados, Manche, Orne]
+    telephone: "02 31 06 46 72"
+    courriel: "pharmacovigilance@chu-caen.fr"
+  - id: rouen
+    nom: "CRPV de Rouen"
+    departements: [Eure, Seine-Maritime]
+    telephone: "02 32 88 90 79"
+    courriel: "pharmacovigilance@chu-rouen.fr"
+
+# As on the home page and on normandie/qui-contacter.qmd, which give their sources.
+urgences:
+  - id: vitale
+    libelle: "Urgence vitale"
+    numeros: ["15", "112"]
+  - id: antipoison
+    libelle: "Intoxication"
+    nom: "centre antipoison d'Angers"
+    numeros: ["02 41 48 21 21"]
+    precision: "24 heures sur 24"

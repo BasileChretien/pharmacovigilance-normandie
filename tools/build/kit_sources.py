@@ -1,0 +1,136 @@
+"""Read from a page of the site the sentences a document of the kit prints.
+
+The kit (data/kit.yml, tools/build/make_kit.py) never types a sentence about a medicine:
+it takes the items of a box of the page (`::: {.a-retenir}`) or of the list under one of
+its headings. A page that changes changes its document at the next build; a page that
+loses the box, or gains a mark "[à compléter…]" in it, stops the build.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import yaml
+
+NBSP = " "
+_EN_TETE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+_PUCE = re.compile(r"^[-*] +(.*)$")
+_TITRE = re.compile(r"^#{2,6} +(.*?)(?: *\{[^}]*\})? *$")
+_LIEN = re.compile(r"\[([^\]\[]+)\]\([^)]*\)")
+_CROCHETS = re.compile(r"\[\[([^\]]+)\]\]\{\.crochets\}")
+_GRAS = re.compile(r"\*\*(.+?)\*\*")
+# French spacing: the sign stays on the line of its word, a number in one piece.
+_AVANT_SIGNE = re.compile(r" ([?!;:»%])")
+_DANS_NOMBRE = re.compile(r"(?<=\d) (?=\d)")
+# Words that point elsewhere on the web page: on paper they point nowhere.
+_RENVOI = re.compile(r"\b(plus bas|plus haut|ci-dessous|ci-dessus|ci-après|ci-contre)\b", re.IGNORECASE)
+
+
+class SourceKit(ValueError):
+    """A page does not give what the kit asks of it."""
+
+
+def lire(page: Path) -> tuple[dict, str]:
+    """The front matter and the body of a page."""
+    texte = page.read_text(encoding="utf-8").replace("\r\n", "\n")
+    en_tete = _EN_TETE.match(texte)
+    if not en_tete:
+        raise SourceKit(f"{page.name} : en-tête introuvable")
+    return yaml.safe_load(en_tete.group(1)) or {}, texte[en_tete.end() :]
+
+
+def _puces(lignes: list[str]) -> list[str]:
+    """The items of the first list in these lines; a line that follows an item continues it."""
+    puces: list[str] = []
+    for ligne in lignes:
+        puce = _PUCE.match(ligne.strip())
+        if puce:
+            puces.append(puce.group(1).strip())
+        elif ligne.strip() and puces:
+            puces[-1] += " " + ligne.strip()
+        elif puces:
+            break
+    return puces
+
+
+def puces_du_bloc(corps: str, classe: str) -> list[str]:
+    """The items of the box `::: {.classe}` of the page."""
+    lignes = corps.split("\n")
+    ouverture = re.compile(r"^:::+ *\{[^}]*\." + re.escape(classe) + r"[ }]")
+    for numero, ligne in enumerate(lignes):
+        if ouverture.match(ligne):
+            fin = next(
+                (i for i in range(numero + 1, len(lignes)) if lignes[i].startswith(":::")),
+                len(lignes),
+            )
+            return _puces(lignes[numero + 1 : fin])
+    return []
+
+
+def puces_de_la_section(corps: str, titre: str) -> list[str]:
+    """The items of the first list under the heading `titre`, before the next heading."""
+    lignes = corps.split("\n")
+    for numero, ligne in enumerate(lignes):
+        trouve = _TITRE.match(ligne)
+        if trouve and trouve.group(1).strip() == titre:
+            fin = next(
+                (i for i in range(numero + 1, len(lignes)) if _TITRE.match(lignes[i])),
+                len(lignes),
+            )
+            return _puces(lignes[numero + 1 : fin])
+    return []
+
+
+def typographie(texte: str) -> str:
+    """No line break before ? ! ; : » or after «, nor inside a number (a phone, 39 89)."""
+    texte = _AVANT_SIGNE.sub(NBSP + r"\1", texte).replace("« ", "«" + NBSP)
+    return _DANS_NOMBRE.sub(NBSP, texte)
+
+
+def en_clair(markdown: str) -> list[dict]:
+    """A sentence of a page as pieces of plain text, each bold or not.
+
+    Links keep their words. A mark "[à compléter…]", or any other bracket, is refused:
+    an unfinished sentence is not printed. So is a sentence that sends the reader "plus
+    bas" or "ci-dessous": the page must say it in words that also hold on paper.
+    """
+    renvoi = _RENVOI.search(markdown)
+    if renvoi:
+        raise SourceKit(f"renvoi à la page (« {renvoi.group(0)} ») dans une phrase imprimée : {markdown!r}")
+    texte = _CROCHETS.sub(lambda m: "⟦" + m.group(1) + "⟧", markdown)
+    texte = _LIEN.sub(r"\1", texte)
+    if "[" in texte or "]" in texte:
+        raise SourceKit(f"phrase à compléter ou crochet inattendu : {markdown!r}")
+    texte = texte.replace("⟦", "[").replace("⟧", "]")
+    morceaux: list[dict] = []
+    position = 0
+    for gras in _GRAS.finditer(texte):
+        morceaux.append({"texte": texte[position : gras.start()], "gras": False})
+        morceaux.append({"texte": gras.group(1), "gras": True})
+        position = gras.end()
+    morceaux.append({"texte": texte[position:], "gras": False})
+    if any("*" in m["texte"] or "`" in m["texte"] for m in morceaux):
+        raise SourceKit(f"mise en forme non prise en charge : {markdown!r}")
+    return [{**m, "texte": typographie(m["texte"])} for m in morceaux if m["texte"]]
+
+
+def puces(racine: Path, demande: dict, page_par_defaut: str) -> tuple[str, list[list[dict]]]:
+    """The page a block of data/kit.yml reads, and its items as pieces of text."""
+    page = demande.get("page", page_par_defaut)
+    _, corps = lire(racine / page)
+    if "bloc" in demande:
+        ou, brutes = f"encadré .{demande['bloc']}", puces_du_bloc(corps, demande["bloc"])
+    elif "section" in demande:
+        ou, brutes = f"titre « {demande['section']} »", puces_de_la_section(corps, demande["section"])
+    else:
+        raise SourceKit(f"{page} : ni `bloc` ni `section` dans data/kit.yml")
+    debut = demande.get("commence_par")
+    if debut:
+        brutes = [p for p in brutes if p.lstrip("*").startswith(debut)]
+    if not brutes:
+        raise SourceKit(f"{page} : aucune puce sous {ou}" + (f" qui commence par « {debut} »" if debut else ""))
+    try:
+        return page, [en_clair(p) for p in brutes]
+    except SourceKit as erreur:
+        raise SourceKit(f"{page}, {ou} : {erreur}") from erreur

@@ -57,6 +57,11 @@ jobs:
         run: |
           python3 tools/build/fetch_revues.py || echo "::warning::Journal feed: not every journal could be read; the reason is in this step's log."
           python3 tools/build/make_revues_page.py || echo "::warning::Journal feed: the page keeps the list committed in _includes/revues.md."
+      # The documents to print of the communication kit, each with the QR code of the site's
+      # address of the day (site-url in _quarto.yml). Its QR library comes with uv.
+      - uses: astral-sh/setup-uv@v10.4.0
+      - name: Build the communication kit
+        run: uv run --no-dev python tools/build/make_kit.py
       # The post-render script (tools/build/search_postprocess.py) uses the runner's python3.
       - name: Render the site
         run: quarto render

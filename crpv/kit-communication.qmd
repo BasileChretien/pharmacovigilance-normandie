@@ -1,0 +1,39 @@
+---
+title: "Kit de communication"
+description: "Une affiche, un mémo et des fiches à imprimer pour faire connaître la pharmacovigilance dans une salle d'attente, une officine ou un EHPAD."
+public: [professionnels]
+type: institutionnel
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+---
+
+Ces documents sont faits pour être imprimés, puis affichés ou remis aux patients. Chacun porte un code QR qui mène à la page du site, et les numéros des deux centres.
+
+::: {.callout-warning}
+## Des épreuves pour le moment
+
+Tant que le site est un prototype, chaque document porte la mention « épreuve ». Ne l'affichez pas et ne le remettez pas à un patient : son code QR mène à une adresse provisoire, et ses pages ne sont pas encore relues. La mention disparaîtra d'elle-même quand le site aura son adresse définitive et que la page aura été relue.
+:::
+
+## Les documents
+
+- [Affiche pour la salle d'attente ou l'officine (PDF, A4)](../assets/kit/affiche-declarer.pdf) : que faire après un effet inattendu, et comment le déclarer.
+- [Mémo pour l'EHPAD et les soins à domicile (PDF, A4)](../assets/kit/memo-ehpad.pdf) : repérer un effet indésirable chez une personne âgée.
+- Fiches comptoir, à glisser dans le sac avec l'ordonnance (PDF, quatre fiches par page A4) :
+  - [anticoagulants oraux](../assets/kit/fiche-anticoagulants-oraux.pdf) ;
+  - [méthotrexate par voie orale](../assets/kit/fiche-methotrexate.pdf) ;
+  - [anti-inflammatoires (AINS)](../assets/kit/fiche-ains.pdf) ;
+  - [antalgiques opioïdes](../assets/kit/fiche-opioides.pdf).
+
+## Comment imprimer
+
+- Imprimez sur du papier A4, en « taille réelle » (100 %), sans mise à l'échelle.
+- Pour les fiches comptoir, coupez la page en quatre le long des pointillés.
+
+## D'où vient le texte
+
+Aucune phrase sur un médicament n'est écrite pour ces documents. Chaque fiche reprend les encadrés « À retenir » et « Quand consulter » de sa page sur le site. Le mémo reprend la fiche [Médicaments et personnes âgées](../medicaments/situations/sujet-age.qmd). L'affiche reprend la page [Déclarer un effet indésirable](../declarer.qmd).
+
+Les documents sont refaits à chaque mise à jour du site. Une page corrigée corrige donc sa fiche. La date d'édition est écrite au bas de chaque document : comparez-la à celle du document que vous avez imprimé.

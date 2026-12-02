@@ -66,6 +66,7 @@ listing:
         <li><a href="comprendre/lire-une-notice.html">Comprendre la notice</a></li>
         <li><a href="bon-usage/quand-prendre.html">Quand prendre ses médicaments</a></li>
         <li><a href="medicaments/situations/conduite.html">Médicaments et conduite</a></li>
+        <li><a href="medicaments/situations/grossesse-allaitement.html">Grossesse et allaitement</a></li>
         <li><a href="declarer.html">Déclarer un effet indésirable</a></li>
       </ul>
     </div>
@@ -75,6 +76,7 @@ listing:
       <ul>
         <li><a href="bon-usage/interactions-ville.html">Interactions fréquentes en ville</a></li>
         <li><a href="bon-usage/cytochromes.html">Tableau des cytochromes</a></li>
+        <li><a href="medicaments/situations/grossesse-allaitement.html#pour-les-professionnels">Grossesse et allaitement</a></li>
         <li><a href="declarer.html#professionnels">Déclarer quand on est professionnel</a></li>
         <li><a href="poser-une-question.html">Poser une question au CRPV</a></li>
       </ul>
