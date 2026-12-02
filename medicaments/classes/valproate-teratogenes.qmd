@@ -15,9 +15,9 @@ sources:
   - titre: "ANSM, « Valproate et risques pour l'enfant à naître : les conditions de prescription et de délivrance évoluent pour les adolescents et les hommes susceptibles d'avoir des enfants » (13/12/2024, mis à jour le 06/11/2025)"
     url: "https://ansm.sante.fr/actualites/valproate-et-risques-pour-lenfant-a-naitre-les-conditions-de-prescription-et-de-delivrance-evoluent-pour-les-adolescents-et-les-hommes-susceptibles-davoir-des-enfants"
     consulte_le: 2026-11-28
-  - titre: "ANSM, Guide valproate et dérivés destiné aux professionnels de santé, version 8, novembre 2025"
-    url: "https://ansm.sante.fr/uploads/2025/12/17/20251217-marr-valproate-guide-pds-2.pdf"
-    consulte_le: 2026-11-28
+  - titre: "ANSM, Guide valproate et dérivés destiné aux professionnels de santé, version 9, octobre 2026"
+    url: "https://ansm.sante.fr/uploads/2026/11/27/20261127-marr-guide-pds.pdf"
+    consulte_le: 2026-12-02
   - titre: "ANSM, mesures additionnelles de réduction du risque, « Valproate et dérivés » (mise à jour le 27/11/2026)"
     url: "https://ansm.sante.fr/tableau-marr/valproate-et-derives"
     consulte_le: 2026-12-02
@@ -83,7 +83,7 @@ Jusqu'à 30 à 40 enfants sur 100 exposés ont des troubles du développement. P
 
 Avec le topiramate, jusqu'à près de 10 bébés sur 100 exposés en début de grossesse ont une malformation grave. Dans le groupe de comparaison, c'est 1 à 3 bébés sur 100. Les bébés exposés naissent aussi plus souvent avec un petit poids.
 
-Chez l'homme, le valproate pris dans les 3 mois avant la conception pourrait augmenter le risque de troubles du développement chez l'enfant. Ce risque reste possible, mais pas certain.
+Chez l'homme, le valproate pris dans les 3 mois avant la conception pourrait augmenter le risque de troubles du développement chez l'enfant. Les études se contredisent : ce risque n'est pas certain.
 
 ### Comment le prendre ?
 
@@ -142,8 +142,8 @@ Vous pouvez déclarer vous-même un effet indésirable sur [signalement.social-s
 
 ### Points clés de sécurité
 
-- **Valproate** (acide valproïque, valproate de sodium, divalproate, valpromide) : après exposition in utero, environ 11 % de malformations congénitales majeures (population générale : environ 2-3 %) et jusqu'à 30-40 % de troubles neurodéveloppementaux précoces chez l'enfant d'âge préscolaire. QI moyen inférieur de 7 à 10 points à celui des enfants exposés à d'autres antiépileptiques ; trouble du spectre autistique environ 3 fois plus fréquent. Petit poids pour l'âge gestationnel chez 11-15 % des exposés (8-9 % sous lamotrigine, 5-10 % chez les non-exposés). L'acide folique n'a pas montré d'effet préventif sur ces malformations (guide ANSM, novembre 2025).
-- **Exposition paternelle** : étude observationnelle rétrospective menée dans trois pays nordiques (enfants de 0 à 11 ans), HR ajusté de troubles neurodéveloppementaux 1,50 (IC 95 % 1,09-2,07) chez les enfants de pères traités par valproate en monothérapie dans les 3 mois précédant la conception, comparés à la lamotrigine ou au lévétiracétam (risque cumulé ajusté 4,0-5,6 % contre 2,3-3,2 %). Limites : confusion possible par l'indication, durées de suivi différentes. Lien de causalité non confirmé ; risque non évalué quand le traitement a été arrêté plus de 3 mois avant la conception (guide ANSM, novembre 2025). L'évaluation européenne (PRAC), engagée à la demande de la France, a conduit aux mesures de 2025.
+- **Valproate** (acide valproïque, valproate de sodium, divalproate, valpromide) : après exposition in utero, environ 11 % de malformations congénitales majeures (population générale : environ 2-3 %) et jusqu'à 30-40 % de troubles neurodéveloppementaux précoces chez l'enfant d'âge préscolaire. QI moyen inférieur de 7 à 10 points à celui des enfants exposés à d'autres antiépileptiques ; trouble du spectre autistique environ 3 fois plus fréquent. Petit poids pour l'âge gestationnel chez 11-15 % des exposés (8-9 % sous lamotrigine, 5-10 % chez les non-exposés). L'acide folique n'a pas montré d'effet préventif sur ces malformations (guide ANSM, version 9, octobre 2026).
+- **Exposition paternelle** : une étude observationnelle rétrospective menée dans trois pays nordiques (enfants de 0 à 11 ans) suggère une augmentation du risque de troubles neurodéveloppementaux chez les enfants de pères traités par valproate en monothérapie dans les 3 mois précédant la conception, comparés à la lamotrigine ou au lévétiracétam : HR ajusté 1,50 (IC 95 % 1,09-2,07), risque cumulé ajusté 4,0-5,6 % contre 2,3-3,2 %. Ce risque potentiel est plus faible que celui d'une exposition maternelle pendant la grossesse. D'autres études observationnelles en population n'ont pas montré de risque accru chez les enfants de pères traités dans les 3 à 4 mois précédant la conception, avec les mêmes comparateurs. Les différences de méthode (contrôle des facteurs de confusion, sélection de la population) peuvent contribuer à ces écarts, et d'autres facteurs que le valproate, dont la maladie du père, pourraient contribuer à l'association observée. Dans l'ensemble, les données sont contradictoires et le rôle causal du valproate est incertain (guide ANSM, version 9, octobre 2026). L'évaluation européenne (PRAC), engagée à la demande de la France, a conduit aux mesures de 2025.
 - **Topiramate** : jusqu'à 9,5 % de malformations congénitales majeures en monothérapie au premier trimestre (comparateur 1,4-3 %), surtout fentes labio-palatines et hypospadias. Petit poids pour l'âge gestationnel : 18 % contre 5 % (registre nord-américain). Signal de troubles neurodéveloppementaux dans deux études nordiques, non retrouvé dans une étude américaine.
 - Contre-indications : valproate pendant la grossesse (épilepsie : sauf absence d'alternative ; trouble bipolaire : toujours) ; topiramate pendant la grossesse en prophylaxie migraineuse, et en épilepsie sauf absence d'alternative ; chez la femme susceptible de procréer, hors respect du programme de prévention des grossesses.
 
