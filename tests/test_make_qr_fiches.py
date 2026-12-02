@@ -102,13 +102,22 @@ def test_the_folders_left_out_are_read_in_the_render_list(tmp_path):
     assert dossiers_exclus(sans) == set()
 
 
-@pytest.mark.parametrize("motif", ["!crpv/brouillons/", "!/docs/", "!docs", "!medicaments/essai.qmd", "!essai.qmd", "!brouillon-*/"])
+@pytest.mark.parametrize(
+    "motif",
+    ["!crpv/brouillons/", "!/docs/", "!docs", "!v1.0", "!medicaments/essai.qmd", "!essai.qmd", "!Essai.QMD", "!brouillon-*/", "!*.md"],
+)
 def test_an_exclusion_the_builder_does_not_read_stops_it(tmp_path, motif):
     # Ignored, it would give a code to a page Quarto does not render.
     config = tmp_path / "_quarto.yml"
     config.write_text(f'project:\n  render:\n    - "*.qmd"\n    - "{motif}"\n', encoding="utf-8")
     with pytest.raises(ValueError, match="n'est pas comprise"):
         dossiers_exclus(config)
+
+
+def test_a_markdown_file_left_out_is_not_a_page_and_stops_nothing(tmp_path):
+    config = tmp_path / "_quarto.yml"
+    config.write_text('project:\n  render:\n    - "*.qmd"\n    - "!README.md"\n    - "!docs/NOTES.MD"\n    - "!docs/"\n', encoding="utf-8")
+    assert dossiers_exclus(config) == {"docs"}
 
 
 @pytest.mark.parametrize(

@@ -68,10 +68,10 @@ def dossiers_exclus(config: Path) -> set[str]:
     any depth (seen with `quarto inspect`, Quarto 1.10; tests/test_make_qr_fiches.py asks
     Quarto again for the real site).
 
-    Two forms are read: a folder by its name (« !docs/ ») and a file that is not a page
-    (« !README.md »), which changes nothing here. Any other exclusion (a path, a page, a
-    name without its slash) stops the build: ignored, it would give a code to a page
-    Quarto does not render.
+    Two forms are read: a folder by its name (« !docs/ ») and a Markdown file (« !README.md »),
+    which is not a page here and changes nothing. Any other exclusion (a path to a folder, a
+    page, a name without its slash, a glob) stops the build: ignored, it would give a code
+    to a page Quarto does not render.
     """
     projet = (yaml.safe_load(config.read_text(encoding="utf-8")) or {}).get("project") or {}
     exclus: set[str] = set()
@@ -81,7 +81,7 @@ def dossiers_exclus(config: Path) -> set[str]:
         nom = motif[1:]
         if nom.endswith("/") and nom[:-1] and not set(nom[:-1]) & set("/*?["):
             exclus.add(nom[:-1])
-        elif set(nom) & set("/*?[") or nom.endswith(".qmd") or "." not in nom:
+        elif not nom.lower().endswith(".md") or set(nom) & set("*?["):
             raise ValueError(
                 f"{config.name} : l'exclusion « {motif} » de `render:` n'est pas comprise par make_qr_fiches.py "
                 "(il lit « !dossier/ » et « !fichier.md »)"
