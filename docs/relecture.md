@@ -464,7 +464,7 @@ erreurs médicamenteuses » (29/05/2026).
 
 ## Outils cliniques, en essai (02/12/2026) : outils/
 
-Quatre outils, hors du site publié (`docs/outils.md`) : QT corrigé, fonction rénale, rapport R, méthode française d'imputabilité. Chaque formule est testée sur des valeurs publiées, citées dans `tests/js/`. Sources ouvertes le 02/12/2026 ; celles qui ont refusé la lecture sont nommées ici.
+Quatre outils, en ligne sur le prototype depuis le 02/12/2026 avec la mention « en essai » (`docs/outils.md`) : QT corrigé, fonction rénale, rapport R, méthode française d'imputabilité. Chaque formule est testée sur des valeurs publiées, citées dans `tests/js/`. Sources ouvertes le 02/12/2026 ; celles qui ont refusé la lecture sont nommées ici.
 
 | Outil | Ce que dit la page | À vérifier par un pharmacologue |
 |---|---|---|

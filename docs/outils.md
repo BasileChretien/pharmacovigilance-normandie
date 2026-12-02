@@ -3,35 +3,21 @@
 Étape 4 du plan du 02/12/2026 (`docs/STATUS.md`). Des outils de calcul pour les
 professionnels, là où la question suivante est « un médicament est-il en cause ? ».
 
-## Pas publiés
+## Sur le prototype, en essai
 
-Les outils sont construits et testés, mais **ils ne sont pas en ligne**. Deux conditions
-avant de les publier, décidées avec le plan :
+Les outils sont **en ligne sur le prototype** depuis le 02/12/2026 : entrée « Outils » du
+menu, lien de la page d'accueil pour les professionnels, recherche du site. Décision du
+02/12/2026 : tout ce qui est construit se voit sur le prototype, rien ne reste réservé à un
+aperçu local. Chaque page porte la mention « Un outil en essai » et le bandeau « brouillon ».
+
+Deux conditions restent à remplir **avant le lancement du site**, quand il quittera son
+adresse de prototype et son `noindex` :
 
 1. un avis écrit sur la question du dispositif médical (règlement (UE) 2017/745) ;
 2. une mesure d'audience en place.
 
-Ce qui les tient hors du site publié est un profil Quarto :
-
-- `_quarto.yml` dit `profile: default: public` ;
-- `_quarto-public.yml` retire `outils/` du rendu : c'est le site publié, celui que
-  construisent `quarto render` et GitHub Pages ;
-- `_quarto-essai.yml` les montre, avec une entrée de menu et leurs scripts.
-
-```
-quarto preview --profile essai     # voir les outils
-quarto render --profile essai      # ce que vérifient les pull requests (ci.yml)
-quarto render                      # le site publié, sans les outils
-```
-
-`tests/test_outils.py` tient cela : le profil par défaut, l'absence de `--profile` dans la
-construction de Pages, aucun lien d'une page publiée vers `outils/`, aucun script d'outil
-dans `assets/js/` (ce dossier est publié en entier).
-
-**Publier les outils**, le jour où les deux conditions sont remplies : retirer `!outils/`
-de `_quarto-public.yml`, déplacer dans `_quarto.yml` l'entrée de menu et la ressource
-`outils/js/` de `_quarto-essai.yml`, et adapter `tests/test_outils.py`. C'est une décision
-des deux centres, pas une correction technique.
+Les scripts des outils restent dans `outils/js/`, publiés par l'entrée `resources` de
+`_quarto.yml`, à côté de leurs pages.
 
 ## Ce que fait un outil
 
