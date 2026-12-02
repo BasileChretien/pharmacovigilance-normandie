@@ -267,6 +267,11 @@ Un exemple ou un manque ne doit jamais passer pour une information.
 `tools/build/liens_postprocess.py` (après chaque rendu) s'en charge ; `tools/checks/check_liens.py`
 vérifie les pages construites.
 
+- **Téléphone et courriel des deux centres** : jamais à la main. `{{< contact caen telephone >}}`,
+  `{{< contact rouen courriel >}}` : ils viennent de `data/contacts.yml`, le seul endroit où ils
+  sont écrits (`assets/filters/contact.lua`). Dans du HTML écrit à la main, qui pose son propre
+  lien : `{{< contact caen tel >}}` pour l'adresse `tel:` et `{{< contact caen telephone insecable >}}`
+  pour le texte. `tests/test_contact_shortcode.py` refuse un numéro ou une adresse recopiés.
 - **Téléphone** : écrire le numéro en clair, par groupes (« 02 41 48 21 21 »,
   « 0 800 23 13 13 ») ; il devient un lien `tel:`. Un numéro court (15, 18, 112, 114, 115, 119,
   3114, 39 89…) le devient après « appelez le », « appeler le » ou « call » seulement :

@@ -29,6 +29,8 @@ lang: fr
 # {{< figure-svg nom alt="…" legende="…" >}}: inlines assets/img/figures/nom.svg (docs/regles-redaction.md §5).
 shortcodes:
   - assets/filters/figure-svg.lua
+  # {{< contact caen telephone >}}: a centre's number or email, from data/contacts.yml.
+  - assets/filters/contact.lua
 
 website:
   title: "Pharmacovigilance Normandie"

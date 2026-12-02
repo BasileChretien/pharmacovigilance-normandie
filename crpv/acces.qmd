@@ -30,8 +30,8 @@ Pour une urgence vitale, appelez le 15 ou le 112. Pour une intoxication, le cent
 
 Calvados (14), Manche (50), Orne (61)
 
-- **Téléphone** : [02 31 06 46 72](tel:+33231064672)
-- **Courriel** : [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr)
+- **Téléphone** : {{< contact caen telephone >}}
+- **Courriel** : {{< contact caen courriel >}}
 - **Adresse postale** : CHU de Caen Normandie, centre régional de pharmacovigilance, avenue de la Côte de Nacre, CS 30001, 14033 Caen cedex 9
 - **Sur place** : le site du CHU et Vigiking (juin 2026) indiquent le bâtiment Biologie-Recherche, la liste de l'ANSM le niveau 3. [à confirmer par le CRPV de Caen : bâtiment et niveau]
 - **Horaires** : [à compléter par le CRPV de Caen : horaires du téléphone et de l'accueil]
@@ -40,8 +40,8 @@ Calvados (14), Manche (50), Orne (61)
 
 Eure (27), Seine-Maritime (76)
 
-- **Téléphone** : [02 32 88 90 79](tel:+33232889079)
-- **Courriel** : [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr)
+- **Téléphone** : {{< contact rouen telephone >}}
+- **Courriel** : {{< contact rouen courriel >}}
 - **Adresse** : CHU de Rouen, hôpital Charles-Nicolle, Institut de biologie clinique, 2e étage, 1 rue de Germont, 76031 Rouen cedex
 - **Horaires** : par téléphone, du lundi au vendredi, de 9 h à 18 h (site du CHU de Rouen). [à compléter par le CRPV de Rouen : horaires de l'accueil sur place]
 

@@ -40,8 +40,8 @@ Les deux centres répondent aux questions des professionnels sur les médicament
 
 | Centre | Pour le joindre |
 |---|---|
-| CRPV de Caen | [02 31 06 46 72](tel:+33231064672), [pharmacovigilance@chu-caen.fr](mailto:pharmacovigilance@chu-caen.fr) |
-| CRPV de Rouen | [02 32 88 90 79](tel:+33232889079), du lundi au vendredi de 9 heures à 18 heures, [pharmacovigilance@chu-rouen.fr](mailto:pharmacovigilance@chu-rouen.fr) |
+| CRPV de Caen | {{< contact caen telephone >}}, {{< contact caen courriel >}} |
+| CRPV de Rouen | {{< contact rouen telephone >}}, du lundi au vendredi de 9 heures à 18 heures, {{< contact rouen courriel >}} |
 
 Aucune procédure publiée n'a été trouvée pour demander une intervention dans un service, un établissement d'hébergement pour personnes âgées dépendantes (EHPAD) ou une communauté professionnelle territoriale de santé (CPTS). [à compléter : modalités de demande d'une intervention, publics et délais, par les CRPV de Caen et de Rouen]
 
