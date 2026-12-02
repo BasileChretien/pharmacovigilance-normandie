@@ -92,7 +92,7 @@ Posez-vous deux questions. La réponse à l'une ne change pas la réponse à l'a
 
 #### Que s'est-il passé ?
 
-- **Un défaut du médicament.** Le produit n'est pas comme il devrait être. Par exemple : un comprimé d'une couleur inhabituelle, un comprimé cassé dans une plaquette fermée, un liquide trouble.
+- **Un défaut du médicament.** Le produit n'est pas comme il devrait être. Par exemple : un comprimé effrité dès l'ouverture d'une boîte neuve, une plaquette où il manque un comprimé, un liquide trouble alors qu'il est clair d'habitude.
 - **Une erreur.** Quelqu'un s'est trompé, ou aurait pu se tromper : mauvais médicament, mauvaise dose, mauvaise personne ou mauvaise façon de le prendre. Deux boîtes ou deux noms qui se ressemblent peuvent en être la cause. Une erreur arrêtée à temps, avant la prise, reste une erreur.
 
 #### La personne a-t-elle eu un effet ?
