@@ -75,6 +75,18 @@ test("an ambiguous number is refused with a message of its own, not with the bou
   assert.equal(oc.ambigu("1,13"), false);
 });
 
+test("a list gives one of its answers, or asks for a choice", () => {
+  const doc = fakeDocument();
+  const champ = { id: "delai", nom: "Délai d'apparition", valeurs: ["suggestif", "compatible"] };
+  add(doc, "select", "delai").value = "compatible";
+  assert.deepEqual(oc.lireChoix(doc, champ), { valeur: "compatible" });
+  for (const valeur of ["", "autre"]) {
+    doc.getElementById("delai").value = valeur;
+    assert.deepEqual(oc.lireChoix(doc, champ), { erreur: "Délai d'apparition : choisissez une réponse." });
+  }
+  assert.deepEqual(oc.lireChoix(doc, { ...champ, id: "absent" }), { erreur: "Délai d'apparition : choisissez une réponse." });
+});
+
 test("several fields are read together: every refusal is listed", () => {
   const doc = fakeDocument();
   add(doc, "input", "a").value = "10";

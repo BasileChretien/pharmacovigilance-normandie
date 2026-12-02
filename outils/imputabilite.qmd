@@ -1,0 +1,239 @@
+---
+title: "Méthode française d'imputabilité, réactualisation de 2011"
+description: "Parcourir les tables de décision de la méthode française d'imputabilité réactualisée en 2011 : scores chronologique, sémiologique et intrinsèque d'un effet indésirable, pour un médicament."
+public: [professionnels]
+statut: brouillon
+relu_par: null
+relu_le: null
+prochaine_relecture: null
+sources:
+  - titre: "Vidal, L'imputabilité médicamenteuse : de quoi parle-t-on ? (5 octobre 2023) : tables de décision chronologique et sémiologique de la réactualisation de 2011, reproduites"
+    url: "https://www.vidal.fr/actualites/30427-l-imputabilite-medicamenteuse-de-quoi-parle-t-on.html"
+    consulte_le: 2026-12-02
+  - titre: "Contamin L, Évaluation de la performance de la méthode française d'imputabilité de 2011 pour son utilisation en vigilance des essais cliniques : étude multicentrique rétrospective. Thèse d'exercice de pharmacie, université de Limoges, 2023 (tableaux 8 à 12, annexe 11)"
+    url: "https://cdn.unilim.fr/files/theses-exercice/P20233336.pdf"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Bonnes pratiques de pharmacovigilance (mai 2022), glossaire : imputabilité"
+    url: "https://ansm.sante.fr/uploads/2022/06/02/20220602-bppv-mai-2022-3.pdf"
+    consulte_le: 2026-12-02
+  - titre: "ANSM, Bonnes pratiques de pharmacovigilance : questions et réponses (page mise à jour le 09/01/2026)"
+    url: "https://ansm.sante.fr/documents/reference/bonnes-pratiques-de-pharmacovigilance/impression/17"
+    consulte_le: 2026-12-02
+---
+
+::: {.texte-pro}
+
+::: {.callout-warning}
+## Un outil en essai, qui parcourt des tables
+
+Cet outil ne juge pas un cas. Il applique les tables de décision de la méthode aux réponses que vous choisissez, et écrit le chemin suivi. Le jugement est dans les réponses : elles reviennent à celui qui analyse le cas.
+:::
+
+L'imputabilité estime la probabilité d'un lien entre la prise d'un médicament et un effet indésirable, pour un cas donné. Elle ne dit rien du danger du médicament en général, ni de l'importance du risque dans une population (ANSM, Bonnes pratiques de pharmacovigilance).
+
+## Coter un médicament
+
+La cotation se fait pour un médicament et un effet. Refaites-la pour chaque médicament pris.
+
+```{=html}
+<form id="outil-imputabilite" class="outil" hidden novalidate>
+  <fieldset>
+    <legend>Critères chronologiques</legend>
+    <div class="outil-champ">
+      <label for="imp-delai">Délai d'apparition de l'effet</label>
+      <div class="outil-saisie">
+        <select id="imp-delai" name="imp-delai" aria-describedby="imp-delai-aide">
+          <option value="" selected>Choisir</option>
+          <option value="suggestif">Suggestif</option>
+          <option value="compatible">Compatible</option>
+          <option value="incompatible">Incompatible</option>
+        </select>
+      </div>
+      <p class="outil-aide" id="imp-delai-aide">Compatible : ni suggestif, ni incompatible. Incompatible : par exemple un médicament pris après le début de l'effet.</p>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-evolution">Évolution de l'effet à l'arrêt du médicament</label>
+      <div class="outil-saisie">
+        <select id="imp-evolution" name="imp-evolution" aria-describedby="imp-evolution-aide">
+          <option value="" selected>Choisir</option>
+          <option value="suggestive">Suggestive</option>
+          <option value="non-concluante">Non concluante</option>
+          <option value="non-suggestive">Non suggestive</option>
+        </select>
+      </div>
+      <p class="outil-aide" id="imp-evolution-aide">Les définitions sont sous le formulaire. Sans objet si le délai est incompatible.</p>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-readministration">Réadministration du médicament</label>
+      <div class="outil-saisie">
+        <select id="imp-readministration" name="imp-readministration" aria-describedby="imp-readministration-aide">
+          <option value="" selected>Choisir</option>
+          <option value="positive">R(+) : positive</option>
+          <option value="non-faite">R(0) : non faite ou non concluante</option>
+          <option value="negative">R(−) : négative</option>
+        </select>
+      </div>
+      <p class="outil-aide" id="imp-readministration-aide">Sans objet si le délai est incompatible.</p>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Critères sémiologiques</legend>
+    <div class="outil-champ">
+      <label for="imp-semiologie">Sémiologie évocatrice du rôle de ce médicament</label>
+      <div class="outil-saisie">
+        <select id="imp-semiologie" name="imp-semiologie" aria-describedby="imp-semiologie-aide">
+          <option value="" selected>Choisir</option>
+          <option value="oui">Oui</option>
+          <option value="non">Non</option>
+        </select>
+      </div>
+      <p class="outil-aide" id="imp-semiologie-aide">Évocatrice par les propriétés pharmacologiques du médicament, par des signes de sevrage ou par la localisation de l'effet.</p>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-facteur">Facteur favorisant bien validé pour cet effet et ce médicament</label>
+      <div class="outil-saisie">
+        <select id="imp-facteur" name="imp-facteur">
+          <option value="" selected>Choisir</option>
+          <option value="oui">Oui</option>
+          <option value="non">Non</option>
+        </select>
+      </div>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-examen">Examen complémentaire spécifique et fiable, ou réponse à un antidote spécifique</label>
+      <div class="outil-saisie">
+        <select id="imp-examen" name="imp-examen">
+          <option value="" selected>Choisir</option>
+          <option value="positif">L(+) : confirme la relation</option>
+          <option value="non-concluant">L(0) : non concluant ou non disponible</option>
+          <option value="negatif">L(−) : élimine la relation</option>
+        </select>
+      </div>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-autre-cause">Autre cause, non médicamenteuse</label>
+      <div class="outil-saisie">
+        <select id="imp-autre-cause" name="imp-autre-cause">
+          <option value="" selected>Choisir</option>
+          <option value="absente">Absente après un bilan approprié</option>
+          <option value="non-recherchee">Non recherchée, ou bilan incomplet</option>
+          <option value="presente">Présente</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Informativité et bibliographie (facultatif)</legend>
+    <div class="outil-champ">
+      <label for="imp-ni-delai">Le délai de survenue de l'effet est-il renseigné ?</label>
+      <div class="outil-saisie">
+        <select id="imp-ni-delai" name="imp-ni-delai">
+          <option value="" selected>Ne pas coter</option>
+          <option value="oui">Oui</option>
+          <option value="non">Non</option>
+        </select>
+      </div>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-ni-arret">L'arrêt, la poursuite ou le changement de dose du médicament est-il renseigné ?</label>
+      <div class="outil-saisie">
+        <select id="imp-ni-arret" name="imp-ni-arret">
+          <option value="" selected>Ne pas coter</option>
+          <option value="oui">Oui</option>
+          <option value="non">Non</option>
+        </select>
+      </div>
+    </div>
+    <div class="outil-champ">
+      <label for="imp-biblio">Score bibliographique</label>
+      <div class="outil-saisie">
+        <select id="imp-biblio" name="imp-biblio">
+          <option value="" selected>Ne pas coter</option>
+          <option value="B1">B1 : effet non publié</option>
+          <option value="B2">B2 : publié une ou deux fois</option>
+          <option value="B3">B3 : dans les ouvrages de référence ou largement publié</option>
+          <option value="B4">B4 : effet attendu, décrit dans le RCP</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+  <button type="submit" class="btn btn-primary">Coter</button>
+  <p class="outil-aide">Ce que vous choisissez reste sur votre appareil : rien n'est envoyé ni gardé.</p>
+</form>
+<div id="outil-imputabilite-sortie" class="outil-sortie" role="status" aria-live="polite"></div>
+<noscript><p>La cotation demande JavaScript. Les tables de décision ci-dessous restent lisibles sans lui.</p></noscript>
+```
+
+## Les critères
+
+**Évolution de l'effet à l'arrêt du médicament.**
+
+- *Suggestive* : l'effet régresse à l'arrêt, avec ou sans traitement symptomatique, avec un recul suffisant ; ou il régresse à la diminution de dose, pour un effet qui dépend de la dose.
+- *Non concluante* : lésion irréversible ou décès ; évolution inconnue ; recul insuffisant après l'arrêt ; effet qui persiste alors que le médicament n'est pas arrêté ; effet qui persiste après une prise unique.
+- *Non suggestive* : l'effet, de type réversible, ne régresse pas malgré l'arrêt, avec un recul suffisant ; ou il régresse complètement alors que le médicament est poursuivi.
+
+**Délai d'apparition.** Le Vidal (2023) donne ces exemples : un choc anaphylactique juste après une injection intraveineuse est un délai suggestif ; un cancer ou une cirrhose quelques jours après la prise, ou un médicament pris après le début de l'effet, un délai incompatible ; les autres situations, un délai compatible.
+
+**Informativité.** NI2 quand le délai de survenue et la conduite tenue avec le médicament (arrêt, poursuite, changement de dose) sont tous deux renseignés ; NI1 quand l'un des deux manque ; NI0 quand les deux manquent.
+
+**Score bibliographique.** B1 : effet non publié. B2 : effet publié une ou deux fois, dans un journal scientifique ou une base de données. B3 : effet référencé ou largement publié, dans les ouvrages de référence ou les bases de données. B4 : effet attendu, dont la nature, la gravité, la sévérité et l'évolution sont décrites dans le RCP.
+
+## Les tables de décision
+
+### Le score chronologique
+
+Les trois dernières colonnes donnent le score selon la réadministration : positive, R(+) ; non faite ou non concluante, R(0) ; négative, R(−).
+
+| Délai d'apparition | Évolution à l'arrêt | R(+) | R(0) | R(−) |
+|---|---|---|---|---|
+| Suggestif | Suggestive | C3 | C3 | C1 |
+| Suggestif | Non concluante | C3 | C2 | C1 |
+| Suggestif | Non suggestive | C1 | C1 | C1 |
+| Compatible | Suggestive | C3 | C2 | C1 |
+| Compatible | Non concluante | C3 | C1 | C1 |
+| Compatible | Non suggestive | C1 | C1 | C1 |
+| Incompatible | Quelle qu'elle soit | C0 | C0 | C0 |
+
+### Le score sémiologique
+
+La première colonne dit si la sémiologie est évocatrice et s'il existe un facteur favorisant bien validé. Les trois dernières donnent le score selon l'examen complémentaire spécifique : il confirme la relation, L(+) ; il est non concluant ou non disponible, L(0) ; il l'élimine, L(−).
+
+| Sémiologie évocatrice, facteur favorisant | Autre cause non médicamenteuse | L(+) | L(0) | L(−) |
+|---|---|---|---|---|
+| Les deux | Absente après un bilan approprié | S3 | S3 | S2 |
+| Les deux | Non recherchée, ou bilan incomplet | S3 | S3 | S1 |
+| Les deux | Présente | S2 | S2 | S1 |
+| L'un des deux | Absente après un bilan approprié | S3 | S3 | S1 |
+| L'un des deux | Non recherchée, ou bilan incomplet | S3 | S2 | S1 |
+| L'un des deux | Présente | S2 | S1 | S1 |
+| Aucun des deux | Absente après un bilan approprié | S3 | S2 | S1 |
+| Aucun des deux | Non recherchée, ou bilan incomplet | S3 | S1 | S1 |
+| Aucun des deux | Présente | S1 | S1 | S0 |
+
+### Le score d'imputabilité intrinsèque
+
+C0 ou S0 donnent I0. Sinon :
+
+| Score chronologique | S1 | S2 | S3 |
+|---|---|---|---|
+| C1 | I1 | I2 | I4 |
+| C2 | I2 | I3 | I5 |
+| C3 | I4 | I5 | I6 |
+
+## Les limites
+
+- **Deux versions.** Selon le Vidal (2023), la version de 1985, dont le score I va de I0 à I4, est celle que les centres régionaux de pharmacovigilance et les laboratoires sont tenus d'utiliser. Cet outil suit la réactualisation de 2011, dont le score va de I0 à I6. L'ANSM écrit de son côté qu'aucune méthode n'est imposée aux titulaires d'autorisation de mise sur le marché, pourvu que la leur soit décrite et comporte au moins des critères chronologiques et sémiologiques.
+- **Un nombre, pas un qualificatif.** Le score de 2011 reste un nombre : lui attacher un adjectif peut prêter à confusion.
+- **L'origine des tables.** La méthode réactualisée est décrite par Arimone et ses collègues dans *Thérapie* en 2011 (volume 66, pages 517 à 525). Les tables de cette page sont reprises de deux publications qui les reproduisent, citées dans les sources.
+- **Ce que la méthode ne voit pas.** Elle cote chaque médicament à part, sans regarder ses excipients.
+
+## Un médicament est-il en cause ?
+
+Un score bas n'écarte pas une déclaration : tout effet indésirable suspecté se déclare, quelle que soit son imputabilité. [Déclarez-le](../declarer.qmd), ou appelez votre centre régional de pharmacovigilance, qui cote lui-même les cas qu'il reçoit.
+
+:::
+
+```{=html}
+<script src="js/outils-commun.js" defer></script>
+<script src="js/imputabilite.js" defer></script>
+```
