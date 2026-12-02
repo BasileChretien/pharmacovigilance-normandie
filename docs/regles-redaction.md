@@ -26,6 +26,7 @@ pour_aller_plus_loin:                # facultatif : lectures complémentaires
     url: "https://www.rfcrpv.fr/prends-anticoagulant-oral-risques/"
     site: rfcrpv                     # rfcrpv | cnpm, ou le nom du site en clair
 mascotte: sobre                      # pour changer la variante de la rubrique ; à la racine du site, voir plus bas
+imprimer: true                       # bouton « Imprimer cette fiche » (voir plus bas)
 ---
 ```
 
@@ -66,6 +67,17 @@ mascotte: sobre                      # pour changer la variante de la rubrique ;
   `docs/mascotte/README.md`. `tests/test_mascotte.py` refuse une variante inconnue, et une
   variante qui n'est pas douce sur les pages de sa liste `SERIEUX` (à compléter pour une
   nouvelle page de ce genre hors de ces dossiers).
+
+- `imprimer` : `true` affiche en haut de la page le bouton « Imprimer cette fiche ». Les
+  rubriques « Bon usage » et « Médicaments » le donnent à toutes leurs fiches dans leur
+  `_metadata.yml` ; leurs pages de liste et de recherche écrivent `imprimer: false`. Ne pas
+  écrire le bouton à la main.
+- **Sur papier**, chaque page qui a un `statut` porte en haut une ligne que l'écran ne montre
+  pas : son adresse (`site-url` de `_quarto.yml` et son chemin), sa relecture telle que la
+  dit « Sources et relecture », et « Vérifiez en ligne qu'elle est à jour ». Le filtre
+  l'écrit ; ne pas écrire à la main d'adresse ni de date pour l'impression. Les règles
+  d'impression sont dans `assets/theme.scss` (`@media print`) : une ligne de tableau n'est
+  jamais coupée entre deux pages.
 
 ## 2. Texte destiné aux patients
 

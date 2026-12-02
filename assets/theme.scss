@@ -1940,10 +1940,28 @@ a[href^="tel:"]::after {
 // ---------- Print ------------------------------------------------------------
 // Any page prints cleanly (the EHPAD nurse of the panel wanted to post procedures).
 
-.mention-impression {
-  margin-top: 2rem;
-  font-size: 0.85rem;
-  color: $pv-ink-quiet;
+// The print button (front matter imprimer: true, written by page-meta.lua).
+.imprimer { margin: 0 0 1.25rem; }
+
+// The line that only prints: the page's address and whether it was reviewed. Its text is
+// the data-texte attribute that page-meta.lua writes, so that on screen it is nothing,
+// for a screen reader and for the search index alike.
+.ligne-impression { display: none; }
+
+@media print {
+  .ligne-impression {
+    display: block;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $pv-rule;
+    font-size: 9pt;
+    color: $pv-ink-quiet;
+    overflow-wrap: anywhere;
+  }
+  .ligne-impression::before { content: attr(data-texte); }
+  // A table row is never cut in two by a page break, as a row or as a card
+  // (page-break-inside: the same rule under its older name).
+  tr { page-break-inside: avoid; break-inside: avoid; }
 }
 
 @media print {

@@ -1,5 +1,6 @@
 ---
 title: "Médicaments"
+imprimer: false
 description: "Des fiches par classe de médicaments et par maladie courante, chacune en version patient et en version professionnelle."
 toc: false
 listing:

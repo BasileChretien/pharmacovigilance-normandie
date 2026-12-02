@@ -76,7 +76,7 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [x] Déclarer : tri en deux questions indépendantes (défaut du produit ou erreur d'utilisation ;
          effet ou non), avec les circuits que donne l'ANSM.
    - [x] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
-   - [ ] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
+   - [x] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
          imprimée avec l'adresse de la page et la date de relecture (dans `assets/theme.scss`).
    - [ ] Coordonnées des deux centres dans un seul fichier de données.
 2. Codes QR et kit de communication
@@ -99,7 +99,8 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
    - [ ] À faire approuver avec les logos et la mascotte : l'affiche montre la mascotte et la
          marque du site, sans logo des CHU.
 3. Vaccination
-   - [ ] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer.
+   - [x] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer
+         (medicaments/situations/vaccins, 02/12/2026 ; points à relire : `docs/relecture.md`).
 4. Outils cliniques, en essai
    - [ ] Quatre outils où la question suivante est « un médicament est-il en cause ? » : QT
          corrigé, fonction rénale (Cockcroft-Gault, CKD-EPI 2009), rapport R des atteintes

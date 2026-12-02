@@ -40,6 +40,7 @@ Status and open tasks: `docs/STATUS.md`. Points for medical reviewers: `docs/rel
   boxes are `::: {.a-retenir}` (3 points max) and `::: {.quand-consulter}`.
 - Never write sources, review dates or the draft banner by hand: `assets/filters/page-meta.lua`
   builds them from the front matter.
+- Print: `imprimer: true` (front matter, or a section's `_metadata.yml`) adds the print button; the same filter writes the line that only prints (page address from `site-url`, review state). Print rules live in `assets/theme.scss` (`@media print`).
 - Further reading goes in `pour_aller_plus_loin:` (titre, url, site: rfcrpv | cnpm), 3 links at most, each checked to answer before adding.
 - Every layout change is checked at 320 and 390 px with `npm run check:mobile`; an exception goes in `tools/checks/mobile_allowlist.json` with its reason (rules: docs/mobile.md).
 - Colours live only in `assets/theme.scss`; add every new text/background pair to
