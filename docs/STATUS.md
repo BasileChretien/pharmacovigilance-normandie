@@ -75,21 +75,29 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
 1. Corrections rapides
    - [x] Déclarer : tri en deux questions indépendantes (défaut du produit ou erreur d'utilisation ;
          effet ou non), avec les circuits que donne l'ANSM.
-   - [ ] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
+   - [x] Accueil : lien « grossesse et allaitement » dans les listes patients et professionnels.
    - [ ] Impression : bouton sur les fiches pratiques, lignes de tableau jamais coupées, ligne
          imprimée avec l'adresse de la page et la date de relecture (dans `assets/theme.scss`).
    - [ ] Coordonnées des deux centres dans un seul fichier de données.
 2. Codes QR et kit de communication
-   - [ ] Codes QR produits à la construction depuis `site-url` (`_quarto.yml`) : changer
-         d'adresse, c'est changer cette ligne. Tests : chaque code mène à une page qui existe ;
-         aucune source du kit ne recopie l'adresse ni un numéro.
-   - [ ] PDF en Typst (comme le bulletin) : affiche A4, mémo EHPAD (depuis la fiche sujet âgé),
-         fiches comptoir, quatre par A4, tirées des encadrés « à retenir » et « quand consulter »
-         de la fiche de classe. Premières fiches : anticoagulants oraux, méthotrexate, AINS,
-         opioïdes. Valproate et isotrétinoïne : renvoi vers les documents officiels. Lithium et
-         anticancéreux oraux : après leur fiche sur le site.
-   - [ ] Mention « épreuve, ne pas diffuser » sur chaque PDF tant que l'adresse est celle de
+   - [x] Codes QR produits à la construction depuis `site-url` (`_quarto.yml`) : changer
+         d'adresse, c'est changer cette ligne (`tools/build/kit_qr.py`). Tests : chaque code mène
+         à une page qui existe ; aucune source du kit ne recopie l'adresse, un numéro ni une
+         couleur ; le code de l'affiche compilée est relu par un décodeur après un changement
+         d'adresse (`tests/test_make_kit.py`).
+   - [x] PDF en Typst (02/12/2026, crpv/kit-communication.qmd, `tools/build/make_kit.py`, gabarits
+         `kit/`) : affiche A4, mémo EHPAD (depuis la fiche sujet âgé), fiches comptoir, quatre par
+         A4, tirées des encadrés « à retenir » et « quand consulter » de la fiche de classe :
+         anticoagulants oraux, méthotrexate, AINS, opioïdes. Une page qui grandit au point de ne
+         plus tenir sur sa fiche, ou qui reçoit une marque « à compléter », arrête la construction.
+   - [x] Mention « épreuve, ne pas diffuser » sur chaque PDF tant que l'adresse est celle de
          github.io ou que la page source est un brouillon ; elle part d'elle-même ensuite.
+   - [ ] Fiches valproate et isotrétinoïne : renvoi vers les documents officiels. Lithium et
+         anticancéreux oraux : après leur fiche sur le site.
+   - [ ] Code QR sur les fiches pratiques imprimées depuis le site (même générateur), avec la
+         ligne d'impression des corrections rapides.
+   - [ ] À faire approuver avec les logos et la mascotte : l'affiche montre la mascotte et la
+         marque du site, sans logo des CHU.
 3. Vaccination
    - [ ] Une page : réactions attendues ou effets à déclarer, vaccins vivants, comment déclarer.
 4. Outils cliniques, en essai

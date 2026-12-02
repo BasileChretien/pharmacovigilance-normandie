@@ -6,6 +6,8 @@ project:
     - assets/img/
     - assets/fonts/
     - assets/data/
+    # The documents to print of the communication kit, built by tools/build/make_kit.py.
+    - assets/kit/
   post-render:
     - tools/build/search_postprocess.py
     # Valid HTML for the light/dark switch (duplicate ids, unnamed button).

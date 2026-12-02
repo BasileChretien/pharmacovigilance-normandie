@@ -27,6 +27,9 @@ bulletin/commun/
 # Vigiking issues downloaded from rfcrpv.fr for the survey of block types: local only
 data/vigiking-pdf/
 
+# Documents to print of the communication kit, built by tools/build/make_kit.py
+assets/kit/
+
 # Screenshots of tools/checks/check_mobile.mjs (CI artefact)
 _captures-mobile/
 
