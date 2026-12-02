@@ -71,7 +71,8 @@ imprimer: true                       # bouton « Imprimer cette fiche » (voir p
 - `imprimer` : `true` affiche en haut de la page le bouton « Imprimer cette fiche ». Les
   rubriques « Bon usage » et « Médicaments » le donnent à toutes leurs fiches dans leur
   `_metadata.yml` ; leurs pages de liste et de recherche écrivent `imprimer: false`. Ne pas
-  écrire le bouton à la main.
+  écrire le bouton à la main. La valeur s'écrit `true` ou `false`, sans guillemets :
+  `check_content.py` refuse le reste (`FM-IMPRIMER`), `oui` ou `yes` compris.
 - **Sur papier**, chaque page qui a un `statut` porte en haut une ligne que l'écran ne montre
   pas : son adresse (`site-url` de `_quarto.yml` et son chemin), sa relecture telle que la
   dit « Sources et relecture », et « Vérifiez en ligne qu'elle est à jour ». Le filtre

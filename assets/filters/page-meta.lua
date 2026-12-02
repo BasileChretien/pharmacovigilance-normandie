@@ -9,8 +9,8 @@
 --    substances: [...]), from data/bdpm-liens.json (tools/build/make_bdpm_liens.py).
 -- 5. Turns bracketed placeholders ("[à compléter : source]", "[Prénom Nom]") into badges.
 -- 6. For paper: a print button on the pages whose front matter (or section _metadata.yml)
---    says imprimer: true, and on every page a line that only prints, with the page's
---    address (site-url of _quarto.yml) and its review state.
+--    says imprimer: true, and on every page with a statut a line that only prints, with
+--    the page's address (site-url of _quarto.yml) and its review state.
 
 local stringify = pandoc.utils.stringify
 

@@ -256,6 +256,25 @@ def maquette_rules(meta: dict) -> list[Finding]:
     return []
 
 
+# A YAML comment needs a space before its #: `true#x` is the word « true#x ».
+_IMPRIMER = re.compile(r"^imprimer:[ \t]*(.*?)(?:[ \t]+#.*)?[ \t]*$", re.MULTILINE)
+
+
+def imprimer_rules(en_tete: str) -> list[Finding]:
+    """imprimer: written `true` or `false`, in a front matter or a _metadata.yml.
+
+    One way of writing it, read as written and not as parsed: PyYAML, which the tests
+    use, and Pandoc, which the filter uses, do not read every value alike. `yes` is a
+    boolean for the first and a word for the second, which then shows no button;
+    a quoted "true" is the reverse (docs/regles-redaction.md §1).
+    """
+    return [
+        Finding("error", "FM-IMPRIMER", f"imprimer : true ou false attendu, pas « {valeur} »")
+        for valeur in _IMPRIMER.findall(en_tete)
+        if valeur not in ("true", "false")
+    ]
+
+
 def placeholder_rules(meta: dict, body: str, level: str) -> list[Finding]:
     """Bracketed placeholders that readers would see without their badge."""
     findings: list[Finding] = []
@@ -368,6 +387,7 @@ def check_text(
 ) -> list[Finding]:
     meta, body = parse_front_matter(text)
     findings = front_matter_rules(meta, path)
+    findings.extend(imprimer_rules(text[: len(text) - len(body)]))
     if bdpm is not None:
         findings.extend(bdpm_rules(meta, text, bdpm))
     statut = str(meta.get("statut", "")).strip()
