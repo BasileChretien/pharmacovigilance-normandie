@@ -95,8 +95,11 @@ Décidé le 02/12/2026, dans cet ordre. Une pull request par ligne.
          plus tenir sur sa fiche, ou qui reçoit une marque « à compléter », arrête la construction.
    - [x] Mention « épreuve, ne pas diffuser » sur chaque PDF tant que l'adresse est celle de
          github.io ou que la page source est un brouillon ; elle part d'elle-même ensuite.
-   - [ ] Fiches valproate et isotrétinoïne : renvoi vers les documents officiels. Lithium et
-         anticancéreux oraux : après leur fiche sur le site.
+   - [x] Valproate et isotrétinoïne : pas de fiche comptoir. La page du kit et les deux fiches
+         de classe renvoient aux documents officiels de l'ANSM (pages des mesures de réduction
+         du risque, 02/12/2026) ; `data/kit.yml` ne peut pas en faire une fiche
+         (`tests/test_make_kit.py`).
+   - [ ] Fiches comptoir lithium et anticancéreux oraux : après leur fiche sur le site.
    - [ ] Code QR sur les fiches pratiques imprimées depuis le site (même générateur), avec la
          ligne d'impression des corrections rapides.
    - [ ] À faire approuver avec les logos et la mascotte : l'affiche montre la mascotte et la
